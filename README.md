@@ -46,7 +46,6 @@ Báo cáo cuối kỳ soạn bằng LaTeX, theo cấu trúc một bài báo khoa
 ├── 07_moilienhe/         # Kỹ năng 7 – Tìm mối liên hệ
 ├── 99_data/              # Dữ liệu đã tiền xử lý
 ├── 100_report/           # Báo cáo LaTeX
-├── _bk/                  # Sao lưu, ghi chú tiền xử lý, báo cáo tiến độ
 ├── AI-LOG.md             # Nhật ký và bảng tiến độ của nhóm
 ├── mo-ta-de-tai-hotel.md # Mô tả chi tiết đề tài
 └── yeu-cau-gv.md         # Yêu cầu trình bày báo cáo của giảng viên
