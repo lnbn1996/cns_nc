@@ -1,0 +1,20 @@
+Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026   Người dùng: Ngọc
+Mục đích: Nhờ AI hướng dẫn từng bước dựng workflow KNIME cho Kỹ năng 4 (diễn giải luật cây quyết định của Kỹ năng 1)
+File đính kèm: không (AI tự đọc tong-quan-de-tai.md, huong-dan-lam-viec.md và kết quả 01_phanloai/ trong repo)
+--- PROMPT ---
+Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Năng lực số nâng cao (CT999, cao học).
+Trước tiên hãy đọc hai file ở thư mục gốc repo:
+- tong-quan-de-tai.md: thông tin đề tài, dữ liệu, cách làm từng kỹ năng, outline báo cáo (nguồn thông tin chính);
+- huong-dan-lam-viec.md: quy tắc làm việc (mục 3).
+Tôi là phụ trách [Kỹ năng 4: Diễn giải luật cây quyết định].
+Nhiệm vụ: hướng dẫn tôi từng bước dựng workflow KNIME cho Kỹ năng 4: Diễn giải luật cây quyết định.
+Yêu cầu:
+- Làm đúng phạm vi, đầu vào, đầu ra của Kỹ năng 4 trong mục 4 của file tổng quan.
+- Viết tiếng Việt, tên file không dấu, lưu đúng thư mục theo mục 3 của file tổng quan.
+- Mọi số liệu phải lấy từ kết quả thật (file trong ketqua/ hoặc ảnh chụp), không bịa số.
+- Chỉ trích dẫn tài liệu có trong mục 8 của file tổng quan (APA 7). Cần nguồn mới thì phải từ 2021 trở đi và ghi rõ link để tôi kiểm tra.
+- Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tổng quan.
+--- GHI CHÚ KẾT QUẢ ---
+AI đề xuất workflow: mở lại phanloai.knwf, lưu bản sao dien_giai_luat; thêm Decision Tree to Ruleset (xuất luật + thống kê lá),
+Random Forest Learner (attribute statistics) để đo mức quan trọng đặc trưng trong KNIME, đối chiếu với độ quan trọng Gini của Python (Kỹ năng 1).
+Kết quả thực tế (02/12/2026): đã làm theo hướng dẫn đến Bước 3 — bảng 20 luật (ketqua/bang_luat_knime.csv), tập kiểm tra (ketqua/tap_kiem_tra.csv); AI viết python/kiem_tra_luat.py, kiểm chứng 20 luật tái tạo đúng ma trận nhầm lẫn KNIME (20.904/1.599/5.120/8.138). Random Forest: chưa chạy.

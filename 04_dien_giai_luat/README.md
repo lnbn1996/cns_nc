@@ -1,15 +1,21 @@
 # Kỹ năng 4 – Diễn giải luật cây
 
 - **Công cụ:** KNIME (đọc cây của kỹ năng 1)
-- **Phụ trách:** Chưa phân công
-- **Trạng thái:** Chưa bắt đầu
+- **Phụ trách:** Ngọc
+- **Trạng thái:** Đang làm (02/12/2026)
 - **Mục tiêu:** Giải thích vì sao khách hủy bằng các luật "nếu… thì…" trích từ cây quyết định.
 - **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
 - **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 4).
 
 ## Đầu ra cần có
 
-Bảng luật (điều kiện, tỷ lệ hủy, số lượt đặt), 5–8 luật viết bằng lời, khuyến nghị cho khách sạn.
+Các luật quyết định dạng NẾU… THÌ… trích từ cây quyết định, kèm tỷ lệ hủy và số lượt đặt của mỗi luật. Gồm:
+- bảng luật, có kiểm tra lại trên tập kiểm tra;
+- mức quan trọng đặc trưng;
+- 5–8 luật chính, mỗi luật kèm khuyến nghị theo từng khách và từng nhóm khách, có số liệu chứng minh;
+- thảo luận nghịch lý Non Refund.
+
+Xem checklist đầy đủ ở `../tong-quan-de-tai.md`, mục 4. Yêu cầu của giảng viên ở `../yeu-cau-gv.md`, nhận xét 4–6.
 
 ## Cấu trúc thư mục
 

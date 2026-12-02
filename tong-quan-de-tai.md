@@ -294,21 +294,28 @@ Mỗi kỹ năng gồm: mục tiêu, đầu vào, các bước, **đầu ra bắ
 ### Kỹ năng 4 – Diễn giải luật cây quyết định (KNIME)
 
 - **Phụ thuộc:** cần cây của kỹ năng 1 (dùng file `01_phanloai/workflow/phanloai.knwf`).
-- **Mục tiêu:** giải thích vì sao khách hủy, bằng các luật "nếu… thì…" kèm số liệu.
+- **Mục tiêu:** giải thích vì sao khách hủy, bằng **các luật quyết định dạng NẾU… THÌ… trích từ cây quyết định, kèm tỷ lệ hủy và số lượt đặt của mỗi luật**. Dùng đúng cách gọi này trong báo cáo và slide; không dùng "luật nguy cơ hủy bằng lời", vì giảng viên thấy cách gọi đó mơ hồ (`yeu-cau-gv.md`, nhận xét 4).
 - **Các bước:**
   1. Mở cây bằng **Decision Tree View**, phân tích nút gốc và các lần tách đầu tiên.
   2. Dùng node **Decision Tree to Ruleset** (kiểm tra lại tên node trong KNIME) để xuất toàn bộ luật ra bảng.
   3. Mỗi luật lấy: điều kiện, lớp dự đoán, số lượt ở lá, tỷ lệ hủy ở lá.
   4. Chọn **5–8 luật** có nhiều lượt và tỷ lệ hủy rất cao hoặc rất thấp.
-  5. Viết lại bằng lời. Ví dụ: "Nếu đặt cọc không hoàn tiền thì gần như chắc chắn hủy (99%)".
-  6. **Mức quan trọng của đặc trưng:** KNIME Decision Tree không có sẵn chỉ số này. Có thể đếm số lần và độ sâu mỗi biến được dùng để tách, hoặc chạy **Random Forest Learner** và xem *attribute statistics*, hoặc tính bằng Python `feature_importances_`. Ghi rõ đã dùng cách nào.
-  7. Kiểm tra tính hợp lý của từng luật, đối chiếu mục 2.4 và các nghiên cứu ở mục 8.
+  5. Viết lại theo mẫu cố định: "**NẾU** [điều kiện] **THÌ** [dự đoán], tỷ lệ hủy X%, áp dụng cho N lượt đặt (Y% tập huấn luyện)". Ví dụ: "NẾU loại đặt cọc = Không hoàn tiền THÌ hủy, tỷ lệ hủy 99,4%, áp dụng cho 10.179 lượt đặt".
+  6. **Mức quan trọng của đặc trưng:** KNIME Decision Tree không có sẵn chỉ số này. Có thể đếm số lần và độ sâu mỗi biến được dùng để tách, hoặc chạy **Random Forest Learner** và xem *attribute statistics*, hoặc tính bằng Python `feature_importances_`. Ghi rõ đã dùng cách nào. Đây cũng là một phương pháp đo mối liên hệ mà kỹ năng 7 cần lược khảo (nhận xét 3).
+  7. Kiểm tra tính hợp lý của từng luật:
+     - đối chiếu mục 2.4 và các nghiên cứu ở mục 8;
+     - **tính lại từng luật trên tập kiểm tra 30%** (xuất tập kiểm tra bằng CSV Writer từ cổng dưới của Table Partitioner) để chứng minh luật không chỉ đúng trên tập huấn luyện.
+  8. **Số liệu chứng minh cho khuyến nghị** (nhận xét 5): với mỗi luật dùng làm khuyến nghị, phân tích thêm theo nhóm và theo thời gian. Ví dụ, chia lượt Non Refund theo `market_segment`, `customer_type`, `agent`, `lead_time`, tháng đến; chia tỷ lệ hủy theo mức `lead_time`. Không đưa khuyến nghị chung chung.
+- **Mô tả phương pháp trong báo cáo** (mục 3.5.4): mỗi đường đi từ nút gốc đến một lá là một luật; điều kiện là các phép tách trên đường đi, kết luận là lớp đa số ở lá; tỷ lệ hủy và số lượt lấy từ phân bố lớp ở lá (tập huấn luyện); chọn luật theo hai tiêu chí là nhiều lượt đặt và tỷ lệ hủy rất cao hoặc rất thấp. Nên có hình sơ đồ minh họa cách đọc một nhánh thành luật.
 - **Đầu ra bắt buộc:**
-  - [ ] `ketqua/bang_luat.csv`
-  - [ ] Ảnh cây với nhánh quan trọng được đánh dấu, ảnh bảng luật
-  - [ ] Bảng hoặc biểu đồ mức quan trọng đặc trưng
-  - [ ] 5–8 luật viết bằng lời, kèm **khuyến nghị cho khách sạn** (chính sách đặt cọc, nhắc khách đặt sớm, ưu tiên kênh trực tiếp…)
-  - [ ] Thảo luận nghịch lý "Non Refund hủy 99%" (có thể do đặt hàng loạt qua đại lý hoặc nhóm)
+  - [ ] `workflow/dien_giai_luat.knwf`
+  - [ ] `ketqua/bang_luat.csv`: mã luật, điều kiện NẾU (tiếng Việt), dự đoán THÌ, số lượt, tỷ lệ hủy, % trên tổng, tỷ lệ hủy trên tập kiểm tra
+  - [ ] Ảnh cây với nhánh quan trọng được đánh dấu, ảnh bảng luật, hình sơ đồ cách đọc nhánh thành luật
+  - [ ] Bảng hoặc biểu đồ mức quan trọng đặc trưng, ghi rõ cách tính
+  - [ ] Biểu đồ tỷ lệ hủy và số lượt theo từng luật (càng nhiều ảnh trực quan càng tốt)
+  - [ ] 5–8 luật NẾU… THÌ…, mỗi luật kèm **khuyến nghị cho khách sạn** có số liệu chứng minh. Tách khuyến nghị theo **từng khách** (dùng làm cờ nguy cơ cho từng lượt đặt, nối với kỹ năng 1) và theo **từng nhóm khách** (theo phân khúc thị trường; đối chiếu nhóm của kỹ năng 2 khi có). Ví dụ: chính sách đặt cọc, nhắc khách đặt sớm, ưu tiên kênh trực tiếp.
+  - [ ] Thảo luận nghịch lý "Non Refund hủy 99%" (có thể do đặt hàng loạt qua đại lý hoặc nhóm), kèm bảng chia nhỏ theo nhóm làm bằng chứng
+  - [ ] Prompt (nếu dùng AI) lưu ở `prompts/`, ghi đủ 6 thành phần theo nhận xét 6: vai trò, ngữ cảnh, dữ liệu đầu vào, nhiệm vụ, định dạng đầu ra, ràng buộc và ví dụ. Code Python (nếu có) lưu ở `python/`.
 - **Vào báo cáo:** mục 3.5.4 và 4.5.
 
 ### Kỹ năng 5 – Hồi quy giá phòng ADR (KNIME, Linear Regression)

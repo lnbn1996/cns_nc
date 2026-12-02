@@ -12,7 +12,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
-| 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Chưa phân công | Chưa bắt đầu (kỹ năng 1 đã xong, dùng được `01_phanloai/workflow/phanloai.knwf`) | 02/12/2026 |
+| 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Đang làm: xong bảng 20 luật (kiểm tra trên tập kiểm tra) và ảnh cây đánh dấu; còn mức quan trọng đặc trưng (Random Forest), chọn 5–8 luật, khuyến nghị, `nhan-xet.md`, xuất `.knwf` | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
@@ -20,13 +20,30 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 
 ## Việc còn mở
 
-- [ ] Phân công kỹ năng 4 và kỹ năng 6.
+- [ ] Phân công kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026).
 - [ ] Chốt nguồn dữ liệu kỹ năng 6: Google Form tự lập hay review khách sạn Việt Nam.
 - [ ] Kiểm tra giấy phép trên trang Kaggle (mục B3 trong `_bk/ghi-chu-tien-xu-ly.md`).
 - [ ] Điền công cụ nhóm dùng để chia sẻ dữ liệu (Drive, GitHub, Zalo...) vào mục Cam kết đạo đức.
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 02/12/2026 (chiều) – Ngọc (cùng Claude)
+
+- **Bắt đầu Kỹ năng 4 – Diễn giải luật cây** (`04_dien_giai_luat/`).
+- Rà nhận xét của giảng viên trong `yeu-cau-gv.md`, bổ sung vào mục Kỹ năng 4 của `tong-quan-de-tai.md`:
+  - đổi cách gọi thành "các luật quyết định dạng NẾU… THÌ… trích từ cây quyết định, kèm tỷ lệ hủy và số lượt đặt" (nhận xét 4);
+  - khuyến nghị tách theo từng khách và từng nhóm khách, có số liệu chứng minh (nhận xét 5);
+  - prompt ghi đủ 6 thành phần (nhận xét 6).
+- KNIME: nhân bản workflow `phanloai` thành `dien_giai_luat`, kiểm tra cây giống hệt Kỹ năng 1. Thêm Decision Tree to Ruleset và 2 CSV Writer, xuất:
+  - `ketqua/bang_luat_knime.csv`: 20 luật, tổng 83.442 lượt;
+  - `ketqua/tap_kiem_tra.csv`: 35.761 lượt.
+- Script `python/kiem_tra_luat.py`:
+  - viết lại luật sang tiếng Việt, ghi ra `ketqua/bang_luat.csv` (tỷ lệ hủy trên tập huấn luyện và tập kiểm tra);
+  - áp 20 luật vào tập kiểm tra: mỗi lượt khớp đúng 1 luật, ma trận nhầm lẫn trùng KNIME Scorer (20.904/1.599/5.120/8.138).
+- Luật lớn ổn định giữa hai tập: L01 Non Refund hủy 99,4%/99,3%; L02 đặt trước ≤ 13 ngày 12,0%/11,9%; L03 Direct/Corporate… 18,5%/18,3%; L19 có chỗ đỗ xe 0%/0%; L20 từng hủy 95,2%/94,5%.
+- Ảnh: cây đánh dấu nhánh chính (`hinh/02_cay_nhanh_chinh.png`, `02b_cay_nhanh_duoi.png`, vẽ bằng `python/danh_dau_cay.py`), bảng luật KNIME (`03_bang_luat_knime.png`), cấu hình node (`pl_00`–`pl_04`). Prompt P1.
+- Còn lại: Random Forest Learner (mức quan trọng đặc trưng), chọn 5–8 luật, khuyến nghị, nghịch lý Non Refund, `nhan-xet.md`, xuất `workflow/dien_giai_luat.knwf`.
 
 ### 02/12/2026 – Ngọc (cùng Claude)
 
