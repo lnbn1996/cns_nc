@@ -1,0 +1,44 @@
+# HƯỚNG DẪN LÀM VIỆC — dành cho thành viên nhóm và AI hỗ trợ
+
+> Thông tin đề tài, dữ liệu, cách làm 7 kỹ năng và outline báo cáo nằm trong **`tong-quan-de-tai.md`**.
+> File này chỉ nói **cách làm việc**: mỗi người bắt đầu thế nào, giao việc cho AI ra sao, cần tuân theo quy tắc gì.
+> Cập nhật: 02/12/2026
+
+---
+
+## 1. Dành cho thành viên
+
+1. `git pull` để lấy bản mới nhất.
+2. Xem phần việc của mình ở bảng tiến độ trong `AI-LOG.md`, rồi đọc kỹ năng tương ứng ở **mục 4 của `tong-quan-de-tai.md`**.
+3. Làm việc trong đúng thư mục kỹ năng (`01_phanloai/` … `07_moilienhe/`), theo quy ước ở **mục 3 của file tổng quan**.
+4. Làm xong, điền kết quả vào **mục 6 (Kết quả thu được) của file tổng quan** và ghi nhật ký vào `AI-LOG.md` (ngày, tên, việc đã làm). Nhật ký này dùng để tính tỷ lệ đóng góp.
+5. Viết phần nhận xét trong `nhan-xet.md` của thư mục kỹ năng. Nội dung này sẽ được đưa vào báo cáo theo outline ở **mục 7 của file tổng quan**.
+6. `git add` → `git commit` (ghi rõ việc đã làm) → `git pull` → `git push`.
+
+## 2. Prompt mẫu để giao việc cho AI (Claude Code, Gemini, ChatGPT…)
+
+Copy prompt dưới đây, thay phần trong `[...]`:
+
+```
+Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Năng lực số nâng cao (CT999, cao học).
+Trước tiên hãy đọc hai file ở thư mục gốc repo:
+- tong-quan-de-tai.md: thông tin đề tài, dữ liệu, cách làm từng kỹ năng, outline báo cáo (nguồn thông tin chính);
+- huong-dan-lam-viec.md: quy tắc làm việc (mục 3).
+Tôi là [Tên], phụ trách [Kỹ năng N – tên kỹ năng].
+Nhiệm vụ: [ví dụ: hướng dẫn tôi từng bước dựng workflow KNIME cho kỹ năng N / viết nhan-xet.md từ kết quả trong ketqua/ / viết phần LaTeX mục 4.x].
+Yêu cầu:
+- Làm đúng phạm vi, đầu vào, đầu ra của kỹ năng N trong mục 4 của file tổng quan.
+- Viết tiếng Việt, tên file không dấu, lưu đúng thư mục theo mục 3 của file tổng quan.
+- Mọi số liệu phải lấy từ kết quả thật (file trong ketqua/ hoặc ảnh chụp), không bịa số.
+- Chỉ trích dẫn tài liệu có trong mục 8 của file tổng quan (APA 7). Cần nguồn mới thì phải từ 2021 trở đi và ghi rõ link để tôi kiểm tra.
+- Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tổng quan.
+```
+
+## 3. Quy tắc cho AI khi làm việc trong repo này
+
+- Ngôn ngữ báo cáo: **tiếng Việt**; tên file và thư mục: **không dấu**.
+- **Không sửa** `99_data/hotel_bookings_clean.csv`. Mọi lọc hay biến đổi phải làm trong KNIME hoặc script riêng, rồi ghi lại các bước.
+- **Không bịa** số liệu, trích dẫn hay link. Chưa chạy thì ghi "chưa có".
+- Prompt nào dùng để ra kết quả chính đều phải lưu thành `prompts/P<n>_<ten>.txt` (mẫu ở mục 3 của file tổng quan), vì giảng viên yêu cầu minh họa prompt.
+- Ảnh đặt tên có số thứ tự (`hinh/01_workflow.png`, `hinh/02_cay.png`…), để chèn vào LaTeX cho dễ.
+- Chỉ sửa file trong phạm vi phần việc của mình. Muốn sửa file chung (`tong-quan-de-tai.md`, `main.tex`, `references.bib`) thì sửa đúng mục liên quan, không viết lại cả file.
