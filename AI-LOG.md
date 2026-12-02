@@ -34,7 +34,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 ### 02/12/2026 (khuya) – Ngọc (cùng Claude)
 
 - **Bắt đầu Kỹ năng 2 – Gom nhóm k-Means** (`02_gomnhom/`). Bảng tiến độ ghi Hằng phụ trách; theo yêu cầu, tạm ghi tên Ngọc, cuối kỳ chia lại.
-- KNIME 5.12, workflow `gomnhom` (chưa export `.knwf`):
+- KNIME 5.12, workflow `gomnhom`, đã export bản giữa chừng `workflow/gomnhom.knwf` (22 node, kèm kết quả đã chạy, 16,8 MB; sẽ export lại sau bước 9–12):
   1. CSV Reader: 119.203 dòng, 35 cột.
   2. Column Filter: 10 cột (5 biến gom nhóm `lead_time`, `adr`, `total_of_special_requests`, `total_nights`, `total_guests` + 5 biến mô tả `is_canceled`, `hotel`, `market_segment`, `customer_type`, `deposit_type`).
   3. Row Filter `adr` > 0: còn 117.393 dòng (tỷ lệ hủy 37,5%). Bước lọc này cũng loại luôn ngoại lai 55 khách (max còn 12) và lượt 0 đêm (min còn 1).
