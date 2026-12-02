@@ -1,0 +1,17 @@
+{
+  "python": "3.13.0",
+  "scikit_learn": "1.9.1",
+  "pandas": "3.0.6",
+  "numpy": "2.5.4",
+  "so_dong_sau_loc": 117393,
+  "bien": [
+    "lead_time",
+    "adr",
+    "total_of_special_requests",
+    "total_nights",
+    "total_guests"
+  ],
+  "chuan_hoa": "z-score, ddof=1",
+  "kmeans": "init=k-means++, n_init=10, random_state=42",
+  "co_mau_silhouette": 10000
+}

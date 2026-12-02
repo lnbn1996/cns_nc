@@ -1,8 +1,8 @@
 # Kỹ năng 2 – Gom nhóm
 
 - **Công cụ:** KNIME (k-Means)
-- **Phụ trách:** Hằng
-- **Trạng thái:** Chưa bắt đầu
+- **Phụ trách:** Ngọc (tạm ghi, chia lại tên sau)
+- **Trạng thái:** Đang làm – xong bước 1–8 (k = 3–6, Silhouette, đối chiếu Python), chờ chốt k (đề xuất 6) – 02/12/2026
 - **Mục tiêu:** Phân khúc khách theo hành vi đặt phòng.
 - **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
 - **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 2).

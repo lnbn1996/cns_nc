@@ -10,7 +10,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 0 | Tiền xử lý dữ liệu | `98_data/` (script và ghi chú ở `_bk/`, chỉ có ở máy Ngọc) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 23/11/2026 |
 | 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
-| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Hằng | Chưa bắt đầu | 01/12/2026 |
+| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | Đang làm: xong bước 1–8 (k-Means k = 3–6, Silhouette, đối chiếu Python); **chờ chốt k** rồi làm bước 9–12 | 02/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); còn đối chiếu nhóm khách khi kỹ năng 2 xong | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
@@ -20,6 +20,9 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 
 ## Việc còn mở
 
+- [ ] **Kỹ năng 2 – chốt số nhóm k** (Ngọc chọn đầu buổi sau, xem mục nhật ký 02/12/2026 khuya):
+  - k = 6 (đề xuất): Silhouette cao nhất ở cả KNIME (0,260) và Python (0,257), Python k = 7, 8 giảm lại; nhóm nhỏ nhất 9,4%; 6 nhóm đều có nghĩa;
+  - k = 5 (dự phòng): ít nhóm hơn, dễ trình bày; Silhouette KNIME 0,231 / Python 0,247; gộp nhóm "nhiều yêu cầu đặc biệt" vào các nhóm khác.
 - [ ] Phân công kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026).
 - [ ] Chốt nguồn dữ liệu kỹ năng 6: Google Form tự lập hay review khách sạn Việt Nam.
 - [ ] Kiểm tra giấy phép trên trang Kaggle (mục B3 trong `_bk/ghi-chu-tien-xu-ly.md`).
@@ -27,6 +30,26 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 02/12/2026 (khuya) – Ngọc (cùng Claude)
+
+- **Bắt đầu Kỹ năng 2 – Gom nhóm k-Means** (`02_gomnhom/`). Bảng tiến độ ghi Hằng phụ trách; theo yêu cầu, tạm ghi tên Ngọc, cuối kỳ chia lại.
+- KNIME 5.12, workflow `gomnhom` (chưa export `.knwf`):
+  1. CSV Reader: 119.203 dòng, 35 cột.
+  2. Column Filter: 10 cột (5 biến gom nhóm `lead_time`, `adr`, `total_of_special_requests`, `total_nights`, `total_guests` + 5 biến mô tả `is_canceled`, `hotel`, `market_segment`, `customer_type`, `deposit_type`).
+  3. Row Filter `adr` > 0: còn 117.393 dòng (tỷ lệ hủy 37,5%). Bước lọc này cũng loại luôn ngoại lai 55 khách (max còn 12) và lượt 0 đêm (min còn 1).
+  4. Rule Engine + Column Renamer: cột `la_city` (City = 1), Mean 0,665 khớp 78.087 lượt. Rule Engine trong KNIME 5.12 là hộp thoại cũ, không có ô đặt tên cột nên phải thêm Column Renamer.
+  5. Normalizer z-score 5 biến (lần đầu chọn nhầm Min-max, đã sửa; kiểm tra Row2: `lead_time` −0,918, `adr` −0,61 khớp tính tay).
+  6. k-Means k = 3, 4, 5, 6 (Random initialization, seed 42, 99 vòng) + Value Counter đếm lượt mỗi nhóm. Không có nhóm < 1%; mỗi lần tăng k chỉ tách thêm 1 nhóm (k 4: đi một mình; k 5: ở dài ngày; k 6: nhiều yêu cầu đặc biệt).
+  7. Row Sampler (KNIME 5.12 đổi tên từ Row Sampling): 10.000 dòng, Random, seed 42 (mẫu đại diện: tỷ lệ hủy 0,380, City 0,670) + Silhouette Coefficient. Overall: k3 0,232; k4 0,207; k5 0,231; k6 0,260. Chạy lại k = 4 ra đúng số cũ (tái lập được).
+- Đối chiếu Python (`python/chon_k_sklearn.py`, k-means++ n_init 10, k = 2–8): Silhouette k6 0,257 cao nhất, k7 0,242, k8 0,241; SSE giảm chậm dần sau k = 6; ở k = 6 kích thước nhóm khớp KNIME gần như tuyệt đối (11.032 = 11.032). KNIME k = 4 thấp hơn Python (0,207 so với 0,227) do chỉ khởi tạo ngẫu nhiên 1 lần.
+- File: `ketqua/so_luot_theo_k.csv`, `tam_nhom_zscore_theo_k.csv`, `silhouette_theo_k.csv` (chép từ ảnh KNIME), `python_sse_silhouette.csv`, `python_so_luot_theo_k.csv`, `python_thong_tin_chay.json`; `hinh/02_silhouette_k3–k6.png`, `03_chon_k.png`, các ảnh cấu hình `pl_01`–`pl_07`. Prompt `prompts/P1_huong_dan_workflow_knime.txt`.
+- **Buổi sau tiếp tục:**
+  1. Chốt k (6 đề xuất, 5 dự phòng – xem "Việc còn mở").
+  2. Bước 9: Denormalizer (nối cổng mô hình của Normalizer) + GroupBy theo `Cluster`: mean/median 5 biến, count, mean `is_canceled` (tỷ lệ hủy), mean `la_city`; Pivot theo `market_segment` (tùy chọn).
+  3. Bước 10: biểu đồ Scatter (`lead_time` × `adr` tô màu nhóm, mẫu 10.000), Bar (tỷ lệ hủy, số lượt), Box Plot.
+  4. Bước 11–12: CSV Writer `ketqua/dac_diem_nhom.csv`, export `workflow/gomnhom.knwf`, chụp ảnh `01_workflow.png`.
+  5. Đặt tên nhóm, viết `nhan-xet.md`; cập nhật mục 6 `tong-quan-de-tai.md`; báo Kỹ năng 4 đối chiếu nhóm khách.
 
 ### 02/12/2026 (tối) – Ngọc (cùng Claude)
 

@@ -1,0 +1,25 @@
+Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026   Người dùng: Ngọc
+Mục đích: Nhờ AI hướng dẫn từng bước dựng workflow KNIME k-Means cho Kỹ năng 2 (phân khúc khách theo hành vi đặt phòng)
+File đính kèm: không (AI tự đọc tong-quan-de-tai.md, huong-dan-lam-viec.md trong repo)
+--- PROMPT ---
+Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Năng lực số nâng cao (CT999, cao học).
+Trước tiên hãy đọc hai file ở thư mục gốc repo:
+- tong-quan-de-tai.md: thông tin đề tài, dữ liệu, cách làm từng kỹ năng, outline báo cáo (nguồn thông tin chính);
+- huong-dan-lam-viec.md: quy tắc làm việc (mục 3).
+Tôi là phụ trách [Kỹ năng 2: Gom nhóm, k-Means (KNIME)].
+Nhiệm vụ: hướng dẫn tôi từng bước dựng workflow KNIME cho Kỹ năng 2: Gom nhóm, k-Means (KNIME).
+Yêu cầu:
+- Làm đúng phạm vi, đầu vào, đầu ra của Kỹ năng 2 trong mục 4 của file tổng quan.
+- Viết tiếng Việt, tên file không dấu, lưu đúng thư mục theo mục 3 của file tổng quan.
+- Mọi số liệu phải lấy từ kết quả thật (file trong ketqua/ hoặc ảnh chụp), không bịa số.
+- Chỉ trích dẫn tài liệu có trong mục 8 của file tổng quan (APA 7). Cần nguồn mới thì phải từ 2021 trở đi và ghi rõ link để tôi kiểm tra.
+- Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tổng quan.
+--- GHI CHÚ KẾT QUẢ ---
+AI đưa hướng dẫn 12 bước: CSV Reader -> Column Filter -> Row Filter (adr > 0) -> Rule Engine (la_city)
+-> Normalizer z-score (5 biến) -> k-Means k = 3, 4, 5, 6 (seed 42) -> Row Sampling 10.000 dòng (seed 42)
+-> Silhouette Coefficient -> chọn k -> Denormalizer -> GroupBy theo cluster -> biểu đồ (Bar Chart, Box Plot, Scatter Plot)
+-> CSV Writer -> Export .knwf. SSE (đồ thị khuỷu tay) tính đối chiếu bằng Python scikit-learn.
+AI tự kiểm tra trên file dữ liệu (chỉ đọc): 1.810 dòng adr = 0; sau lọc adr > 0 còn 117.393 dòng, tỷ lệ hủy 37,49%;
+ngoại lai cần để ý: total_guests tối đa 55 (99% <= 4), total_nights tối đa 69 (99% <= 14).
+Kết quả (02/12/2026): Rule Engine KNIME 5.12 không có ô đặt tên cột -> thêm Column Renamer; Row Sampling đổi tên Row Sampler.
+Silhouette KNIME (mẫu 10.000): k3 0,232; k4 0,207; k5 0,231; k6 0,260 (ketqua/silhouette_theo_k.csv). Chưa chốt k (đề xuất 6).
