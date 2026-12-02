@@ -60,7 +60,7 @@ Số liệu dưới đây đọc từ cây trên **tập huấn luyện** (`hinh
 - Biến trong 12 biến đầu vào **không xuất hiện** trên cây: `distribution_channel`, `is_repeated_guest`.
 - **Lỗi chủ yếu nằm ở lớp 1 (hủy).** Mô hình bỏ sót 5.120 lượt hủy thật (đoán là không hủy), gấp khoảng 3,2 lần số báo nhầm 1.599 lượt không hủy thành hủy. Vì vậy Recall(hủy) chỉ 0,614: cứ 10 lượt hủy thật thì mô hình bắt được khoảng 6. Ngược lại, khi mô hình đã báo "hủy" thì đúng 83,6% (Precision 0,836).
 - Ý nghĩa với khách sạn: mô hình phù hợp để **đánh dấu lượt đặt nguy cơ cao** (ít báo nhầm), nhưng chưa đủ để ước lượng hết số phòng sẽ bị hủy khi tính overbooking, vì gần 4/10 lượt hủy bị bỏ sót. Có thể tăng Recall(hủy) bằng cách hạ ngưỡng xác suất `P (is_canceled=1)` xuống dưới 0,5, đánh đổi bằng nhiều báo nhầm hơn (chưa thử).
-- Đối chiếu với nghiên cứu trước (chỉ dùng nguồn mục 8 file tổng quan, ví dụ Herrera và cộng sự, 2024): chưa có.
+- Đối chiếu với nghiên cứu trước: xem mục 5.
 
 ## 4. Đối chiếu Python scikit-learn (phục vụ so sánh công cụ, mục 3.4 và 4.9)
 
@@ -92,3 +92,30 @@ Script: `python/doi_chieu_sklearn.py` (Python 3.13.0, scikit-learn 1.9.1; môi t
 - AUC của sklearn cao hơn (0,852–0,865 so với 0,839). Có thể do cây sklearn không bị cắt tỉa MDL nên có nhiều mức xác suất hơn; đây là suy luận, chưa kiểm chứng riêng.
 - Mức quan trọng đặc trưng (sklearn_20_la, tổng giảm Gini): `deposit_type` 0,560; `total_of_special_requests` 0,110; `lead_time` 0,099; `market_segment` 0,095; `previous_cancellations` 0,074. `distribution_channel`, `season`, `is_repeated_guest` = 0. KNIME Decision Tree không có sẵn chỉ số này; Kỹ năng 4 có thể dùng bảng `ketqua/python_muc_quan_trong.csv` (ghi rõ là tính bằng Python).
 - So sánh công cụ (gợi ý cho bảng tiêu chí): KNIME kéo thả, xem cây trực quan, không cần code, xử lý biến định danh trực tiếp; Python cần code nhưng tự động hóa, tái chạy nhanh, có sẵn độ quan trọng đặc trưng và vẽ hình tùy biến. Cả hai miễn phí và chạy trên máy cục bộ (không tải dữ liệu lên dịch vụ ngoài).
+
+## 5. Đối chiếu với nghiên cứu trước (cho mục 4.2 và 4.10 báo cáo)
+
+Chỉ dùng nguồn trong mục 8 file tổng quan. Số liệu của các bài lấy từ chính văn bản bài báo (đọc ngày 02/12/2026); bài nào không đọc được toàn văn thì chỉ nêu phương pháp, không nêu số.
+
+**Bảng so sánh với hai nghiên cứu đọc được toàn văn:**
+
+| Nghiên cứu | Dữ liệu, cách chia | Mô hình tốt nhất | Accuracy | Precision (hủy) | Recall (hủy) | F1 (hủy) | AUC |
+|---|---|---|---|---|---|---|---|
+| **Nhóm (KNIME, 1 cây quyết định)** | 119.203 lượt; 70/30 ngẫu nhiên phân tầng | Decision Tree | 0,812 | 0,836 | 0,614 | 0,708 | 0,839 |
+| Eşidir (2025), Bảng 2 | 119.390 lượt; 80/20 ngẫu nhiên phân tầng; SMOTE; tinh chỉnh siêu tham số | Random Forest | 0,81 | 0,84 | 0,62 | 0,71 | 0,89 |
+| Yang và Miao (2024), Bảng 3 | Tách riêng 2 khách sạn; 75/25 **theo thời gian** | Tree-based neural network | không báo cáo | 0,374 (H1) / 0,454 (H2) | 0,995 / 0,993 | 0,544 / 0,623 | 0,855 / 0,837 |
+
+**Nhận xét:**
+
+- **Một cây quyết định đơn đạt mức tương đương mô hình tổ hợp phức tạp hơn.** Accuracy, Precision, Recall và F1 lớp hủy của nhóm gần như trùng với Random Forest đã tinh chỉnh của Eşidir (2025). Chênh lệch rõ nhất là AUC (0,839 so với 0,89): cây đơn chỉ cho khoảng 20 mức xác suất, còn rừng cây cho xác suất mịn hơn nên xếp hạng tốt hơn. Đây là đánh đổi đã biết: cây đơn **dễ diễn giải** (đọc được thành luật, phục vụ Kỹ năng 4), còn mô hình tổ hợp tăng nhẹ khả năng xếp hạng nhưng cần SHAP để giải thích.
+- **Cùng một điểm yếu: bỏ sót lượt hủy.** Recall lớp hủy của nhóm (0,614) và của Eşidir (2025) (0,62) đều thấp hơn hẳn Precision (0,836 và 0,84). Vậy việc bỏ sót khoảng 4/10 lượt hủy là đặc điểm chung của bài toán trên bộ dữ liệu này, không phải lỗi riêng của KNIME. Eşidir (2025) đã dùng SMOTE để cân bằng lớp mà Recall vẫn chỉ 0,62.
+- **Cách chia dữ liệu ảnh hưởng lớn đến con số.** Yang và Miao (2024) chia theo thời gian (huấn luyện đến đầu 2017, kiểm tra các tháng sau), sát với cách dùng thực tế hơn; các mô hình cây tổ hợp nền của họ chỉ đạt AUC 0,764–0,784 trên tập kiểm tra (Bảng 3). Nhóm chia ngẫu nhiên nên các lượt cùng giai đoạn nằm ở cả hai tập, kết quả có thể **lạc quan hơn** khi áp dụng cho tương lai. Cần nêu đây là hạn chế; có thể thử chia theo `arrival_date` nếu còn thời gian.
+- **Biến quan trọng nhất có khác nhau giữa các nghiên cứu.** Cây của nhóm tách đầu tiên ở `deposit_type`, rồi `lead_time`, `previous_cancellations`, `market_segment` (Python: `deposit_type` chiếm 0,560 độ quan trọng). Eşidir (2025, Hình 12–13) thấy `lead_time`, `hotel`, `adr` ảnh hưởng nhiều nhất theo SHAP của Random Forest, và nhóm biến xuất hiện chung ở cả 4 mô hình là `lead_time`, `customer_type`, `market_segment`, `previous_cancellations`. Ba trong bốn biến này cũng nằm trên các tầng đầu cây của nhóm. Khác biệt về `deposit_type` có thể do cách đo (giảm Gini so với SHAP) và do cây đơn dồn hết tác động vào một lần tách đầu; đây là suy luận, chưa kiểm chứng.
+- **Xử lý rò rỉ dữ liệu.** Yang và Miao (2024) loại `Country` vì thông tin này "chỉ được xác nhận và sửa lúc nhận phòng" (rò rỉ thông tin), và loại `AssignedRoomType`. Nhóm cũng không đưa `country` và `assigned_room_type` vào mô hình, nên lựa chọn biến của nhóm phù hợp với nghiên cứu này. Eşidir (2025) không nêu rõ đã loại `reservation_status` hay `assigned_room_type` hay chưa, nên khi so sánh cần lưu ý điểm này.
+- **Các nghiên cứu khác trong mục 8** (chỉ nêu phương pháp, vì không truy cập được toàn văn khi viết): Herrera và cộng sự (2024) so sánh cây quyết định với Random Forest, AdaBoost, XGBoost và mạng nơ-ron trên cùng bộ dữ liệu; Mohsin và cộng sự (2026) so sánh hồi quy logistic, SVM, cây quyết định và Random Forest. Muốn đưa số của hai bài này vào báo cáo thì cần mở toàn văn qua thư viện trường.
+- **Hạn chế về thời điểm dữ liệu.** Dữ liệu 2015–2017 là trước đại dịch; Silvestre và cộng sự (2026) cho thấy hành vi hủy phòng thay đổi theo thời gian và cần mô hình thích ứng, nên kết quả của nhóm chỉ đại diện cho giai đoạn này.
+
+**Nguồn đã đọc để viết mục này:**
+- Eşidir (2025): toàn văn PDF trên DergiPark, https://dergipark.org.tr/tr/download/article-file/5036451 (Bảng 2; Hình 12, 13; mục chia dữ liệu 80/20).
+- Yang và Miao (2024): toàn văn trên PubMed Central, https://pmc.ncbi.nlm.nih.gov/articles/PMC11623061 (Bảng 1, 3; mục Datasets).
+- Herrera và cộng sự (2024), Mohsin và cộng sự (2026), Rodrigues và cộng sự (2025), Xiao và cộng sự (2024): trang web chặn truy cập tự động, chưa đọc được toàn văn.

@@ -35,7 +35,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - Kết quả trên tập kiểm tra 35.761 lượt: Accuracy 0,812 (mốc đoán "không hủy" 0,629), kappa 0,574, Precision/Recall/F1 lớp hủy 0,836/0,614/0,708, AUC 0,839. Nút gốc `deposit_type` (Non Refund hủy 99,4%), tách tiếp `lead_time` ở 13,5 ngày. Cây 20 lá. Lỗi chủ yếu là bỏ sót lượt hủy (5.120 FN so với 1.599 FP).
 - Đối chiếu Python scikit-learn (`python/doi_chieu_sklearn.py`): Accuracy 0,807–0,809, F1(hủy) 0,705–0,708, AUC 0,852–0,865; các tầng đầu của cây trùng KNIME. Có thêm mức quan trọng đặc trưng (`ketqua/python_muc_quan_trong.csv`), dùng được cho Kỹ năng 4.
 - Đầu ra: 9 hình chính + 5 hình cấu hình node (`hinh/`), `ketqua/` (chỉ số, ma trận nhầm lẫn, so sánh KNIME–Python), `nhan-xet.md` (thiết lập, kết quả, diễn giải, so sánh công cụ), prompt P1–P2.
-- Còn mở của Kỹ năng 1: phần đối chiếu với nghiên cứu trước (mục 8) trong `nhan-xet.md` chưa viết.
+- Viết mục 5 `nhan-xet.md`: đối chiếu với Eşidir (2025) và Yang & Miao (2024) (đọc toàn văn); Herrera (2024), Mohsin (2026) chỉ nêu phương pháp vì không truy cập được toàn văn. Prompt P3.
 
 ### 01/12/2026 (tối) – Ngọc (cùng Claude)
 

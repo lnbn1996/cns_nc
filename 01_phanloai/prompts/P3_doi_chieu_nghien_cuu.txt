@@ -1,0 +1,12 @@
+Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026   Người dùng: Ngọc
+Mục đích: Viết đoạn đối chiếu kết quả Kỹ năng 1 với các nghiên cứu trước (chỉ nguồn mục 8 file tổng quan)
+File đính kèm: không (AI đọc nhan-xet.md, ketqua/, danh mục tham khảo và mở toàn văn bài báo trên web)
+--- PROMPT ---
+Còn lại một việc nhỏ: viết đoạn đối chiếu kết quả với các nghiên cứu ở mục 8 trong nhan-xet.md
+>> Hãy viết luôn giúp mình
+--- GHI CHÚ KẾT QUẢ ---
+AI mở toàn văn 2 bài đọc được: Eşidir (2025) (PDF DergiPark, trích bằng pdftotext) và Yang & Miao (2024) (PubMed Central).
+Herrera (2024), Mohsin (2026), Rodrigues (2025), Xiao (2024) bị chặn truy cập tự động -> chỉ nêu phương pháp, không nêu số.
+Kết quả: mục 5 trong nhan-xet.md, gồm bảng so sánh (nhóm: Acc 0,812 / F1 hủy 0,708 / AUC 0,839;
+Eşidir RF: 0,81 / 0,71 / 0,89; Yang & Miao TNN: AUC 0,855 / 0,837, chia theo thời gian).
+Cần người dùng kiểm tra lại: số trong Bảng 2 của Eşidir (2025) và Bảng 3 của Yang & Miao (2024) bằng cách mở link.
