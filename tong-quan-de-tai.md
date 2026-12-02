@@ -484,7 +484,7 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 | 1 | Phân loại | Xong | Accuracy = 0,812 ; Recall(hủy) = 0,614 ; F1(hủy) = 0,708 ; AUC = 0,839 ; nút gốc = `deposit_type` (tách tiếp `lead_time` 13,5 ngày) ; Python sklearn: Accuracy 0,807–0,809 | `01_phanloai/workflow/phanloai.knwf`, `01_phanloai/ketqua/chi_so.csv`, `01_phanloai/nhan-xet.md` | Ngọc, 02/12/2026 |
 | 2 | Gom nhóm | Chưa bắt đầu | k = … ; Silhouette = … ; tên các nhóm: … | | |
 | 3 | Dashboard | Chưa bắt đầu | Link: … ; tháng cao điểm: … | | |
-| 4 | Diễn giải luật | Chưa bắt đầu | Số luật: … ; 3 biến quan trọng nhất: … | | |
+| 4 | Diễn giải luật | Xong (còn đối chiếu nhóm khách của kỹ năng 2) | Số luật: 20 (chọn 8, phủ 86,8% lượt huấn luyện; 20 luật dự đoán lại tập kiểm tra trùng ma trận nhầm lẫn KNIME) ; 3 biến quan trọng nhất: `deposit_type`, `lead_time`, `previous_cancellations` (tổng hạng qua 3 cách đo: Random Forest KNIME, Gini Python, % lượt trên cây) ; Non Refund hủy 99,4%: 92,3% là khối ≥ 10 dòng giống hệt | `04_dien_giai_luat/workflow/dien_giai_luat.knwf`, `04_dien_giai_luat/ketqua/bang_luat.csv`, `04_dien_giai_luat/nhan-xet.md` | Ngọc, 02/12/2026 |
 | 5 | Hồi quy | Chưa bắt đầu | R² = … ; RMSE = … | | |
 | 6 | Khảo sát | Chưa bắt đầu | N = … phản hồi ; phát hiện chính: … | | |
 | 7 | Mối liên hệ | Chưa bắt đầu | … mối liên hệ, … đúng sau kiểm chứng | | |

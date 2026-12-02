@@ -2,7 +2,7 @@
 
 - **Công cụ:** KNIME (đọc cây của kỹ năng 1)
 - **Phụ trách:** Ngọc
-- **Trạng thái:** Đang làm (02/12/2026)
+- **Trạng thái:** Xong (02/12/2026); còn đối chiếu nhóm khách của kỹ năng 2
 - **Mục tiêu:** Giải thích vì sao khách hủy bằng các luật "nếu… thì…" trích từ cây quyết định.
 - **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
 - **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 4).

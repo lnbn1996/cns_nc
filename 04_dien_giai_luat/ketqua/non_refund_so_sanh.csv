@@ -1,0 +1,16 @@
+﻿dac_diem,non_refund,con_lai
+so_luot,14586.0,104617.0
+ty_le_huy,0.9936,0.2839
+City Hotel,0.8821,0.6337
+Phân khúc Groups,0.6288,0.1015
+Phân khúc Offline TA/TO,0.3431,0.1833
+Kênh TA/TO,0.9358,0.8039
+Đại lý mã 1,0.2792,0.0298
+Quốc gia = PRT,0.9718,0.3279
+Dòng trùng hoàn toàn,0.9819,0.2496
+Thuộc nhóm ≥ 10 dòng giống hệt,0.9229,0.0687
+Từng hủy trước đó,0.25,0.0271
+Không có yêu cầu đặc biệt,0.9984,0.5318
+Khách quay lại,0.0044,0.0353
+lead_time trung vị (ngày),183.0,57.0
+ADR trung bình (EUR),89.6,103.6467

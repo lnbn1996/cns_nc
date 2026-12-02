@@ -1,0 +1,21 @@
+Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026   Người dùng: Ngọc
+Mục đích: Tiếp nối P1 – tính mức quan trọng đặc trưng, chọn luật chính, phân tích nghịch lý Non Refund, viết khuyến nghị và nhan-xet.md
+File đính kèm: ảnh chụp KNIME (bảng Attribute Statistics, workflow); AI tự đọc ketqua/*.csv và 98_data/hotel_bookings_clean.csv trong repo
+--- PROMPT ---
+(Các lời nhắn nguyên văn trong cùng phiên, sau khi đã gửi prompt P1)
+1. "OK, hãy tiếp tục với kỹ năng 4, hãy gửi tôi bước tiếp theo cần làm"
+2. "tôi gửi lại hình và ketqua/rf_attribute_statistics.csv cũng đã xuất lại, hãy check lại"
+3. "tôi đã export và gửi lại hình workflow"
+Ngữ cảnh AI đã có từ P1: vai trò (trợ lý phân tích dữ liệu CT999), dữ liệu và mô tả cột (tong-quan-de-tai.md mục 2),
+nhiệm vụ và đầu ra bắt buộc của Kỹ năng 4 (mục 4), ràng buộc (không bịa số, chỉ trích nguồn mục 8, tiếng Việt),
+nhận xét của giảng viên (yeu-cau-gv.md, nhận xét 4–6: luật NẾU… THÌ… kèm tỷ lệ hủy và số lượt; khuyến nghị theo từng khách
+và từng nhóm khách có số liệu chứng minh).
+--- GHI CHÚ KẾT QUẢ ---
+- AI viết python/muc_quan_trong.py: 3 cách đo (Random Forest KNIME Σ#splits/#candidates tầng 0–2; Gini Python của Kỹ năng 1;
+  % lượt đặt có luật dùng biến). Kết quả: ketqua/muc_quan_trong.csv, hinh/05_muc_quan_trong.png.
+- AI viết python/phan_tich_chung_minh.py: hồ sơ Non Refund (92,3% thuộc khối ≥ 10 dòng giống hệt, 97,2% quốc gia PRT),
+  tỷ lệ hủy theo lead_time khi bỏ Non Refund (> 365 ngày: 20,6% thay vì 67,7%), chọn 8 luật (ketqua/luat_chinh.csv),
+  hình 06–08.
+- Kiểm chứng: mọi số trong nhan-xet.md lấy từ file ketqua/ do script tính; các nhận định suy luận được in đậm và ghi "(suy luận)".
+  AI tự phát hiện và sửa lỗi làm tròn hai lần (L08: 66,6% → 66,7% = 3.084/4.627).
+- Người dùng cần đọc lại nhan-xet.md, nhất là phần suy luận về Non Refund và nghi rò rỉ ở required_car_parking_spaces.

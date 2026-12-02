@@ -1,0 +1,13 @@
+"row ID","#splits (level 0)","#splits (level 1)","#splits (level 2)","#candidates (level 0)","#candidates (level 1)","#candidates (level 2)"
+"hotel",0,4,31,20,40,76
+"lead_time",12,42,26,24,48,90
+"market_segment",10,27,40,27,54,106
+"distribution_channel",3,17,38,28,56,102
+"is_repeated_guest",4,23,15,24,48,86
+"previous_cancellations",22,8,24,25,50,100
+"deposit_type",24,0,13,24,48,96
+"customer_type",3,19,35,24,48,88
+"adr",0,14,65,32,64,116
+"required_car_parking_spaces",16,9,0,22,44,56
+"total_of_special_requests",6,20,34,26,52,100
+"season",0,1,32,24,48,88

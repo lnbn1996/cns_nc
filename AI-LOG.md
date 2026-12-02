@@ -12,7 +12,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
-| 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Đang làm: xong bảng 20 luật (kiểm tra trên tập kiểm tra) và ảnh cây đánh dấu; còn mức quan trọng đặc trưng (Random Forest), chọn 5–8 luật, khuyến nghị, `nhan-xet.md`, xuất `.knwf` | 02/12/2026 |
+| 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); còn đối chiếu nhóm khách khi kỹ năng 2 xong | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
@@ -27,6 +27,26 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 02/12/2026 (tối) – Ngọc (cùng Claude)
+
+- **Hoàn thành Kỹ năng 4 – Diễn giải luật cây** (`04_dien_giai_luat/`).
+- KNIME:
+  - thêm Random Forest Learner (100 cây, seed 42, Information Gain Ratio) vào tập huấn luyện;
+  - xuất Attribute statistics ra `ketqua/rf_attribute_statistics.csv` (có RowID);
+  - xuất `workflow/dien_giai_luat.knwf` (13 node, kèm kết quả đã chạy, 11,4 MB).
+- Mức quan trọng đặc trưng theo 3 cách đo (`python/muc_quan_trong.py`, `ketqua/muc_quan_trong.csv`, `hinh/05`):
+  - nhóm 5 biến dẫn đầu thống nhất: `deposit_type`, `lead_time`, `previous_cancellations`, `market_segment`, `total_of_special_requests`;
+  - `deposit_type` chỉ hạng 4 theo Random Forest vì cách đo cộng 3 tầng (ở gốc được chọn 24/24 lần).
+- Chọn 8 luật NẾU… THÌ… phủ 86,8% lượt huấn luyện, chênh huấn luyện/kiểm tra ≤ 0,8 điểm phần trăm (`ketqua/luat_chinh.csv`, `hinh/06`).
+- Nghịch lý Non Refund (`python/phan_tich_chung_minh.py`, `hinh/07`):
+  - 92,3% lượt Non Refund thuộc khối ≥ 10 dòng giống hệt, 97,2% ghi quốc gia PRT, phần lớn qua Groups và Offline TA/TO;
+  - kết luận Non Refund là dấu hiệu của đặt khối, không phải nguyên nhân gây hủy.
+- Lượt đặt trước > 365 ngày hủy 67,7%, nhưng bỏ Non Refund thì chỉ 20,6% (`hinh/08`).
+- Viết khuyến nghị theo từng khách và từng nhóm khách, kèm số liệu chứng minh.
+- Ghi hạn chế: nghi rò rỉ thông tin ở `required_car_parking_spaces` (0 hủy trên 7.408 lượt).
+- Vẽ sơ đồ cách đọc một nhánh thành luật (`hinh/00_so_do_doc_luat.png`).
+- Viết `nhan-xet.md`. Prompt P2.
 
 ### 02/12/2026 (chiều) – Ngọc (cùng Claude)
 
