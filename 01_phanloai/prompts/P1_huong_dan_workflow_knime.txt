@@ -1,0 +1,21 @@
+Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026   Người dùng: Ngọc
+Mục đích: Nhờ AI hướng dẫn từng bước dựng workflow KNIME Decision Tree cho Kỹ năng 1 (dự đoán is_canceled)
+File đính kèm: không (AI tự đọc tong-quan-de-tai.md, huong-dan-lam-viec.md trong repo)
+--- PROMPT ---
+Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Năng lực số nâng cao (CT999, cao học).
+Trước tiên hãy đọc hai file ở thư mục gốc repo:
+- tong-quan-de-tai.md: thông tin đề tài, dữ liệu, cách làm từng kỹ năng, outline báo cáo (nguồn thông tin chính);
+- huong-dan-lam-viec.md: quy tắc làm việc (mục 3).
+Tôi phụ trách Kỹ năng 1: Phân loại, Decision Tree (KNIME).
+Nhiệm vụ: hướng dẫn tôi từng bước dựng workflow KNIME cho Kỹ năng 1: Phân loại, Decision Tree (KNIME).
+Yêu cầu:
+- Làm đúng phạm vi, đầu vào, đầu ra của Kỹ năng 1: Phân loại, Decision Tree (KNIME) trong mục 4 của file tổng quan.
+- Viết tiếng Việt, tên file không dấu, lưu đúng thư mục theo mục 3 của file tổng quan.
+- Mọi số liệu phải lấy từ kết quả thật (file trong ketqua/ hoặc ảnh chụp), không bịa số.
+- Chỉ trích dẫn tài liệu có trong mục 8 của file tổng quan (APA 7). Cần nguồn mới thì phải từ 2021 trở đi và ghi rõ link để tôi kiểm tra.
+- Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tổng quan.
+--- GHI CHÚ KẾT QUẢ ---
+AI đưa hướng dẫn 10 bước (CSV Reader -> Number To String -> Column Filter -> Partitioning 70/30 phân tầng, seed 42
+-> Decision Tree Learner (Gini, MDL, min records/node) -> Predictor -> Scorer -> ROC Curve -> CSV Writer -> Export .knwf).
+AI tự kiểm tra trên file dữ liệu: 119.203 dòng, tỷ lệ hủy 37,07% => mốc so sánh "đoán không hủy cho mọi lượt" = 62,93%.
+Kết quả mô hình: chưa có (chờ chạy KNIME, ghi vào ketqua/chi_so.csv và ảnh trong hinh/).

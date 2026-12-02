@@ -474,7 +474,7 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 | # | Kỹ năng | Trạng thái | Kết quả chính (số liệu) | File/ảnh chính | Người làm, ngày |
 |---|---|---|---|---|---|
 | 0 | Tiền xử lý | Xong | 119.390 → 119.203 dòng, 35 cột, 17,3 MB; tỷ lệ hủy 37,1% | `98_data/hotel_bookings_clean.csv` | Ngọc, 23/11/2026 |
-| 1 | Phân loại | Chưa bắt đầu | Accuracy = … ; Recall(hủy) = … ; nút gốc = … | | |
+| 1 | Phân loại | Xong | Accuracy = 0,812 ; Recall(hủy) = 0,614 ; F1(hủy) = 0,708 ; AUC = 0,839 ; nút gốc = `deposit_type` (tách tiếp `lead_time` 13,5 ngày) ; Python sklearn: Accuracy 0,807–0,809 | `01_phanloai/workflow/phanloai.knwf`, `01_phanloai/ketqua/chi_so.csv`, `01_phanloai/nhan-xet.md` | Ngọc, 02/12/2026 |
 | 2 | Gom nhóm | Chưa bắt đầu | k = … ; Silhouette = … ; tên các nhóm: … | | |
 | 3 | Dashboard | Chưa bắt đầu | Link: … ; tháng cao điểm: … | | |
 | 4 | Diễn giải luật | Chưa bắt đầu | Số luật: … ; 3 biến quan trọng nhất: … | | |

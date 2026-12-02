@@ -9,10 +9,10 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 |---|---|---|---|---|---|
 | 0 | Tiền xử lý dữ liệu | `98_data/` (script và ghi chú ở `_bk/`, chỉ có ở máy Ngọc) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 23/11/2026 |
 | 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
-| 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Chưa bắt đầu | 01/12/2026 |
+| 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
-| 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Chưa phân công | Chưa bắt đầu (chờ kỹ năng 1) | 01/12/2026 |
+| 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Chưa phân công | Chưa bắt đầu (kỹ năng 1 đã xong, dùng được `01_phanloai/workflow/phanloai.knwf`) | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
@@ -27,6 +27,15 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 02/12/2026 – Ngọc (cùng Claude)
+
+- **Hoàn thành Kỹ năng 1 – Phân loại** (`01_phanloai/`).
+- Cài KNIME Analytics Platform 5.12.0 (miễn phí). Dựng workflow 8 node: CSV Reader → Number to String → Column Filter (12 biến + nhãn) → Table Partitioner (70/30, phân tầng, seed 42) → Decision Tree Learner (Gini, MDL, min 500 records/node, binary nominal splits) → Predictor → Scorer, ROC Curve. Xuất `workflow/phanloai.knwf` (kèm kết quả đã chạy, 6,8 MB).
+- Kết quả trên tập kiểm tra 35.761 lượt: Accuracy 0,812 (mốc đoán "không hủy" 0,629), kappa 0,574, Precision/Recall/F1 lớp hủy 0,836/0,614/0,708, AUC 0,839. Nút gốc `deposit_type` (Non Refund hủy 99,4%), tách tiếp `lead_time` ở 13,5 ngày. Cây 20 lá. Lỗi chủ yếu là bỏ sót lượt hủy (5.120 FN so với 1.599 FP).
+- Đối chiếu Python scikit-learn (`python/doi_chieu_sklearn.py`): Accuracy 0,807–0,809, F1(hủy) 0,705–0,708, AUC 0,852–0,865; các tầng đầu của cây trùng KNIME. Có thêm mức quan trọng đặc trưng (`ketqua/python_muc_quan_trong.csv`), dùng được cho Kỹ năng 4.
+- Đầu ra: 9 hình chính + 5 hình cấu hình node (`hinh/`), `ketqua/` (chỉ số, ma trận nhầm lẫn, so sánh KNIME–Python), `nhan-xet.md` (thiết lập, kết quả, diễn giải, so sánh công cụ), prompt P1–P2.
+- Còn mở của Kỹ năng 1: phần đối chiếu với nghiên cứu trước (mục 8) trong `nhan-xet.md` chưa viết.
 
 ### 01/12/2026 (tối) – Ngọc (cùng Claude)
 

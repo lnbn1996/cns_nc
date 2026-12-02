@@ -1,0 +1,11 @@
+chi_so,knime_5_12,sklearn_min_la_500,sklearn_20_la
+accuracy,0.8121,0.8091,0.8073
+cohen_kappa,0.5741,0.5682,0.5672
+auc,0.839,0.8653,0.8518
+precision_huy,0.8358,0.8259,0.8091
+recall_huy,0.6138,0.6146,0.6287
+f1_huy,0.7078,0.7048,0.7076
+recall_khong_huy,0.9289,0.9237,0.9126
+so_la,,113.0,20.0
+do_sau,,16.0,10.0
+thoi_gian_huan_luyen_giay,,0.2183,0.1917

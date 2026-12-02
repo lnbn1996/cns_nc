@@ -1,0 +1,27 @@
+{
+  "ngay_chay": "2026-12-02 14:50",
+  "python": "3.13.0",
+  "scikit_learn": "1.9.1",
+  "pandas": "3.0.6",
+  "he_dieu_hanh": "Windows-11-10.0.26300-SP0",
+  "so_dong_huan_luyen": 83442,
+  "so_dong_kiem_tra": 35761,
+  "so_cot_sau_one_hot": 30,
+  "cau_hinh": {
+    "sklearn_min_la_500": {
+      "criterion": "gini",
+      "min_samples_leaf": 500,
+      "random_state": 42
+    },
+    "sklearn_20_la": {
+      "criterion": "gini",
+      "min_samples_leaf": 500,
+      "max_leaf_nodes": 20,
+      "random_state": 42
+    }
+  },
+  "thoi_gian_huan_luyen_giay": {
+    "sklearn_min_la_500": 0.21829370001796633,
+    "sklearn_20_la": 0.19172149995574728
+  }
+}
