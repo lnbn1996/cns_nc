@@ -47,7 +47,7 @@
 
 | # | Nội dung | Thư mục |
 |---|---|---|
-| 0 | Tiền xử lý dữ liệu, báo cáo tiến độ, danh mục tham khảo | `99_data/` |
+| 0 | Tiền xử lý dữ liệu, báo cáo tiến độ, danh mục tham khảo | `98_data/` |
 | 1 | Phân loại – Decision Tree (KNIME) | `01_phanloai/` |
 | 2 | Gom nhóm – k-Means (KNIME) | `02_gomnhom/` |
 | 3 | Dashboard xu hướng (Looker Studio) | `03_dashboard/` |
@@ -55,7 +55,7 @@
 | 5 | Hồi quy giá phòng (KNIME) | `05_hoiquy/` |
 | 6 | Phân tích khảo sát (Google Form + AI) | `06_khaosat/` |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` |
-| 8 | Báo cáo LaTeX | `100_report/baocao_latex/` |
+| 8 | Báo cáo LaTeX | `99_report/baocao_latex/` |
 
 Thông tin cần thu từ mỗi thành viên cho bìa và trang cuối: họ tên đầy đủ, **mã số học viên**, đơn vị công tác, ảnh chân dung, 2–3 dòng giới thiệu.
 
@@ -71,7 +71,7 @@ Thông tin cần thu từ mỗi thành viên cho bìa và trang cuối: họ tê
 - **Ẩn danh:** theo tác giả, mọi trường định danh khách sạn và khách hàng đã bị xóa; mã đại lý, mã công ty và loại phòng được mã hóa "for anonymity reasons". Dữ liệu không có họ tên, liên hệ hay thông tin thanh toán.
 - **Quy mô gốc:** 119.390 lượt đặt, 32 cột, 16,9 MB. Gồm 2 khách sạn ở Bồ Đào Nha: City Hotel (Lisbon) và Resort Hotel (Algarve). Ngày đến từ 01/07/2015 đến 31/08/2017.
 
-### 2.2. File dùng chung: `99_data/hotel_bookings_clean.csv`
+### 2.2. File dùng chung: `98_data/hotel_bookings_clean.csv`
 
 - **119.203 dòng, 35 cột, 17,3 MB.** Mã hóa UTF-8, phân cách bằng dấu phẩy, ngày dạng `YYYY-MM-DD`.
 - Do Ngọc tạo ngày 23/11/2026 bằng script `tien_xu_ly.py`. Script hiện chỉ có ở máy Ngọc, sẽ được đưa vào gói nộp.
@@ -154,9 +154,9 @@ assignment/                    (gốc repo GitHub)
 ├── 05_hoiquy/                 # kỹ năng 5 – Hồi quy
 ├── 06_khaosat/                # kỹ năng 6 – Phân tích khảo sát
 ├── 07_moilienhe/              # kỹ năng 7 – Tìm mối liên hệ
-├── 99_data/
+├── 98_data/
 │   └── hotel_bookings_clean.csv   # dữ liệu đã tiền xử lý, dùng chung
-└── 100_report/
+└── 99_report/
     └── baocao_latex/          # báo cáo LaTeX (mẫu QĐ 1799 ĐHCT, XeLaTeX)
         ├── main.tex           # file biên dịch chính
         ├── references.bib     # tài liệu tham khảo
@@ -165,8 +165,6 @@ assignment/                    (gốc repo GitHub)
         ├── appendices/        # phụ lục
         └── images/            # logo, hình dùng trong báo cáo
 ```
-
-> Lưu ý: README của các thư mục kỹ năng và `AI-LOG.md` còn ghi đường dẫn cũ `data/`, `report/`. Đường dẫn đúng hiện nay là **`99_data/`** và **`100_report/`**. README các kỹ năng còn trỏ tới `ke-hoach-ky-nang.md` (đã bỏ); nội dung đó nay nằm ở mục 4 của file này.
 
 Trong mỗi thư mục kỹ năng:
 
@@ -230,7 +228,7 @@ Mỗi kỹ năng gồm: mục tiêu, đầu vào, các bước, **đầu ra bắ
   - `arrival_date_year` (mô hình không áp dụng được cho năm khác);
   - `booking_changes` và `days_in_waiting_list`: chỉ dùng nếu ghi rõ lý do, vì hai cột này cập nhật đến lúc nhận phòng hoặc hủy.
 - **Workflow KNIME:**
-  1. **CSV Reader**: đọc `99_data/hotel_bookings_clean.csv`.
+  1. **CSV Reader**: đọc `98_data/hotel_bookings_clean.csv`.
   2. **Number To String** cho `is_canceled`. Decision Tree Learner cần nhãn dạng chuỗi (nominal), và đây là lỗi hay gặp.
   3. **Column Filter**: giữ các cột đầu vào và nhãn.
   4. **Partitioning**: 70/30, chọn *Stratified sampling* theo `is_canceled`, **đặt random seed cố định** (ví dụ 42) để tái lập được.
@@ -376,7 +374,7 @@ Yêu cầu:
 ### Kỹ năng 7 – Tìm mối liên hệ (AI)
 
 - **Mục tiêu:** phát hiện và **kiểm chứng** các mối liên hệ giữa các yếu tố.
-- **Đầu vào:** `99_data/hotel_bookings_clean.csv` (không có dữ liệu cá nhân) và CSV khảo sát của kỹ năng 6. File 17 MB có thể vượt giới hạn tải lên của bản miễn phí; nếu vậy, lấy mẫu ngẫu nhiên khoảng 20–30 nghìn dòng có seed, và ghi rõ trong báo cáo.
+- **Đầu vào:** `98_data/hotel_bookings_clean.csv` (không có dữ liệu cá nhân) và CSV khảo sát của kỹ năng 6. File 17 MB có thể vượt giới hạn tải lên của bản miễn phí; nếu vậy, lấy mẫu ngẫu nhiên khoảng 20–30 nghìn dòng có seed, và ghi rõ trong báo cáo.
 - **Các cặp gợi ý** từ dữ liệu khách sạn:
 
 | Cặp | Phép kiểm tra gợi ý |
@@ -475,7 +473,7 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 
 | # | Kỹ năng | Trạng thái | Kết quả chính (số liệu) | File/ảnh chính | Người làm, ngày |
 |---|---|---|---|---|---|
-| 0 | Tiền xử lý | Xong | 119.390 → 119.203 dòng, 35 cột, 17,3 MB; tỷ lệ hủy 37,1% | `99_data/hotel_bookings_clean.csv` | Ngọc, 23/11/2026 |
+| 0 | Tiền xử lý | Xong | 119.390 → 119.203 dòng, 35 cột, 17,3 MB; tỷ lệ hủy 37,1% | `98_data/hotel_bookings_clean.csv` | Ngọc, 23/11/2026 |
 | 1 | Phân loại | Chưa bắt đầu | Accuracy = … ; Recall(hủy) = … ; nút gốc = … | | |
 | 2 | Gom nhóm | Chưa bắt đầu | k = … ; Silhouette = … ; tên các nhóm: … | | |
 | 3 | Dashboard | Chưa bắt đầu | Link: … ; tháng cao điểm: … | | |
@@ -488,7 +486,7 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 
 ## 7. Outline báo cáo LaTeX
 
-**Khung:** `100_report/baocao_latex/`, mẫu QĐ 1799 của ĐHCT. Biên dịch bằng **XeLaTeX** (`latexmk main.tex`, hoặc Overleaf/CoCalc với compiler XeLaTeX). Chữ Times New Roman 13bp, giãn dòng 1,2. Mỗi chương nằm trong `chapters/chNN_.../`; mỗi mục lớn nên tách thành một file `chNN_secMM_<ten>.tex` để nhiều người sửa song song mà không đụng nhau trên Git.
+**Khung:** `99_report/baocao_latex/`, mẫu QĐ 1799 của ĐHCT. Biên dịch bằng **XeLaTeX** (`latexmk main.tex`, hoặc Overleaf/CoCalc với compiler XeLaTeX). Chữ Times New Roman 13bp, giãn dòng 1,2. Mỗi chương nằm trong `chapters/chNN_.../`; mỗi mục lớn nên tách thành một file `chNN_secMM_<ten>.tex` để nhiều người sửa song song mà không đụng nhau trên Git.
 
 **Việc cần sửa ở khung:**
 - `main.tex` đang dùng biblatex `style=numeric`, phải đổi sang **APA**: `style=apa`, `backend=biber`; nếu dùng `backend=bibtex` thì đổi sang gói `natbib` với `apalike`.

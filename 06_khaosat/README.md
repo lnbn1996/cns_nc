@@ -5,7 +5,7 @@
 - **Trạng thái:** Chưa bắt đầu
 - **Mục tiêu:** Hiểu hành vi và thái độ đặt, hủy phòng của khách hàng qua khảo sát ẩn danh.
 - **Dữ liệu:** Google Form do nhóm tự thu (ẩn danh)
-- **Chi tiết cách làm:** xem `../ke-hoach-ky-nang.md`, mục tương ứng.
+- **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 6).
 
 ## Đầu ra cần có
 

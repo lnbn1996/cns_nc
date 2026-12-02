@@ -37,7 +37,7 @@ Yêu cầu:
 ## 3. Quy tắc cho AI khi làm việc trong repo này
 
 - Ngôn ngữ báo cáo: **tiếng Việt**; tên file và thư mục: **không dấu**.
-- **Không sửa** `99_data/hotel_bookings_clean.csv`. Mọi lọc hay biến đổi phải làm trong KNIME hoặc script riêng, rồi ghi lại các bước.
+- **Không sửa** `98_data/hotel_bookings_clean.csv`. Mọi lọc hay biến đổi phải làm trong KNIME hoặc script riêng, rồi ghi lại các bước.
 - **Không bịa** số liệu, trích dẫn hay link. Chưa chạy thì ghi "chưa có".
 - Prompt nào dùng để ra kết quả chính đều phải lưu thành `prompts/P<n>_<ten>.txt` (mẫu ở mục 3 của file tổng quan), vì giảng viên yêu cầu minh họa prompt.
 - Ảnh đặt tên có số thứ tự (`hinh/01_workflow.png`, `hinh/02_cay.png`…), để chèn vào LaTeX cho dễ.

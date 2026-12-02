@@ -4,8 +4,8 @@
 - **Phụ trách:** Chưa phân công
 - **Trạng thái:** Chưa bắt đầu
 - **Mục tiêu:** Giải thích vì sao khách hủy bằng các luật "nếu… thì…" trích từ cây quyết định.
-- **Dữ liệu:** `../data/hotel_bookings_clean.csv`
-- **Chi tiết cách làm:** xem `../ke-hoach-ky-nang.md`, mục tương ứng.
+- **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
+- **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 4).
 
 ## Đầu ra cần có
 

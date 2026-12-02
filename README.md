@@ -44,10 +44,11 @@ Báo cáo cuối kỳ soạn bằng LaTeX, theo cấu trúc một bài báo khoa
 ├── 05_hoiquy/            # Kỹ năng 5 – Hồi quy
 ├── 06_khaosat/           # Kỹ năng 6 – Phân tích khảo sát
 ├── 07_moilienhe/         # Kỹ năng 7 – Tìm mối liên hệ
-├── 99_data/              # Dữ liệu đã tiền xử lý
-├── 100_report/           # Báo cáo LaTeX
+├── 98_data/              # Dữ liệu đã tiền xử lý
+├── 99_report/            # Báo cáo LaTeX
 ├── AI-LOG.md             # Nhật ký và bảng tiến độ của nhóm
-├── mo-ta-de-tai-hotel.md # Mô tả chi tiết đề tài
+├── tong-quan-de-tai.md   # Thông tin đề tài, cách làm 7 kỹ năng, outline báo cáo
+├── huong-dan-lam-viec.md # Cách làm việc, prompt mẫu cho AI
 └── yeu-cau-gv.md         # Yêu cầu trình bày báo cáo của giảng viên
 ```
 

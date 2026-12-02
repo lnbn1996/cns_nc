@@ -4,8 +4,8 @@
 - **Phụ trách:** Hằng
 - **Trạng thái:** Chưa bắt đầu
 - **Mục tiêu:** Theo dõi lượt đặt, tỷ lệ hủy, giá phòng theo tháng, so sánh City Hotel và Resort Hotel.
-- **Dữ liệu:** `../data/hotel_bookings_clean.csv`
-- **Chi tiết cách làm:** xem `../ke-hoach-ky-nang.md`, mục tương ứng.
+- **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
+- **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 3).
 
 ## Đầu ra cần có
 

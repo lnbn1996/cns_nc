@@ -7,8 +7,8 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 
 | # | Việc | Thư mục | Phụ trách | Trạng thái | Cập nhật |
 |---|---|---|---|---|---|
-| 0 | Tiền xử lý dữ liệu | `data/` (script và ghi chú ở `_bk/`) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 23/11/2026 |
-| 0 | Báo cáo tiến độ, chọn đề tài | `report/baocao_tiendo/` | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
+| 0 | Tiền xử lý dữ liệu | `98_data/` (script và ghi chú ở `_bk/`, chỉ có ở máy Ngọc) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 23/11/2026 |
+| 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Chưa bắt đầu | 01/12/2026 |
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
@@ -16,7 +16,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
-| 8 | Báo cáo LaTeX | `report/baocao_latex/` | Cả nhóm | Có khung, chưa có nội dung | 01/12/2026 |
+| 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Có khung, chưa có nội dung | 01/12/2026 |
 
 ## Việc còn mở
 

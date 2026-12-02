@@ -4,8 +4,8 @@
 - **Phụ trách:** An
 - **Trạng thái:** Chưa bắt đầu
 - **Mục tiêu:** Tìm và kiểm chứng mối liên hệ giữa các yếu tố trong dữ liệu.
-- **Dữ liệu:** `../data/hotel_bookings_clean.csv`
-- **Chi tiết cách làm:** xem `../ke-hoach-ky-nang.md`, mục tương ứng.
+- **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
+- **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 7).
 
 ## Đầu ra cần có
 
