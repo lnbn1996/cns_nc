@@ -42,3 +42,4 @@ Yêu cầu:
 - Prompt nào dùng để ra kết quả chính đều phải lưu thành `prompts/P<n>_<ten>.txt` (mẫu ở mục 3 của file tổng quan), vì giảng viên yêu cầu minh họa prompt.
 - Ảnh đặt tên có số thứ tự (`hinh/01_workflow.png`, `hinh/02_cay.png`…), để chèn vào LaTeX cho dễ.
 - Chỉ sửa file trong phạm vi phần việc của mình. Muốn sửa file chung (`tong-quan-de-tai.md`, `main.tex`, `references.bib`) thì sửa đúng mục liên quan, không viết lại cả file.
+- **AI chỉ được commit, không được push.** Push là việc của thành viên: người push chịu trách nhiệm cuối cùng nên phải tự kiểm tra lại commit (`git show`, `git log`) trước khi `git push`.
