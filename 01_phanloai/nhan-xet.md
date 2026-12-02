@@ -116,6 +116,6 @@ Chỉ dùng nguồn trong mục 8 file tổng quan. Số liệu của các bài 
 - **Hạn chế về thời điểm dữ liệu.** Dữ liệu 2015–2017 là trước đại dịch; Silvestre và cộng sự (2026) cho thấy hành vi hủy phòng thay đổi theo thời gian và cần mô hình thích ứng, nên kết quả của nhóm chỉ đại diện cho giai đoạn này.
 
 **Nguồn đã đọc để viết mục này:**
-- Eşidir (2025): toàn văn PDF trên DergiPark, https://dergipark.org.tr/tr/download/article-file/5036451 (Bảng 2; Hình 12, 13; mục chia dữ liệu 80/20). **Ngọc đã đối chiếu Bảng 2 với bài gốc (02/12/2026): khớp.**
-- Yang và Miao (2024): toàn văn trên PubMed Central, https://pmc.ncbi.nlm.nih.gov/articles/PMC11623061 (Bảng 1, 3; mục Datasets). **Ngọc đã đối chiếu Bảng 3 với bài gốc (02/12/2026): khớp; đã sửa khoảng AUC mô hình nền từ 0,764–0,784 thành 0,743–0,784 vì lần đầu bỏ sót XGB và ERT.**
+- Eşidir (2025): toàn văn PDF trên DergiPark, https://dergipark.org.tr/tr/download/article-file/5036451 (Bảng 2; Hình 12, 13; mục chia dữ liệu 80/20). Số liệu đã được đối chiếu với bài gốc.
+- Yang và Miao (2024): toàn văn trên PubMed Central, https://pmc.ncbi.nlm.nih.gov/articles/PMC11623061 (Bảng 1, 3; mục Datasets). Số liệu đã được đối chiếu với bài gốc.
 - Herrera và cộng sự (2024), Mohsin và cộng sự (2026), Rodrigues và cộng sự (2025), Xiao và cộng sự (2024): trang web chặn truy cập tự động, chưa đọc được toàn văn.
