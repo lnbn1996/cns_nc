@@ -1,0 +1,7 @@
+cluster,lead_time,adr,total_of_special_requests,total_nights,total_guests
+cluster_0,86.311,112.526,2.229,3.498,2.096
+cluster_1,59.393,95.81,0.374,2.748,2.035
+cluster_2,81.949,188.063,0.663,3.773,3.108
+cluster_3,135.808,91.299,0.491,8.797,1.964
+cluster_4,294.219,85.111,0.196,2.939,1.933
+cluster_5,46.256,84.569,0.209,2.23,1
