@@ -31,9 +31,27 @@
 
 | Mô hình | Dữ liệu | R² | RMSE | MAE |
 |---|---|---|---|---|
-| Hồi quy tuyến tính | Không hủy | chưa có | chưa có | chưa có |
+| Hồi quy tuyến tính | Không hủy | 0,541 | 31,834 | 23,354 |
 | Random Forest (Regression) | Không hủy | chưa có | chưa có | chưa có |
 | Hồi quy tuyến tính | Tất cả lượt | chưa có | chưa có | chưa có |
+
+Mô hình chính (tập kiểm tra 22.015 lượt, `ketqua/chi_so.csv`): adjusted R² = 0,541 (26 biến dự đoán); MSE = 1.013,4; mean signed difference (dự đoán − thật) = −0,357; MAPE = 0,296 (bị đẩy lên do có lượt `adr` rất thấp, chỉ ghi kèm).
+
+### Phần dư (hồi quy tuyến tính, tập kiểm tra 22.015 lượt)
+
+- `phan_du` = giá thật − giá dự đoán (Math Formula): trung bình 0,357; độ lệch chuẩn 31,83; trung vị −2,4; Q1 −19,0; Q3 16,9; nhỏ nhất −184,3; lớn nhất +396,9. Phía dương kéo dài hơn: mô hình đoán thấp ở một số lượt giá rất cao.
+- Biểu đồ vẽ trên mẫu 10.000 lượt (Row Sampler, random, seed 42), vì Scatter Plot của KNIME mặc định chỉ vẽ 2.500 dòng đầu.
+- `hinh/04_thuc_te_theo_du_doan.png`: điểm đi theo xu hướng tăng nhưng tản rộng; giá dự đoán chỉ trong khoảng ~14–270 EUR trong khi giá thật lên tới ~400 EUR; có nhóm lượt giá thật gần 0 nhưng được đoán 50–150 EUR.
+- `hinh/05_phan_du.png`: phần dư xoay quanh 0 nhưng **dạng phễu** (độ tản tăng theo giá dự đoán: phương sai không đều), và có các vệt chéo song song do nhiều lượt cùng một mức giá thật. Hai dấu hiệu này cho thấy quan hệ không hoàn toàn tuyến tính → lý do thử mô hình phi tuyến (Random Forest).
+
+### Sự cố với node Random Forest Learner (Regression) – KNIME 5.12 (04/12/2026)
+
+- Cấu hình: target `adr`, đủ 8 biến, không giới hạn độ sâu, 100 cây, seed 42 (`hinh/pl_10_random_forest_learner_cau_hinh_1.png`, `_2.png`). Khung cấu hình mới không có mục lấy mẫu dòng.
+- Dự đoán trên tập kiểm tra (22.015 lượt) bị dồn về giữa: 74,7–174,5 EUR, độ lệch chuẩn 12,7 (giá thật: 1–508, độ lệch chuẩn 47,0).
+- Cây có dùng đủ biến, kể cả biến chuỗi (`hinh/pl_10_random_forest_learner_attribute_statistics.png`; số lần tách ở gốc: loại phòng 27, tháng 26, trẻ em 15...).
+- Bảng out-of-bag: cả 51.368 dòng đều trống ở dự đoán, phương sai và *model count* (`hinh/pl_10_random_forest_learner_oob_trong.png`) → không lượt nào nằm ngoài mẫu của cây nào, tức mỗi cây học trên toàn bộ dữ liệu, khác định nghĩa Random Forest (bootstrap).
+- Đối chiếu Python (scikit-learn, cùng dữ liệu, 70/30, 100 cây; chỉ để chẩn đoán): R² 0,73, độ lệch chuẩn dự đoán ~42–43, kể cả khi chỉ xét 2 biến mỗi nút.
+- Xử lý: thay bằng Tree Ensemble Learner (Regression), cấu hình Random Forest thủ công (bootstrap, căn bậc hai số biến, chọn biến khác nhau ở mỗi nút). Điểm này đưa vào phần so sánh công cụ (giới hạn của node "đóng gói sẵn", cần kiểm chứng chéo).
 
 ## 3. Diễn giải hệ số
 

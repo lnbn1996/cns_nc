@@ -13,7 +13,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong** (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu); prompt P2 soạn sau | 03/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
-| 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
+| 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Đang làm**: xong hồi quy tuyến tính (R² = 0,541; RMSE = 31,83; MAE = 23,35, tập kiểm tra 22.015 lượt), biểu đồ, `he_so.csv`, `chi_so.csv`; Random Forest đang làm (đã chuyển sang Tree Ensemble Learner); chưa làm mô hình đối chứng, chưa export `.knwf` | 04/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
 | 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Có khung, chưa có nội dung | 01/12/2026 |
@@ -23,6 +23,13 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 2 – (a) tỷ lệ hủy khi bỏ Non Refund đã làm trên KNIME (nhánh Row Filter → GroupBy → CSV Writer, 03/12/2026).
 - [x] Kỹ năng 2 – (b) tỷ lệ PRT và khách quay lại đã làm trên KNIME (bước 12, 03/12/2026).
 - [ ] Kỹ năng 2 – soạn lại prompt `prompts/P2_*.txt` (bản cũ đã xoá theo yêu cầu, còn trong commit `98526ce`).
+- [ ] Kỹ năng 5 – Random Forest: thêm Tree Ensemble Predictor (Regression) (dữ liệu từ **cổng dưới** Table Partitioner, cột `du_doan_rf`, kỳ vọng 22.015 dòng) → Numeric Scorer (`random_forest`, predictors = 8) → CSV Writer `ketqua/chi_so_random_forest.csv` (tích Write RowIDs). Tùy chọn: Numeric Scorer trên bảng out-of-bag để kiểm tra chéo.
+- [ ] Kỹ năng 5 – xóa các node Random Forest Learner/Predictor (Regression) cũ và Row Filter + Numeric Scorer (OOB) nếu còn trên canvas.
+- [ ] Kỹ năng 5 – mô hình đối chứng (tất cả lượt): nhánh mới từ CSV Reader, Row Filter `adr` > 0, `total_nights` > 0, `reserved_room_type` ≠ L (Column domains = Compute; kỳ vọng 117.387 dòng) → copy Column Filter … Numeric Scorer của nhánh chính; so R², RMSE và hệ số `hotel`, tháng với mô hình chính.
+- [ ] Kỹ năng 5 – sửa tiêu đề biểu đồ 9a thành "(mẫu 10.000 lượt tập kiểm tra)" và chụp lại `hinh/04_thuc_te_theo_du_doan.png`; thêm chú thích (comment) cho các node CSV Writer; tích *Create missing folders* ở các CSV Writer.
+- [ ] Kỹ năng 5 – chụp ảnh toàn workflow `hinh/01_workflow.png`; File > Export Workflow → `05_hoiquy/workflow/hoiquy.knwf`.
+- [ ] Kỹ năng 5 – (tùy chọn) đối chiếu Python `LinearRegression` cùng biến, chia 70/30.
+- [ ] Kỹ năng 5 – viết hoàn chỉnh `nhan-xet.md` (diễn giải hệ số, so sánh tuyến tính/Random Forest/đối chứng); điền mục 6 `tong-quan-de-tai.md`; cập nhật `05_hoiquy/README.md` (người làm, trạng thái).
 - [ ] Kỹ năng 2 – (tùy chọn) đổi cách gọi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md` và chú thích hình 03; ghi rõ đồ thị SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
 - [ ] Phân công kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026).
 - [ ] Chốt nguồn dữ liệu kỹ năng 6: Google Form tự lập hay review khách sạn Việt Nam.
@@ -31,6 +38,19 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 04/12/2026 (tối 03/12 – rạng sáng 04/12) – Ngọc (cùng Claude) – Kỹ năng 5
+
+- Chốt thiết lập (ghi ở `05_hoiquy/nhan-xet.md` mục 1): mô hình chính chỉ dùng lượt không hủy (`is_canceled` = 0) và bỏ loại phòng `L` (4 lượt không hủy, giá phân tán); thêm mô hình đối chứng dùng tất cả lượt (lý do: Resort Hotel lượt hủy ADR 106,6 so với lượt ở 92,9). Tháng dùng `arrival_date_month` dạng chuỗi.
+- KNIME workflow `hoiquy` (nhánh chính), mỗi bước đều chụp ảnh `hinh/pl_*`:
+  - CSV Reader (119.203 × 35) → Row Filter 4 điều kiện, Column domains = **Compute** (73.383 dòng) → Column Filter 9 cột → Table Partitioner 70/30 random seed 42 (51.368 / 22.015; 8 loại phòng ở cả hai tập);
+  - Linear Regression Learner: 27 hệ số, nhóm tham chiếu City Hotel / April / BB / phòng A; mọi p < 0,001 (lớn nhất `meal=SC` 4,3e-7) → `ketqua/he_so.csv`, `hinh/02_bang_he_so.png`;
+  - Regression Predictor (tập kiểm tra) → Numeric Scorer (predictors = 26): **R² 0,541; adjusted R² 0,5406; MAE 23,35; RMSE 31,83**; MSD −0,357; MAPE 0,296 → `ketqua/chi_so.csv` (có RowID), `hinh/03_chi_so.png`;
+  - Math Formula `phan_du` = adr − dự đoán (TB 0,357; trung vị −2,4; −184 … +397) → Row Sampler 10.000 seed 42 (Scatter Plot mặc định chỉ vẽ 2.500 dòng đầu) → `hinh/04_thuc_te_theo_du_doan.png`, `hinh/05_phan_du.png` (phần dư dạng phễu, có vệt chéo → quan hệ phi tuyến).
+- Random Forest (Regression): node *Random Forest Learner (Regression)* của KNIME 5.12 cho dự đoán dồn về 74,7–174,5 (độ lệch chuẩn 12,7); bảng out-of-bag trống cả 51.368 dòng (`model count` trống). Đối chiếu Python cùng dữ liệu (chỉ để chẩn đoán): R² 0,73. Nguyên nhân (thấy ở Tree Ensemble Learner): mặc định không lấy mẫu dòng và chọn cùng một bộ biến cho cả cây; node Random Forest Learner không có mục chỉnh. Chuyển sang **Tree Ensemble Learner (Regression)**: bật row sampling (fraction 1, có hoàn lại), Square root, khác nhau mỗi nút, 100 cây, seed 42 → out-of-bag đã có giá trị (`model count` 30–43). Ghi trong `nhan-xet.md` để đưa vào phần so sánh công cụ.
+- Lỗi đã gặp và cách sửa (dùng cho phần kinh nghiệm): Math Formula không nhận `phan_du = …` (tên cột đặt ở Append Column); CSV Writer cần tích Write RowIDs để giữ tên chỉ số; Predictor phải lấy cổng dưới Table Partitioner.
+- Prompt: `05_hoiquy/prompts/P1_huong_dan_workflow_knime.txt`.
+- Còn lại: xem mục "Việc còn mở" (Kỹ năng 5).
 
 ### 03/12/2026 – Ngọc (cùng Claude)
 
