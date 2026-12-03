@@ -10,7 +10,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 0 | Tiền xử lý dữ liệu | `98_data/` (script và ghi chú ở `_bk/`, chỉ có ở máy Ngọc) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 23/11/2026 |
 | 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
-| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | Gần xong (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`); mọi số mô tả nhóm đã lấy từ KNIME (bước 11–12), Python chỉ để đối chiếu; còn thiếu prompt P2 | 03/12/2026 |
+| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong** (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu); prompt P2 soạn sau | 03/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
@@ -65,6 +65,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
   - PRT theo nhóm C0–C5: 23,7 / 37,4 / 27,2 / 27,1 / **59,1** / 56,9% (chung 40,1%); khách quay lại 2,9 / 1,4 / 0,7 / 0,8 / 1,2 / **10,3**% (chung 2,8%); trùng số Python;
   - phát hiện thêm: C5 cũng nhiều khách trong nước (56,9%) nhưng hồ sơ là khách công tác, không phải đặt khối; C0, C2 chủ yếu khách quốc tế.
 - `nhan-xet.md`: thêm bảng PRT/khách quay lại ở mục 3, giải thích PRT = Bồ Đào Nha (khách trong nước), sửa mô tả C0, C2, C4, C5. Ảnh `hinh/17_groupby_prt_khach_quay_lai.png`, `pl_12_*`; chụp lại `01_workflow.png`; export lại `gomnhom.knwf`.
+- Đặt nhãn "Bỏ Non Refund" cho Row Filter, chụp lại `01_workflow.png`, export lại `gomnhom.knwf`. Ngọc xác nhận **Kỹ năng 2 xong**.
 - **Buổi sau:** soạn lại prompt P2.
 
 ### 02/12/2026 (khuya) – Ngọc (cùng Claude)
