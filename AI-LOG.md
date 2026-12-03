@@ -10,7 +10,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 0 | Tiền xử lý dữ liệu | `98_data/` (script và ghi chú ở `_bk/`, chỉ có ở máy Ngọc) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 23/11/2026 |
 | 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
-| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | Gần xong (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`); đã chuyển tỷ lệ hủy bỏ Non Refund sang KNIME; còn thiếu prompt P2, việc (b) chờ xác nhận | 03/12/2026 |
+| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | Gần xong (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`); mọi số mô tả nhóm đã lấy từ KNIME (bước 11–12), Python chỉ để đối chiếu; còn thiếu prompt P2 | 03/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
@@ -21,7 +21,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 ## Việc còn mở
 
 - [x] Kỹ năng 2 – (a) tỷ lệ hủy khi bỏ Non Refund đã làm trên KNIME (nhánh Row Filter → GroupBy → CSV Writer, 03/12/2026).
-- [ ] Kỹ năng 2 – (b) 2 số mô tả lấy từ Python (C4 59% PRT; C5 khách quay lại 10,3%): đề xuất giữ nguyên và ghi nguồn Python, chờ Ngọc xác nhận. Nếu muốn làm trên KNIME: Column Filter mới từ CSV Reader (`is_repeated_guest`, `country`) → Joiner theo RowID với bảng Denormalizer (inner, phải ra 117.393 dòng) → Rule Engine `la_PRT` + Column Renamer → GroupBy `Cluster` (Mean); không sửa Column Filter đầu workflow.
+- [x] Kỹ năng 2 – (b) tỷ lệ PRT và khách quay lại đã làm trên KNIME (bước 12, 03/12/2026).
 - [ ] Kỹ năng 2 – soạn lại prompt `prompts/P2_*.txt` (bản cũ đã xoá theo yêu cầu, còn trong commit `98526ce`).
 - [ ] Kỹ năng 2 – (tùy chọn) đổi cách gọi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md` và chú thích hình 03; ghi rõ đồ thị SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
 - [ ] Phân công kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026).
@@ -59,7 +59,13 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
   - kết quả trùng số Python: C0 0,212; C1 0,278; C2 0,402; C3 0,323; C4 0,401; C5 0,186 (số lượt 13.161 / 40.878 / 12.093 / 10.669 / 10.386 / 15.620);
   - cột "Hủy trong lượt Non Refund" suy ra từ số KNIME (hủy cả nhóm − hủy không Non Refund, chia số lượt Non Refund từ Pivot): 99,2 / 96,9 / 99,7 / 99,9 / 98,1%, trùng Python;
   - `nhan-xet.md` mục 5 ghi nguồn KNIME, mục 8 thêm nhận xét so sánh công cụ; ảnh `hinh/16_groupby_huy_bo_non_refund.png`, `pl_11_*`; chụp lại `hinh/01_workflow.png`; export lại `workflow/gomnhom.knwf`.
-- **Buổi sau:** xác nhận việc (b), soạn lại prompt P2.
+- Ngọc quyết định: mọi số trong báo cáo lấy từ KNIME, Python chỉ để so sánh → làm luôn (b). Bước 12:
+  - Column Filter mới từ CSV Reader (`country`, `is_repeated_guest`; 119.203 dòng) → Joiner theo RowID, inner, với Denormalizer (dữ liệu) → 117.393 dòng;
+  - Rule Engine `$country$ = "PRT" => 1`, `TRUE => 0`, append `la_PRT` (Sum 47.021 = số lượt PRT) → GroupBy `Cluster` (Count, Mean `la_PRT`, Mean `is_repeated_guest`) → CSV Writer `ketqua/knime_prt_khach_quay_lai.csv`;
+  - PRT theo nhóm C0–C5: 23,7 / 37,4 / 27,2 / 27,1 / **59,1** / 56,9% (chung 40,1%); khách quay lại 2,9 / 1,4 / 0,7 / 0,8 / 1,2 / **10,3**% (chung 2,8%); trùng số Python;
+  - phát hiện thêm: C5 cũng nhiều khách trong nước (56,9%) nhưng hồ sơ là khách công tác, không phải đặt khối; C0, C2 chủ yếu khách quốc tế.
+- `nhan-xet.md`: thêm bảng PRT/khách quay lại ở mục 3, giải thích PRT = Bồ Đào Nha (khách trong nước), sửa mô tả C0, C2, C4, C5. Ảnh `hinh/17_groupby_prt_khach_quay_lai.png`, `pl_12_*`; chụp lại `01_workflow.png`; export lại `gomnhom.knwf`.
+- **Buổi sau:** soạn lại prompt P2.
 
 ### 02/12/2026 (khuya) – Ngọc (cùng Claude)
 

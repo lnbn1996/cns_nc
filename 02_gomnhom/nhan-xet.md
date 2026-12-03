@@ -64,11 +64,25 @@ Kênh đặt phòng và loại đặt cọc [`ketqua/pivot_kenh_dat_phong.csv`, 
 | C4 | **Groups 48%**, Offline TA/TO 31% | **40,9%** | **49,3%** |
 | C5 | Online TA 26%, Offline 22%, **Corporate 21%** | 12,7% | 15,5% |
 
+Quốc gia và khách quay lại. Nhánh riêng: Column Filter lấy `country`, `is_repeated_guest` từ CSV Reader → Joiner theo RowID với bảng có `Cluster` (117.393 lượt) → Rule Engine `la_PRT` → GroupBy. Column Filter đầu workflow giữ nguyên nên k-Means không đổi. [`ketqua/knime_prt_khach_quay_lai.csv`, `hinh/17_groupby_prt_khach_quay_lai.png`]
+
+PRT là mã quốc gia ISO 3 chữ cái của Bồ Đào Nha. Cả hai khách sạn đều ở Bồ Đào Nha, nên PRT là **khách trong nước**. Đây là quốc gia ghi trên lượt đặt; với lượt bị hủy, khách sạn có thể chưa kiểm lại, nên không chắc là quốc tịch thật của khách.
+
+| Nhóm | PRT (khách trong nước) | Khách quay lại |
+|---|---|---|
+| C0 | 23,7% | 2,9% |
+| C1 | 37,4% | 1,4% |
+| C2 | 27,2% | 0,7% |
+| C3 | 27,1% | 0,8% |
+| C4 | **59,1%** | 1,2% |
+| C5 | 56,9% | **10,3%** |
+| Chung | 40,1% | 2,8% |
+
 ## 4. Tên gọi và diễn giải từng nhóm
 
 **C0 – Khách chu đáo, nhiều yêu cầu đặc biệt** (11,2%)
 - Trung bình 2,23 yêu cầu đặc biệt mỗi lượt, gấp khoảng 4 lần mức chung; giá phòng khá cao (113).
-- Đặt gần như hoàn toàn qua Online TA (82%) và không dùng Non Refund.
+- Đặt gần như hoàn toàn qua Online TA (82%) và không dùng Non Refund; chủ yếu khách quốc tế (PRT 23,7%, thấp nhất).
 - **Hủy ít nhất: 21,2%.** Khách đã bỏ công ghi yêu cầu riêng (giường, tầng, phòng yên tĩnh…) thì đã gắn bó với chuyến đi. Điều này khớp Kỹ năng 1: không có yêu cầu đặc biệt là một nhánh dự đoán hủy (63,0%).
 
 **C1 – Khách phổ thông** (38,8%)
@@ -76,7 +90,7 @@ Kênh đặt phòng và loại đặt cọc [`ketqua/pivot_kenh_dat_phong.csv`, 
 - Đến từ đủ các kênh. Tỷ lệ hủy 35,1% gần mức chung; bỏ lượt Non Refund thì còn 27,8%.
 
 **C2 – Gia đình hoặc nhóm đông, giá cao** (10,4%)
-- Giá cao nhất (188, gần gấp đôi mức chung), 3,1 khách mỗi phòng, chủ yếu đặt online (76%).
+- Giá cao nhất (188, gần gấp đôi mức chung), 3,1 khách mỗi phòng, chủ yếu đặt online (76%), phần lớn là khách quốc tế (PRT 27,2%).
 - **Tỷ lệ hủy 40,5% và gần như không do Non Refund**: bỏ Non Refund vẫn hủy 40,2%. Đây là nhóm **rủi ro hủy thật**, có thể do so sánh giá rồi đặt lại ở nơi rẻ hơn (giả thuyết, dữ liệu không đủ để kiểm chứng).
 
 **C3 – Nghỉ dưỡng dài ngày** (9,4%)
@@ -86,13 +100,13 @@ Kênh đặt phòng và loại đặt cọc [`ketqua/pivot_kenh_dat_phong.csv`, 
 
 **C4 – Đặt rất sớm, chủ yếu đặt khối** (15,0%)
 - Đặt trước trung bình 294 ngày (trung vị 279). Trên biểu đồ hộp, đáy râu (khoảng 168 ngày) vẫn cao hơn đỉnh hộp của mọi nhóm khác [`hinh/10_box_lead_time_knime.png`]. Giá thấp (85), ít yêu cầu đặc biệt.
-- Kênh Groups chiếm 48%; nhóm này chứa **49,3% tổng số lượt Non Refund của toàn bộ dữ liệu**; 59% lượt ghi quốc gia PRT.
+- Kênh Groups chiếm 48%; nhóm này chứa **49,3% tổng số lượt Non Refund của toàn bộ dữ liệu**; 59,1% lượt ghi quốc gia PRT (khách trong nước), cao nhất trong 6 nhóm. Kết quả này khớp Kỹ năng 4: 97,2% lượt Non Refund ghi PRT.
 - Trên biểu đồ phân tán có **một dải điểm nằm ngang cùng mức giá khoảng 62**, kéo dài từ khoảng 250 đến 630 ngày [`hinh/07_scatter_lead_time_adr_knime.png`]: rất nhiều lượt có cùng mức giá, đúng hình mẫu đặt khối.
 - **Tỷ lệ hủy cao nhất: 64,6%, nhưng phần lớn là do các khối Non Refund**: bỏ Non Refund thì còn 40,1%, ngang C2. Kết quả này khớp Kỹ năng 4: Non Refund là dấu hiệu của đặt khối (đại lý giữ chỗ cho đoàn rồi trả lại), không phải nguyên nhân gây hủy.
 
 **C5 – Khách đi một mình, đặt sát ngày** (15,2%)
 - Đúng 1 khách mỗi lượt, đặt trước trung vị 18 ngày, ở ngắn nhất (trung vị 2 đêm), giá thấp.
-- Corporate 21%, cao nhất trong 6 nhóm; tỷ lệ khách quay lại 10,3%, gấp khoảng 3,5–15 lần các nhóm khác (0,7–2,9%): chân dung khách công tác.
+- Corporate 21%, cao nhất trong 6 nhóm; tỷ lệ khách quay lại 10,3%, gấp khoảng 3,5–15 lần các nhóm khác (0,7–2,9%): chân dung khách công tác. 56,9% là khách trong nước, gần bằng C4, nhưng C5 có hồ sơ ngược hẳn C4 (1 khách, đặt sát ngày, hay quay lại), nên đây là khách công tác trong nước, không phải đặt khối.
 - Tỷ lệ hủy 28,7%; bỏ Non Refund chỉ còn **18,6%**, thấp nhất.
 
 ## 5. Tỷ lệ hủy theo nhóm, trước và sau khi bỏ lượt Non Refund
