@@ -2,7 +2,7 @@
 
 > Thông tin đề tài, dữ liệu, cách làm 7 kỹ năng và outline báo cáo nằm trong **`tong-quan-de-tai.md`**.
 > File này chỉ nói **cách làm việc**: mỗi người bắt đầu thế nào, giao việc cho AI ra sao, cần tuân theo quy tắc gì.
-> Cập nhật: 02/12/2026
+> Cập nhật: 03/12/2026
 
 ---
 
@@ -17,20 +17,34 @@
 
 ## 2. Prompt mẫu để giao việc cho AI (Claude Code, Gemini, ChatGPT…)
 
-Copy prompt dưới đây, thay phần trong `[...]`:
+Copy prompt dưới đây, thay phần trong `[...]`. Prompt chia theo các thành phần vai trò, ngữ cảnh, tài liệu đầu vào, nhiệm vụ, yêu cầu, định dạng đầu ra, đúng định dạng giảng viên yêu cầu (xem mục 6 của `yeu-cau-gv.md`).
 
 ```
+# VAI TRÒ
 Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Năng lực số nâng cao (CT999, cao học).
-Trước tiên hãy đọc hai file ở thư mục gốc repo:
-- tong-quan-de-tai.md: thông tin đề tài, dữ liệu, cách làm từng kỹ năng, outline báo cáo (nguồn thông tin chính);
-- huong-dan-lam-viec.md: quy tắc làm việc (mục 3).
-Tôi là phụ trách [Kỹ năng N – tên kỹ năng].
-Nhiệm vụ: [ví dụ: hướng dẫn tôi từng bước dựng workflow KNIME cho kỹ năng N / viết nhan-xet.md từ kết quả trong ketqua/ / viết phần LaTeX mục 4.x].
-Yêu cầu:
+
+# NGỮ CẢNH
+- Đề tài: Khai thác dữ liệu đặt phòng khách sạn để hiểu hành vi khách hàng.
+- Tôi là người phụ trách [Kỹ năng N – tên kỹ năng].
+- Báo cáo cuối kỳ viết bằng LaTeX như một bài báo khoa học, tiếng Việt.
+
+# TÀI LIỆU ĐẦU VÀO (đọc trước khi làm)
+- tong-quan-de-tai.md (thư mục gốc repo): thông tin đề tài, dữ liệu, cách làm từng kỹ năng, outline báo cáo. Đây là nguồn thông tin chính.
+- huong-dan-lam-viec.md (thư mục gốc repo): quy tắc làm việc ở mục 3.
+- [Tài liệu riêng của buổi này, nếu có: file trong ketqua/, ảnh trong hinh/, ...]
+
+# NHIỆM VỤ
+[Ví dụ: hướng dẫn tôi từng bước dựng workflow KNIME cho kỹ năng N / viết nhan-xet.md từ kết quả trong ketqua/ / viết phần LaTeX mục 4.x]
+
+# YÊU CẦU
 - Làm đúng phạm vi, đầu vào, đầu ra của kỹ năng N trong mục 4 của file tổng quan.
-- Viết tiếng Việt, tên file không dấu, lưu đúng thư mục theo mục 3 của file tổng quan.
-- Mọi số liệu phải lấy từ kết quả thật (file trong ketqua/ hoặc ảnh chụp), không bịa số.
+- Mọi số liệu phải lấy từ kết quả thật (file trong ketqua/ hoặc ảnh chụp), không bịa số. Chưa có kết quả thì ghi "chưa có".
 - Chỉ trích dẫn tài liệu có trong mục 8 của file tổng quan (APA 7). Cần nguồn mới thì phải từ 2021 trở đi và ghi rõ link để tôi kiểm tra.
+- Viết tiếng Việt, tên file không dấu, lưu đúng thư mục theo mục 3 của file tổng quan.
+
+# ĐỊNH DẠNG ĐẦU RA
+- [Ví dụ: các bước đánh số, mỗi bước có tên node KNIME và cấu hình / file nhan-xet.md / đoạn mã LaTeX]
+- Ghi rõ file nào đã tạo hoặc sửa, nằm ở thư mục nào.
 - Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tổng quan.
 ```
 
