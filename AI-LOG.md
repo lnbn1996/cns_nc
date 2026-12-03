@@ -10,9 +10,9 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 0 | Tiền xử lý dữ liệu | `98_data/` (script và ghi chú ở `_bk/`, chỉ có ở máy Ngọc) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 23/11/2026 |
 | 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
-| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | Đang làm: đã chốt k = 6, xong bước 9–10 (đặc điểm nhóm, Pivot, biểu đồ); còn bước 11–12 và `nhan-xet.md` | 03/12/2026 |
+| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | Xong (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`) | 03/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
-| 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); còn đối chiếu nhóm khách khi kỹ năng 2 xong | 02/12/2026 |
+| 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
@@ -39,7 +39,11 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
   - Row Sampler 10.000 (seed 42) → Color Palette Designer + Color Designer (Apply) (KNIME 5.12 thay Color Manager) → Scatter Plot `lead_time` × `adr` (`hinh/07`); thấy dải cluster_4 cùng giá ~62, đặt trước 250–630 ngày (dấu hiệu đặt khối);
   - Bar Chart tỷ lệ hủy (`hinh/08`) và số lượt (`hinh/09`) từ GroupBy; Bar Chart KNIME 5.12 không có đường tham chiếu, đường 37,5% sẽ thêm ở bản Python;
   - Box Plot (Condition column `Cluster`) cho `lead_time`, `adr`, `total_nights` (`hinh/10`–`12`).
-- Còn lại: bước 11–12 (CSV Writer, export `.knwf`, ảnh workflow), vẽ lại biểu đồ bằng Python cho báo cáo, đặt tên nhóm, `nhan-xet.md`.
+- Bước 11–12: CSV Writer → `ketqua/knime_dac_diem_nhom.csv` (khớp bảng chép tay); export lại `workflow/gomnhom.knwf` (19 MB, kèm kết quả); ảnh `hinh/01_workflow.png`.
+- Python `python/ve_bieu_do_nhom.py` (đọc CSV của KNIME, không chạy lại k-Means): `hinh/13_ho_so_nhom.png` (heatmap z-score tâm nhóm + giá trị gốc), `14_ty_le_huy_nhom.png` (có đường 37,5%), `15_kenh_dat_phong_nhom.png`. Bảng màu kiểm bằng validator của skill dataviz.
+- Đối chiếu Kỹ năng 4: bỏ lượt Non Refund thì C4 hủy 64,6% → 40,1%, ngang C2 (40,2%, gần như không có Non Refund) → C2 mới là nhóm rủi ro hủy thật; C5 còn 18,6%.
+- Viết `nhan-xet.md`: thiết lập, chọn k, đặc điểm, tên 6 nhóm (C0 nhiều yêu cầu đặc biệt, C1 phổ thông, C2 gia đình giá cao, C3 nghỉ dài ngày, C4 đặt rất sớm/đặt khối, C5 đi một mình), khuyến nghị theo nhóm, hạn chế, so sánh KNIME/Python. Điền mục 6 `tong-quan-de-tai.md`.
+- **Hoàn thành Kỹ năng 2.**
 
 ### 02/12/2026 (khuya) – Ngọc (cùng Claude)
 
