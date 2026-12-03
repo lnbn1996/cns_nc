@@ -1,0 +1,33 @@
+Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 03/12/2026   Người dùng: Ngọc
+Mục đích: Tiếp nối P1 – chốt k, mô tả 6 nhóm (Denormalizer, GroupBy, Pivot), vẽ biểu đồ so sánh nhóm, đặt tên nhóm, viết khuyến nghị và nhan-xet.md
+File đính kèm: ảnh chụp KNIME (cấu hình node, bảng kết quả, biểu đồ, workflow); AI tự đọc ketqua/*.csv và 98_data/hotel_bookings_clean.csv trong repo
+--- PROMPT ---
+(Các lời nhắn chính trong cùng phiên, sau khi đã gửi prompt P1)
+1. "tôi tiếp tục với Kỹ năng 2: Gom nhóm, k-Means (KNIME)."  -> AI hỏi chốt k; người dùng chọn k = 6.
+2. Gửi ảnh từng bước kèm câu hỏi, ví dụ: "đây là kết quả của 9a", "tôi gửi các ảnh mà bạn yêu cầu",
+   "check lại thử giúp tôi cấu hình đã đúng chưa?", "không có node color manager", "không có node reference lines".
+3. "tôi gửi ảnh workflow và đã export xong"  -> AI vẽ biểu đồ Python và viết nhan-xet.md.
+4. "vậy sao không làm cái này trên KNIME"  -> AI hướng dẫn tính lại tỷ lệ hủy khi bỏ Non Refund trên KNIME (Row Filter + GroupBy), thay số Python.
+Ngữ cảnh AI đã có từ P1: vai trò (trợ lý phân tích dữ liệu CT999), dữ liệu và mô tả cột (tong-quan-de-tai.md mục 2),
+nhiệm vụ và đầu ra bắt buộc của Kỹ năng 2 (mục 4: bảng đặc điểm nhóm, ít nhất 2 biểu đồ so sánh, tên và diễn giải từng nhóm),
+ràng buộc (không bịa số, tiếng Việt, tên file không dấu), kết quả Kỹ năng 4 (Non Refund là dấu hiệu đặt khối)
+và yêu cầu của giảng viên (yeu-cau-gv.md: khuyến nghị theo nhóm khách có số liệu chứng minh).
+--- GHI CHÚ KẾT QUẢ ---
+- Chốt k = 6: Silhouette cao nhất ở KNIME (0,260) và Python (0,257); nhóm nhỏ nhất 9,4%.
+- KNIME bước 9–12: 2 Denormalizer (tâm nhóm; bảng 117.393 dòng), GroupBy theo Cluster, 2 Pivot (market_segment, deposit_type),
+  Row Sampler + Color Palette Designer + Color Designer (Apply), Scatter Plot, 2 Bar Chart, 3 Box Plot, CSV Writer, export .knwf.
+- Lỗi gặp và cách sửa (đưa vào phần so sánh công cụ):
+  + Denormalizer nối nhầm cổng tâm nhóm → ra 6 dòng; thêm Denormalizer thứ hai nối cổng dữ liệu có nhãn;
+  + GroupBy để trống Median vì giới hạn mặc định 10.000 giá trị mỗi nhóm → nâng lên 100.000;
+  + KNIME 5.12 không còn Color Manager → dùng Color Palette Designer + Color Designer (Apply);
+  + Scatter Plot mặc định Max rows 2.500 và không tô màu → đặt 10.000 và Color dimension = Cluster;
+  + Bar Chart không có đường tham chiếu → thêm đường 37,5% ở bản vẽ Python.
+- Kiểm chứng: AI tính trước đặc điểm 6 nhóm bằng Python (k-means++, n_init 10) để đối chiếu từng bảng KNIME;
+  kích thước nhóm lệch tối đa 17 lượt, trung bình và trung vị khớp; tổng 117.393 lượt, tỷ lệ hủy bình quân gia quyền 0,375.
+- AI viết python/ve_bieu_do_nhom.py (đọc CSV do KNIME xuất, không chạy lại k-Means): hinh/13 hồ sơ nhóm (heatmap z-score),
+  14 tỷ lệ hủy có đường 37,5%, 15 cơ cấu kênh đặt phòng; bảng màu kiểm bằng validator; AI tự xem ảnh và sửa nhãn chồng, tiêu đề bị cắt.
+- Đặt tên 6 nhóm: C0 nhiều yêu cầu đặc biệt (hủy 21,2%), C1 phổ thông (35,1%), C2 gia đình giá cao (40,5%),
+  C3 nghỉ dài ngày (34,5%), C4 đặt rất sớm/đặt khối (64,6%), C5 đi một mình (28,7%).
+- Phát hiện nối Kỹ năng 4: bỏ lượt Non Refund thì C4 còn 40,1%, ngang C2 (40,2%) → C2 mới là nhóm rủi ro hủy thật.
+- Người dùng cần đọc lại nhan-xet.md, nhất là các lý giải ghi là giả thuyết (C2 so sánh giá; C5 khách công tác)
+  và 2 số lấy từ Python (C4 59% PRT, C5 khách quay lại 10,3%).
