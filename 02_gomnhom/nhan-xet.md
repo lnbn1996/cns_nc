@@ -107,7 +107,12 @@ Kênh đặt phòng và loại đặt cọc [`ketqua/pivot_kenh_dat_phong.csv`, 
 | C5 | 28,7% | **18,6%** | 98,1% |
 | Chung | 37,5% | 28,7% | |
 
-Cột 3–4 tính bằng Python với nhãn nhóm của scikit-learn (k-means++, n_init 10). Nhãn này được ghép với nhóm KNIME theo tâm nhóm gần nhất; kích thước từng nhóm lệch so với KNIME tối đa 17 lượt. Cột 2 tính lại theo nhãn Python, khớp số KNIME đến 3 chữ số thập phân. [`hinh/14_ty_le_huy_nhom.png`]
+Tất cả các cột đều tính bằng nhãn nhóm của KNIME:
+- Cột 2: GroupBy ở bước 9b [`ketqua/knime_dac_diem_nhom.csv`, `hinh/14_ty_le_huy_nhom.png`].
+- Cột 3: nhánh Row Filter (`deposit_type` ≠ Non Refund, còn 102.807 lượt) → GroupBy → CSV Writer [`ketqua/knime_huy_bo_non_refund.csv`, `hinh/16_groupby_huy_bo_non_refund.png`].
+- Cột 4: suy ra từ hai bảng trên và Pivot loại đặt cọc. Số lượt hủy Non Refund = số lượt hủy cả nhóm − số lượt hủy không phải Non Refund; đem chia cho số lượt Non Refund của nhóm.
+
+Python (nhãn scikit-learn ghép theo tâm gần nhất) cho cùng kết quả đến 3 chữ số thập phân.
 
 **Kết luận:**
 - Sau khi bỏ hiệu ứng đặt khối, tỷ lệ hủy của các nhóm còn chênh nhau khoảng 22 điểm phần trăm (18,6% đến 40,2%). Hành vi đặt phòng vẫn phân biệt được rủi ro hủy, dù k-Means không hề dùng `is_canceled`.
@@ -140,6 +145,6 @@ Cột 3–4 tính bằng Python với nhãn nhóm của scikit-learn (k-means++,
 | Dựng quy trình | Kéo thả, thấy toàn bộ luồng; dễ trình bày trong báo cáo | Viết mã; cần biết lập trình |
 | k-Means | Khởi tạo ngẫu nhiên 1 lần; phải tự chạy nhiều k bằng nhiều node | k-means++, n_init = 10; vòng lặp k = 2–8 chỉ vài dòng |
 | Chọn k | Có node Silhouette; không có sẵn đường khuỷu tay | Tính SSE và Silhouette, vẽ đồ thị dễ dàng |
-| Mô tả nhóm | GroupBy, Pivot, Denormalizer trực quan; có bẫy mặc định (giới hạn 10.000 giá trị làm trung vị bị trống) | groupby/pivot linh hoạt, tính thêm chỉ số (ví dụ hủy khi bỏ Non Refund) nhanh |
+| Mô tả nhóm | GroupBy, Pivot, Denormalizer trực quan; có bẫy mặc định (giới hạn 10.000 giá trị làm trung vị bị trống) | groupby/pivot linh hoạt; tính thêm một chỉ số chỉ cần vài dòng, còn KNIME cần một nhánh node riêng (ví dụ hủy khi bỏ Non Refund: Row Filter → GroupBy) |
 | Biểu đồ | Scatter, Bar, Box tương tác; đổi tên node Color Manager gây lúng túng; Bar Chart không có đường tham chiếu | Kiểm soát hoàn toàn bố cục, màu, chú thích; phù hợp hình cho báo cáo |
 | Kết luận | Phù hợp để dựng và trình bày quy trình | Phù hợp để kiểm chứng và vẽ hình cuối; hai công cụ bổ sung cho nhau |

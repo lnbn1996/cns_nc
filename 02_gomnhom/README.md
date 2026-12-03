@@ -2,7 +2,7 @@
 
 - **Công cụ:** KNIME (k-Means)
 - **Phụ trách:** Ngọc (tạm ghi, chia lại tên sau)
-- **Trạng thái:** Đang làm – xong bước 1–8 (k = 3–6, Silhouette, đối chiếu Python), Gần xong – k = 6, workflow, đặc điểm nhóm, biểu đồ, `nhan-xet.md`; chờ quyết định chuyển vài số Python sang KNIME, soạn lại prompt P2 (xem `../AI-LOG.md` mục Việc còn mở) – 03/12/2026
+- **Trạng thái:** Đang làm – xong bước 1–8 (k = 3–6, Silhouette, đối chiếu Python), Gần xong – k = 6, workflow, đặc điểm nhóm, biểu đồ, `nhan-xet.md`; tỷ lệ hủy bỏ Non Refund đã làm trên KNIME (bước 11); còn soạn lại prompt P2, xác nhận việc (b) (xem `../AI-LOG.md` mục Việc còn mở) – 03/12/2026
 - **Mục tiêu:** Phân khúc khách theo hành vi đặt phòng.
 - **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
 - **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 2).

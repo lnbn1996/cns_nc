@@ -10,7 +10,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 0 | Tiền xử lý dữ liệu | `98_data/` (script và ghi chú ở `_bk/`, chỉ có ở máy Ngọc) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 23/11/2026 |
 | 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
-| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | Gần xong (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`); **chờ quyết định** chuyển vài số từ Python sang KNIME, thiếu prompt P2 | 03/12/2026 |
+| 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | Gần xong (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`); đã chuyển tỷ lệ hủy bỏ Non Refund sang KNIME; còn thiếu prompt P2, việc (b) chờ xác nhận | 03/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Hằng | Chưa bắt đầu | 01/12/2026 |
@@ -20,10 +20,8 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 
 ## Việc còn mở
 
-- [ ] **Kỹ năng 2 – quyết định có thêm node KNIME không** (Ngọc quyết định buổi sau; chi tiết ở nhật ký 03/12/2026):
-  - (a) Tỷ lệ hủy khi bỏ Non Refund (`nhan-xet.md` mục 5, đang tính bằng Python): Row Filter `deposit_type` ≠ Non Refund (sau Denormalizer bảng dữ liệu, phải còn 102.807 dòng) → GroupBy `Cluster` (Count, Mean `is_canceled`, max unique 100.000) → CSV Writer `ketqua/knime_huy_bo_non_refund.csv`. Số Python để đối chiếu: C0 0,212; C1 0,278; C2 0,402; C3 0,323; C4 0,401; C5 0,186.
-  - (b) 2 số mô tả đang lấy từ Python (C4 59% PRT; C5 khách quay lại 10,3%): Column Filter mới từ CSV Reader (`is_repeated_guest`, `country`) → Joiner theo RowID với bảng Denormalizer (inner, phải ra 117.393 dòng) → Rule Engine `la_PRT` + Column Renamer → GroupBy `Cluster` (Mean). Không sửa Column Filter đầu workflow để k-Means không bị ảnh hưởng. Hoặc giữ nguyên và ghi nguồn Python.
-  - Sau khi làm: thay số và bỏ chú thích Python trong `nhan-xet.md` mục 4–5, export lại `workflow/gomnhom.knwf`, chụp lại `hinh/01_workflow.png`.
+- [x] Kỹ năng 2 – (a) tỷ lệ hủy khi bỏ Non Refund đã làm trên KNIME (nhánh Row Filter → GroupBy → CSV Writer, 03/12/2026).
+- [ ] Kỹ năng 2 – (b) 2 số mô tả lấy từ Python (C4 59% PRT; C5 khách quay lại 10,3%): đề xuất giữ nguyên và ghi nguồn Python, chờ Ngọc xác nhận. Nếu muốn làm trên KNIME: Column Filter mới từ CSV Reader (`is_repeated_guest`, `country`) → Joiner theo RowID với bảng Denormalizer (inner, phải ra 117.393 dòng) → Rule Engine `la_PRT` + Column Renamer → GroupBy `Cluster` (Mean); không sửa Column Filter đầu workflow.
 - [ ] Kỹ năng 2 – soạn lại prompt `prompts/P2_*.txt` (bản cũ đã xoá theo yêu cầu, còn trong commit `98526ce`).
 - [ ] Kỹ năng 2 – (tùy chọn) đổi cách gọi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md` và chú thích hình 03; ghi rõ đồ thị SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
 - [ ] Phân công kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026).
@@ -55,7 +53,13 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
   - Python chỉ là kiểm chứng/bổ sung, không lệch đề (đề ghi tên công cụ chỉ là gợi ý; cao học cần so sánh công cụ); 2 số còn lấy từ Python có thể chuyển sang KNIME bằng Joiner;
   - "Đường khuỷu tay" = elbow method; cách gọi chính xác hơn là đồ thị SSE (tổng bình phương sai số trong nhóm, WCSS) theo k.
 - Soạn prompt P2 rồi xoá theo yêu cầu của Ngọc.
-- **Buổi sau:** quyết định các việc Kỹ năng 2 ở "Việc còn mở".
+- Quyết định làm (a) trên KNIME. Nhánh mới sau Denormalizer (bảng dữ liệu):
+  - Row Filter `deposit_type` *Is not equal* `Non Refund` → 102.807 dòng (tỷ lệ hủy chung 28,7%);
+  - GroupBy `Cluster` (Count `hotel`, Mean `is_canceled`) → CSV Writer `ketqua/knime_huy_bo_non_refund.csv`;
+  - kết quả trùng số Python: C0 0,212; C1 0,278; C2 0,402; C3 0,323; C4 0,401; C5 0,186 (số lượt 13.161 / 40.878 / 12.093 / 10.669 / 10.386 / 15.620);
+  - cột "Hủy trong lượt Non Refund" suy ra từ số KNIME (hủy cả nhóm − hủy không Non Refund, chia số lượt Non Refund từ Pivot): 99,2 / 96,9 / 99,7 / 99,9 / 98,1%, trùng Python;
+  - `nhan-xet.md` mục 5 ghi nguồn KNIME, mục 8 thêm nhận xét so sánh công cụ; ảnh `hinh/16_groupby_huy_bo_non_refund.png`, `pl_11_*`; chụp lại `hinh/01_workflow.png`; export lại `workflow/gomnhom.knwf`.
+- **Buổi sau:** xác nhận việc (b), soạn lại prompt P2.
 
 ### 02/12/2026 (khuya) – Ngọc (cùng Claude)
 
