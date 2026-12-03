@@ -1,0 +1,34 @@
+Công cụ: Claude Opus 5.5 (Claude Code, tiện ích VS Code)   Ngày: 03/12/2026   Người dùng: Ngọc
+Mục đích: Nhờ AI hướng dẫn từng bước dựng workflow KNIME cho Kỹ năng 5 (hồi quy giá phòng ADR).
+File đính kèm: tong-quan-de-tai.md, huong-dan-lam-viec.md (AI tự đọc trong repo)
+--- PROMPT ---
+# VAI TRÒ
+Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Năng lực số nâng cao (CT999, cao học).
+
+# NGỮ CẢNH
+- Đề tài: Khai thác dữ liệu đặt phòng khách sạn để hiểu hành vi khách hàng.
+- Tôi là người phụ trách Kỹ năng 5: Hồi quy giá phòng (KNIME).
+- Báo cáo cuối kỳ viết bằng LaTeX như một bài báo khoa học, tiếng Việt.
+
+# TÀI LIỆU ĐẦU VÀO (đọc trước khi làm)
+- tong-quan-de-tai.md (thư mục gốc repo): thông tin đề tài, dữ liệu, cách làm từng kỹ năng, outline báo cáo. Đây là nguồn thông tin chính.
+- huong-dan-lam-viec.md (thư mục gốc repo): quy tắc làm việc ở mục 3.
+
+# NHIỆM VỤ
+hướng dẫn tôi từng bước dựng workflow KNIME cho Kỹ năng 5: Hồi quy giá phòng (KNIME)
+
+# YÊU CẦU
+- Làm đúng phạm vi, đầu vào, đầu ra của kỹ năng 5 trong mục 4 của file tổng quan.
+- Mọi số liệu phải lấy từ kết quả thật (file trong ketqua/ hoặc ảnh chụp), không bịa số. Chưa có kết quả thì ghi "chưa có".
+- Chỉ trích dẫn tài liệu có trong mục 8 của file tổng quan (APA 7). Cần nguồn mới thì phải từ 2021 trở đi và ghi rõ link để tôi kiểm tra.
+- Viết tiếng Việt, tên file không dấu, lưu đúng thư mục theo mục 3 của file tổng quan.
+
+# ĐỊNH DẠNG ĐẦU RA
+- Ghi rõ file nào đã tạo hoặc sửa, nằm ở thư mục nào.
+- Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tổng quan.
+--- GHI CHÚ KẾT QUẢ ---
+AI đọc mục 4 (Kỹ năng 5), kiểm tra nhanh dữ liệu bằng Python để có số dòng đối chiếu sau Row Filter
+(adr > 0 và total_nights > 0: 117.393; thêm is_canceled = 0: 73.387; loại phòng L chỉ có 4 lượt),
+rồi đưa hướng dẫn 10 bước: CSV Reader → Row Filter → Column Filter → Table Partitioner (70/30, seed 42)
+→ Linear Regression Learner → Regression Predictor → Numeric Scorer → Scatter Plot, phần dư,
+mở rộng Random Forest (Regression). Kết quả hồi quy: chưa có (chờ chạy KNIME).
