@@ -13,7 +13,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong** (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu); prompt P2 soạn sau | 03/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
-| 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Đang làm**: xong hồi quy tuyến tính (R² = 0,541; RMSE = 31,83; MAE = 23,35, tập kiểm tra 22.015 lượt), biểu đồ, `he_so.csv`, `chi_so.csv`; Random Forest đang làm (đã chuyển sang Tree Ensemble Learner); chưa làm mô hình đối chứng, chưa export `.knwf` | 04/12/2026 |
+| 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Đang làm**: xong hồi quy tuyến tính (R² 0,541; RMSE 31,83; MAE 23,35) và Random Forest qua Tree Ensemble (R² 0,648; RMSE 27,88; MAE 20,77), tập kiểm tra 22.015 lượt; `he_so.csv`, `chi_so.csv`, `chi_so_random_forest.csv`; chưa làm mô hình đối chứng, chưa export lại `.knwf` | 04/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
 | 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Có khung, chưa có nội dung | 01/12/2026 |
@@ -23,7 +23,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 2 – (a) tỷ lệ hủy khi bỏ Non Refund đã làm trên KNIME (nhánh Row Filter → GroupBy → CSV Writer, 03/12/2026).
 - [x] Kỹ năng 2 – (b) tỷ lệ PRT và khách quay lại đã làm trên KNIME (bước 12, 03/12/2026).
 - [ ] Kỹ năng 2 – soạn lại prompt `prompts/P2_*.txt` (bản cũ đã xoá theo yêu cầu, còn trong commit `98526ce`).
-- [ ] Kỹ năng 5 – Random Forest: thêm Tree Ensemble Predictor (Regression) (dữ liệu từ **cổng dưới** Table Partitioner, cột `du_doan_rf`, kỳ vọng 22.015 dòng) → Numeric Scorer (`random_forest`, predictors = 8) → CSV Writer `ketqua/chi_so_random_forest.csv` (tích Write RowIDs). Tùy chọn: Numeric Scorer trên bảng out-of-bag để kiểm tra chéo.
+- [x] Kỹ năng 5 – Random Forest: Tree Ensemble Predictor (Regression) → Numeric Scorer → `ketqua/chi_so_random_forest.csv` (04/12/2026).
 - [ ] Kỹ năng 5 – xóa các node Random Forest Learner/Predictor (Regression) cũ và Row Filter + Numeric Scorer (OOB) nếu còn trên canvas.
 - [ ] Kỹ năng 5 – mô hình đối chứng (tất cả lượt): nhánh mới từ CSV Reader, Row Filter `adr` > 0, `total_nights` > 0, `reserved_room_type` ≠ L (Column domains = Compute; kỳ vọng 117.387 dòng) → copy Column Filter … Numeric Scorer của nhánh chính; so R², RMSE và hệ số `hotel`, tháng với mô hình chính.
 - [ ] Kỹ năng 5 – sửa tiêu đề biểu đồ 9a thành "(mẫu 10.000 lượt tập kiểm tra)" và chụp lại `hinh/04_thuc_te_theo_du_doan.png`; thêm chú thích (comment) cho các node CSV Writer; tích *Create missing folders* ở các CSV Writer.
@@ -38,6 +38,12 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 04/12/2026 (chiều) – Ngọc (cùng Claude) – Kỹ năng 5, Random Forest
+
+- Tree Ensemble Predictor (Regression) trên tập kiểm tra (cổng dưới Table Partitioner, 22.015 dòng), cột `du_doan_rf`: dự đoán 45,7–304,7, độ lệch chuẩn 31,26, trung bình 102,28 (thật 102,32). Lần đầu kéo nhầm Tree Ensemble Predictor bản phân loại (có *soft voting*, *class probabilities*) → node lỗi; thay bằng bản (Regression). Node bản này không có mục *Append prediction variance* nhưng vẫn thêm cột `du_doan_rf (Prediction Variance)`.
+- Numeric Scorer (`random_forest`, predictors = 8): **R² 0,648; adjusted R² 0,648; MAE 20,77; RMSE 27,87**; MSD −0,039; MAPE 0,281 → `ketqua/chi_so_random_forest.csv` (Write RowIDs, Create missing folders, Overwrite). So với tuyến tính: R² +0,107, RMSE −12,4%. Python đối chiếu R² ~0,73, số chính thức lấy KNIME.
+- Ảnh: `hinh/pl_11_tree_ensemble_predictor_*`, `pl_12_numeric_scorer_rf_*`, `pl_13_csv_writer_chi_so_rf.png`. Điền mục 2 `05_hoiquy/nhan-xet.md`.
 
 ### 04/12/2026 (tối 03/12 – rạng sáng 04/12) – Ngọc (cùng Claude) – Kỹ năng 5
 

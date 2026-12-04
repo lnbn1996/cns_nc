@@ -32,10 +32,12 @@
 | Mô hình | Dữ liệu | R² | RMSE | MAE |
 |---|---|---|---|---|
 | Hồi quy tuyến tính | Không hủy | 0,541 | 31,834 | 23,354 |
-| Random Forest (Regression) | Không hủy | chưa có | chưa có | chưa có |
+| Random Forest (Tree Ensemble Learner, Regression) | Không hủy | 0,648 | 27,875 | 20,769 |
 | Hồi quy tuyến tính | Tất cả lượt | chưa có | chưa có | chưa có |
 
 Mô hình chính (tập kiểm tra 22.015 lượt, `ketqua/chi_so.csv`): adjusted R² = 0,541 (26 biến dự đoán); MSE = 1.013,4; mean signed difference (dự đoán − thật) = −0,357; MAPE = 0,296 (bị đẩy lên do có lượt `adr` rất thấp, chỉ ghi kèm).
+
+Random Forest (Tree Ensemble Learner + Tree Ensemble Predictor (Regression), 100 cây, bootstrap, căn bậc hai số biến mỗi nút, seed 42; cùng tập kiểm tra 22.015 lượt): R² = 0,648 (adjusted 0,648, 8 biến); MSE = 777,0; MSD = −0,039; MAPE = 0,281. So với hồi quy tuyến tính: R² tăng 0,107, RMSE giảm 3,96 EUR (12,4%), MAE giảm 2,58 EUR. Dự đoán trải 45,7–304,7 EUR, độ lệch chuẩn 31,26 (giá thật 47,0), trung bình 102,28 (thật 102,32). Bản đối chiếu Python cho R² ~0,73; chênh lệch có thể do cách xử lý biến định danh (KNIME tách nhị phân trên chuỗi, scikit-learn dùng biến giả) — chỉ ghi nhận, số chính thức lấy từ KNIME.
 
 ### Phần dư (hồi quy tuyến tính, tập kiểm tra 22.015 lượt)
 
