@@ -1,6 +1,6 @@
 # Kỹ năng 5 – Hồi quy giá phòng (ADR): nhận xét
 
-> Trạng thái: đã chốt thiết lập (03/12/2026), **chưa có kết quả KNIME**. Mọi số trong mục 1 tính bằng Python trên `98_data/hotel_bookings_clean.csv` để đối chiếu số dòng; số của mô hình điền sau khi chạy KNIME.
+> Trạng thái: **xong** (04/12/2026). Mọi số của mô hình (mục 2–5) lấy từ KNIME (`ketqua/*.csv`, ảnh `hinh/`). Số trong mục 1 tính bằng Python trên `98_data/hotel_bookings_clean.csv`, chỉ để đối chiếu số dòng trước khi chạy KNIME.
 
 ## 1. Thiết lập
 
@@ -32,10 +32,12 @@
 | Mô hình | Dữ liệu | R² | RMSE | MAE |
 |---|---|---|---|---|
 | Hồi quy tuyến tính | Không hủy | 0,541 | 31,834 | 23,354 |
-| Random Forest (Regression) | Không hủy | chưa có | chưa có | chưa có |
-| Hồi quy tuyến tính | Tất cả lượt | chưa có | chưa có | chưa có |
+| Random Forest (Tree Ensemble Learner, Regression) | Không hủy | 0,648 | 27,875 | 20,769 |
+| Hồi quy tuyến tính (đối chứng) | Tất cả lượt | 0,523 | 32,039 | 23,597 |
 
 Mô hình chính (tập kiểm tra 22.015 lượt, `ketqua/chi_so.csv`): adjusted R² = 0,541 (26 biến dự đoán); MSE = 1.013,4; mean signed difference (dự đoán − thật) = −0,357; MAPE = 0,296 (bị đẩy lên do có lượt `adr` rất thấp, chỉ ghi kèm).
+
+Random Forest (Tree Ensemble Learner + Tree Ensemble Predictor (Regression), 100 cây, bootstrap, căn bậc hai số biến mỗi nút, seed 42; cùng tập kiểm tra 22.015 lượt): R² = 0,648 (adjusted 0,648, 8 biến); MSE = 777,0; MSD = −0,039; MAPE = 0,281. So với hồi quy tuyến tính: R² tăng 0,107, RMSE giảm 3,96 EUR (12,4%), MAE giảm 2,58 EUR. Dự đoán trải 45,7–304,7 EUR, độ lệch chuẩn 31,26 (giá thật 47,0), trung bình 102,28 (thật 102,32). Bản đối chiếu Python cho R² ~0,73; chênh lệch có thể do cách xử lý biến định danh (KNIME tách nhị phân trên chuỗi, scikit-learn dùng biến giả) — chỉ ghi nhận, số chính thức lấy từ KNIME.
 
 ### Phần dư (hồi quy tuyến tính, tập kiểm tra 22.015 lượt)
 
@@ -53,10 +55,56 @@ Mô hình chính (tập kiểm tra 22.015 lượt, `ketqua/chi_so.csv`): adjuste
 - Đối chiếu Python (scikit-learn, cùng dữ liệu, 70/30, 100 cây; chỉ để chẩn đoán): R² 0,73, độ lệch chuẩn dự đoán ~42–43, kể cả khi chỉ xét 2 biến mỗi nút.
 - Xử lý: thay bằng Tree Ensemble Learner (Regression), cấu hình Random Forest thủ công (bootstrap, căn bậc hai số biến, chọn biến khác nhau ở mỗi nút). Điểm này đưa vào phần so sánh công cụ (giới hạn của node "đóng gói sẵn", cần kiểm chứng chéo).
 
-## 3. Diễn giải hệ số
+## 3. Diễn giải hệ số (mô hình chính, `ketqua/he_so.csv`)
 
-Chưa có.
+**Cách đọc:** mỗi hệ số là số EUR mà giá phòng trung bình mỗi đêm (`adr`) tăng (+) hoặc giảm (−) khi biến đó thay đổi, **giữ nguyên các biến khác**. Với biến định danh, hệ số là chênh lệch so với **nhóm tham chiếu**: City Hotel, tháng 4 (April), bữa ăn BB (chỉ ăn sáng), phòng loại A. Hệ số chặn 74,31 là giá ước tính của nhóm tham chiếu khi các biến số bằng 0, nên không có ý nghĩa thực tế riêng.
+
+### 3.1. Từng nhóm biến
+
+| Nhóm biến | Hệ số (EUR/đêm) | Diễn giải |
+|---|---|---|
+| **Tháng đến** (so với tháng 4) | Tháng 8 +40,16; tháng 7 +29,86; tháng 6 +19,27; tháng 9 +13,47; tháng 5 +10,70; tháng 10 −4,33; tháng 12 −15,79; tháng 3 −18,05; tháng 11 −19,96; tháng 2 −24,65; tháng 1 −26,22 | Yếu tố mùa vụ mạnh nhất: cùng điều kiện, lượt đến tháng 8 đắt hơn tháng 1 khoảng **66 EUR/đêm**. Giá tăng dần từ tháng 5, đỉnh tháng 7–8, giảm từ tháng 9; thấp điểm tháng 11–3. |
+| **Loại phòng đặt** (so với A) | H +71,22; G +66,84; F +49,45; C +41,15; E +32,69; D +20,88; B −10,66 | Yếu tố mạnh thứ hai. Các loại G, H đắt hơn A khoảng 67–71 EUR; chỉ B rẻ hơn A. Mã phòng đã được ẩn danh trong bộ dữ liệu nên không biết loại nào là phòng gì, chỉ so sánh được thứ bậc giá. |
+| **Bữa ăn** (so với BB) | FB +42,85; HB +22,42; SC +2,51 | Gói ăn đủ 3 bữa (FB) cộng ~43 EUR, nửa gói (HB) ~22 EUR, phù hợp vì giá phòng đã gồm tiền ăn. SC (không ăn) chênh rất nhỏ so với BB (+2,5 EUR), khác kỳ vọng là phải rẻ hơn; có thể do SC tập trung ở một số kênh hoặc khách sạn mà mô hình không đưa vào. Chỉ ghi nhận, không kết luận. |
+| **Khách sạn** | Resort Hotel −23,14 | Cùng tháng, loại phòng, bữa ăn, số khách…, Resort Hotel rẻ hơn City Hotel khoảng **23 EUR/đêm**. |
+| **Số khách** | mỗi người lớn +15,45; mỗi trẻ em +17,29 | `adr` là giá **cả phòng** mỗi đêm, nên mỗi khách thêm làm giá tăng ~15–17 EUR. |
+| **Đặt trước** (`lead_time`) | −0,089 mỗi ngày | Đặt sớm hơn 100 ngày thì giá thấp hơn ~**8,9 EUR/đêm**: phù hợp với giá ưu đãi đặt sớm. |
+| **Số đêm** (`total_nights`) | −0,70 mỗi đêm | Ở thêm 7 đêm, giá mỗi đêm thấp hơn ~4,9 EUR: ảnh hưởng nhỏ. |
+
+**Tóm tắt thứ bậc ảnh hưởng** (theo mức chênh lệch EUR trong khoảng giá trị thường gặp): tháng (~66) ≈ loại phòng (~82 giữa B và H) > bữa ăn (~43) > khách sạn (~23) ≈ số khách (~15–17 mỗi người) > đặt trước (~9 cho 100 ngày) > số đêm (~5 cho 7 đêm).
+
+### 3.2. Lưu ý khi diễn giải
+
+- **Mọi hệ số đều có p < 0,001** (lớn nhất `meal=SC`, p = 4,3·10⁻⁷). Với 51.368 lượt huấn luyện, gần như chênh lệch nào cũng có ý nghĩa thống kê; cần xét **độ lớn** hệ số để đánh giá ý nghĩa thực tế (ví dụ `meal=SC` có ý nghĩa thống kê nhưng chỉ 2,5 EUR).
+- Mô hình giải thích được **54,1%** biến động giá (R² 0,541); 45,9% còn lại do các yếu tố không có trong mô hình (kênh đặt, loại khách, ngày trong tuần, sự kiện…) hoặc do quan hệ phi tuyến.
+- Phần dư dạng phễu (mục 2) cho thấy phương sai không đều, nên sai số chuẩn và p-value có thể bị đánh giá thấp. Không ảnh hưởng đến dấu và độ lớn của hệ số, nhưng nên đọc p-value một cách thận trọng.
+- Mô hình **không có biến tương tác**, nên giả định mức chênh theo mùa như nhau ở hai khách sạn, và chênh giữa hai khách sạn như nhau ở mọi tháng. Random Forest không bị giới hạn này và đạt R² cao hơn (0,648), nhưng không cho hệ số để đọc trực tiếp.
+- Đây là **quan hệ tương quan** trong dữ liệu quá khứ (2015–2017, hai khách sạn ở Bồ Đào Nha), không phải quan hệ nhân quả.
+- Mô hình đối chứng (tất cả lượt, mục 4) cho cùng dấu ở cả 26 hệ số: các kết luận trên không phụ thuộc vào việc bỏ lượt hủy.
 
 ## 4. So sánh mô hình chính và đối chứng
 
-Chưa có.
+Mô hình đối chứng: 117.387 lượt (73.383 không hủy + 44.004 hủy), huấn luyện 82.170 / kiểm tra 35.217 (cùng cách chia 70/30, seed 42); 27 hệ số, không có phòng L.
+
+- **Chỉ số (tập kiểm tra):** R² 0,523 (adjusted 0,523), RMSE 32,04, MAE 23,60, MSD 0,011, MAPE 0,295 — gần như ngang mô hình chính (R² 0,541, RMSE 31,83). Dự đoán 12,6–279,8 EUR, độ lệch chuẩn 33,66 (giá thật 46,40).
+- **Hệ số:** cả 26 hệ số giữ nguyên dấu.
+
+  | Biến | Chính (không hủy) | Đối chứng (tất cả) |
+  |---|---|---|
+  | hotel = Resort | −23,14 | −23,81 |
+  | Tháng 8 / Tháng 7 | +40,16 / +29,86 | +36,83 / +26,19 |
+  | Tháng 1 / Tháng 2 | −26,22 / −24,65 | −25,93 / −25,57 |
+  | `lead_time` | −0,089 | −0,091 |
+  | `total_nights` | −0,70 | −0,14 (p = 0,004) |
+  | Bữa ăn FB / HB | +42,85 / +22,42 | +32,68 / +21,95 |
+  | Phòng G / H | +66,84 / +71,22 | +69,56 / +75,28 |
+
+- **Kết luận:** việc chỉ dùng lượt không hủy không làm đổi kết luận chính (chênh lệch giữa hai khách sạn, mùa cao điểm tháng 7–8, thấp điểm tháng 11–2, ảnh hưởng của loại phòng và bữa ăn). Khác biệt đáng kể: chênh lệch mùa hè so với tháng 4 hẹp đi ~3–4 EUR và ảnh hưởng của số đêm gần như mất khi thêm lượt hủy — phù hợp với việc lượt hủy (nhất là Resort) có giá lúc đặt khác giá lượt thật sự lưu trú.
+
+## 5. Kết luận
+
+1. **Hồi quy tuyến tính** (lượt không hủy, 8 biến) giải thích được 54,1% biến động giá phòng mỗi đêm; sai số trung bình (MAE) 23,4 EUR, RMSE 31,8 EUR trên tập kiểm tra 22.015 lượt.
+2. **Mùa vụ và loại phòng** là hai yếu tố quyết định giá: tháng 8 đắt hơn tháng 1 khoảng 66 EUR/đêm; phòng G, H đắt hơn phòng A khoảng 67–71 EUR. Tiếp theo là gói bữa ăn, khách sạn (Resort rẻ hơn City ~23 EUR) và số khách. Đặt sớm giúp giá thấp hơn nhưng không nhiều (~9 EUR cho 100 ngày).
+3. **Random Forest** (Tree Ensemble) cải thiện rõ: R² 0,648, RMSE 27,9 EUR (giảm 12,4%), xác nhận quan hệ giá có phần phi tuyến và tương tác. Vai trò của hai mô hình bổ sung cho nhau: hồi quy tuyến tính để **giải thích**, Random Forest để **dự đoán**.
+4. **Mô hình đối chứng** (tất cả lượt) cho R² 0,523 và cùng dấu ở mọi hệ số: kết luận vững với cách lọc dữ liệu.
+5. **Kinh nghiệm công cụ:** node *Random Forest Learner (Regression)* của KNIME 5.12 không lấy mẫu dòng (bảng out-of-bag trống), dự đoán dồn về giữa; phải dùng *Tree Ensemble Learner (Regression)* cấu hình thủ công. Nên kiểm chứng chéo kết quả của node đóng gói sẵn bằng công cụ khác (ở đây là Python).
