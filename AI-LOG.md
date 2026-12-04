@@ -13,7 +13,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong** (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu); prompt P2 soạn sau | 03/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
-| 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Đang làm**: xong hồi quy tuyến tính (R² 0,541; RMSE 31,83; MAE 23,35) và Random Forest qua Tree Ensemble (R² 0,648; RMSE 27,88; MAE 20,77), tập kiểm tra 22.015 lượt; `he_so.csv`, `chi_so.csv`, `chi_so_random_forest.csv`; chưa làm mô hình đối chứng, chưa export lại `.knwf` | 04/12/2026 |
+| 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Đang làm**: xong 3 mô hình trên KNIME – tuyến tính (R² 0,541; RMSE 31,83), Random Forest/Tree Ensemble (R² 0,648; RMSE 27,87), đối chứng tất cả lượt (R² 0,523; RMSE 32,04); đủ CSV hệ số/chỉ số; chưa export lại `.knwf`, chưa viết diễn giải hệ số | 04/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
 | 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Có khung, chưa có nội dung | 01/12/2026 |
@@ -24,8 +24,8 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 2 – (b) tỷ lệ PRT và khách quay lại đã làm trên KNIME (bước 12, 03/12/2026).
 - [ ] Kỹ năng 2 – soạn lại prompt `prompts/P2_*.txt` (bản cũ đã xoá theo yêu cầu, còn trong commit `98526ce`).
 - [x] Kỹ năng 5 – Random Forest: Tree Ensemble Predictor (Regression) → Numeric Scorer → `ketqua/chi_so_random_forest.csv` (04/12/2026).
-- [ ] Kỹ năng 5 – xóa các node Random Forest Learner/Predictor (Regression) cũ và Row Filter + Numeric Scorer (OOB) nếu còn trên canvas.
-- [ ] Kỹ năng 5 – mô hình đối chứng (tất cả lượt): nhánh mới từ CSV Reader, Row Filter `adr` > 0, `total_nights` > 0, `reserved_room_type` ≠ L (Column domains = Compute; kỳ vọng 117.387 dòng) → copy Column Filter … Numeric Scorer của nhánh chính; so R², RMSE và hệ số `hotel`, tháng với mô hình chính.
+- [x] Kỹ năng 5 – canvas đã sạch node Random Forest Learner cũ (04/12/2026).
+- [x] Kỹ năng 5 – mô hình đối chứng (tất cả lượt): R² 0,523, RMSE 32,04; `he_so_doi_chung.csv`, `chi_so_doi_chung.csv`; so sánh ở mục 4 `nhan-xet.md` (04/12/2026).
 - [ ] Kỹ năng 5 – sửa tiêu đề biểu đồ 9a thành "(mẫu 10.000 lượt tập kiểm tra)" và chụp lại `hinh/04_thuc_te_theo_du_doan.png`; thêm chú thích (comment) cho các node CSV Writer; tích *Create missing folders* ở các CSV Writer.
 - [ ] Kỹ năng 5 – chụp ảnh toàn workflow `hinh/01_workflow.png`; File > Export Workflow → `05_hoiquy/workflow/hoiquy.knwf`.
 - [ ] Kỹ năng 5 – (tùy chọn) đối chiếu Python `LinearRegression` cùng biến, chia 70/30.
@@ -38,6 +38,14 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 04/12/2026 (chiều, tiếp) – Ngọc (cùng Claude) – Kỹ năng 5, mô hình đối chứng
+
+- Nhánh mới từ CSV Reader: Row Filter `adr` > 0, `total_nights` > 0, `reserved_room_type` ≠ L → **117.387 dòng** (73.383 không hủy + 44.004 hủy); copy Column Filter … Numeric Scorer từ nhánh chính. Table Partitioner 82.170 / 35.217.
+- Linear Regression Learner: 27 hệ số (không có phòng L), cả 26 hệ số cùng dấu với mô hình chính; Resort −23,81 (chính −23,14); tháng 8 +36,83 (chính +40,16); `total_nights` −0,14, p = 0,004 (chính −0,70).
+- Numeric Scorer (`doi_chung`, predictors = 26): **R² 0,523; RMSE 32,04; MAE 23,60**; MSD 0,011; MAPE 0,295 → gần ngang mô hình chính; kết luận chính không phụ thuộc cách lọc lượt hủy (mục 4 `nhan-xet.md`).
+- CSV: `ketqua/he_so_doi_chung.csv` (không RowID), `ketqua/chi_so_doi_chung.csv` (có RowID). Lần đầu CSV Writer nối Numeric Scorer nhưng đặt tên `he_so_…` → đã sửa đường dẫn và thêm CSV Writer từ cổng hệ số của Learner.
+- Ảnh: `hinh/pl_14_row_filter_doi_chung_*`, `pl_15_linear_regression_doi_chung_he_so.png`, `pl_16_regression_predictor_doi_chung_*`, `pl_17_numeric_scorer_doi_chung_*`, `pl_18_csv_writer_*_doi_chung.png`.
 
 ### 04/12/2026 (chiều) – Ngọc (cùng Claude) – Kỹ năng 5, Random Forest
 

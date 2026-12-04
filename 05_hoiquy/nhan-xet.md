@@ -33,7 +33,7 @@
 |---|---|---|---|---|
 | Hồi quy tuyến tính | Không hủy | 0,541 | 31,834 | 23,354 |
 | Random Forest (Tree Ensemble Learner, Regression) | Không hủy | 0,648 | 27,875 | 20,769 |
-| Hồi quy tuyến tính | Tất cả lượt | chưa có | chưa có | chưa có |
+| Hồi quy tuyến tính (đối chứng) | Tất cả lượt | 0,523 | 32,039 | 23,597 |
 
 Mô hình chính (tập kiểm tra 22.015 lượt, `ketqua/chi_so.csv`): adjusted R² = 0,541 (26 biến dự đoán); MSE = 1.013,4; mean signed difference (dự đoán − thật) = −0,357; MAPE = 0,296 (bị đẩy lên do có lượt `adr` rất thấp, chỉ ghi kèm).
 
@@ -61,4 +61,19 @@ Chưa có.
 
 ## 4. So sánh mô hình chính và đối chứng
 
-Chưa có.
+Mô hình đối chứng: 117.387 lượt (73.383 không hủy + 44.004 hủy), huấn luyện 82.170 / kiểm tra 35.217 (cùng cách chia 70/30, seed 42); 27 hệ số, không có phòng L.
+
+- **Chỉ số (tập kiểm tra):** R² 0,523 (adjusted 0,523), RMSE 32,04, MAE 23,60, MSD 0,011, MAPE 0,295 — gần như ngang mô hình chính (R² 0,541, RMSE 31,83). Dự đoán 12,6–279,8 EUR, độ lệch chuẩn 33,66 (giá thật 46,40).
+- **Hệ số:** cả 26 hệ số giữ nguyên dấu.
+
+  | Biến | Chính (không hủy) | Đối chứng (tất cả) |
+  |---|---|---|
+  | hotel = Resort | −23,14 | −23,81 |
+  | Tháng 8 / Tháng 7 | +40,16 / +29,86 | +36,83 / +26,19 |
+  | Tháng 1 / Tháng 2 | −26,22 / −24,65 | −25,93 / −25,57 |
+  | `lead_time` | −0,089 | −0,091 |
+  | `total_nights` | −0,70 | −0,14 (p = 0,004) |
+  | Bữa ăn FB / HB | +42,85 / +22,42 | +32,68 / +21,95 |
+  | Phòng G / H | +66,84 / +71,22 | +69,56 / +75,28 |
+
+- **Kết luận:** việc chỉ dùng lượt không hủy không làm đổi kết luận chính (chênh lệch giữa hai khách sạn, mùa cao điểm tháng 7–8, thấp điểm tháng 11–2, ảnh hưởng của loại phòng và bữa ăn). Khác biệt đáng kể: chênh lệch mùa hè so với tháng 4 hẹp đi ~3–4 EUR và ảnh hưởng của số đêm gần như mất khi thêm lượt hủy — phù hợp với việc lượt hủy (nhất là Resort) có giá lúc đặt khác giá lượt thật sự lưu trú.
