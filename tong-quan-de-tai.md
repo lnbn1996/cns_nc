@@ -462,6 +462,7 @@ Chỉ dùng số tính từ file, không dùng kiến thức bên ngoài; nếu 
 **E. Nhu cầu theo mùa**
 
 11. Bạn thường đi vào thời điểm nào? (*chọn nhiều*: Lễ, Tết / Nghỉ hè / Cuối năm / Cuối tuần / Ngày thường)
+    - Quy ước khi xử lý dữ liệu: "Nghỉ hè" = tháng 6–8, để đối chiếu với `arrival_date_month`. Nêu quy ước này ở mục 3.6 của báo cáo.
 
 **F. Thái độ với AI**
 
