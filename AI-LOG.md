@@ -13,7 +13,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong** (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu); prompt P2 soạn sau | 03/12/2026 |
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
-| 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Đang làm**: xong 3 mô hình trên KNIME – tuyến tính (R² 0,541; RMSE 31,83), Random Forest/Tree Ensemble (R² 0,648; RMSE 27,87), đối chứng tất cả lượt (R² 0,523; RMSE 32,04); đủ CSV hệ số/chỉ số; chưa export lại `.knwf`, chưa viết diễn giải hệ số | 04/12/2026 |
+| 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: tuyến tính (R² 0,541; RMSE 31,83), Random Forest/Tree Ensemble (R² 0,648; RMSE 27,87), đối chứng tất cả lượt (R² 0,523); `.knwf`, CSV, ảnh, `nhan-xet.md` (diễn giải hệ số, so sánh, kết luận) | 04/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
 | 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Có khung, chưa có nội dung | 01/12/2026 |
@@ -29,7 +29,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 5 – sửa tiêu đề biểu đồ giá thật theo giá dự đoán thành "(mẫu 10.000 lượt tập kiểm tra)", chụp lại `hinh/04_thuc_te_theo_du_doan.png` (04/12/2026).
 - [x] Kỹ năng 5 – ảnh toàn workflow `hinh/01_workflow.png`, export `workflow/hoiquy.knwf` (04/12/2026; export lại sau khi sửa tiêu đề biểu đồ).
 - [ ] Kỹ năng 5 – (tùy chọn) đối chiếu Python `LinearRegression` cùng biến, chia 70/30.
-- [ ] Kỹ năng 5 – viết hoàn chỉnh `nhan-xet.md` (diễn giải hệ số, so sánh tuyến tính/Random Forest/đối chứng); điền mục 6 `tong-quan-de-tai.md`; cập nhật `05_hoiquy/README.md` (người làm, trạng thái).
+- [x] Kỹ năng 5 – `nhan-xet.md` mục 3 (diễn giải hệ số) và 5 (kết luận); mục 6 `tong-quan-de-tai.md`; `05_hoiquy/README.md` (04/12/2026).
 - [ ] Kỹ năng 2 – (tùy chọn) đổi cách gọi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md` và chú thích hình 03; ghi rõ đồ thị SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
 - [ ] Phân công kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026).
 - [ ] Chốt nguồn dữ liệu kỹ năng 6: Google Form tự lập hay review khách sạn Việt Nam.
@@ -38,6 +38,11 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 04/12/2026 (chiều, cuối) – Ngọc (cùng Claude) – Kỹ năng 5 hoàn tất
+
+- Sửa tiêu đề Scatter Plot giá thật theo giá dự đoán thành "(mẫu 10.000 lượt tập kiểm tra)", chụp lại `hinh/04_thuc_te_theo_du_doan.png`; ảnh toàn workflow `hinh/01_workflow.png`; export lại `workflow/hoiquy.knwf` (21 MB, đã kiểm tra tiêu đề mới nằm trong file).
+- Viết `nhan-xet.md` mục 3 (diễn giải hệ số theo nhóm tham chiếu City Hotel / tháng 4 / BB / phòng A; thứ bậc ảnh hưởng: tháng ≈ loại phòng > bữa ăn > khách sạn ≈ số khách > lead_time > số đêm; lưu ý p-value với mẫu lớn, phương sai không đều, không có tương tác, không nhân quả) và mục 5 (kết luận). Cập nhật `05_hoiquy/README.md`, mục 4 và 6 `tong-quan-de-tai.md`.
 
 ### 04/12/2026 (chiều, tiếp) – Ngọc (cùng Claude) – Kỹ năng 5, mô hình đối chứng
 

@@ -334,10 +334,10 @@ Mỗi kỹ năng gồm: mục tiêu, đầu vào, các bước, **đầu ra bắ
   8. **Scatter Plot**: giá trị thật theo giá trị dự đoán.
 - **Mở rộng (để so sánh):** thêm **Simple Regression Tree** hoặc **Random Forest Regression** trong KNIME. Hồi quy tuyến tính thường cho R² thấp vì giá theo mùa là quan hệ phi tuyến; đây là điểm thảo luận tốt.
 - **Đầu ra bắt buộc:**
-  - [ ] `workflow/hoiquy.knwf`
-  - [ ] `ketqua/he_so.csv` (hệ số, p-value) và `ketqua/chi_so.csv` (R², RMSE, MAE)
-  - [ ] Ảnh: workflow, bảng hệ số, biểu đồ giá trị thật theo dự đoán, biểu đồ phần dư (nếu có)
-  - [ ] `nhan-xet.md`: biến nào đẩy giá lên hay xuống, mô hình giải thích được bao nhiêu phần trăm biến động
+  - [x] `workflow/hoiquy.knwf`
+  - [x] `ketqua/he_so.csv` (hệ số, p-value) và `ketqua/chi_so.csv` (R², RMSE, MAE)
+  - [x] Ảnh: workflow, bảng hệ số, biểu đồ giá trị thật theo dự đoán, biểu đồ phần dư (nếu có)
+  - [x] `nhan-xet.md`: biến nào đẩy giá lên hay xuống, mô hình giải thích được bao nhiêu phần trăm biến động
 - **Vào báo cáo:** mục 3.5.5 và 4.6.
 
 ### Kỹ năng 6 – Phân tích khảo sát (Google Form + AI)
@@ -485,7 +485,7 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 | 2 | Gom nhóm | Xong (còn prompt P2) | 117.393 lượt (`adr` > 0), 5 biến z-score ; k = 6 ; Silhouette KNIME 0,260 / Python 0,257 ; 6 nhóm: C0 nhiều yêu cầu đặc biệt (hủy 21,2%), C1 phổ thông (35,1%), C2 gia đình giá cao (40,5%), C3 nghỉ dài ngày (34,5%), C4 đặt rất sớm/đặt khối (64,6%; bỏ Non Refund còn 40,1%), C5 đi một mình (28,7%) | `02_gomnhom/workflow/gomnhom.knwf`, `02_gomnhom/ketqua/dac_diem_nhom.csv`, `02_gomnhom/nhan-xet.md` | Ngọc (tạm ghi), 03/12/2026 |
 | 3 | Dashboard | Chưa bắt đầu | Link: … ; tháng cao điểm: … | | |
 | 4 | Diễn giải luật | Xong (đã đối chiếu nhóm khách: xem `02_gomnhom/nhan-xet.md` mục 5) | Số luật: 20 (chọn 8, phủ 86,8% lượt huấn luyện; 20 luật dự đoán lại tập kiểm tra trùng ma trận nhầm lẫn KNIME) ; 3 biến quan trọng nhất: `deposit_type`, `lead_time`, `previous_cancellations` (tổng hạng qua 3 cách đo: Random Forest KNIME, Gini Python, % lượt trên cây) ; Non Refund hủy 99,4%: 92,3% là khối ≥ 10 dòng giống hệt | `04_dien_giai_luat/workflow/dien_giai_luat.knwf`, `04_dien_giai_luat/ketqua/bang_luat.csv`, `04_dien_giai_luat/nhan-xet.md` | Ngọc, 02/12/2026 |
-| 5 | Hồi quy | Chưa bắt đầu | R² = … ; RMSE = … | | |
+| 5 | Hồi quy | Xong | Lượt không hủy, bỏ phòng L (73.383; kiểm tra 22.015) ; hồi quy tuyến tính R² = 0,541 ; RMSE = 31,83 ; MAE = 23,35 ; Random Forest (Tree Ensemble) R² = 0,648 ; RMSE = 27,87 ; đối chứng tất cả lượt R² = 0,523 (cùng dấu 26 hệ số) ; tháng 8 đắt hơn tháng 1 ~66 EUR/đêm, Resort rẻ hơn City ~23 EUR | `05_hoiquy/workflow/hoiquy.knwf`, `05_hoiquy/ketqua/he_so.csv`, `chi_so*.csv`, `05_hoiquy/nhan-xet.md` | Ngọc (tạm ghi), 04/12/2026 |
 | 6 | Khảo sát | Chưa bắt đầu | N = … phản hồi ; phát hiện chính: … | | |
 | 7 | Mối liên hệ | Chưa bắt đầu | … mối liên hệ, … đúng sau kiểm chứng | | |
 
