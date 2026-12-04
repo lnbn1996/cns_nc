@@ -26,8 +26,8 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 5 – Random Forest: Tree Ensemble Predictor (Regression) → Numeric Scorer → `ketqua/chi_so_random_forest.csv` (04/12/2026).
 - [x] Kỹ năng 5 – canvas đã sạch node Random Forest Learner cũ (04/12/2026).
 - [x] Kỹ năng 5 – mô hình đối chứng (tất cả lượt): R² 0,523, RMSE 32,04; `he_so_doi_chung.csv`, `chi_so_doi_chung.csv`; so sánh ở mục 4 `nhan-xet.md` (04/12/2026).
-- [ ] Kỹ năng 5 – sửa tiêu đề biểu đồ 9a thành "(mẫu 10.000 lượt tập kiểm tra)" và chụp lại `hinh/04_thuc_te_theo_du_doan.png`; thêm chú thích (comment) cho các node CSV Writer; tích *Create missing folders* ở các CSV Writer.
-- [ ] Kỹ năng 5 – chụp ảnh toàn workflow `hinh/01_workflow.png`; File > Export Workflow → `05_hoiquy/workflow/hoiquy.knwf`.
+- [x] Kỹ năng 5 – sửa tiêu đề biểu đồ giá thật theo giá dự đoán thành "(mẫu 10.000 lượt tập kiểm tra)", chụp lại `hinh/04_thuc_te_theo_du_doan.png` (04/12/2026).
+- [x] Kỹ năng 5 – ảnh toàn workflow `hinh/01_workflow.png`, export `workflow/hoiquy.knwf` (04/12/2026; export lại sau khi sửa tiêu đề biểu đồ).
 - [ ] Kỹ năng 5 – (tùy chọn) đối chiếu Python `LinearRegression` cùng biến, chia 70/30.
 - [ ] Kỹ năng 5 – viết hoàn chỉnh `nhan-xet.md` (diễn giải hệ số, so sánh tuyến tính/Random Forest/đối chứng); điền mục 6 `tong-quan-de-tai.md`; cập nhật `05_hoiquy/README.md` (người làm, trạng thái).
 - [ ] Kỹ năng 2 – (tùy chọn) đổi cách gọi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md` và chú thích hình 03; ghi rõ đồ thị SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
