@@ -29,8 +29,8 @@ Bài tập nhóm cuối kỳ môn **Năng lực số nâng cao (CT999)**, chươ
 | 3 | Dashboard xu hướng (Scorecard, Line chart) | Looker Studio |
 | 4 | Diễn giải luật cây quyết định | KNIME |
 | 5 | Hồi quy giá phòng (ADR) | KNIME |
-| 6 | Phân tích dữ liệu khảo sát | Google Form + công cụ AI (Claude/Gemini) |
-| 7 | Tìm mối liên hệ giữa các yếu tố | Công cụ AI (Claude/Gemini) |
+| 6 | Phân tích dữ liệu khảo sát | Google Form + công cụ AI (Gemini/Julius AI) |
+| 7 | Tìm mối liên hệ giữa các yếu tố | Công cụ AI (Gemini/Julius AI) |
 
 Báo cáo cuối kỳ soạn bằng LaTeX, theo cấu trúc một bài báo khoa học.
 

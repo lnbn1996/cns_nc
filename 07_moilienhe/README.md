@@ -1,6 +1,6 @@
 # Kỹ năng 7 – Tìm mối liên hệ
 
-- **Công cụ:** Các công cụ AI như Claude hoặc Gemini
+- **Công cụ:** Gemini, đối chiếu bằng Julius AI (bản miễn phí, theo gợi ý của đề và của thầy)
 - **Phụ trách:** An
 - **Trạng thái:** Chưa bắt đầu
 - **Mục tiêu:** Tìm và kiểm chứng mối liên hệ giữa các yếu tố trong dữ liệu.

@@ -41,6 +41,11 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 
 ## Nhật ký
 
+### 04/12/2026 (tối) – Ngọc (cùng Claude) – Đổi công cụ kỹ năng 6, 7
+
+- Kỹ năng 6 (phân tích khảo sát) và 7 (tìm mối liên hệ) đổi công cụ từ Claude/Gemini sang **Gemini (chính) và Julius AI (đối chiếu)**, bản miễn phí, theo đúng gợi ý trong `docs/BTH-nhom.pdf` và vì thầy khuyên dùng công cụ miễn phí. Đã sửa `README.md`, `06_khaosat/README.md`, `07_moilienhe/README.md` và `tong-quan-de-tai.md` (bảng so sánh công cụ, các bước, đầu ra, mục 3.4 và 4.9 dàn ý báo cáo, mẫu prompt).
+- Ranh giới hai kỹ năng: kỹ năng 6 mô tả từng câu khảo sát (tỷ lệ %, biểu đồ tròn/cột); kỹ năng 7 tìm liên hệ giữa hai biến trở lên, trên dữ liệu khách sạn và ghép các câu khảo sát.
+
 ### 04/12/2026 (chiều, cuối) – Ngọc (cùng Claude) – Kỹ năng 5 hoàn tất
 
 - Sửa tiêu đề Scatter Plot giá thật theo giá dự đoán thành "(mẫu 10.000 lượt tập kiểm tra)", chụp lại `hinh/04_thuc_te_theo_du_doan.png`; ảnh toàn workflow `hinh/01_workflow.png`; export lại `workflow/hoiquy.knwf` (21 MB, đã kiểm tra tiêu đề mới nằm trong file).

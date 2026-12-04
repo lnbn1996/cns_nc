@@ -1,6 +1,6 @@
 # Kỹ năng 6 – Phân tích khảo sát
 
-- **Công cụ:** Google Form + các công cụ AI như Claude hoặc Gemini
+- **Công cụ:** Google Form + Gemini, đối chiếu bằng Julius AI (bản miễn phí, theo gợi ý của đề và của thầy)
 - **Phụ trách:** Chưa phân công
 - **Trạng thái:** Chưa bắt đầu
 - **Mục tiêu:** Hiểu hành vi và thái độ đặt, hủy phòng của khách hàng qua khảo sát ẩn danh.

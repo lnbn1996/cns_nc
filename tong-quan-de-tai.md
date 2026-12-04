@@ -181,7 +181,7 @@ Trong mỗi thư mục kỹ năng:
 **Mẫu `prompts/P<n>_<ten>.txt`:**
 
 ```
-Công cụ: [Claude Sonnet / Gemini 2.x … – bản miễn phí?]   Ngày: dd/mm/yyyy   Người dùng: [Tên]
+Công cụ: [tên và phiên bản, ví dụ Gemini 2.x / Julius AI – ghi rõ bản miễn phí]   Ngày: dd/mm/yyyy   Người dùng: [Tên]
 Mục đích: [...]
 File đính kèm: [...]
 --- PROMPT ---
@@ -215,7 +215,7 @@ Mỗi kỹ năng gồm: mục tiêu, đầu vào, các bước, **đầu ra bắ
 |---|---|---|
 | 1, 2, 4, 5 | KNIME (không cần code) | Python scikit-learn (có thể nhờ AI viết code) |
 | 3 | Looker Studio | Python matplotlib/plotly, hoặc Power BI Desktop (miễn phí) |
-| 6, 7 | Claude (bản miễn phí) | Gemini (miễn phí) hoặc Julius AI |
+| 6, 7 | Gemini (bản miễn phí) | Julius AI (bản miễn phí) |
 
 ---
 
@@ -351,7 +351,7 @@ Mỗi kỹ năng gồm: mục tiêu, đầu vào, các bước, **đầu ra bắ
 - **Các bước:**
   1. Thu phản hồi. Lưu link Form và ảnh chụp Form.
   2. Xuất Google Sheet sang CSV, **xóa cột dấu thời gian**, lưu `ketqua/phan_hoi_an_danh.csv`.
-  3. Tải CSV lên **Claude** (và **Gemini** để so sánh) với prompt có vai trò, ngữ cảnh, yêu cầu suy luận: bảng tần suất, biểu đồ tròn và cột, điểm trung bình Likert, phân tích câu mở theo chủ đề.
+  3. Tải CSV lên **Gemini** (và **Julius AI** để so sánh) với prompt có vai trò, ngữ cảnh, yêu cầu suy luận: bảng tần suất, biểu đồ tròn và cột, điểm trung bình Likert, phân tích câu mở theo chủ đề.
   4. **Kiểm chứng:** tự đếm lại bằng Pivot table trên Google Sheets hoặc Python, rồi ghi lại chỗ AI đúng hoặc sai.
   5. Đối chiếu với dữ liệu khách sạn: thời gian đặt trước, kênh đặt, lý do hủy, mùa.
 - **Đầu ra bắt buộc:**
@@ -360,7 +360,7 @@ Mỗi kỹ năng gồm: mục tiêu, đầu vào, các bước, **đầu ra bắ
   - [ ] `prompts/P1_...txt`, `P2_...txt`… (nguyên văn)
   - [ ] Biểu đồ do AI tạo (≥ 4 ảnh) và ảnh chụp hội thoại AI
   - [ ] Bảng kiểm chứng: số AI đưa ra so với số tự đếm
-  - [ ] So sánh Claude và Gemini trên cùng prompt
+  - [ ] So sánh Gemini và Julius AI trên cùng prompt
 - **Prompt mẫu (P1):**
 
 ```
@@ -381,7 +381,7 @@ Yêu cầu:
 ### Kỹ năng 7 – Tìm mối liên hệ (AI)
 
 - **Mục tiêu:** phát hiện và **kiểm chứng** các mối liên hệ giữa các yếu tố.
-- **Đầu vào:** `98_data/hotel_bookings_clean.csv` (không có dữ liệu cá nhân) và CSV khảo sát của kỹ năng 6. File 17 MB có thể vượt giới hạn tải lên của bản miễn phí; nếu vậy, lấy mẫu ngẫu nhiên khoảng 20–30 nghìn dòng có seed, và ghi rõ trong báo cáo.
+- **Đầu vào:** `98_data/hotel_bookings_clean.csv` (không có dữ liệu cá nhân) và CSV khảo sát của kỹ năng 6. File 17 MB có thể vượt giới hạn tải lên của bản miễn phí Gemini/Julius; nếu vậy, lấy mẫu ngẫu nhiên khoảng 20–30 nghìn dòng có seed, và ghi rõ trong báo cáo.
 - **Các cặp gợi ý** từ dữ liệu khách sạn:
 
 | Cặp | Phép kiểm tra gợi ý |
@@ -402,7 +402,7 @@ Yêu cầu:
   - câu 3 với câu 12.
 - **Các bước:**
   1. Viết prompt có vai trò, bối cảnh, mô tả cột (copy mục 2.3), yêu cầu nêu chuỗi suy luận và mức độ chắc chắn.
-  2. Tải file lên Claude và Gemini. Lưu prompt và chụp kết quả.
+  2. Tải file lên Gemini và Julius AI (bản miễn phí). Lưu prompt và chụp kết quả.
   3. Lập bảng các mối liên hệ AI tìm được.
   4. **Kiểm chứng từng mối liên hệ** bằng cách tính lại (KNIME GroupBy/Pivot, Python, hoặc Google Sheets), ghi các cột: đúng/sai, số AI đưa, số tính lại.
   5. Nhận xét độ tin cậy của AI: các lỗi như bịa số, nhầm tương quan với nhân quả, bỏ sót.
@@ -421,7 +421,7 @@ Chỉ dùng số tính từ file, không dùng kiến thức bên ngoài; nếu 
   - [ ] `prompts/P*.txt`
   - [ ] Ảnh kết quả AI (≥ 4 ảnh), biểu đồ heatmap tương quan hoặc bảng chéo
   - [ ] `ketqua/bang_moi_lien_he.csv` (mối liên hệ, số AI đưa, số kiểm chứng, đúng/sai)
-  - [ ] So sánh Claude và Gemini
+  - [ ] So sánh Gemini và Julius AI
   - [ ] `nhan-xet.md`
 - **Vào báo cáo:** mục 3.5.6 và 4.8.
 
@@ -527,7 +527,7 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 - 3.1. Quy trình nghiên cứu tổng thể. **Hình sơ đồ:** dữ liệu → tiền xử lý → 7 kỹ năng → kiểm chứng → báo cáo.
 - 3.2. Dữ liệu: nguồn, giấy phép, mô tả cột (bảng mục 2.3), thống kê mô tả và EDA (phân bố `is_canceled`, `lead_time`, `adr`).
 - 3.3. Tiền xử lý dữ liệu (bảng mục 2.2), mã nguồn `tien_xu_ly.py` (trích ở Phụ lục C).
-- 3.4. Công cụ sử dụng và **so sánh lựa chọn công cụ**: KNIME, Looker Studio, Claude, Gemini, Python. Bảng tiêu chí điểm mạnh/yếu, chi phí, bảo mật.
+- 3.4. Công cụ sử dụng và **so sánh lựa chọn công cụ**: KNIME, Looker Studio, Gemini, Julius AI, Python (Claude Code chỉ dùng làm trợ lý soạn hướng dẫn và mã kiểm chứng). Bảng tiêu chí điểm mạnh/yếu, chi phí, bảo mật.
 - 3.5. Thiết kế 7 bài toán:
   - 3.5.1. Phân loại;
   - 3.5.2. Gom nhóm;
@@ -554,7 +554,7 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 - 4.6. Mô hình hồi quy giá phòng (kỹ năng 5).
 - 4.7. Kết quả khảo sát (kỹ năng 6).
 - 4.8. Các mối liên hệ và mức tin cậy của AI (kỹ năng 7).
-- 4.9. So sánh công cụ: bảng tổng hợp KNIME/Python, Looker/Python, Claude/Gemini, và phương án đề xuất.
+- 4.9. So sánh công cụ: bảng tổng hợp KNIME/Python, Looker/Python, Gemini/Julius AI, và phương án đề xuất.
 - 4.10. Thảo luận chung:
   - đối chiếu kết quả với các nghiên cứu trước (#2–#7);
   - đối chiếu khảo sát người Việt với dữ liệu Bồ Đào Nha;
