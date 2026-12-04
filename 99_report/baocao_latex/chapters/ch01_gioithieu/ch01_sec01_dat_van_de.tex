@@ -2,31 +2,352 @@
 % MỤC 1.1 - 1.2: ĐẶT VẤN ĐỀ VÀ MỤC TIÊU NGHIÊN CỨU
 % ==============================================================================
 
-\section{Đặt vấn đề và Bối cảnh nghiên cứu}\label{sec:ch01_dat_van_de}
+\section{Đặt vấn đề}\label{sec:ch01_dat_van_de}
+% ==============================================================================
 
-Phần văn bản chính sử dụng font Times New Roman cỡ chữ 13bp, giãn dòng 1.2 theo đúng Quyết định 1799 của Trường Đại học Cần Thơ \cite{ctu_qd1799}. Dòng đầu tiên của mỗi đoạn văn tự động thụt vào 1.0 cm và các đoạn cách nhau 6bp.
+\subsection{Bối cảnh ngành lưu trú và thách thức từ hiện tượng hủy phòng khách sạn}
 
-\subsection{Mục tiêu nghiên cứu}
+Trong hệ sinh thái du lịch và dịch vụ lưu trú hiện đại, quản trị doanh thu (\textit{revenue management}) giữ vai trò then chốt quyết định năng lực cạnh tranh cũng như biên lợi nhuận của mỗi cơ sở khách sạn. Khác với nhiều loại hàng hóa vật chất có thể lưu kho khi chưa tiêu thụ, phòng khách sạn là một dạng tài sản mang tính ``dễ hư hỏng'' cao (\textit{perishable inventory}): một đêm phòng bị bỏ trống sẽ vĩnh viễn mất đi khả năng tạo ra doanh thu mà không thể bù đắp ở ngày hôm sau. Trong khi đó, sự bùng nổ của các nền tảng đại lý du lịch trực tuyến (\textit{Online Travel Agencies} --- OTA) như Booking.com, Agoda hay Traveloka cùng các chính sách ``hủy miễn phí'' ngày càng phổ biến đã làm thay đổi sâu sắc hành vi đặt phòng của du khách. Người tiêu dùng ngày nay có xu hướng đặt trước rất sớm để giữ chỗ, đặt đồng thời nhiều cơ sở lưu trú để so sánh, hoặc hủy và đặt lại ngay khi phát hiện mức giá ưu đãi hơn (Kmiecik \& Antonio, 2026; Ramos Mir và cộng sự, 2026).
 
-Theo quy định trình bày, đề tài cần làm rõ mục tiêu tổng quát và các mục tiêu cụ thể \cite{sample_article2024}:
+Hệ quả trực tiếp của xu hướng này là tỷ lệ hủy phòng và không đến nhận phòng (\textit{no-show}) tại nhiều khách sạn duy trì ở mức rất cao, thường dao động từ 20\% đến trên 40\% tổng lượng đặt phòng, thậm chí vượt ngưỡng này ở các phân khúc khách sạn đô thị hoặc các lượt đặt qua trung gian (Antonio và cộng sự, 2019; Chalupa và cộng sự, 2026). Những con số khảo sát ban đầu trên bộ dữ liệu thực nghiệm của đề tài (Bảng~\ref{tab:ch01_thong_ke_nhanh}) cho thấy mức độ nghiêm trọng và tính phân hóa rất mạnh của hiện tượng hủy phòng theo loại hình khách sạn, thời gian đặt trước và chính sách đặt cọc.
 
-\subsubsection{Mục tiêu tổng quát}
+\begin{table}[H]
+\centering
+\caption{Một số đặc trưng thực nghiệm ban đầu của dữ liệu đặt phòng khách sạn (119.203 lượt sạch)}
+\label{tab:ch01_thong_ke_nhanh}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{11.5bp}{13.5bp}\selectfont
+\begin{tabular}{p{0.34\textwidth}p{0.20\textwidth}p{0.18\textwidth}p{0.20\textwidth}}
+\toprule
+\textbf{Nhóm quan sát / Chỉ tiêu} & \textbf{Quy mô / Giá trị} & \textbf{Tỷ lệ hủy} & \textbf{Nhận định sơ bộ} \\
+\midrule
+Toàn bộ tập dữ liệu sạch & 119.203 lượt (35 cột) & 37,1\% & Mất cân bằng lớp vừa phải \\
+\addlinespace[3pt]
+City Hotel (Lisbon) & 79.158 lượt (66,4\%) & 41,8\% & Rủi ro hủy cao hơn rõ rệt \\
+\addlinespace[3pt]
+Resort Hotel (Algarve) & 40.045 lượt (33,6\%) & 27,8\% & Mang tính mùa vụ cao \\
+\addlinespace[3pt]
+Đặt sát ngày (\texttt{lead\_time} $\le 7$ ngày) & Nhóm đặt cận ngày & 9,6\% & Nhu cầu lưu trú chắc chắn \\
+\addlinespace[3pt]
+Đặt rất sớm (\texttt{lead\_time} $> 365$ ngày) & Nhóm đặt trước $>1$ năm & 67,7\% & Nguy cơ hủy tăng gấp 7 lần \\
+\addlinespace[3pt]
+Đặt cọc không hoàn tiền (\texttt{Non Refund}) & Nhóm đặt cọc cứng & 99,4\% & Nghịch lý cần giải mã sâu \\
+\addlinespace[3pt]
+Giá phòng mỗi đêm (ADR, toàn tập) & TB 101,9~EUR (TV 95,0) & Độ lệch chuẩn 48,0 & Phân tán lớn (0--510~EUR) \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Ghi chú:} TB = trung bình; TV = trung vị.\\
+\textit{Nguồn:} Nhóm tác giả thống kê từ tệp dữ liệu sạch \texttt{hotel\_bookings\_clean.csv}, xử lý từ bộ dữ liệu gốc \textit{Hotel Booking Demand} của Antonio, de Almeida và Nunes (2019).
+}
+\end{table}
 
-Trình bày mục tiêu bao quát mà đề tài hoặc báo cáo khoa học hướng đến giải quyết trong phạm vi nghiên cứu đã xác định.
+Từ thực trạng định lượng ở Bảng~\ref{tab:ch01_thong_ke_nhanh}, có thể thấy hiện tượng hủy phòng kéo theo hàng loạt hệ lụy nghiêm trọng đối với hoạt động vận hành và tài chính của doanh nghiệp lưu trú:
 
-\subsubsection{Mục tiêu cụ thể}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Thất thu doanh thu trực tiếp và rò rỉ giá:} Khi khách hàng hủy sát ngày nhận phòng, khách sạn rất khó lấp đầy công suất kịp thời hoặc buộc phải hạ giá sâu vào phút chót để bán lại phòng, dẫn đến suy giảm giá phòng trung bình mỗi đêm (ADR) và rò rỉ doanh thu nghiêm trọng (Kmiecik \& Antonio, 2026).
+  \item \textbf{Nhiễu loạn dự báo công suất và phân bổ nguồn lực:} Tỷ lệ hủy phòng biến động mạnh theo mùa vụ, kênh đặt và nhóm khách khiến các mô hình dự báo nhu cầu truyền thống dễ sai lệch, kéo theo lãng phí chi phí nhân sự buồng phòng, lễ tân, ẩm thực và năng lượng khi công suất thực tế thấp hơn dự kiến (Kozlovskis và cộng sự, 2023; Viverit và cộng sự, 2023).
+  \item \textbf{Rủi ro từ chiến lược bán vượt công suất (\textit{overbooking}):} Để bù đắp lượng hủy dự kiến, nhiều khách sạn áp dụng chính sách nhận đặt phòng vượt số phòng hiện có. Tuy nhiên, nếu ước lượng sai xác suất hủy, doanh nghiệp sẽ đối mặt với tình huống thiếu phòng khi khách đến nhận, buộc phải chuyển khách sang cơ sở khác, chịu chi phí đền bù và tổn hại nghiêm trọng uy tín thương hiệu trên các trang đánh giá trực tuyến (C-Sánchez \& Sánchez-Medina, 2024; Silvestre và cộng sự, 2026).
+  \item \textbf{Hạn chế của chính sách đồng loạt thiếu phân hóa:} Việc áp dụng cứng nhắc một chính sách đặt cọc hay điều kiện hủy duy nhất cho mọi đối tượng khách hàng có thể làm giảm tỷ lệ chuyển đổi ở những nhóm khách trung thành hoặc khách đặt sát ngày (tỷ lệ hủy chỉ 9,6\% ở nhóm $\le 7$ ngày), trong khi vẫn không kiểm soát hiệu quả các nhóm đặt sớm hoặc đặt khối có rủi ro hủy vượt 67\% (Chalupa \& Petricek, 2024; Ramos Mir và cộng sự, 2026).
+\end{itemize}
 
-Các gạch đầu dòng hoặc đánh số liệt kê sử dụng tùy chọn \texttt{[leftmargin=*]} để thẳng hàng đầu dòng 1.0 cm với các tiểu mục và không chèn thêm khoảng trống giữa các dòng liệt kê:
+Thực tiễn đó cho thấy các khách sạn không thể chỉ dừng lại ở việc theo dõi số liệu tổng hợp mang tính hồi cứu mà cần chuyển dịch sang cách tiếp cận chủ động: dự đoán sớm nguy cơ hủy của từng lượt đặt, nhận diện rõ chân dung từng phân khúc khách hàng, hiểu cơ chế hình thành giá phòng ADR và nắm bắt nhịp điệu biến động của nhu cầu theo mùa.
+
+\subsection{Vai trò của khai thác dữ liệu và trí tuệ nhân tạo trong khách sạn thông minh}
+
+Cùng với quá trình chuyển đổi số trong ngành du lịch, hệ thống quản trị khách sạn (\textit{Property Management System} --- PMS) ngày càng lưu trữ khối lượng lớn dữ liệu giao dịch chi tiết về thời điểm đặt, thời gian lưu trú, cơ cấu khách, kênh phân phối, yêu cầu đặc biệt, chính sách đặt cọc và mức giá theo từng đêm. Khai thác dữ liệu (\textit{data mining}) và học máy (\textit{machine learning}) cung cấp bộ công cụ toán học và thống kê mạnh mẽ để chuyển hóa nguồn dữ liệu thô này thành tri thức hành động phục vụ quản trị doanh thu (Han và cộng sự, 2022). Trong các nghiên cứu gần đây về du lịch và khách sạn thông minh, bốn nhóm kỹ thuật phân tích được ứng dụng rộng rãi gồm:
+
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Mục tiêu 1:} Hệ thống hóa cơ sở lý thuyết và các công trình nghiên cứu liên quan đến bài toán.
-  \item \textbf{Mục tiêu 2:} Đề xuất quy trình, mô hình hoặc phương pháp giải quyết vấn đề nghiên cứu.
-  \item \textbf{Mục tiêu 3:} Triển khai thực nghiệm, đánh giá kết quả định lượng và rút ra các nhận định khoa học.
+  \item \textbf{Học có giám sát cho bài toán phân loại và diễn giải luật:} Các mô hình cây quyết định (Decision Tree), rừng ngẫu nhiên (Random Forest) và mạng kết hợp cây cho phép dự báo xác suất hủy phòng của từng lượt đặt mới ngay từ thời điểm phát sinh giao dịch, đồng thời trích xuất các luật quyết định dạng NẾU\ldots{} THÌ\ldots{} minh bạch giúp nhà quản lý hiểu rõ nguyên nhân phía sau mỗi cảnh báo rủi ro (Herrera và cộng sự, 2024; Yang \& Miao, 2024; Eşidir, 2025; Rodrigues và cộng sự, 2025).
+  \item \textbf{Học không giám sát cho bài toán phân khúc khách hàng:} Thuật toán gom nhóm như $k$-Means hỗ trợ khám phá cấu trúc hành vi ẩn trong dữ liệu đặt phòng theo thời gian đặt trước, số đêm lưu trú, quy mô đoàn, mức giá chi trả và mức độ tương tác (yêu cầu đặc biệt), từ đó làm cơ sở thiết kế chiến lược chăm sóc và chính sách đặt cọc riêng cho từng phân khúc (Chalupa \& Petricek, 2024; Viverit và cộng sự, 2023).
+  \item \textbf{Mô hình hồi quy và trực quan hóa dữ liệu kinh doanh (\textit{Business Intelligence}):} Hồi quy tuyến tính cùng các mô hình hồi quy phi tuyến giúp lượng hóa mức tác động của từng thuộc tính (loại phòng, gói ăn, mùa vụ, loại hình khách sạn) lên giá phòng ADR, trong khi bảng điều khiển tương tác (\textit{dashboard}) cho phép theo dõi trực quan chu kỳ mùa vụ, độ lệch công suất và doanh thu ước tính theo thời gian thực.
+  \item \textbf{Trí tuệ nhân tạo sinh tạo (\textit{Generative AI}) và mô hình ngôn ngữ lớn (LLM):} Sự xuất hiện của các công cụ như Claude hay Gemini mở ra khả năng hỗ trợ phân tích nhanh dữ liệu khảo sát, tổng hợp ý kiến văn bản mở, gợi ý các mối liên hệ tiềm ẩn giữa các biến và hỗ trợ viết mã kiểm chứng trong ngành du lịch --- khách sạn (Dwivedi và cộng sự, 2024).
 \end{enumerate}
 
-\section{Phạm vi và Đóng góp của đề tài}\label{sec:ch01_pham_vi}
+\subsection{Khoảng trống thực tiễn về công cụ miễn phí, kiểm chứng AI và bối cảnh người Việt}
 
-Các nội dung liệt kê dạng gạch đầu dòng dùng môi trường \texttt{itemize}:
+Mặc dù các nghiên cứu quốc tế trên dữ liệu khách sạn đã chứng minh hiệu quả dự báo cao của nhiều thuật toán học máy hiện đại (Xiao và cộng sự, 2024; Mohsin và cộng sự, 2026), việc triển khai vào thực tế doanh nghiệp quy mô vừa và nhỏ cũng như vào đào tạo năng lực số nâng cao ở bậc cao học vẫn tồn tại ba khoảng trống đáng chú ý.
+
+Thứ nhất, nhiều giải pháp phân tích dữ liệu thương mại có chi phí bản quyền cao hoặc đòi hỏi năng lực lập trình chuyên sâu, tạo rào cản tiếp cận đối với nhà quản lý khách sạn không chuyên công nghệ thông tin. Ngược lại, các nền tảng trực quan miễn phí không cần lập trình (\textit{no-code/low-code}) như KNIME Analytics Platform hay Looker Studio tuy dễ triển khai nhưng hiếm khi được đánh giá định lượng có hệ thống và so sánh song song với mã nguồn mở Python trên cùng một bộ dữ liệu, cùng hạt giống ngẫu nhiên (\textit{random seed}) và cùng bộ chỉ số đánh giá. Hơn nữa, ngay cả các nút chức năng ``đóng gói sẵn'' trong phần mềm trực quan cũng có thể tiềm ẩn khác biệt cấu hình mặc định cần được kiểm chứng chéo bằng công cụ độc lập.
+
+Thứ hai, việc ứng dụng AI sinh tạo vào phân tích dữ liệu định lượng tiềm ẩn rủi ro khoa học không nhỏ nếu người sử dụng tin tưởng tuyệt đối mà thiếu bước xác minh. Các nghiên cứu gần đây cảnh báo rằng mô hình ngôn ngữ lớn có thể tính sai tần suất, tự suy diễn số liệu không có trong tệp đầu vào, bỏ sót ngoại lệ hoặc nhầm lẫn giữa mối tương quan thống kê với quan hệ nhân quả (Dwivedi và cộng sự, 2024; Sop \& Kurçer, 2024). Do đó, thiết kế câu lệnh (\textit{prompt}) bài bản theo cấu trúc vai trò --- ngữ cảnh --- ràng buộc kết hợp quy trình kiểm chứng chéo mọi con số do AI tạo ra là yêu cầu bắt buộc về mặt học thuật và đạo đức nghiên cứu.
+
+Thứ ba, bộ dữ liệu chuẩn mực \textit{Hotel Booking Demand} (Antonio và cộng sự, 2019) tuy có quy mô lớn và chất lượng cao nhưng phản ánh bối cảnh của hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 (trước đại dịch COVID-19). Như Silvestre và cộng sự (2026) chỉ ra, hành vi đặt và hủy phòng hậu đại dịch cũng như đặc thù thị trường theo vùng văn hóa có nhiều biến đổi đáng kể. Việc chỉ phân tích một bộ dữ liệu lịch sử nước ngoài sẽ chưa phản ánh được thói quen đặt phòng, tâm lý đối với chính sách hủy miễn phí, mùa cao điểm đặc trưng (như Lễ, Tết, nghỉ hè) hay mức độ sẵn sàng chấp nhận gợi ý giá bằng AI của người tiêu dùng Việt Nam hiện nay.
+
+Xuất phát từ những khoảng trống nêu trên, nhóm thực hiện đề tài \textit{``Khai thác dữ liệu đặt phòng khách sạn để hiểu hành vi khách hàng: dự đoán hủy phòng, phân khúc khách hàng, mô hình hóa giá phòng và nhu cầu theo mùa''} trong khuôn khổ học phần Năng lực số nâng cao (CT999), kết hợp đồng bộ bảy kỹ năng khai thác dữ liệu bằng công cụ miễn phí, bổ sung khảo sát ẩn danh người Việt và thực hiện kiểm chứng chéo nghiêm ngặt trên toàn bộ quy trình.
+
+% ==============================================================================
+\section{Mục tiêu nghiên cứu}\label{sec:ch01_muc_tieu}
+% ==============================================================================
+
+\subsection{Mục tiêu tổng quát}
+
+Mục tiêu tổng quát của đề tài là xây dựng và thực nghiệm một quy trình khai thác dữ liệu khách sạn khép kín, tái lập được và hoàn toàn dựa trên các công cụ miễn phí (KNIME, Looker Studio, Google Forms, AI sinh tạo và Python đối chiếu), nhằm phân tích toàn diện hành vi đặt và hủy phòng, nhận diện các phân khúc khách hàng đặc trưng, mô hình hóa giá phòng trung bình mỗi đêm (ADR), theo dõi biến động nhu cầu theo mùa, đồng thời đối chiếu xu hướng với dữ liệu khảo sát hành vi tự khai của người Việt để đề xuất các chiến lược quản trị doanh thu có căn cứ định lượng.
+
+\subsection{Các câu hỏi nghiên cứu và mục tiêu cụ thể}
+
+Để hiện thực hóa mục tiêu tổng quát, nghiên cứu xoay quanh bốn câu hỏi nghiên cứu cốt lõi trên dữ liệu giao dịch khách sạn cùng hai hướng mở rộng về khảo sát thực tế và kiểm chứng mối liên hệ ẩn:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Câu hỏi nghiên cứu 1 (Dự đoán và giải thích hủy phòng):} \textit{Những yếu tố nào làm một lượt đặt phòng dễ bị hủy, mô hình cây quyết định dự đoán nguy cơ hủy chính xác đến mức nào và có thể rút ra những luật quyết định NẾU\ldots{} THÌ\ldots{} nào để giải thích nguyên nhân hủy?} (gắn với Kỹ năng 1 và Kỹ năng 4).
+  \item \textbf{Câu hỏi nghiên cứu 2 (Phân khúc khách hàng):} \textit{Khách hàng đặt phòng được phân tách thành những nhóm hành vi đặc trưng nào theo thời gian đặt trước, số đêm lưu trú, số lượng khách, mức giá chi trả và mức độ yêu cầu đặc biệt, và tỷ lệ hủy phòng khác biệt ra sao giữa các nhóm?} (gắn với Kỹ năng 2).
+  \item \textbf{Câu hỏi nghiên cứu 3 (Mô hình hóa giá phòng):} \textit{Giá phòng trung bình mỗi đêm (ADR) của các lượt thực sự lưu trú phụ thuộc như thế nào vào loại hình khách sạn, loại phòng, gói ăn, quy mô khách và thời điểm trong năm; mô hình hồi quy tuyến tính giải thích được bao nhiêu phần trăm biến động giá và mối quan hệ này có mang tính phi tuyến hay không?} (gắn với Kỹ năng 5).
+  \item \textbf{Câu hỏi nghiên cứu 4 (Nhu cầu theo mùa):} \textit{Số lượt đặt phòng, tỷ lệ hủy và giá phòng ADR biến động ra sao theo tháng và theo mùa giữa hai loại hình City Hotel và Resort Hotel?} (gắn với Kỹ năng 3).
+  \item \textbf{Mục tiêu bổ sung 1 (Khảo sát hành vi người Việt):} Thu thập dữ liệu sơ cấp ẩn danh thông qua Google Forms về thói quen đặt phòng, kênh đặt, lý do hủy, tiêu chí chọn khách sạn, thời điểm du lịch và thái độ với AI của người Việt, phân tích bằng AI sinh tạo có kiểm chứng thủ công và đối chiếu xu hướng với dữ liệu Bồ Đào Nha (gắn với Kỹ năng 6).
+  \item \textbf{Mục tiêu bổ sung 2 (Phát hiện, kiểm chứng mối liên hệ và so sánh công cụ):} Lược khảo các độ đo thống kê về mối liên hệ giữa các biến, sử dụng AI sinh tạo để phát hiện các mối liên hệ tiềm ẩn trên cả hai nguồn dữ liệu, kiểm chứng độc lập từng phát hiện để đánh giá độ tin cậy của AI (gắn với Kỹ năng 7), đồng thời so sánh hệ thống ưu, nhược điểm của từng cặp công cụ phân tích (KNIME với Python, Looker Studio với Python/Power BI, Claude với Gemini) nhằm đề xuất phương án tối ưu cho bối cảnh cao học và doanh nghiệp nhỏ.
+\end{enumerate}
+
+Kiến trúc tổng thể kết nối hai nguồn dữ liệu, bốn trục câu hỏi nghiên cứu, bảy kỹ năng phân tích, lớp kiểm chứng chéo công cụ và đầu ra quản trị doanh thu được trực quan hóa tại Hình~\ref{fig:ch01_khung_nghien_cuu}, đồng thời chi tiết hóa thành ma trận liên kết trong Bảng~\ref{tab:ch01_lien_ket_muc_tieu}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=stealth, font=\fontsize{10bp}{12bp}\selectfont]
+  % Tầng 1: Nguồn dữ liệu
+  \node[draw=linkColor, thick, rounded corners=3pt, fill=blue!6, minimum width=6.9cm, minimum height=1.55cm, text width=6.5cm, align=center] (data1) at (3.55, 7.6)
+    {\textbf{Dữ liệu thứ cấp: Hotel Booking Demand}\\119.203 lượt sạch, 35 cột (17,3~MB), CC BY 4.0\\City \& Resort Hotel, Bồ Đào Nha (2015--2017)};
+
+  \node[draw=teal!75!black, thick, rounded corners=3pt, fill=teal!8, minimum width=6.9cm, minimum height=1.55cm, text width=6.5cm, align=center] (data2) at (11.45, 7.6)
+    {\textbf{Dữ liệu sơ cấp: Khảo sát người Việt}\\Google Forms ẩn danh 14 câu (A--G), $\ge 18$ tuổi\\Không thu email/đăng nhập; chỉ đối chiếu xu hướng};
+
+  % Đường nối đối chiếu xu hướng giữa 2 nguồn
+  \draw[dashed, <->, thick, gray!70!black] (data1.east) -- node[above, font=\fontsize{8.5bp}{10bp}\selectfont] {Đối chiếu xu hướng} (data2.west);
+
+  % Tầng 2: 4 trục / 7 kỹ năng
+  \node[draw=linkColor, rounded corners=3pt, fill=gray!8, minimum width=3.45cm, minimum height=2.05cm, text width=3.2cm, align=center] (q1) at (1.8, 4.9)
+    {\textbf{Câu hỏi 1}\\Kỹ năng 1 \& 4\\Phân loại hủy \&\\Luật NẾU\ldots{} THÌ\ldots{}\\(\textit{KNIME DT})};
+
+  \node[draw=linkColor, rounded corners=3pt, fill=gray!8, minimum width=3.45cm, minimum height=2.05cm, text width=3.2cm, align=center] (q2) at (5.6, 4.9)
+    {\textbf{Câu hỏi 2}\\Kỹ năng 2\\Phân khúc khách\\$k$-Means ($k = 6$)\\(\textit{KNIME})};
+
+  \node[draw=linkColor, rounded corners=3pt, fill=gray!8, minimum width=3.45cm, minimum height=2.05cm, text width=3.2cm, align=center] (q3) at (9.4, 4.9)
+    {\textbf{Câu hỏi 3 \& 4}\\Kỹ năng 3 \& 5\\Dashboard mùa vụ\\\& Hồi quy ADR\\(\textit{Looker, KNIME})};
+
+  \node[draw=teal!75!black, rounded corners=3pt, fill=teal!6, minimum width=3.45cm, minimum height=2.05cm, text width=3.2cm, align=center] (q4) at (13.2, 4.9)
+    {\textbf{Bổ sung 1 \& 2}\\Kỹ năng 6 \& 7\\Phân tích khảo sát\\\& Mối liên hệ ẩn\\(\textit{Claude, Gemini})};
+
+  % Mũi tên từ Tầng 1 xuống Tầng 2
+  \draw[->, thick, linkColor] (2.0, 6.82) -- (1.8, 5.95);
+  \draw[->, thick, linkColor] (4.8, 6.82) -- (5.6, 5.95);
+  \draw[->, thick, linkColor] (6.2, 6.82) -- (9.1, 5.95);
+  \draw[->, thick, linkColor] (6.6, 6.82) -- (12.4, 5.95);
+  \draw[->, thick, teal!75!black] (12.4, 6.82) -- (13.2, 5.95);
+
+  % Tầng 3: Kiểm chứng chéo & So sánh công cụ
+  \node[draw=orange!75!black, thick, rounded corners=3pt, fill=orange!8, minimum width=14.8cm, minimum height=1.25cm, text width=14.3cm, align=center] (verify) at (7.5, 2.55)
+    {\textbf{Lớp kiểm chứng chéo độc lập \& So sánh công cụ bậc cao học}\\
+    Đối chiếu KNIME vs Python \texttt{scikit-learn} $\bullet$ Looker Studio vs Python/Power BI $\bullet$ Claude vs Gemini \& Sheets/Python\\
+    Kiểm định theo 6 tiêu chí: độ chính xác/tái lập, công sức, khả năng giải thích, dung lượng, chi phí, bảo mật};
+
+  % Mũi tên từ Tầng 2 xuống Tầng 3
+  \draw[->, thick, gray!80!black] (q1.south) -- (1.8, 3.18);
+  \draw[->, thick, gray!80!black] (q2.south) -- (5.6, 3.18);
+  \draw[->, thick, gray!80!black] (q3.south) -- (9.4, 3.18);
+  \draw[->, thick, gray!80!black] (q4.south) -- (13.2, 3.18);
+
+  % Tầng 4: Khuyến nghị quản trị doanh thu 2 tầng
+  \node[draw=linkColor, very thick, rounded corners=3pt, fill=blue!10, minimum width=14.8cm, minimum height=1.2cm, text width=14.3cm, align=center] (out) at (7.5, 0.7)
+    {\textbf{Đầu ra thực tiễn: Chiến lược quản trị doanh thu khách sạn hai tầng có số liệu chứng minh}\\
+    (1) Cấp độ từng lượt đặt: cờ cảnh báo rủi ro hủy sớm \quad $|$ \quad (2) Cấp độ phân khúc: chính sách đặt cọc, chăm sóc đặt sớm, định giá mùa vụ};
+
+  \draw[->, very thick, linkColor] (verify.south) -- (out.north);
+\end{tikzpicture}
+\caption{Khung tổng quan mối liên hệ giữa dữ liệu, bốn câu hỏi nghiên cứu, bảy kỹ năng và mục tiêu quản trị doanh thu}
+\label{fig:ch01_khung_nghien_cuu}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả tổng hợp và thiết kế trên cơ sở dữ liệu của Antonio và cộng sự (2019) và yêu cầu học phần CT999.
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Ma trận liên kết giữa câu hỏi nghiên cứu, dữ liệu và kỹ năng triển khai}
+\label{tab:ch01_lien_ket_muc_tieu}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{11.5bp}{13.5bp}\selectfont
+\begin{tabular}{p{0.15\textwidth}p{0.31\textwidth}p{0.23\textwidth}p{0.22\textwidth}}
+\toprule
+\textbf{Trục nghiên cứu} & \textbf{Nội dung câu hỏi / mục tiêu} & \textbf{Kỹ năng \& Phương pháp} & \textbf{Công cụ chính / Đối chiếu} \\
+\midrule
+Câu hỏi 1 & Dự đoán nguy cơ hủy phòng và trích xuất luật NẾU\ldots{} THÌ\ldots{} giải thích nguyên nhân hủy & Kỹ năng 1 (Decision Tree); Kỹ năng 4 (Ruleset \& Feature Importance) & KNIME 5.12 / Python scikit-learn \\
+\addlinespace[4pt]
+Câu hỏi 2 & Phân khúc khách hàng theo hành vi đặt phòng và đối chiếu rủi ro hủy theo từng nhóm & Kỹ năng 2 (Gom nhóm $k$-Means chuẩn hóa $z$-score, Silhouette, SSE) & KNIME 5.12 / Python scikit-learn \\
+\addlinespace[4pt]
+Câu hỏi 3 & Mô hình hóa giá phòng ADR của lượt lưu trú thực tế và kiểm tra tính phi tuyến & Kỹ năng 5 (Linear Regression, phân tích phần dư, Tree Ensemble/RF) & KNIME 5.12 / Python scikit-learn \\
+\addlinespace[4pt]
+Câu hỏi 4 & Theo dõi xu hướng lượt đặt, tỷ lệ hủy, giá ADR và doanh thu ước tính theo mùa & Kỹ năng 3 (Dashboard tương tác đa chiều, scorecard, biểu đồ chuỗi thời gian) & Looker Studio / Python (matplotlib/plotly) \\
+\addlinespace[4pt]
+Bổ sung 1 & Hiểu hành vi tự khai của người Việt khi đặt, hủy phòng và thái độ với AI & Kỹ năng 6 (Khảo sát Google Forms ẩn danh 14 câu hỏi, phân tích AI có kiểm chứng) & Google Forms + Claude / Gemini + Sheets/Python \\
+\addlinespace[4pt]
+Bổ sung 2 & Phát hiện và kiểm định thống kê các mối liên hệ ẩn; đánh giá độ tin cậy AI & Kỹ năng 7 (Prompt có cấu trúc, bảng chéo, Chi-square, tương quan, kiểm chứng) & Claude / Gemini + KNIME/Python \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả xây dựng theo đề cương học phần CT999, tham chiếu phương pháp khai thác dữ liệu từ Han và cộng sự (2022) và ứng dụng AI sinh tạo từ Dwivedi và cộng sự (2024).
+}
+\end{table}
+
+% ==============================================================================
+\section{Đối tượng và phạm vi nghiên cứu}\label{sec:ch01_doi_tuong_pham_vi}
+% ==============================================================================
+
+\subsection{Đối tượng nghiên cứu}
+
+Đối tượng nghiên cứu của đề tài bao gồm hai nhóm thực thể gắn kết với nhau về mặt chủ đề nhưng được phân tách rạch ròi về mặt xử lý dữ liệu:
+
 \begin{itemize}[leftmargin=*]
-  \item \textbf{Phạm vi dữ liệu và thời gian:} Mô tả giới hạn tập dữ liệu, đối tượng khảo sát hoặc phạm vi thử nghiệm.
-  \item \textbf{Đóng góp dự kiến:} Nêu rõ giá trị khoa học và khả năng ứng dụng thực tiễn của kết quả đạt được.
+  \item \textbf{Dữ liệu giao dịch đặt phòng khách sạn lịch sử:} Hành vi đặt phòng, chỉnh sửa, hủy phòng, thời gian đặt trước, cơ cấu lưu trú và mức giá phòng ADR của từng lượt đặt tại hai cơ sở lưu trú thực tế (một khách sạn đô thị và một khu nghỉ dưỡng) được lưu trữ trong hệ thống PMS.
+  \item \textbf{Hành vi và thái độ tự khai của khách hàng lưu trú tại Việt Nam:} Thói quen đặt phòng trước ngày ở, kênh đặt ưa thích, kinh nghiệm và nguyên nhân hủy phòng, mức độ coi trọng các tiêu chí lựa chọn khách sạn (giá, vị trí, điểm đánh giá, chính sách hủy, tiện nghi, hình ảnh thực tế), thời điểm du lịch theo mùa và mức độ sẵn sàng tiếp nhận công nghệ AI hỗ trợ đặt phòng của người trưởng thành từ 18 tuổi trở lên.
+\end{itemize}
+
+\subsection{Phạm vi dữ liệu, không gian và thời gian}
+
+Để bảo đảm tính minh bạch khoa học và tránh những suy diễn vượt quá giới hạn mẫu, phạm vi không gian, thời gian và dữ liệu của nghiên cứu được xác định cụ thể như sau:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Bộ dữ liệu thứ cấp (\textit{Hotel Booking Demand}):} Tải từ nền tảng Kaggle theo công bố gốc của Antonio và cộng sự (2019) trên tạp chí \textit{Data in Brief}, phát hành theo giấy phép mở Creative Commons Attribution 4.0 (CC BY 4.0). Quy mô gốc gồm 119.390 lượt đặt với 32 thuộc tính (dung lượng 16,9~MB), ghi nhận ngày đến từ 01/07/2015 đến 31/08/2017 tại hai khách sạn ở Bồ Đào Nha là City Hotel (Lisbon) và Resort Hotel (Algarve). Sau 10 bước tiền xử lý chuẩn hóa (loại hai cột rò rỉ nhãn \texttt{reservation\_status} và \texttt{reservation\_status\_date}, loại cột \texttt{company} thiếu 94\% giá trị, xử lý giá trị thiếu ở \texttt{children}, \texttt{country}, \texttt{agent}, gộp nhãn \texttt{Undefined} sang \texttt{SC} ở cột \texttt{meal}, loại bỏ 5 dòng phân khúc không xác định, 180 dòng có tổng số khách bằng 0 cùng 2 ngoại lai cực đoan ở cột \texttt{adr} là $-6,38$ và $5.400$~EUR, đồng thời tạo mới 6 thuộc tính dẫn xuất phục vụ trực quan hóa và mô hình hóa), tệp dữ liệu dùng chung \texttt{hotel\_bookings\_clean.csv} có quy mô \textbf{119.203 dòng, 35 cột, dung lượng 17,3~MB}. Trong tập sạch này, nhóm giữ lại có chủ ý 32.246 dòng trùng lặp hoàn toàn (do dữ liệu không có mã lượt đặt nên có thể phản ánh nhiều phòng thuộc cùng một đoàn), 1.810 dòng có \texttt{adr} $= 0$ (phòng tặng hoặc ưu đãi) và 645 dòng có \texttt{total\_nights} $= 0$ (thuê trong ngày); các lọc bổ sung chỉ áp dụng cục bộ theo đặc thù từng bài toán (Kỹ năng 2 và Kỹ năng 5). Lưu ý rằng năm 2015 chỉ có dữ liệu từ tháng 7 đến tháng 12 và năm 2017 chỉ có dữ liệu từ tháng 1 đến tháng 8, nên mọi so sánh theo thời gian đều ưu tiên quy chiếu theo tháng và mùa.
+  \item \textbf{Bộ dữ liệu khảo sát sơ cấp tại Việt Nam:} Được thu thập trong tháng 12/2026 thông qua biểu mẫu Google Forms trực tuyến ẩn danh gồm 14 câu hỏi chia thành 7 nhóm nội dung (A--G), áp dụng phương pháp chọn mẫu thuận tiện trên đối tượng học viên cao học, sinh viên, bạn bè và đồng nghiệp từ 18 tuổi trở lên, hướng tới cỡ mẫu tối thiểu 50 phản hồi. Do khác biệt về không gian địa lý, thời kỳ và bản chất thu thập (dữ liệu hành vi tự khai so với nhật ký giao dịch PMS), nghiên cứu quán triệt nguyên tắc \textbf{không ghép chung bảng dữ liệu} mà chỉ sử dụng dữ liệu khảo sát để phân tích độc lập và đối chiếu xu hướng hành vi ở mức vĩ mô với bộ dữ liệu Bồ Đào Nha.
+\end{itemize}
+
+\subsection{Phạm vi công cụ, phương pháp và cam kết đạo đức dữ liệu}
+
+Toàn bộ quy trình nghiên cứu tuân thủ định hướng của giảng viên học phần CT999 về việc ưu tiên sử dụng công cụ miễn phí, bảo đảm khả năng tái lập và thực thi nghiêm túc các chuẩn mực đạo đức dữ liệu (Gadotti và cộng sự, 2024):
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Công cụ miễn phí và kiểm chứng chéo:} Nhóm triển khai các bài toán học máy cốt lõi (Kỹ năng 1, 2, 4, 5) trên KNIME Analytics Platform 5.12 (bản mã nguồn mở miễn phí) với hạt giống ngẫu nhiên cố định (\texttt{seed = 42}) để mọi thành viên có thể tái lập đúng từng con số, đồng thời đối chiếu độc lập bằng thư viện \texttt{scikit-learn} của Python. Kỹ năng 3 sử dụng Looker Studio (miễn phí trên nền tảng Google) để xây dựng dashboard tương tác. Kỹ năng 6 và Kỹ năng 7 sử dụng phiên bản miễn phí của hai mô hình AI sinh tạo là Claude và Gemini trên cùng bộ câu lệnh chuẩn hóa, kèm bước tính toán kiểm chứng lại bằng KNIME, Python hoặc Google Sheets.
+  \item \textbf{Bảo mật và ẩn danh hóa dữ liệu:} Bộ dữ liệu \textit{Hotel Booking Demand} đã được các tác giả gốc loại bỏ toàn bộ thông tin định danh cá nhân và mã hóa mã đại lý, công ty, loại phòng ngay từ nguồn (Antonio và cộng sự, 2019). Đối với khảo sát Google Forms, nhóm tắt hoàn toàn chức năng thu thập địa chỉ email, không yêu cầu đăng nhập tài khoản Google (không bật giới hạn một phản hồi vốn ép người dùng đăng nhập), nêu rõ mục đích học thuật và quyền tự nguyện tham gia ngay đầu biểu mẫu, đồng thời xóa bỏ cột dấu thời gian (\textit{Timestamp}) trước khi lưu trữ tệp CSV phân tích và trước khi tải lên bất kỳ công cụ AI nào.
+\end{itemize}
+
+Các khía cạnh phạm vi chính của đề tài được tóm tắt cô đọng trong Bảng~\ref{tab:ch01_pham_vi}.
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp phạm vi dữ liệu, công cụ và nguyên tắc kiểm soát rủi ro của nghiên cứu}
+\label{tab:ch01_pham_vi}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{11.5bp}{13.5bp}\selectfont
+\begin{tabular}{p{0.22\textwidth}p{0.37\textwidth}p{0.33\textwidth}}
+\toprule
+\textbf{Khía cạnh} & \textbf{Phạm vi triển khai} & \textbf{Nguyên tắc kiểm soát / Giới hạn} \\
+\midrule
+Dữ liệu thứ cấp & 119.203 lượt đặt sạch (35 cột, 17,3~MB) từ 2 khách sạn ở Bồ Đào Nha (07/2015--08/2017) & Giấy phép CC BY 4.0; giữ nguyên 32.246 dòng trùng (có thể là đặt khối nhiều phòng); loại bỏ biến rò rỉ nhãn \\
+\addlinespace[4pt]
+Dữ liệu khảo sát sơ cấp & Google Forms ẩn danh 14 câu hỏi (A--G), đối tượng người Việt $\ge 18$ tuổi, tháng 12/2026 & Mẫu thuận tiện, chỉ đối chiếu xu hướng, không gộp bảng; tắt thu email/đăng nhập; xóa dấu thời gian trước khi phân tích \\
+\addlinespace[4pt]
+Hệ sinh thái công cụ & KNIME 5.12, Looker Studio, Google Forms, Claude, Gemini (đều miễn phí), Python đối chiếu & Cố định \texttt{seed = 42}; mỗi nhóm bài toán so sánh ít nhất 2 công cụ theo 6 tiêu chí thống nhất \\
+\addlinespace[4pt]
+Kiểm chứng AI \& Trích dẫn & Công bố nguyên văn mọi prompt theo cấu trúc 6 thành phần; kiểm chứng độc lập mọi số AI đưa & Chuẩn trích dẫn APA 7 với 18/19 nguồn (94,7\%) từ năm 2021 trở đi, vượt yêu cầu $>90\%$ của giảng viên \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả tổng hợp dựa trên Antonio và cộng sự (2019), Gadotti và cộng sự (2024) cùng yêu cầu triển khai học phần CT999.
+}
+\end{table}
+
+% ==============================================================================
+\section{Lý do chọn lĩnh vực D và mức đáp ứng yêu cầu đề bài}\label{sec:ch01_ly_do_linh_vuc_D}
+% ==============================================================================
+
+\subsection{Luận giải việc lựa chọn lĩnh vực D (Du lịch -- Khách sạn thông minh)}
+
+Theo đề bài tập nhóm cuối kỳ học phần Năng lực số nâng cao (CT999), các nhóm học viên được lựa chọn một trong ba lĩnh vực gợi ý gồm A (Giáo dục), B (Đô thị thông minh), C (Y tế thông minh), hoặc đề xuất lĩnh vực D (lĩnh vực tự chọn) với điều kiện đáp ứng đầy đủ cả bảy bài toán kỹ năng và các yêu cầu về quy mô dữ liệu, đạo đức nghiên cứu cũng như phân tích so sánh công cụ tương đương các lĩnh vực A--C. Sau khi khảo sát nhiều bộ dữ liệu mở thuộc các lĩnh vực khác nhau, nhóm quyết định chọn \textbf{lĩnh vực D --- Du lịch và khách sạn thông minh} dựa trên bốn căn cứ thuyết phục sau:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Độ phù hợp tự nhiên với trọn vẹn bảy kỹ năng của đề bài:} Cấu trúc 35 thuộc tính của dữ liệu đặt phòng khách sạn hội tụ đầy đủ cả biến nhãn nhị phân (\texttt{is\_canceled} cho bài toán phân loại và trích xuất luật cây), các biến hành vi liên tục (\texttt{lead\_time}, \texttt{total\_nights}, \texttt{total\_guests}, \texttt{adr}, \texttt{total\_of\_special\_requests} cho bài toán gom nhóm), biến mục tiêu liên tục (\texttt{adr} cho bài toán hồi quy), chuỗi thời gian đầy đủ nhiều năm (\texttt{arrival\_date} và \texttt{season} cho dashboard xu hướng), đồng thời gắn trực tiếp với trải nghiệm đời sống quen thuộc giúp triển khai thuận lợi khảo sát người Việt và khám phá mối liên hệ bằng AI. Nhờ vậy, cả bảy kỹ năng kết nối thành một câu chuyện nghiên cứu thống nhất thay vì bảy bài tập rời rạc.
+  \item \textbf{Quy mô dữ liệu thực lớn, chất lượng cao và rủi ro đạo đức thấp:} Với dung lượng 17,3~MB (gấp hơn ba lần mức tối thiểu 5~MB mà giảng viên yêu cầu) và hơn 119 nghìn giao dịch thực từ hệ thống PMS, bộ dữ liệu đủ lớn để huấn luyện các mô hình học máy ổn định, tránh hiện tượng quá khớp do cỡ mẫu nhỏ, đồng thời đủ thách thức để bộc lộ sự khác biệt về hiệu năng và giới hạn dung lượng giữa các công cụ phân tích. Quan trọng hơn, dữ liệu có xuất xứ khoa học minh bạch (Antonio và cộng sự, 2019), giấy phép mở CC BY 4.0 và đã được ẩn danh hóa ngay từ nguồn, khắc phục hoàn toàn các rào cản nhạy cảm về quyền riêng tư thường gặp ở dữ liệu y tế (lĩnh vực C) hay dữ liệu cá nhân học sinh, sinh viên (lĩnh vực A) (Gadotti và cộng sự, 2024).
+  \item \textbf{Ý nghĩa thực tiễn cao và khả năng đối chiếu khoa học phong phú:} Quản trị doanh thu và kiểm soát hủy phòng là bài toán sống còn của ngành du lịch --- khách sạn tại Việt Nam nói chung và khu vực Đồng bằng sông Cửu Long nói riêng. Bên cạnh đó, bộ dữ liệu \textit{Hotel Booking Demand} là một trong những tập chuẩn (\textit{benchmark dataset}) được nghiên cứu rộng rãi nhất trong giai đoạn 2023--2026 (Herrera và cộng sự, 2024; Yang \& Miao, 2024; Eşidir, 2025; Rodrigues và cộng sự, 2025; Mohsin và cộng sự, 2026), cho phép nhóm dễ dàng lược khảo, đối chiếu chỉ số đánh giá và kiểm định tính hợp lý của kết quả thực nghiệm với các công trình quốc tế mới nhất.
+  \item \textbf{Giàu tình huống thực tế cho việc so sánh công cụ ở trình độ cao học:} Dữ liệu thực chứa nhiều đặc trưng phức tạp như mất cân bằng lớp (37,1\% hủy), quan hệ phi tuyến của giá theo mùa, biến định danh nhiều giá trị, dữ liệu trùng lặp dạng đặt khối và nghịch lý \texttt{Non Refund}. Chính những đặc tính này giúp nhóm đánh giá sâu sắc điểm mạnh, điểm yếu của từng công cụ miễn phí (ví dụ sự khác biệt giữa KNIME và Python khi xử lý phân cụm hay cấu hình mặc định của rừng ngẫu nhiên) thay vì chỉ dừng ở mức thao tác minh họa đơn giản.
+\end{enumerate}
+
+\subsection{Bảng đối chiếu mức độ đáp ứng bảy yêu cầu kỹ năng của học phần}
+
+Bảng~\ref{tab:ch01_doi_chieu_7_kynang} trình bày chi tiết sự tương ứng giữa yêu cầu đề bài CT999, thiết kế bài toán cụ thể của đề tài, cơ chế đối chiếu kiểm chứng và vị trí trình bày trong báo cáo.
+
+\begin{table}[H]
+\centering
+\caption{Bảng đối chiếu yêu cầu học phần CT999 với thiết kế bảy kỹ năng của đề tài}
+\label{tab:ch01_doi_chieu_7_kynang}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{11bp}{13bp}\selectfont
+\begin{tabular}{p{0.05\textwidth}p{0.18\textwidth}p{0.31\textwidth}p{0.25\textwidth}p{0.11\textwidth}}
+\toprule
+\textbf{\#} & \textbf{Kỹ năng yêu cầu} & \textbf{Bài toán triển khai trong đề tài} & \textbf{Công cụ chính \& Kiểm chứng} & \textbf{Mục báo cáo} \\
+\midrule
+1 & Phân loại dữ liệu & Dự đoán nguy cơ hủy phòng (\texttt{is\_canceled}) bằng cây quyết định với 12 biến đầu vào, chia phân tầng 70/30 & KNIME (Decision Tree Learner/Scorer/ROC) đối chiếu Python \texttt{sklearn} & 3.5.1, 4.2 \\
+\addlinespace[4pt]
+2 & Gom nhóm dữ liệu & Phân khúc 117.393 lượt đặt (\texttt{adr} $> 0$) theo 5 biến hành vi chuẩn hóa $z$-score ($k = 3$--$6$), đánh giá Silhouette/SSE & KNIME ($k$-Means, Normalizer, Denormalizer, GroupBy) đối chiếu Python & 3.5.2, 4.3 \\
+\addlinespace[4pt]
+3 & Xây dựng dashboard xu hướng & Theo dõi lượt đặt, tỷ lệ hủy, giá phòng ADR và doanh thu ước tính theo tháng/mùa, so sánh City và Resort & Looker Studio (Scorecard, Line chart, bộ lọc tương tác) đối chiếu Python/Power BI & 3.5.3, 4.4 \\
+\addlinespace[4pt]
+4 & Diễn giải luật quyết định & Trích xuất 20 luật NẾU\ldots{} THÌ\ldots{}, chọn 8 luật trọng yếu, đo mức quan trọng đặc trưng, lý giải nghịch lý Non Refund & KNIME (Decision Tree to Ruleset, Random Forest) kiểm chứng trên tập kiểm tra bằng Python & 3.5.4, 4.5 \\
+\addlinespace[4pt]
+5 & Hồi quy dự báo giá trị & Dự đoán giá phòng ADR trên 73.383 lượt không hủy (kèm mô hình đối chứng toàn bộ lượt), mở rộng mô hình phi tuyến & KNIME (Linear Regression, Tree Ensemble) đối chiếu Python \texttt{sklearn} & 3.5.5, 4.6 \\
+\addlinespace[4pt]
+6 & Phân tích dữ liệu khảo sát & Thu thập và phân tích khảo sát ẩn danh 14 câu hỏi trên người Việt bằng AI sinh tạo, đối chiếu xu hướng với dữ liệu Bồ Đào Nha & Google Forms + Claude \& Gemini; kiểm chứng tần suất bằng Sheets/Python & 3.6, 4.7 \\
+\addlinespace[4pt]
+7 & Tìm mối liên hệ bằng AI & Lược khảo phương pháp đo mối liên hệ; dùng AI phát hiện 8--10 cặp quan hệ trên cả hai bộ dữ liệu và kiểm định đúng/sai & Claude \& Gemini (cùng prompt chuẩn) kiểm chứng bằng KNIME/Python & 3.5.6, 4.8 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả xây dựng đối chiếu với đề bài tập nhóm cuối kỳ học phần Năng lực số nâng cao (CT999), Trường Công nghệ Thông tin và Truyền thông, Đại học Cần Thơ.
+}
+\end{table}
+
+% ==============================================================================
+\section{Đóng góp của đề tài}\label{sec:ch01_dong_gop}
+% ==============================================================================
+
+Trong phạm vi một báo cáo nghiên cứu ứng dụng ở trình độ cao học, đề tài kỳ vọng mang lại ba nhóm đóng góp thiết thực về phương pháp luận, tri thức thực nghiệm và giá trị ứng dụng quản trị:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Đóng góp về quy trình khai thác dữ liệu miễn phí có kiểm chứng và so sánh công cụ:} Đề tài xây dựng trọn bộ quy trình thực nghiệm minh bạch, có mã nguồn tiền xử lý, tệp quy trình KNIME (\texttt{.knwf}), hạt giống ngẫu nhiên cố định và hệ thống câu lệnh AI theo chuẩn sáu thành phần. Việc đối chiếu song song KNIME với Python, Looker Studio với các công cụ trực quan hóa khác, cũng như Claude với Gemini trên cùng tập dữ liệu cung cấp bằng chứng định lượng về độ chính xác, khả năng tái lập, tốc độ triển khai, giới hạn dung lượng và độ tin cậy của từng công cụ. Đặc biệt, quá trình kiểm chứng chéo đã phát hiện các hạn chế ẩn trong cấu hình mặc định của nút công cụ đóng gói sẵn (như cơ chế không lấy mẫu bootstrap mặc định ở nút \textit{Random Forest Learner} trên KNIME 5.12), rút ra kinh nghiệm kỹ thuật hữu ích cho người làm phân tích dữ liệu.
+  \item \textbf{Đóng góp về phát hiện thực nghiệm và đối chiếu đa nguồn:} Trên bộ dữ liệu lớn hơn 119 nghìn lượt đặt, nghiên cứu không chỉ đạt hiệu năng dự báo ổn định ở các mô hình giải thích được mà còn đi sâu làm rõ bản chất của những hiện tượng tưởng chừng nghịch lý --- tiêu biểu là việc chứng minh tỷ lệ hủy 99,4\% ở nhóm đặt cọc không hoàn tiền (\texttt{Non Refund}) gắn chặt với hành vi đặt khối quy mô lớn, từ đó giúp tách bạch rõ nhóm khách hàng có rủi ro hủy thực chất (nhóm gia đình giá cao C2) với nhóm bị chi phối bởi đặt khối (nhóm C4). Đồng thời, việc bổ sung khảo sát ẩn danh 14 câu hỏi tại Việt Nam giúp mở rộng góc nhìn từ dữ liệu lịch sử châu Âu sang hành vi và thái độ với AI của người tiêu dùng Việt Nam đương đại (Silvestre và cộng sự, 2026).
+  \item \textbf{Đóng góp về khung khuyến nghị quản trị doanh thu hai tầng cho khách sạn:} Thay vì đưa ra các nhận định định tính chung chung, đề tài liên kết chặt chẽ kết quả từ cả bảy kỹ năng để đề xuất hệ thống giải pháp có số liệu chứng minh rõ ràng theo hai cấp độ: (a) \textit{cấp độ từng lượt đặt cá nhân}, sử dụng mô hình phân loại và các luật NẾU\ldots{} THÌ\ldots{} làm cờ cảnh báo sớm để kích hoạt xác nhận, nhắc lịch hoặc yêu cầu đảm bảo thanh toán; và (b) \textit{cấp độ từng phân khúc khách hàng}, thiết kế chính sách đặt cọc, chăm sóc khách đặt sớm, ưu đãi kênh đặt trực tiếp và chiến lược định giá linh hoạt theo mùa phù hợp đặc thù của từng nhóm khách (Kmiecik \& Antonio, 2026; Ramos Mir và cộng sự, 2026).
+\end{enumerate}
+
+% ==============================================================================
+\section{Bố cục báo cáo}\label{sec:ch01_bo_cuc}
+% ==============================================================================
+
+Báo cáo được tổ chức thành năm chương nội dung chính kèm hệ thống năm phụ lục và bảng tổng hợp đóng góp thành viên ở trang cuối, tuân thủ quy định trình bày theo Quyết định 1799/QĐ-ĐHCT (Trường Đại học Cần Thơ, 2023). Sơ đồ liên kết logic giữa các chương được minh họa ở Hình~\ref{fig:ch01_bo_cuc_bao_cao}, với nội dung cụ thể từng phần như sau:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=stealth, font=\fontsize{10bp}{12bp}\selectfont]
+  % Hàng 1: Chương 1 -> Chương 2 -> Chương 3
+  \node[draw=linkColor, thick, rounded corners=3pt, fill=blue!7, minimum width=4.4cm, minimum height=1.85cm, text width=4.1cm, align=center] (c1) at (2.3, 4.7)
+    {\textbf{Chương 1: Giới thiệu}\\Đặt vấn đề, 4 câu hỏi NC,\\phạm vi, lý do chọn lĩnh vực D\\và mức đáp ứng 7 kỹ năng};
+
+  \node[draw=linkColor, thick, rounded corners=3pt, fill=blue!7, minimum width=4.4cm, minimum height=1.85cm, text width=4.1cm, align=center] (c2) at (7.5, 4.7)
+    {\textbf{Chương 2: Tổng quan}\\Nghiên cứu 2021--2026,\\cơ sở thuật toán \& độ đo,\\AI sinh tạo, khoảng trống};
+
+  \node[draw=linkColor, thick, rounded corners=3pt, fill=blue!7, minimum width=4.4cm, minimum height=1.85cm, text width=4.1cm, align=center] (c3) at (12.7, 4.7)
+    {\textbf{Chương 3: Dữ liệu \& PP}\\Tiền xử lý 10 bước, thiết kế\\7 kỹ năng, khảo sát, prompt,\\làm việc nhóm \& đạo đức};
+
+  % Hàng 2: Chương 4 -> Chương 5
+  \node[draw=teal!75!black, thick, rounded corners=3pt, fill=teal!8, minimum width=6.9cm, minimum height=1.85cm, text width=6.5cm, align=center] (c4) at (3.6, 2.2)
+    {\textbf{Chương 4: Kết quả và thảo luận}\\EDA, thực nghiệm 7 kỹ năng, so sánh công cụ\\(KNIME/Python, Looker/Python, Claude/Gemini),\\đối chiếu nghiên cứu trước \& khảo sát người Việt};
+
+  \node[draw=teal!75!black, thick, rounded corners=3pt, fill=teal!8, minimum width=6.9cm, minimum height=1.85cm, text width=6.5cm, align=center] (c5) at (11.4, 2.2)
+    {\textbf{Chương 5: Kết luận và đề xuất}\\Trả lời 4 câu hỏi nghiên cứu, khuyến nghị quản trị\\doanh thu 2 tầng (cá nhân \& phân khúc),\\hạn chế và hướng phát triển tiếp theo};
+
+  % Hàng 3: Tài liệu tham khảo & Phụ lục
+  \node[draw=gray!75!black, thick, dashed, rounded corners=3pt, fill=gray!6, minimum width=14.8cm, minimum height=1.1cm, text width=14.3cm, align=center] (app) at (7.5, 0.45)
+    {\textbf{Tài liệu tham khảo (APA 7, 19 nguồn)} $\bullet$ \textbf{Phụ lục A--E} (Khảo sát, Prompt, Mã nguồn, Cấu hình KNIME, Việc tại lớp) $\bullet$ \textbf{Đóng góp thành viên}};
+
+  % Mũi tên kết nối
+  \draw[->, thick, linkColor] (c1.east) -- (c2.west);
+  \draw[->, thick, linkColor] (c2.east) -- (c3.west);
+  \draw[->, thick, linkColor] (c3.south) -- (12.7, 3.45) -- (3.6, 3.45) -- (c4.north);
+  \draw[->, thick, teal!75!black] (c4.east) -- (c5.west);
+  \draw[->, thick, gray!75!black] (c4.south) -- (3.6, 1.0);
+  \draw[->, thick, gray!75!black] (c5.south) -- (11.4, 1.0);
+\end{tikzpicture}
+\caption{Sơ đồ bố cục tổng thể năm chương nội dung và hệ thống phụ lục của báo cáo}
+\label{fig:ch01_bo_cuc_bao_cao}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả thiết kế theo mẫu trình bày Quyết định 1799/QĐ-ĐHCT (Trường Đại học Cần Thơ, 2023).
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Chương 1 --- Giới thiệu:} Trình bày bối cảnh ngành lưu trú và bài toán hủy phòng khách sạn, xác lập mục tiêu và bốn câu hỏi nghiên cứu, xác định đối tượng và phạm vi dữ liệu --- công cụ, luận giải lý do chọn lĩnh vực D cùng mức đáp ứng bảy kỹ năng của học phần CT999, tóm tắt các đóng góp chính và giới thiệu bố cục báo cáo.
+  \item \textbf{Chương 2 --- Tổng quan tài liệu:} Hệ thống hóa các nghiên cứu gần đây (giai đoạn 2021--2026) về bài toán hủy phòng và quản trị doanh thu khách sạn, tổng hợp kết quả các công trình tiêu biểu trên cùng bộ dữ liệu \textit{Hotel Booking Demand}, lược khảo cơ sở phương pháp của các thuật toán học máy, các độ đo đánh giá mô hình và phương pháp đo mối liên hệ thống kê, đồng thời phân tích cơ hội cùng rủi ro của AI sinh tạo trong nghiên cứu du lịch để chỉ ra khoảng trống nghiên cứu của nhóm.
+  \item \textbf{Chương 3 --- Dữ liệu và phương pháp:} Mô tả quy trình nghiên cứu tổng thể, nguồn gốc, giấy phép và 10 bước tiền xử lý dữ liệu; trình bày thiết kế chi tiết cho bảy bài toán kỹ năng cùng tiêu chí so sánh công cụ; mô tả cấu trúc khảo sát 14 câu hỏi trên Google Forms, nguyên tắc thiết kế câu lệnh (prompt) sáu thành phần, quy trình làm việc nhóm --- chia sẻ dữ liệu an toàn và mục Cam kết đạo đức nghiên cứu.
+  \item \textbf{Chương 4 --- Kết quả và thảo luận:} Trình bày đầy đủ kết quả phân tích khám phá (EDA) và kết quả thực nghiệm của cả bảy kỹ năng kèm hệ thống bảng số liệu, ảnh quy trình và biểu đồ trực quan; tổng hợp bảng so sánh hiệu năng --- độ tin cậy giữa các công cụ (KNIME/Python, Looker Studio/Python, Claude/Gemini); đồng thời thảo luận đối chiếu với các công trình quốc tế trước đây và so sánh xu hướng giữa khảo sát người Việt với dữ liệu Bồ Đào Nha.
+  \item \textbf{Chương 5 --- Kết luận và đề xuất:} Tổng kết câu trả lời định lượng cho bốn câu hỏi nghiên cứu, đề xuất hệ thống khuyến nghị hành động hai tầng (theo từng lượt đặt và theo từng phân khúc khách hàng) có số liệu chứng minh, chỉ rõ các hạn chế khách quan của dữ liệu và phương pháp, và gợi mở các hướng nghiên cứu phát triển trong tương lai.
+  \item \textbf{Tài liệu tham khảo, Phụ lục và Đóng góp thành viên:} Bao gồm danh mục 19 tài liệu tham khảo định dạng chuẩn APA 7 (18/19 nguồn, tương đương 94,7\% xuất bản từ năm 2021 trở đi); năm phụ lục trình bày bộ câu hỏi cùng ảnh chụp biểu mẫu khảo sát (Phụ lục A), toàn bộ câu lệnh AI đã sử dụng (Phụ lục B), mã nguồn tiền xử lý và mã Python đối chiếu (Phụ lục C), ảnh chụp cấu hình các nút KNIME (Phụ lục D), nội dung công việc nhóm thực hiện tại lớp (Phụ lục E); và trang cuối ghi rõ tỷ lệ đóng góp cùng thông tin giới thiệu của từng thành viên trong nhóm.
 \end{itemize}
