@@ -461,7 +461,7 @@ Chỉ dùng số tính từ file, không dùng kiến thức bên ngoài; nếu 
 
 **E. Nhu cầu theo mùa**
 
-11. Bạn thường đi vào thời điểm nào? (*chọn nhiều*: Lễ, Tết / Nghỉ hè (tháng 6–8) / Cuối năm / Cuối tuần / Ngày thường)
+11. Bạn thường đi vào thời điểm nào? (*chọn nhiều*: Lễ, Tết / Nghỉ hè / Cuối năm / Cuối tuần / Ngày thường)
 
 **F. Thái độ với AI**
 
