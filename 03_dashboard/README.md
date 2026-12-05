@@ -1,26 +1,37 @@
 # Kỹ năng 3 – Dashboard xu hướng
 
-- **Công cụ:** Looker Studio (Scorecard, Line chart)
-- **Phụ trách:** Hằng
-- **Trạng thái:** Chưa bắt đầu
-- **Mục tiêu:** Theo dõi lượt đặt, tỷ lệ hủy, giá phòng theo tháng, so sánh City Hotel và Resort Hotel.
-- **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
-- **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 3).
+- **Công cụ chính:** Looker Studio / Google Data Studio (2 trang: 5 Scorecard, 3 Line chart, 2 Column chart, 1 Combo chart, 1 Heatmap table, 3 Controls Report-level)
+- **Công cụ đối chiếu:** Python (`matplotlib`), so sánh thêm Power BI Desktop (miễn phí)
+- **Phụ trách:** Hằng (Trần Thị Thanh Hằng – M2526004)
+- **Trạng thái:** **Xong** (06/12/2026)
+- **Link Dashboard (chế độ xem công khai – Unlisted):** https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG
+- **Mục tiêu:** Theo dõi lượt đặt, tỷ lệ hủy, giá phòng (ADR) và doanh thu ước tính theo tháng; so sánh City Hotel và Resort Hotel; phân tích nhu cầu theo mùa, phân khúc và quốc gia.
+- **Dữ liệu:** `../98_data/hotel_bookings_clean.csv` (119.203 lượt, 01/07/2015 – 31/08/2017; không sửa file gốc).
+- **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 3) và `workflow/huong_dan_looker_studio.md`.
 
-## Đầu ra cần có
+## Danh mục file đầu ra trong `03_dashboard/`
 
-Link dashboard (chế độ xem), ảnh chụp từng trang, mô tả các chỉ số.
+### 1. Link, hướng dẫn và bản xem trước (`workflow/`)
+- `workflow/link_dashboard.txt` — Link xem công khai Trang 1 & Trang 2 (Unlisted – Anyone on the internet with the link can view)
+- `workflow/huong_dan_looker_studio.md` — Hướng dẫn từng bước dựng Dashboard trên Looker Studio
+- `workflow/dashboard_xem_truoc.html` — Bản Dashboard tương tác cục bộ kiểm chứng số liệu
 
-## Cấu trúc thư mục
+### 2. Ảnh chụp chế độ View (`hinh/` – 9 ảnh PNG rõ nét)
+- `hinh/01_toan_trang_1_xu_huong.png` — Toàn trang 1 (`1. Tong quan & Xu huong`)
+- `hinh/02_scorecard_va_bo_loc.png` — Header, dải lưu ý, 3 bộ lọc và 5 thẻ Scorecard
+- `hinh/03_line_luot_dat_theo_thang.png` — Line chart 1: Số lượt đặt theo tháng
+- `hinh/04_line_ty_le_huy_theo_thang.png` — Line chart 2: Tỷ lệ hủy theo tháng (có đường tham chiếu 37,1%)
+- `hinh/05_line_adr_theo_thang.png` — Line chart 3: ADR trung bình theo tháng (điểm giao cắt tháng 7–8)
+- `hinh/06_toan_trang_2_phan_tich_sau.png` — Toàn trang 2 (`2. Mua, Phan khuc & Quoc gia`)
+- `hinh/07_mua_adr_va_doanh_thu.png` — Biểu đồ cột đôi ADR & Doanh thu ước tính theo mùa
+- `hinh/08_phan_khuc_thi_truong.png` — Combo chart phân khúc thị trường (`market_segment`)
+- `hinh/09_top_10_quoc_gia.png` — Bảng Heatmap Top 10 quốc gia (`country`)
 
-```
-03_dashboard/
-├── README.md     # file này: cập nhật trạng thái khi làm
-├── workflow/     # file .knwf, link dashboard hoặc mã nguồn
-├── hinh/         # ảnh chụp kết quả, đặt tên có số thứ tự (01_..., 02_...)
-├── prompts/      # P<n>_<ten>.txt — prompt đã dùng (nếu có dùng AI hỗ trợ)
-├── ketqua/       # bảng số liệu xuất ra (.csv, .xlsx)
-└── nhan-xet.md   # diễn giải kết quả để đưa vào báo cáo
-```
+### 3. Bảng số liệu kiểm chứng (`ketqua/`)
+- `ketqua/mo_ta_chi_so.csv` — Bảng mô tả chỉ số (tên, công thức Looker Studio, định dạng, ý nghĩa)
+- `ketqua/tong_quan_scorecard.csv`, `xu_huong_theo_thang.csv`, `theo_thang_trong_nam.csv`, `theo_mua.csv`, `theo_nam.csv`, `theo_phan_khuc.csv`, `top_quoc_gia.csv`
 
-Khi làm xong một phần, ghi một dòng vào `../AI-LOG.md` (ngày, người làm, việc đã làm).
+### 4. Mã đối chiếu, prompt & nhận xét
+- `python/phan_tich_xu_huong.py` — Mã nguồn Python đối chiếu công cụ (`matplotlib`)
+- `prompts/P1_huong_dan_va_phan_tich_dashboard.txt` — Nhật ký prompt đã dùng
+- `nhan-xet.md` — Diễn giải kết quả, bảng mô tả chỉ số và so sánh 3 công cụ (sẵn sàng đưa vào mục 3.5.3, 4.4 và 4.9 báo cáo LaTeX)
