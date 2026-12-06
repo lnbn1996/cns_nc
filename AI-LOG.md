@@ -41,6 +41,19 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 
 ## Nhật ký
 
+### 06/12/2026 – Trợ lý AI (Antigravity) – Rà soát kế hoạch & Bổ sung Chương 1 báo cáo LaTeX
+
+- **Prompt đã dùng:** Prompt chuẩn hóa quy trình 3 bước (Bước 0 đọc toàn bộ repo, Bước 1 lập `99_report/KE_HOACH_BO_SUNG.md`, Bước 2 bổ sung nội dung/hình/bảng/sơ đồ khoa học cho Chương 1 với văn phong học thuật trung tính và toàn vẹn dữ liệu).
+- **Phần AI thực hiện:**
+  - Lập `99_report/KE_HOACH_BO_SUNG.md` đánh giá hiện trạng Chương 1 (14 trang) và Chương 2 (16 trang), đề xuất bổ sung hình/bảng/sơ đồ và liệt kê 8 mâu thuẫn/vấn đề ở các phần ngoài phạm vi.
+  - Tạo script Python tái lập `99_report/baocao_latex/figures/tao_hinh_ch01.py` (`RANDOM_SEED = 42`, đọc `98_data/hotel_bookings_clean.csv`) xuất biểu đồ vector PDF và PNG 300 dpi `ch1_thuc_trang_huy_doanh_thu.{pdf,png}` (bảng màu Okabe–Ito).
+  - Bổ sung vào `99_report/baocao_latex/chapters/ch01_gioithieu/ch01_sec01_dat_van_de.tex`: Hình 1.1 mới (`fig:ch1-thuc-trang-huy-doanh-thu`) kèm phân tích định lượng thất thu doanh thu và phân khúc, Tiểu mục 1.2.3 & Bảng 1.2 mới (`tab:ch1-muc-tieu-gia-thuyet`, 5 giả thuyết $H_1$–$H_5$ gắn chỉ tiêu đo lường), Tiểu mục 1.3.4 (`sec:ch1-gioi-han`, 5 giới hạn nghiên cứu), đoạn chuyển tiếp sang Chương 2, đồng bộ công cụ Kỹ năng 6–7 (`Gemini` và `Julius AI`), tối ưu độ rộng cột bảng và biên dịch `main.pdf` bằng XeLaTeX không lỗi (Chương 1 tăng từ 14 lên 17 trang).
+- **Phần con người cần kiểm tra:**
+  - Kiểm tra lại các ngưỡng định lượng của giả thuyết $H_1$–$H_5$ trong Bảng 1.2 và đối chiếu trực quan Hình 1.1 trong `main.pdf` (trang 3, 7, 8).
+  - Cập nhật phần `% TODO` của giả thuyết $H_5$ sau khi Kỹ năng 6 và 7 có dữ liệu khảo sát và bảng kiểm chứng AI thực tế.
+  - Xem mục 3 của `99_report/KE_HOACH_BO_SUNG.md` để xử lý các mâu thuẫn ở phần ngoài phạm vi (trang bìa, Tóm tắt/Abstract, cấu hình `biblatex` APA trong `main.tex` và `references.bib`, bảng tiến độ Kỹ năng 3).
+  - Tự kiểm tra commit (`git show`) trước khi `git push`.
+
 ### 04/12/2026 (tối) – Ngọc (cùng Claude) – Đổi công cụ kỹ năng 6, 7
 
 - Kỹ năng 6 (phân tích khảo sát) và 7 (tìm mối liên hệ) đổi công cụ từ Claude/Gemini sang **Gemini (chính) và Julius AI (đối chiếu)**, bản miễn phí, theo đúng gợi ý trong `docs/BTH-nhom.pdf` và vì thầy khuyên dùng công cụ miễn phí. Đã sửa `README.md`, `06_khaosat/README.md`, `07_moilienhe/README.md` và `tong-quan-de-tai.md` (bảng so sánh công cụ, các bước, đầu ra, mục 3.4 và 4.9 dàn ý báo cáo, mẫu prompt).
