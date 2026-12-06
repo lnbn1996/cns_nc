@@ -41,6 +41,17 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 
 ## Nhật ký
 
+### 06/12/2026 (tiếp) – Trợ lý AI (Antigravity) – Mở rộng Chương 1 (20 trang) và Chương 2 (22 trang)
+
+- **Prompt đã dùng:** Yêu cầu mở rộng thêm chiều sâu nội dung, hình, bảng và sơ đồ khoa học cho cả Chương 1 và Chương 2 (không độn chữ, mọi số liệu tính trực tiếp từ `98_data/hotel_bookings_clean.csv` bằng script Python lưu trong repo, văn phong nghiên cứu trung tính).
+- **Phần AI thực hiện:**
+  - **Chương 1 (commit `f231b96`, tăng từ 14 → 20 trang, +6 trang):** Tạo script `figures/tao_hinh_ch01_mo_rong.py` xuất biểu đồ vector/300 dpi `ch1_leadtime_mua_vu.{pdf,png}`; bổ sung Hình 1.2 & Bảng 1.2 (tỷ lệ hủy theo 8 khoảng `lead_time` trước/sau bỏ `Non Refund` và ADR theo 4 mùa), Tiểu mục 1.2.4 & Hình 1.4 TikZ (`fig:ch1-ban-do-quyet-dinh`, bản đồ chuyển hóa câu hỏi sang quyết định bộ phận), Tiểu mục 1.4.3 & Bảng 1.7 (`tab:ch1-tieu-chi-so-sanh-cong-cu`, khung 6 tiêu chí so sánh công cụ).
+  - **Chương 2 (tăng từ 16 → 22 trang, +6 trang):** Tạo script `figures/tao_hinh_ch02.py` xuất biểu đồ 4 khung vector/300 dpi `ch2_phan_bo_thang_do.{pdf,png}` và tính thống kê mô tả 9 biến định lượng; bổ sung câu dẫn liên kết từ Chương 1, Hình 2.2 TikZ (`fig:ch2-vong-doi-ro-ri`, phân vùng rò rỉ theo vòng đời đặt phòng), Bảng 2.1 `longtable` (`tab:ch2-cau-truc-32-thuoc-tinh`, đặc tả đủ 32 thuộc tính gốc + 6 cột dẫn xuất), Bảng 2.3 (`tab:ch2-thong-ke-mo-ta-bien-so`), Hình 2.3 (`fig:ch2-phan-bo-thang-do`), bổ sung 5 công thức toán học đánh số (Information Gain Ratio, Cohen's $\kappa$, Davies--Bouldin, Adjusted $R^2$, Support/Confidence/Lift — tổng 15 công thức), Bảng 2.6 (`tab:ch2-khung-prompt-6-thanh-phan`) và đoạn tổng kết nối sang Chương 3.
+  - Biên dịch toàn bộ `main.tex` bằng XeLaTeX (2 lượt) ra `main.pdf`: **0 lỗi, 0 undefined reference, 0 cảnh báo Overfull/Underfull `\hbox` ở cả Chương 1 và Chương 2**; tổng dung lượng Chương 1 + Chương 2 đạt **42 trang nội dung** (toàn PDF ~59 trang).
+- **Phần con người cần kiểm tra:**
+  - Mở `main.pdf` kiểm tra trực quan các hình/bảng mới ở Chương 1 (trang 3–5, 7–8, 12, 18) và Chương 2 (trang 24–27, 31, 40).
+  - Kiểm tra commit (`git log -n 3`, `git show`) trước khi `git push` lên GitHub.
+
 ### 06/12/2026 – Trợ lý AI (Antigravity) – Rà soát kế hoạch & Bổ sung Chương 1 báo cáo LaTeX
 
 - **Prompt đã dùng:** Prompt chuẩn hóa quy trình 3 bước (Bước 0 đọc toàn bộ repo, Bước 1 lập `99_report/KE_HOACH_BO_SUNG.md`, Bước 2 bổ sung nội dung/hình/bảng/sơ đồ khoa học cho Chương 1 với văn phong học thuật trung tính và toàn vẹn dữ liệu).

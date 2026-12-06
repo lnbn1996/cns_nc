@@ -6,8 +6,10 @@
 
 \startcontents[chapters]
 \printmyminitoc{
-Chương này hệ thống hóa cơ sở lý luận và các kết quả nghiên cứu gần đây (giai đoạn 2021--2026) liên quan đến bài toán hủy phòng và quản trị doanh thu khách sạn, tổng hợp các công trình tiêu biểu triển khai trên bộ dữ liệu \textit{Hotel Booking Demand}, lược khảo nền tảng toán học của các thuật toán học máy, hệ thống độ đo đánh giá mô hình và phương pháp đo lường mối liên hệ thống kê có diễn giải, đồng thời phân tích cơ hội, rủi ro của trí tuệ nhân tạo sinh tạo cùng nguyên tắc đạo đức dữ liệu nhằm xác lập rõ khoảng trống nghiên cứu của đề tài.
+Chương này hệ thống hóa cơ sở lý luận và các kết quả nghiên cứu gần đây (giai đoạn 2021--2026) liên quan đến bài toán hủy phòng và quản trị doanh thu khách sạn, tổng hợp các công trình tiêu biểu triển khai trên bộ dữ liệu \textit{Hotel Booking Demand}, mô tả cấu trúc 32 thuộc tính gốc cùng cơ chế kiểm soát rò rỉ dữ liệu, lược khảo nền tảng toán học của các thuật toán học máy, hệ thống độ đo đánh giá mô hình và phương pháp đo lường mối liên hệ thống kê có diễn giải, đồng thời phân tích cơ hội, rủi ro của trí tuệ nhân tạo sinh tạo cùng nguyên tắc đạo đức dữ liệu nhằm xác lập khoảng trống nghiên cứu của đề tài.
 }
+
+Tiếp nối bốn câu hỏi nghiên cứu và năm giả thuyết định lượng ($H_1$--$H_5$) đã xác lập ở Chương~\ref{ch:gioi_thieu}, Chương 2 xây dựng cơ sở học thuật cho toàn bộ thiết kế thực nghiệm bằng cách rà soát các nghiên cứu liên quan, làm rõ đặc điểm cấu trúc dữ liệu nền và trình bày các công thức toán học cùng tiêu chí đánh giá sẽ áp dụng trong Chương~\ref{ch:phuong_phap}.
 
 % ==============================================================================
 \section{Bài toán hủy phòng và quản trị doanh thu trong ngành khách sạn}\label{sec:ch02_quan_tri_doanh_thu}
@@ -145,6 +147,140 @@ Các nghiên cứu gần đây chỉ ra ba vấn đề kỹ thuật cần lưu �
   \item \textbf{Mất cân bằng lớp và cấu trúc đặt khối:} Tỷ lệ hủy chung khoảng 37,1\% tạo ra mức lệch lớp vừa phải, làm giảm độ nhạy (Recall) của lớp hủy nếu mô hình chỉ tối ưu độ chính xác tổng thể (Accuracy). Đồng thời, tập dữ liệu không có mã định danh cho từng lượt đặt và có tỷ lệ lớn các bản ghi trùng thuộc tính --- tập trung ở nhóm \texttt{Non Refund} --- nên cần diễn giải cẩn trọng theo bối cảnh đặt đoàn hoặc đặt khối qua đại lý thay vì suy diễn nhân quả trực tiếp.
 \end{enumerate}
 
+Cơ chế phân vùng rủi ro rò rỉ dữ liệu theo dòng thời gian vòng đời một lượt đặt phòng được minh họa tại Hình~\ref{fig:ch2-vong-doi-ro-ri}, và cấu trúc đầy đủ 32 thuộc tính gốc cùng 6 thuộc tính dẫn xuất của tập dữ liệu sạch được hệ thống hóa trong Bảng~\ref{tab:ch2-cau-truc-32-thuoc-tinh}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=stealth,
+  font=\fontsize{8.3bp}{10.5bp}\selectfont,
+  stageBox/.style={
+    thick, rounded corners=4pt,
+    minimum width=4.55cm, minimum height=1.10cm,
+    text width=4.30cm, align=center, inner sep=4pt
+  },
+  varBox/.style={
+    rounded corners=4pt, thick,
+    minimum width=4.55cm, minimum height=2.55cm,
+    text width=4.30cm, align=center, inner sep=4pt
+  }
+]
+  % Hang 1: 3 giai doan thoi gian
+  \node[stageBox, draw=teal!75!black, fill=teal!12] (t1) at (2.275, 4.35)
+    {\textbf{Giai đoạn 1: Thời điểm đặt}\\(\textit{Booking Creation})};
+  \node[stageBox, draw=orange!75!black, fill=orange!12] (t2) at (7.40, 4.35)
+    {\textbf{Giai đoạn 2: Giai đoạn chờ}\\(\textit{Pre-Arrival Window})};
+  \node[stageBox, draw=yourcolor, fill=red!8] (t3) at (12.525, 4.35)
+    {\textbf{Giai đoạn 3: Nhận phòng / Hủy}\\(\textit{Check-in / Cancellation})};
+
+  % Hang 2: Nhom thuoc tinh tuong ung
+  \node[varBox, draw=teal!75!black, fill=teal!5] (v1) at (2.275, 1.55)
+    {\textbf{Biến hợp lệ (an toàn dự báo)}\\[3pt]
+     \texttt{hotel}, \texttt{lead\_time}, \texttt{adr},\\
+     \texttt{deposit\_type}, \texttt{market\_segment},\\
+     \texttt{meal}, \texttt{reserved\_room\_type},\\
+     \texttt{previous\_cancellations},\\
+     số khách, số đêm, mùa vụ};
+
+  \node[varBox, draw=orange!75!black, fill=orange!6] (v2) at (7.40, 1.55)
+    {\textbf{Biến nhạy cảm (cần kiểm tra)}\\[3pt]
+     \texttt{booking\_changes},\\
+     \texttt{days\_in\_waiting\_list},\\
+     {\fontsize{7.4bp}{9.5bp}\selectfont\texttt{required\_car\_parking\_spaces}},\\
+     \texttt{country} (xác nhận lúc nhận phòng)\\
+     $\rightarrow$ Loại hoặc thảo luận riêng};
+
+  \node[varBox, draw=yourcolor, fill=red!5] (v3) at (12.525, 1.55)
+    {\textbf{Rò rỉ trực tiếp (bắt buộc loại)}\\[3pt]
+     \texttt{reservation\_status}\\
+     \texttt{reservation\_status\_date}\\
+     \texttt{assigned\_room\_type}\\
+     (phản ánh kết cục sau đặt)\\
+     $\rightarrow$ Không đưa vào mô hình hủy};
+
+  % Mui ten dong thoi gian va xuong bien
+  \draw[->, very thick, linkColor] (t1.east) -- (t2.west);
+  \draw[->, very thick, linkColor] (t2.east) -- (t3.west);
+  \draw[->, thick, teal!75!black] (t1.south) -- (v1.north);
+  \draw[->, thick, orange!75!black] (t2.south) -- (v2.north);
+  \draw[->, thick, yourcolor] (t3.south) -- (v3.north);
+\end{tikzpicture}
+\caption{Phân vùng rủi ro rò rỉ dữ liệu theo vòng đời một lượt đặt phòng khách sạn}
+\label{fig:ch2-vong-doi-ro-ri}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả tổng hợp theo mô tả dữ liệu của Antonio và cộng sự (2019) và nhận xét chống rò rỉ của Yang và Miao (2024).
+\end{figure}
+
+{\renewcommand{\baselinestretch}{1.0}\fontsize{9.2bp}{11.2bp}\selectfont
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}}
+\caption{Cấu trúc 32 thuộc tính gốc của bộ dữ liệu \textit{Hotel Booking Demand} và 6 thuộc tính dẫn xuất trong tệp sạch\label{tab:ch2-cau-truc-32-thuoc-tinh}} \\
+\toprule
+\textbf{Tên thuộc tính} & \textbf{Kiểu} & \textbf{Ý nghĩa và miền giá trị thực tế} & \textbf{Xử lý / Rò rỉ dữ liệu} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tiếp tục từ trang trước}} \\
+\toprule
+\textbf{Tên thuộc tính} & \textbf{Kiểu} & \textbf{Ý nghĩa và miền giá trị thực tế} & \textbf{Xử lý / Rò rỉ dữ liệu} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\textit{Xem tiếp trang sau}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{l}{\textbf{Nhóm A --- Định danh cơ sở và biến mục tiêu (2 cột gốc)}} \\
+\texttt{hotel} & Chuỗi & Loại khách sạn (\texttt{City Hotel}, \texttt{Resort Hotel}) & Giữ nguyên; hợp lệ \\
+\texttt{is\_canceled} & Số (0/1) & Biến nhãn phân loại (1 = hủy, 0 = không hủy; 37,07\% hủy) & Biến mục tiêu (Kỹ năng 1, 4) \\
+\addlinespace[3pt]
+\multicolumn{4}{l}{\textbf{Nhóm B --- Thời điểm đặt và thời gian lưu trú (7 cột gốc)}} \\
+\texttt{lead\_time} & Số nguyên & Số ngày từ lúc đặt đến ngày đến (0--737 ngày) & Giữ nguyên; hợp lệ \\
+\texttt{arrival\_date\_\allowbreak year} & Số nguyên & Năm đến (2015, 2016, 2017) & Không dùng dự báo hủy \\
+\texttt{arrival\_date\_\allowbreak month} & Chuỗi & Tháng đến bằng tiếng Anh (January--December) & Biến giả hồi quy ADR \\
+\texttt{arrival\_date\_\allowbreak week\_number} & Số nguyên & Số thứ tự tuần trong năm (1--53) & Giữ nguyên; hợp lệ \\
+\texttt{arrival\_date\_\allowbreak day\_of\_month} & Số nguyên & Ngày trong tháng (1--31) & Giữ nguyên; hợp lệ \\
+\texttt{stays\_in\_\allowbreak weekend\_nights} & Số nguyên & Số đêm cuối tuần (Thứ Bảy, Chủ Nhật; 0--19) & Giữ nguyên; tạo \texttt{total\_nights} \\
+\texttt{stays\_in\_\allowbreak week\_nights} & Số nguyên & Số đêm ngày thường (Thứ Hai--Thứ Sáu; 0--50) & Giữ nguyên; tạo \texttt{total\_nights} \\
+\addlinespace[3pt]
+\multicolumn{4}{l}{\textbf{Nhóm C --- Cơ cấu khách, phòng, bữa ăn và giá phòng (8 cột gốc)}} \\
+\texttt{adults}, \texttt{children}, \texttt{babies} & Số nguyên & Số người lớn, trẻ em (4 thiếu $\rightarrow$ 0), em bé & Loại 180 dòng tổng khách $= 0$ \\
+\texttt{meal} & Chuỗi & Gói ăn (\texttt{BB}, \texttt{HB}, \texttt{FB}, \texttt{SC}) & Gộp 1.169 \texttt{Undefined} $\rightarrow$ \texttt{SC} \\
+\texttt{country} & Chuỗi & Mã quốc gia ISO alpha-3 (178 giá trị gồm \texttt{Unknown}) & Loại khỏi mô hình hủy (nghi rò rỉ) \\
+\texttt{reserved\_\allowbreak room\_type} & Chuỗi & Mã loại phòng đã đặt (ẩn danh A--L) & Bỏ phòng L (6 lượt) ở hồi quy \\
+\texttt{assigned\_\allowbreak room\_type} & Chuỗi & Mã loại phòng thực tế được giao lúc nhận phòng & \textbf{Rò rỉ nhãn}; loại khỏi Kỹ năng 1 \\
+\texttt{adr} & Số thực & Giá phòng trung bình mỗi đêm (EUR; 0--510 sau lọc) & Loại 2 ngoại lai ($-6,38$; 5.400) \\
+\addlinespace[3pt]
+\multicolumn{4}{l}{\textbf{Nhóm D --- Kênh phân phối, đặt cọc, đại lý và lịch sử khách (13 cột gốc)}} \\
+\texttt{market\_segment} & Chuỗi & Phân khúc thị trường (7 nhóm: Online TA, Groups...) & Loại 5 dòng \texttt{Undefined} \\
+\texttt{distribution\_\allowbreak channel} & Chuỗi & Kênh phân phối (TA/TO, Direct, Corporate, GDS) & Giữ nguyên; hợp lệ \\
+\texttt{is\_repeated\_\allowbreak guest} & Số (0/1) & Khách quay lại (1 = quay lại; chiếm 3,15\%) & Giữ nguyên; hợp lệ \\
+\texttt{previous\_\allowbreak cancellations} & Số nguyên & Số lượt khách đã hủy trước đó (0--26) & Giữ nguyên; hợp lệ \\
+\texttt{previous\_\allowbreak bookings\_\allowbreak not\_canceled} & Số nguyên & Số lượt không hủy trước đó (0--72) & Giữ nguyên; hợp lệ \\
+\texttt{booking\_\allowbreak changes} & Số nguyên & Số lần chỉnh sửa đặt phòng (0--18) & Cập nhật đến lúc nhận phòng; không dùng ở KN1 \\
+\texttt{deposit\_type} & Chuỗi & \texttt{No Deposit}, \texttt{Non Refund}, \texttt{Refundable} & Biến tách gốc cây quyết định \\
+\texttt{agent} & Chuỗi & Mã đại lý ẩn danh (\texttt{None} nếu không qua đại lý) & Đổi sang kiểu chuỗi \\
+\texttt{company} & Chuỗi & Mã công ty đặt phòng (thiếu 94\% giá trị) & \textbf{Loại khỏi tệp sạch} \\
+\texttt{days\_in\_\allowbreak waiting\_list} & Số nguyên & Số ngày trong danh sách chờ (0--391) & Không dùng ở KN1 (cập nhật hậu đặt) \\
+\texttt{customer\_type} & Chuỗi & \texttt{Transient}, \texttt{Transient-Party}, \texttt{Contract}, \texttt{Group} & Giữ nguyên; hợp lệ \\
+\texttt{required\_car\_\allowbreak parking\_spaces} & Số nguyên & Số chỗ đỗ xe yêu cầu (0--8; 0\% hủy khi $> 0$) & Ghi nhận nghi ngờ rò rỉ ở KN4 \\
+\texttt{total\_of\_\allowbreak special\_\allowbreak requests} & Số nguyên & Tổng số yêu cầu đặc biệt (0--5) & Giữ nguyên; hợp lệ \\
+\addlinespace[3pt]
+\multicolumn{4}{l}{\textbf{Nhóm E --- Trạng thái hậu kiểm (2 cột gốc, loại bỏ hoàn toàn)}} \\
+\texttt{reservation\_\allowbreak status} & Chuỗi & Trạng thái cuối (Canceled, Check-Out, No-Show) & \textbf{Rò rỉ nhãn trực tiếp; đã loại} \\
+\texttt{reservation\_\allowbreak status\_date} & Ngày & Ngày cập nhật trạng thái cuối cùng & \textbf{Rò rỉ nhãn trực tiếp; đã loại} \\
+\addlinespace[3pt]
+\multicolumn{4}{l}{\textbf{Nhóm F --- Thuộc tính dẫn xuất tạo thêm trong tệp sạch (6 cột mới)}} \\
+\texttt{arrival\_\allowbreak month\_num} & Số nguyên & Tháng đến dạng số nguyên (1--12) & Phục vụ sắp xếp và kiểm định \\
+\texttt{arrival\_date} & Ngày & Ngày đến định dạng \texttt{YYYY-MM-DD} & Trường thời gian Looker Studio \\
+\texttt{season} & Chuỗi & Mùa: \texttt{Xuan} (3--5), \texttt{He} (6--8), \texttt{Thu} (9--11), \texttt{Dong} (12--2) & Phân tích mùa vụ (KN1, KN3) \\
+\texttt{total\_nights} & Số nguyên & Tổng số đêm lưu trú = cuối tuần + ngày thường (0--69) & Đầu vào gom nhóm, hồi quy \\
+\texttt{total\_guests} & Số nguyên & Tổng số khách = người lớn + trẻ em + em bé (1--55) & Đầu vào gom nhóm, hồi quy \\
+\texttt{revenue\_est} & Số thực & Doanh thu phòng ước tính = \texttt{adr} $\times$ \texttt{total\_nights} & Thước đo doanh thu (KN3) \\
+\end{longtable}
+\par\vspace{-6pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ Antonio và cộng sự (2019), tài liệu tiền xử lý đề tài và thống kê miền giá trị trên \texttt{98\_data/hotel\_bookings\_clean.csv} (32 gốc $- 3$ cột loại $+ 6$ cột tạo thêm $= 35$ cột sạch).
+}
+
 \subsection{Hệ thống hóa các công trình tiêu biểu giai đoạn 2023--2026}
 
 Trong giai đoạn 2023--2026, các nghiên cứu khai thác bộ dữ liệu \textit{Hotel Booking Demand} và các bài toán phân khúc, dự báo nhu cầu khách sạn tập trung vào ba hướng chính: (i) cải thiện độ chính xác dự báo hủy phòng bằng học máy tổ hợp và học sâu; (ii) tăng khả năng giải thích mô hình (\textit{explainable AI} -- XAI) bằng cây quyết định và SHAP; và (iii) ứng dụng gom nhóm cùng dự báo chuỗi thời gian/công suất phục vụ quản trị doanh thu.
@@ -200,7 +336,7 @@ Silvestre và cộng sự (2026); Kmiecik \& Antonio (2026) & Dữ liệu hủy 
 Từ tổng hợp các nghiên cứu ở Bảng~\ref{tab:ch02_tong_hop_nghien_cuu}, có thể rút ra bốn định hướng phương pháp làm cơ sở cho thiết kế thực nghiệm ở Chương 3:
 \begin{itemize}[leftmargin=*]
   \item \textbf{Cân bằng giữa hiệu năng và khả năng diễn giải:} Các mô hình tổ hợp và học sâu giúp cải thiện AUC nhưng khó diễn giải trực tiếp, thường cần công cụ hậu kiểm như SHAP để giải thích (Eşidir, 2025; Yang \& Miao, 2024). Trong khi đó, cây quyết định đơn có cắt tỉa phù hợp vẫn đạt Accuracy và $F_1$ tương đương, đồng thời cho phép trích xuất trực tiếp các luật NẾU\ldots{} THÌ\ldots{} phục vụ quản lý vận hành (Herrera và cộng sự, 2024).
-  \item \textbf{Kiểm soát rò rỉ dữ liệu:} Cần loại bỏ các biến phản ánh thông tin sau thời điểm đặt như \texttt{reservation\_status} và \texttt{assigned\_\allowbreak room\_\allowbreak type}, đồng thời thận trọng với các trường có thể được cập nhật khi nhận phòng như \texttt{country}, \texttt{booking\_changes} hay \texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces} (Yang \& Miao, 2024).
+  \item \textbf{Kiểm soát rò rỉ dữ liệu:} Cần loại bỏ các biến phản ánh thông tin sau thời điểm đặt như trạng thái đặt phòng (\texttt{reservation\_\allowbreak status}) và phòng được giao (\texttt{assigned\_\allowbreak room\_\allowbreak type}), đồng thời thận trọng với các trường có thể được cập nhật lúc nhận phòng như \texttt{country}, \texttt{booking\_\allowbreak changes} hay số chỗ đỗ xe (Yang \& Miao, 2024).
   \item \textbf{Không đánh giá đơn lẻ bằng Accuracy:} Cần báo cáo đồng thời ma trận nhầm lẫn, Precision, Recall, $F_1$ theo từng lớp, Cohen's $\kappa$ và ROC-AUC để phản ánh đúng mức độ bỏ sót lượt hủy (Eşidir, 2025).
   \item \textbf{Lưu ý giới hạn thời điểm dữ liệu:} Do bộ dữ liệu 2015--2017 thuộc giai đoạn trước đại dịch (Silvestre và cộng sự, 2026), cần bổ sung khảo sát người tiêu dùng Việt Nam để đối chiếu xu hướng hành vi hiện nay.
 \end{itemize}
@@ -211,7 +347,44 @@ Từ tổng hợp các nghiên cứu ở Bảng~\ref{tab:ch02_tong_hop_nghien_cu
 
 \subsection{Cơ sở toán học các thuật toán học máy cốt lõi}
 
-Các bài toán thực nghiệm trong đề tài được xây dựng dựa trên cơ sở lý thuyết khai thác dữ liệu của Han, Pei và Tong (2022), gồm ba nhánh phương pháp chính: phân loại kèm trích xuất luật, gom nhóm không giám sát và hồi quy dự báo giá trị liên tục.
+Các bài toán thực nghiệm trong đề tài được xây dựng dựa trên cơ sở lý thuyết khai thác dữ liệu của Han, Pei và Tong (2022), gồm ba nhánh phương pháp chính: phân loại kèm trích xuất luật, gom nhóm không giám sát và hồi quy dự báo giá trị liên tục. Trước khi trình bày chi tiết từng thuật toán, Bảng~\ref{tab:ch2-thong-ke-mo-ta-bien-so} và Hình~\ref{fig:ch2-phan-bo-thang-do} tóm tắt đặc trưng phân bố của chín biến định lượng chủ chốt trên tệp dữ liệu sạch nhằm làm rõ căn cứ thống kê cho các lựa chọn chuẩn hóa, mô hình phi tuyến và kiểm định phi tham số.
+
+\begin{table}[H]
+\centering
+\caption{Thống kê mô tả các biến định lượng chủ chốt trong tệp dữ liệu sạch ($N = 119.203$)}
+\label{tab:ch2-thong-ke-mo-ta-bien-so}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{10bp}{12bp}\selectfont
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}rrrrrrrr}
+\toprule
+\textbf{Biến định lượng} & \textbf{TB} & \textbf{ĐLC} & \textbf{Min} & \textbf{Q1} & \textbf{TV} & \textbf{Q3} & \textbf{Max} & \textbf{Độ lệch} \\
+\midrule
+\texttt{lead\_time} (ngày) & 104,11 & 106,88 & 0 & 18 & 69 & 161 & 737 & 1,35 \\
+\texttt{adr} (EUR/đêm) & 101,93 & 48,04 & 0,00 & 69,50 & 94,95 & 126,00 & 510,00 & 1,03 \\
+\texttt{total\_nights} (đêm) & 3,43 & 2,54 & 0 & 2 & 3 & 4 & 69 & 3,19 \\
+\texttt{total\_guests} (người) & 1,97 & 0,72 & 1 & 2 & 2 & 2 & 55 & 10,34 \\
+\texttt{total\_of\_special\_\allowbreak requests} & 0,57 & 0,79 & 0 & 0 & 0 & 1 & 5 & 1,35 \\
+\texttt{previous\_\allowbreak cancellations} & 0,09 & 0,84 & 0 & 0 & 0 & 0 & 26 & 24,44 \\
+\texttt{booking\_changes} & 0,22 & 0,64 & 0 & 0 & 0 & 0 & 18 & 5,50 \\
+\texttt{days\_in\_\allowbreak waiting\_list} & 2,32 & 17,60 & 0 & 0 & 0 & 0 & 391 & 11,95 \\
+\texttt{revenue\_est} (EUR) & 358,28 & 335,59 & 0,00 & 146,70 & 267,00 & 446,62 & 7.590,00 & 2,96 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Ghi chú:} TB = trung bình; ĐLC = độ lệch chuẩn; Q1, Q3 = tứ phân vị thứ nhất và thứ ba; TV = trung vị; Độ lệch = hệ số bất đối xứng (\textit{skewness}).\\
+\textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch02.py}.
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/ch2_phan_bo_thang_do.pdf}
+\caption{Đặc trưng phân bố lệch phải, chênh lệch thang đo giữa năm biến gom nhóm và quan hệ phi tuyến của ADR theo 12 tháng lịch ($N = 119.203$)}
+\label{fig:ch2-phan-bo-thang-do}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch02.py}.
+\end{figure}
+
+Ba nhận định phương pháp luận rút ra trực tiếp từ Bảng~\ref{tab:ch2-thong-ke-mo-ta-bien-so} và Hình~\ref{fig:ch2-phan-bo-thang-do} gồm: (i) toàn bộ chín biến định lượng đều có hệ số lệch dương (từ 1,03 ở \texttt{adr} đến 24,44 ở \texttt{previous\_cancellations}), trong đó trung vị \texttt{lead\_time} của lượt bị hủy là 113 ngày so với 45 ngày ở lượt không hủy, cho thấy cần kết hợp trung vị và kiểm định phi tham số (Spearman, Kruskal--Wallis) song song với trung bình; (ii) năm biến gom nhóm chênh lệch biên độ tới hơn 140 lần (từ 0--5 ở số yêu cầu đặc biệt đến 0--737 ở \texttt{lead\_time}, Hình~\ref{fig:ch2-phan-bo-thang-do}(c)), đòi hỏi chuẩn hóa $z$-score trước khi chạy $k$-Means; và (iii) đường ADR theo 12 tháng lịch (Hình~\ref{fig:ch2-phan-bo-thang-do}(d)) thể hiện rõ tính phi tuyến cùng điểm giao cắt vào tháng 7--8 khi Resort Hotel đạt đỉnh 186,79~EUR/đêm (cao hơn City Hotel 71,90~EUR/đêm), giải thích lý do cần so sánh hồi quy tuyến tính với mô hình tổ hợp cây phi tuyến.
 
 \subsubsection{Cây quyết định (Decision Tree), trích xuất luật NẾU\ldots{} THÌ\ldots{} và Rừng ngẫu nhiên}
 
@@ -223,7 +396,12 @@ trong đó $p_c$ là tỷ lệ bản ghi thuộc lớp $c$ tại nút $D$. Khi m
 \begin{equation}\label{eq:ch02_gini_gain}
   \Delta \mathrm{Gini}(D, A) = \mathrm{Gini}(D) - \left( \frac{|D_1|}{|D|}\,\mathrm{Gini}(D_1) + \frac{|D_2|}{|D|}\,\mathrm{Gini}(D_2) \right)
 \end{equation}
-Thuật toán chọn thuộc tính và điểm chia làm cực đại $\Delta \mathrm{Gini}(D, A)$ ở mỗi nút. Nhằm tránh quá khớp (\textit{overfitting}) và bảo đảm cây đủ gọn để diễn giải, nghiên cứu kết hợp hai cơ chế kiểm soát độ phức tạp: ràng buộc số bản ghi tối thiểu ở mỗi nút lá (\textit{minimum records per node}) và cắt tỉa theo nguyên lý độ dài mô tả tối thiểu (MDL -- \textit{Minimum Description Length}) cùng cắt tỉa giảm lỗi (\textit{reduced error pruning}) (Han và cộng sự, 2022).
+Thuật toán chọn thuộc tính và điểm chia làm cực đại $\Delta \mathrm{Gini}(D, A)$ ở mỗi nút. Bên cạnh chỉ số Gini dùng cho cây quyết định đơn ở Kỹ năng 1, mô hình Rừng ngẫu nhiên trên KNIME (Kỹ năng 4) sử dụng tiêu chí \textbf{tỷ số lợi ích thông tin} (\textit{Information Gain Ratio}) nhằm hạn chế thiên vị đối với các thuộc tính định danh có nhiều giá trị phân biệt:
+\begin{equation}\label{eq:ch2-gain-ratio}
+  \mathrm{GainRatio}(D, A) = \frac{\mathrm{Info}(D) - \sum_{v=1}^{V}\frac{|D_v|}{|D|}\mathrm{Info}(D_v)}{-\sum_{v=1}^{V}\frac{|D_v|}{|D|}\log_2\!\left(\frac{|D_v|}{|D|}\right)}, \qquad
+  \mathrm{Info}(D) = -\sum_{c=1}^{C} p_c \log_2 p_c
+\end{equation}
+Nhằm tránh quá khớp (\textit{overfitting}) và bảo đảm cây đủ gọn để diễn giải, nghiên cứu kết hợp hai cơ chế kiểm soát độ phức tạp: ràng buộc số bản ghi tối thiểu ở mỗi nút lá (\textit{minimum records per node}) và cắt tỉa theo nguyên lý độ dài mô tả tối thiểu (MDL -- \textit{Minimum Description Length}) cùng cắt tỉa giảm lỗi (\textit{reduced error pruning}) (Han và cộng sự, 2022).
 
 Một đặc điểm đáng chú ý của cây quyết định là khả năng chuyển đổi trực tiếp thành tập \textbf{luật quyết định dạng NẾU\ldots{} THÌ\ldots{}}: mỗi đường đi từ nút gốc đến một nút lá $L_j$ tạo thành một luật, trong đó vế \textbf{NẾU} là phép hội logic của các điều kiện tách dọc đường đi, vế \textbf{THÌ} là nhãn lớp đa số tại lá $L_j$, đi kèm hai tham số định lượng là số lượt đặt $|L_j|$ và tỷ lệ hủy thực nghiệm $\hat{p}_{\text{hủy}}(L_j)$ tại lá (sau đó kiểm chứng lại độ ổn định trên tập kiểm tra độc lập). Ngoài ra, để đánh giá độ quan trọng của từng thuộc tính khách quan hơn cây đơn, thuật toán \textbf{Rừng ngẫu nhiên} (\textit{Random Forest}) xây dựng tập hợp $B$ cây độc lập thông qua lấy mẫu có hoàn lại (\textit{bootstrap}) trên các dòng dữ liệu và chọn ngẫu nhiên tập con đặc trưng tại mỗi nút tách; các bản ghi không rơi vào mẫu bootstrap tạo thành tập ngoài túi (\textit{Out-of-Bag} -- OOB) cho phép ước lượng sai số nội tại và thống kê tỷ lệ tách đặc trưng (Han và cộng sự, 2022).
 
@@ -353,19 +531,32 @@ Việc lựa chọn độ đo đánh giá phù hợp với cấu trúc phân b�
   \mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}, \qquad
   F_1 = \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
 \end{equation}
-Trong bối cảnh khách sạn, $\mathrm{Precision}$ cao giúp hạn chế làm phiền khách hàng thật sự đến ở khi áp dụng biện pháp xác nhận hoặc yêu cầu đặt cọc, trong khi $\mathrm{Recall}$ đo lường tỷ lệ lượt hủy thực tế được phát hiện kịp thời (quan trọng nếu dùng cho bài toán tính toán \textit{overbooking}). Bên cạnh đó, hệ số đồng thuận \textbf{Cohen's $\kappa$} hiệu chỉnh tỷ lệ đoán đúng ngẫu nhiên, còn diện tích dưới đường cong \textbf{ROC-AUC} đánh giá năng lực xếp hạng xác suất hủy trên mọi ngưỡng cắt (Eşidir, 2025; Yang \& Miao, 2024).
+Trong bối cảnh khách sạn, $\mathrm{Precision}$ cao giúp hạn chế làm phiền khách hàng thật sự đến ở khi áp dụng biện pháp xác nhận hoặc yêu cầu đặt cọc, trong khi $\mathrm{Recall}$ đo lường tỷ lệ lượt hủy thực tế được phát hiện kịp thời (quan trọng nếu dùng cho bài toán tính toán \textit{overbooking}). Bên cạnh đó, hệ số đồng thuận \textbf{Cohen's $\kappa$} hiệu chỉnh tỷ lệ đoán đúng ngẫu nhiên, còn diện tích dưới đường cong \textbf{ROC-AUC} đánh giá năng lực xếp hạng xác suất hủy trên mọi ngưỡng cắt (Eşidir, 2025; Yang \& Miao, 2024):
+\begin{equation}\label{eq:ch2-kappa}
+\begin{aligned}
+  \kappa &= \frac{p_o - p_e}{1 - p_e}, \qquad p_o = \frac{\mathrm{TP}+\mathrm{TN}}{N}, \\
+  p_e &= \frac{(\mathrm{TP}+\mathrm{FP})(\mathrm{TP}+\mathrm{FN}) + (\mathrm{TN}+\mathrm{FP})(\mathrm{TN}+\mathrm{FN})}{N^2}
+\end{aligned}
+\end{equation}
+trong đó $p_o$ là độ chính xác quan sát và $p_e$ là xác suất trùng khớp kỳ vọng theo phân bố biên ngẫu nhiên.
 
 \textbf{Đối với bài toán gom nhóm khách hàng (Kỹ năng 2):} Vì gom nhóm không có nhãn chuẩn, số cụm tối ưu $k$ cần được quyết định kết hợp giữa độ chặt nội cụm và độ tách biệt liên cụm. Ngoài đồ thị $\mathrm{SSE}(k)$ theo phương pháp khuỷu tay (\textit{elbow method}), \textbf{hệ số Silhouette} cho mỗi điểm $i$ được định nghĩa là:
 \begin{equation}\label{eq:ch02_silhouette}
   s(i) = \frac{b(i) - a(i)}{\max\left\{a(i),\, b(i)\right\}} \in [-1, 1]
 \end{equation}
-trong đó $a(i)$ là khoảng cách trung bình từ điểm $i$ đến các điểm cùng cụm và $b(i)$ là khoảng cách trung bình nhỏ nhất từ $i$ đến các điểm thuộc cụm lân cận gần nhất. Giá trị $s(i)$ càng gần 1 chứng tỏ cấu trúc cụm càng tách biệt rõ; với dữ liệu hành vi khách hàng biến thiên liên tục, mức Silhouette khoảng $0{,}25$--$0{,}50$ thường phản ánh cấu trúc phân khúc có độ chồng lấn tự nhiên ở vùng ranh giới (Han và cộng sự, 2022; Chalupa \& Petricek, 2024). Ngoài ra, chỉ số \textbf{Davies--Bouldin} (DBI) đo tỷ số giữa độ phân tán nội cụm và khoảng cách giữa các tâm cụm (giá trị càng nhỏ càng tốt) thường được dùng như tiêu chí tham khảo bổ trợ.
+trong đó $a(i)$ là khoảng cách trung bình từ điểm $i$ đến các điểm cùng cụm và $b(i)$ là khoảng cách trung bình nhỏ nhất từ $i$ đến các điểm thuộc cụm lân cận gần nhất. Giá trị $s(i)$ càng gần 1 chứng tỏ cấu trúc cụm càng tách biệt rõ; với dữ liệu hành vi khách hàng biến thiên liên tục, mức Silhouette khoảng $0{,}25$--$0{,}50$ thường phản ánh cấu trúc phân khúc có độ chồng lấn tự nhiên ở vùng ranh giới (Han và cộng sự, 2022; Chalupa \& Petricek, 2024). Ngoài ra, chỉ số \textbf{Davies--Bouldin} (DBI) đo tỷ số giữa độ phân tán nội cụm $\sigma_j$ và khoảng cách giữa các tâm cụm $d(\boldsymbol{\mu}_j, \boldsymbol{\mu}_m)$ (giá trị càng nhỏ càng tốt) được dùng như tiêu chí tham khảo bổ trợ:
+\begin{equation}\label{eq:ch2-dbi}
+  \mathrm{DBI} = \frac{1}{k}\sum_{j=1}^{k} \max_{m \neq j}\left(\frac{\sigma_j + \sigma_m}{\|\boldsymbol{\mu}_j - \boldsymbol{\mu}_m\|_2}\right)
+\end{equation}
 
-\textbf{Đối với bài toán hồi quy giá phòng ADR (Kỹ năng 5):} Chất lượng dự báo giá trị liên tục được đo đồng thời bằng hai thước đo sai số ở đơn vị gốc (EUR/đêm) là sai số tuyệt đối trung bình (MAE) và căn bậc hai sai số bình phương trung bình (RMSE), kết hợp với hệ số xác định $R^2$ phản ánh tỷ lệ phương sai của giá phòng mà mô hình giải thích được:
+\textbf{Đối với bài toán hồi quy giá phòng ADR (Kỹ năng 5):} Chất lượng dự báo giá trị liên tục được đo đồng thời bằng hai thước đo sai số ở đơn vị gốc (EUR/đêm) là sai số tuyệt đối trung bình (MAE) và căn bậc hai sai số bình phương trung bình (RMSE), kết hợp với hệ số xác định $R^2$ và hệ số xác định hiệu chỉnh $R^2_{\text{adj}}$ (có phạt số lượng biến dự đoán $p$):
 \begin{equation}\label{eq:ch02_reg_metrics}
   \mathrm{MAE} = \frac{1}{N}\sum_{i=1}^{N}|y_i - \hat{y}_i|, \qquad
   \mathrm{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}, \qquad
   R^2 = 1 - \frac{\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{N}(y_i - \bar{y})^2}
+\end{equation}
+\begin{equation}\label{eq:ch2-radj}
+  R^2_{\text{adj}} = 1 - (1 - R^2)\frac{N - 1}{N - p - 1}
 \end{equation}
 So với MAE, RMSE phạt nặng hơn các sai số dự báo lớn ở nhóm phòng giá cao; sự chênh lệch lớn giữa RMSE và MAE cùng biểu đồ phần dư dạng phễu là dấu hiệu trực quan cho thấy sự hiện diện của ngoại lai hoặc cấu trúc phi tuyến (Han và cộng sự, 2022). Bảng~\ref{tab:ch02_do_do_danh_gia} tóm tắt vai trò và lý do lựa chọn từng độ đo trong đề tài.
 
@@ -423,7 +614,14 @@ Với cặp \textbf{biến định danh -- định danh} (như loại đặt c�
 \end{equation}
 với $O_{uv}$ và $E_{uv}$ lần lượt là tần số quan sát và tần số kỳ vọng ở ô $(u, v)$ của bảng chéo $R \times C$.
 
-Với cặp \textbf{biến định danh -- định lượng}, phương pháp tương quan điểm--nhị phân (\textit{point-biserial}) phù hợp khi một biến mang giá trị nhị phân (ví dụ giữa \texttt{lead\_time} và \texttt{is\_canceled}), còn phân tích phương sai một nhân tố (\textbf{ANOVA}) hoặc kiểm định phi tham số \textbf{Kruskal--Wallis} phù hợp để so sánh phân bố giá phòng \texttt{adr} giữa nhiều tháng hoặc nhiều loại phòng. Bên cạnh các kiểm định song biến, lĩnh vực khai thác dữ liệu còn cung cấp hai cách tiếp cận đa biến để phát hiện mối liên hệ có diễn giải: (i) \textbf{luật kết hợp} (\textit{association rules}) đánh giá bằng độ hỗ trợ (\textit{support}), độ tin cậy (\textit{confidence}) và độ nâng (\textit{lift}); và (ii) \textbf{mức độ quan trọng đặc trưng} từ mô hình học máy, gồm tổng mức giảm Gini, tỷ lệ tách nút \texttt{\#splits/\#candidates} trong Random Forest và giá trị \textbf{SHAP} dựa trên lý thuyết trò chơi hợp tác (Han và cộng sự, 2022; Eşidir, 2025).
+Với cặp \textbf{biến định danh -- định lượng}, phương pháp tương quan điểm--nhị phân (\textit{point-biserial}) phù hợp khi một biến mang giá trị nhị phân (ví dụ giữa \texttt{lead\_time} và \texttt{is\_canceled}), còn phân tích phương sai một nhân tố (\textbf{ANOVA}) hoặc kiểm định phi tham số \textbf{Kruskal--Wallis} phù hợp để so sánh phân bố giá phòng \texttt{adr} giữa nhiều tháng hoặc nhiều loại phòng. Bên cạnh các kiểm định song biến, lĩnh vực khai thác dữ liệu còn cung cấp hai cách tiếp cận đa biến để phát hiện mối liên hệ có diễn giải: (i) \textbf{luật kết hợp} (\textit{association rules}) dạng $X \Rightarrow Y$ đánh giá bằng ba chỉ số độ hỗ trợ (\textit{support}), độ tin cậy (\textit{confidence}) và độ nâng (\textit{lift}):
+\begin{equation}\label{eq:ch2-assoc}
+\begin{aligned}
+  \mathrm{Support}(X \Rightarrow Y) &= P(X \cup Y), \qquad \mathrm{Confidence}(X \Rightarrow Y) = \frac{P(X \cup Y)}{P(X)}, \\
+  \mathrm{Lift}(X \Rightarrow Y) &= \frac{P(X \cup Y)}{P(X)\,P(Y)}
+\end{aligned}
+\end{equation}
+trong đó $\mathrm{Lift} > 1$ cho thấy hai hiện tượng đồng xuất hiện với tần suất cao hơn trường hợp độc lập thống kê; và (ii) \textbf{mức độ quan trọng đặc trưng} từ mô hình học máy, gồm tổng mức giảm Gini chuẩn hóa, tỷ lệ tách nút \texttt{\#splits/\#candidates} qua các tầng đầu của Random Forest và giá trị \textbf{SHAP} dựa trên lý thuyết trò chơi hợp tác (Han và cộng sự, 2022; Eşidir, 2025).
 
 \begin{table}[H]
 \centering
@@ -533,6 +731,35 @@ Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượn
 \textit{Nguồn:} Nhóm tác giả thiết kế dựa trên Dwivedi và cộng sự (2024), Sop và Kurçer (2024) và Gadotti và cộng sự (2024).
 \end{figure}
 
+Để chuẩn hóa cách thiết kế câu lệnh cho Kỹ năng 6 và Kỹ năng 7 theo yêu cầu của giảng viên học phần CT999, Bảng~\ref{tab:ch2-khung-prompt-6-thanh-phan} đặc tả vai trò, rủi ro khi thiếu và cơ chế kiểm chứng tương ứng của từng thành phần trong khung Prompt sáu thành phần.
+
+\begin{table}[H]
+\centering
+\caption{Đặc tả khung câu lệnh (Prompt) sáu thành phần cho phân tích dữ liệu định lượng có kiểm chứng}
+\label{tab:ch2-khung-prompt-6-thanh-phan}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{10.5bp}{12.5bp}\selectfont
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}
+\toprule
+\textbf{Thành phần} & \textbf{Nội dung bắt buộc trong câu lệnh} & \textbf{Rủi ro nếu bỏ qua} & \textbf{Áp dụng trong đề tài} \\
+\midrule
+1. Vai trò & Xác định vai trò chuyên môn (chuyên viên phân tích du lịch -- khách sạn). & Câu trả lời chung chung, thiếu thuật ngữ chuyên ngành. & Đồng nhất ở mọi Prompt của Kỹ năng 6 và 7. \\
+\addlinespace[3pt]
+2. Ngữ cảnh & Nêu tên đề tài, nguồn dữ liệu, quy mô mẫu và mục tiêu học thuật. & AI hiểu sai phạm vi hoặc ghép nhầm bối cảnh dữ liệu. & Nêu rõ 2 nguồn: PMS 2015--2017 và khảo sát Việt Nam 2026. \\
+\addlinespace[3pt]
+3. Dữ liệu đầu vào & Mô tả danh sách cột, kiểu biến, đơn vị và các quy ước lọc trước. & AI dùng sai cột hoặc nhầm kiểu biến định danh thành số. & Đính kèm bảng mô tả cột từ tệp sạch và 14 câu khảo sát. \\
+\addlinespace[3pt]
+4. Nhiệm vụ cụ thể & Chia nhỏ đầu việc (làm sạch, tần suất, Likert, cặp biến kiểm định). & AI bỏ sót câu hỏi hoặc chọn phép tính không phù hợp. & Tách rõ Kỹ năng 6 (mô tả đơn biến) và Kỹ năng 7 (liên hệ đa biến). \\
+\addlinespace[3pt]
+5. Định dạng đầu ra \& ví dụ & Quy định cấu trúc bảng, biểu đồ và đưa 1--2 ví dụ mẫu (\textit{few-shot}). & Khó so sánh kết quả giữa Gemini và Julius AI. & Chuẩn hóa mẫu trích dẫn số liệu kèm $n$, tỷ lệ \% và phép tính. \\
+\addlinespace[3pt]
+6. Ràng buộc \& kiểm chứng & Cấm dùng số ngoài tệp; yêu cầu nêu chuỗi suy luận và tách biệt suy luận với số đếm. & Phát sinh ảo giác số liệu và nhầm lẫn tương quan -- nhân quả. & Tính lại mọi số liệu bằng KNIME/Python/Sheets và lập bảng Đúng/Sai. \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ Dwivedi và cộng sự (2024), Sop và Kurçer (2024) và yêu cầu học phần CT999.
+}
+\end{table}
+
 \subsection{Đạo đức dữ liệu và giới hạn của kỹ thuật ẩn danh hóa}
 
 Một khía cạnh ít được chú ý trong các bài toán khai thác dữ liệu ứng dụng là giới hạn thực tế của kỹ thuật ẩn danh hóa. Gadotti và cộng sự (2024) chỉ ra trên tạp chí \textit{Science Advances} rằng việc xóa tên hay địa chỉ email không phải lúc nào cũng bảo đảm hoàn toàn quyền riêng tư, vì tổ hợp nhiều thuộc tính phụ (như dấu thời gian gửi biểu mẫu kết hợp nhóm tuổi, nghề nghiệp và đặc điểm ít gặp) vẫn có thể làm tăng nguy cơ nhận diện lại trong các tập dữ liệu nhỏ.
@@ -575,4 +802,4 @@ Bối cảnh dữ liệu & Dữ liệu \textit{Hotel Booking Demand} cũ (2015--
 }
 \end{table}
 
-Những cơ sở lý thuyết, hệ thống độ đo và khoảng trống nghiên cứu được xác lập trong Chương 2 là nền tảng trực tiếp để nhóm thiết kế quy trình xử lý dữ liệu, cấu hình bảy bài toán kỹ năng, xây dựng bảng khảo sát và quy trình kiểm chứng chéo trong Chương 3.
+Những cơ sở lý thuyết, cấu trúc 32 thuộc tính kèm phân vùng rò rỉ dữ liệu, hệ thống 15 công thức toán học -- độ đo đánh giá và bốn khoảng trống nghiên cứu được xác lập trong Chương 2 là căn cứ trực tiếp cho Chương~\ref{ch:phuong_phap}. Cụ thể, phân vùng rò rỉ ở Hình~\ref{fig:ch2-vong-doi-ro-ri} và thống kê phân bố ở Hình~\ref{fig:ch2-phan-bo-thang-do} định hướng quy trình tiền xử lý 10 bước; các công thức ở Mục~\ref{sec:ch02_co_so_phuong_phap} xác định tham số cấu hình KNIME/Python cho bảy bài toán; còn khung câu lệnh sáu thành phần ở Bảng~\ref{tab:ch2-khung-prompt-6-thanh-phan} và nguyên tắc đạo đức ở Mục~\ref{sec:ch02_ai_dao_duc} được cụ thể hóa thành thiết kế khảo sát, bộ prompt và mục Cam kết đạo đức trong chương tiếp theo.
