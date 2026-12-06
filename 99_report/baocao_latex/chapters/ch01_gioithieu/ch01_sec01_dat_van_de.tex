@@ -63,6 +63,51 @@ Từ số liệu ở Bảng~\ref{tab:ch01_thong_ke_nhanh}, có thể thấy hi�
 
 Thực tế này cho thấy khách sạn không chỉ cần theo dõi số liệu tổng hợp sau sự việc mà cần dự đoán sớm nguy cơ hủy của từng lượt đặt, nhận diện các phân khúc khách hàng, phân tích các yếu tố ảnh hưởng đến giá phòng ADR và theo dõi biến động nhu cầu theo mùa.
 
+Bên cạnh sự chênh lệch theo loại khách sạn và phân khúc thị trường, dữ liệu đặt phòng còn thể hiện hai quy luật nền có tác động trực tiếp đến thiết kế bài toán ở các chương sau: (i) ảnh hưởng của thời gian đặt trước và yếu tố đặt cọc không hoàn tiền (\texttt{Non Refund}) lên xác suất hủy; và (ii) sự đảo chiều mức giá phòng ADR giữa hai loại hình khách sạn theo mùa vụ. Hình~\ref{fig:ch1-leadtime-mua-vu} và Bảng~\ref{tab:ch1-thong-ke-leadtime-mua} tổng hợp các giá trị định lượng tương ứng trên toàn bộ 119.203 lượt đặt sạch.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/ch1_leadtime_mua_vu.pdf}
+\caption{Tỷ lệ hủy phòng theo khoảng thời gian đặt trước (toàn tập và khi loại \texttt{Non Refund}) và biến động ADR theo mùa giữa hai khách sạn}
+\label{fig:ch1-leadtime-mua-vu}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch01\_mo\_rong.py}.
+\end{figure}
+
+Số liệu ở Hình~\ref{fig:ch1-leadtime-mua-vu}(a) và Bảng~\ref{tab:ch1-thong-ke-leadtime-mua} cho thấy nếu xét toàn tập, tỷ lệ hủy tăng liên tục từ 6,66\% (đặt trong ngày) lên 67,65\% (đặt trước trên 365 ngày). Tuy nhiên, khi loại bỏ 14.586 lượt \texttt{Non Refund} (còn 104.617 lượt), tỷ lệ hủy ở nhóm đặt trước trên 365 ngày giảm từ 67,65\% xuống còn 20,59\% ($n = 1.282$), trong khi vẫn giữ xu hướng tăng đơn điệu trong phạm vi một năm (từ 6,39\% ở 0 ngày lên 39,80\% ở 181--365 ngày). Kết quả sơ bộ này gợi ý sự hiện diện của biến nhiễu gắn với hành vi đặt khối sớm và củng cố lý do cần phân tích luật quyết định kết hợp phân tầng dữ liệu. Ở chiều mùa vụ (Hình~\ref{fig:ch1-leadtime-mua-vu}(b)), City Hotel duy trì ADR cao hơn Resort Hotel trong ba mùa Xuân, Thu, Đông (chênh từ 27,59 đến 37,93~EUR/đêm), nhưng vào mùa Hè (tháng 6--8), ADR của Resort Hotel tăng lên 156,67~EUR/đêm (gấp 2,69 lần mùa Đông 58,24~EUR/đêm), vượt City Hotel (114,97~EUR/đêm) 41,70~EUR/đêm.
+
+\begin{table}[H]
+\centering
+\caption{Thống kê đối chiếu tỷ lệ hủy theo khoảng thời gian đặt trước và giá phòng ADR theo mùa ($N = 119.203$)}
+\label{tab:ch1-thong-ke-leadtime-mua}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{10.5bp}{12.5bp}\selectfont
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedleft\arraybackslash}p{0.14\textwidth}>{\raggedleft\arraybackslash}p{0.16\textwidth}>{\raggedleft\arraybackslash}p{0.18\textwidth}>{\raggedleft\arraybackslash}p{0.20\textwidth}}
+\toprule
+\textbf{Khoảng \texttt{lead\_time}} & \textbf{Số lượt (toàn tập)} & \textbf{Tỷ lệ hủy (toàn tập)} & \textbf{Số lượt (bỏ \texttt{Non Refund})} & \textbf{Tỷ lệ hủy (bỏ \texttt{Non Refund})} \\
+\midrule
+0 ngày (trong ngày) & 6.264 & 6,66\% & 6.243 & 6,39\% \\
+1--7 ngày & 13.368 & 10,96\% & 13.268 & 10,40\% \\
+8--13 ngày & 6.056 & 21,96\% & 5.995 & 21,20\% \\
+14--30 ngày & 12.888 & 30,66\% & 12.455 & 28,37\% \\
+31--90 ngày & 29.528 & 37,73\% & 27.123 & 32,22\% \\
+91--180 ngày & 26.419 & 44,74\% & 22.332 & 34,82\% \\
+181--365 ngày & 21.533 & 55,46\% & 15.919 & 39,80\% \\
+$> 365$ ngày & 3.147 & 67,65\% & 1.282 & 20,59\% \\
+\midrule
+\textbf{Mùa (\texttt{season})} & \textbf{Tổng số lượt} & \textbf{Tỷ lệ hủy chung} & \textbf{ADR City (EUR)} & \textbf{ADR Resort (EUR)} \\
+\midrule
+Xuân (Tháng 3--5) & 32.624 & 37,83\% & 109,65 & 71,72 \\
+Hè (Tháng 6--8) & 37.429 & 38,75\% & 114,97 & 156,67 \\
+Thu (Tháng 9--11) & 28.418 & 36,88\% & 101,31 & 69,07 \\
+Đông (Tháng 12--2) & 20.732 & 33,12\% & 85,83 & 58,24 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Ghi chú:} Mùa Hè gồm 8 tháng dữ liệu trong chuỗi 26 tháng (tháng 7--8 xuất hiện 3 năm), ba mùa còn lại mỗi mùa gồm 6 tháng dữ liệu.\\
+\textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch01\_mo\_rong.py}.
+}
+\end{table}
+
 \subsection{Vai trò của khai thác dữ liệu và trí tuệ nhân tạo trong khách sạn thông minh}
 
 Cùng với quá trình số hóa hoạt động quản lý, hệ thống quản trị khách sạn (\textit{Property Management System} --- PMS) lưu trữ khối lượng lớn dữ liệu giao dịch chi tiết về thời điểm đặt, thời gian lưu trú, cơ cấu khách, kênh phân phối, yêu cầu đặc biệt, chính sách đặt cọc và mức giá theo từng đêm. Khai thác dữ liệu (\textit{data mining}) và học máy (\textit{machine learning}) cung cấp các công cụ toán học và thống kê nhằm rút trích thông tin phục vụ quản trị doanh thu từ nguồn dữ liệu này (Han và cộng sự, 2022). Trong các nghiên cứu gần đây về du lịch và khách sạn, bốn nhóm kỹ thuật phân tích thường được ứng dụng gồm:
@@ -275,6 +320,81 @@ Bổ sung 2 & Phát hiện và kiểm định thống kê các mối liên hệ 
 }
 \end{table}
 
+\subsection{Bản đồ chuyển hóa câu hỏi nghiên cứu sang quyết định quản trị}\label{sec:ch1-ban-do-quyet-dinh}
+
+Để bảo đảm các kết quả phân tích không dừng ở chỉ số mô hình mà gắn trực tiếp với hoạt động vận hành của cơ sở lưu trú, Hình~\ref{fig:ch1-ban-do-quyet-dinh} trình bày sơ đồ chuyển hóa từ bốn câu hỏi nghiên cứu cốt lõi sang các đầu ra định lượng và nhóm quyết định tương ứng của từng bộ phận chức năng trong khách sạn.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=stealth,
+  font=\fontsize{8.2bp}{10.4bp}\selectfont,
+  leftBox/.style={
+    draw=linkColor, thick, rounded corners=4pt, fill=blue!6,
+    minimum width=3.80cm, minimum height=2.05cm,
+    text width=3.55cm, align=center, inner sep=4pt
+  },
+  midBox/.style={
+    draw=teal!75!black, thick, rounded corners=4pt, fill=teal!7,
+    minimum width=4.80cm, minimum height=2.05cm,
+    text width=4.55cm, align=center, inner sep=4pt
+  },
+  rightBox/.style={
+    draw=orange!75!black, thick, rounded corners=4pt, fill=orange!8,
+    minimum width=5.00cm, minimum height=2.05cm,
+    text width=4.75cm, align=center, inner sep=4pt
+  }
+]
+  % Tieu de cot
+  \node[font=\fontsize{9bp}{11bp}\selectfont\bfseries, text=linkColor] at (1.90, 9.85) {Câu hỏi nghiên cứu};
+  \node[font=\fontsize{9bp}{11bp}\selectfont\bfseries, text=teal!75!black] at (6.80, 9.85) {Đầu ra phân tích định lượng};
+  \node[font=\fontsize{9bp}{11bp}\selectfont\bfseries, text=orange!75!black] at (12.30, 9.85) {Quyết định quản trị theo bộ phận};
+
+  % Hang 1: Cau hoi 1
+  \node[leftBox] (l1) at (1.90, 8.35)
+    {\textbf{Câu hỏi 1}\\[2pt]Yếu tố và nguy cơ\\hủy từng lượt đặt};
+  \node[midBox] (m1) at (6.80, 8.35)
+    {Xác suất hủy \texttt{P(is\_canceled=1)},\\20 luật NẾU\ldots{} THÌ\ldots{} (8 luật chính),\\bảng xếp hạng 12 đặc trưng};
+  \node[rightBox] (r1) at (12.30, 8.35)
+    {\textbf{Bộ phận Đặt phòng \& Lễ tân}\\[2pt]Gắn cờ cảnh báo lượt nguy cơ cao,\\gửi nhắc xác nhận, điều chỉnh mức cọc};
+
+  % Hang 2: Cau hoi 2
+  \node[leftBox] (l2) at (1.90, 5.95)
+    {\textbf{Câu hỏi 2}\\[2pt]Cấu trúc phân khúc\\hành vi khách hàng};
+  \node[midBox] (m2) at (6.80, 5.95)
+    {6 phân khúc hành vi $k$-Means\\(C0--C5), tỷ lệ hủy trước và sau\\khi loại lượt \texttt{Non Refund}};
+  \node[rightBox] (r2) at (12.30, 5.95)
+    {\textbf{Bộ phận Kinh doanh \& Đại lý}\\[2pt]Hợp đồng giữ khối phòng (C4),\\ưu đãi giữ chân nhóm giá cao (C2)};
+
+  % Hang 3: Cau hoi 3
+  \node[leftBox] (l3) at (1.90, 3.55)
+    {\textbf{Câu hỏi 3}\\[2pt]Nhân tố quyết định\\giá phòng ADR};
+  \node[midBox] (m3) at (6.80, 3.55)
+    {27 hệ số OLS theo tháng/phòng/bữa ăn,\\phân tích phần dư phi tuyến,\\dự báo Tree Ensemble/RF};
+  \node[rightBox] (r3) at (12.30, 3.55)
+    {\textbf{Bộ phận Quản trị doanh thu}\\[2pt]Thiết lập bậc giá theo loại phòng,\\gói ăn và phụ thu mùa cao điểm};
+
+  % Hang 4: Cau hoi 4 + Bo sung
+  \node[leftBox] (l4) at (1.90, 1.15)
+    {\textbf{Câu hỏi 4 \& Mở rộng}\\[2pt]Nhu cầu mùa vụ, khảo sát\\Việt Nam \& liên hệ ẩn};
+  \node[midBox] (m4) at (6.80, 1.15)
+    {Dashboard 26 tháng Looker Studio,\\bảng đối chiếu xu hướng người Việt,\\bảng kiểm chứng mối liên hệ AI};
+  \node[rightBox] (r4) at (12.30, 1.15)
+    {\textbf{Bộ phận Tiếp thị \& Ban quản lý}\\[2pt]Phân bổ công suất Xuân--Thu (City),\\Hè (Resort), ưu tiên kênh trực tiếp};
+
+  % Mui ten noi ngang
+  \foreach \i in {1,2,3,4} {
+    \draw[->, thick, linkColor] (l\i.east) -- (m\i.west);
+    \draw[->, thick, teal!75!black] (m\i.east) -- (r\i.west);
+  }
+\end{tikzpicture}
+\caption{Bản đồ chuyển hóa từ bốn câu hỏi nghiên cứu sang đầu ra định lượng và quyết định vận hành khách sạn}
+\label{fig:ch1-ban-do-quyet-dinh}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả thiết kế theo nhận xét tiến độ ngày 21/11/2026 và khung quản trị doanh thu hai tầng của đề tài.
+\end{figure}
+
 % ==============================================================================
 \section{Đối tượng và phạm vi nghiên cứu}\label{sec:ch01_doi_tuong_pham_vi}
 % ==============================================================================
@@ -351,7 +471,7 @@ Nhằm bảo đảm tính khách quan khi diễn giải kết quả ở các ch�
 Theo yêu cầu bài tập nhóm cuối kỳ học phần Năng lực số nâng cao (CT999), các nhóm học viên có thể chọn một trong ba lĩnh vực gợi ý gồm A (Giáo dục), B (Đô thị thông minh), C (Y tế thông minh), hoặc đề xuất lĩnh vực D (lĩnh vực tự chọn) với điều kiện đáp ứng đầy đủ bảy bài toán kỹ năng và các yêu cầu về quy mô dữ liệu, đạo đức nghiên cứu cũng như so sánh công cụ tương đương các lĩnh vực A--C. Sau khi khảo sát một số bộ dữ liệu mở, nhóm chọn \textbf{lĩnh vực D --- Du lịch và khách sạn thông minh} dựa trên bốn lý do sau:
 
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Phù hợp với cả bảy kỹ năng của học phần:} Cấu trúc 35 thuộc tính của dữ liệu đặt phòng khách sạn bao gồm biến nhãn nhị phân (\texttt{is\_\allowbreak canceled} cho phân loại và trích xuất luật cây), các biến hành vi liên tục (\texttt{lead\_\allowbreak time}, \texttt{total\_\allowbreak nights}, \texttt{total\_\allowbreak guests}, \texttt{adr}, \texttt{total\_\allowbreak of\_\allowbreak special\_\allowbreak requests} cho gom nhóm), biến mục tiêu liên tục (\texttt{adr} cho hồi quy), chuỗi thời gian nhiều năm (\texttt{arrival\_\allowbreak date} và \texttt{season} cho dashboard xu hướng), đồng thời gắn với trải nghiệm phổ biến của người dùng nên thuận lợi khi khảo sát người Việt và kiểm chứng mối liên hệ bằng AI. Nhờ đó, bảy kỹ năng liên kết trên cùng một chủ đề thay vì triển khai rời rạc.
+  \item \textbf{Phù hợp với cả bảy kỹ năng của học phần:} Cấu trúc 35 thuộc tính của dữ liệu đặt phòng khách sạn bao gồm biến nhãn nhị phân (\texttt{is\_\allowbreak canceled} cho phân loại và trích xuất luật cây), năm biến hành vi liên tục (thời gian đặt trước, số đêm, số khách, giá phòng và số yêu cầu đặc biệt cho gom nhóm), biến mục tiêu liên tục (\texttt{adr} cho hồi quy), chuỗi thời gian nhiều năm (\texttt{arrival\_\allowbreak date} và \texttt{season} cho dashboard xu hướng), đồng thời gắn với trải nghiệm phổ biến của người dùng nên thuận lợi khi khảo sát người Việt và kiểm chứng mối liên hệ bằng AI. Nhờ đó, bảy kỹ năng liên kết trên cùng một chủ đề thay vì triển khai rời rạc.
   \item \textbf{Quy mô dữ liệu đủ lớn và rủi ro đạo đức thấp:} Với dung lượng 17,3~MB (cao hơn mức tối thiểu 5~MB của học phần) và hơn 119 nghìn giao dịch thực từ hệ thống PMS, bộ dữ liệu đủ lớn để huấn luyện các mô hình học máy ổn định, hạn chế quá khớp do cỡ mẫu nhỏ và đủ để quan sát sự khác biệt về hiệu năng, giới hạn dung lượng giữa các công cụ. Dữ liệu có nguồn công bố rõ ràng (Antonio và cộng sự, 2019), giấy phép mở CC BY 4.0 và đã được ẩn danh hóa từ nguồn, giúp giảm thiểu các rủi ro về quyền riêng tư thường gặp ở dữ liệu y tế (lĩnh vực C) hay dữ liệu cá nhân người học (lĩnh vực A) (Gadotti và cộng sự, 2024).
   \item \textbf{Có ý nghĩa thực tiễn và thuận lợi cho đối chiếu nghiên cứu:} Quản trị doanh thu và kiểm soát hủy phòng là vấn đề thực tiễn đáng quan tâm của ngành du lịch --- khách sạn tại Việt Nam nói chung và khu vực Đồng bằng sông Cửu Long nói riêng. Bên cạnh đó, bộ dữ liệu \textit{Hotel Booking Demand} là một trong những tập dữ liệu được nghiên cứu phổ biến trong giai đoạn 2023--2026 (Herrera và cộng sự, 2024; Yang \& Miao, 2024; Eşidir, 2025; Rodrigues và cộng sự, 2025; Mohsin và cộng sự, 2026), tạo điều kiện thuận lợi để lược khảo, đối chiếu chỉ số đánh giá và kiểm tra tính hợp lý của kết quả thực nghiệm với các công trình trước.
   \item \textbf{Có nhiều đặc trưng dữ liệu phục vụ so sánh công cụ ở bậc cao học:} Dữ liệu thực chứa các đặc điểm như mất cân bằng lớp (37,1\% hủy), quan hệ phi tuyến của giá theo mùa, biến định danh nhiều giá trị, bản ghi trùng lặp dạng đặt khối và hiện tượng \texttt{Non Refund}. Các đặc điểm này cho phép đánh giá cụ thể điểm mạnh, điểm yếu của từng công cụ miễn phí (như khác biệt giữa KNIME và Python khi gom nhóm hay cấu hình mặc định của rừng ngẫu nhiên) thay vì chỉ dừng ở thao tác minh họa đơn giản.
@@ -387,6 +507,37 @@ Bảng~\ref{tab:ch01_doi_chieu_7_kynang} trình bày chi tiết sự tương ứ
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả xây dựng đối chiếu với đề bài tập nhóm cuối kỳ học phần Năng lực số nâng cao (CT999), Trường Công nghệ Thông tin và Truyền thông, Đại học Cần Thơ.
+}
+\end{table}
+
+\subsection{Khung sáu tiêu chí đánh giá và so sánh công cụ bậc cao học}\label{sec:ch1-tieu-chi-cong-cu}
+
+Theo yêu cầu học phần CT999, tên công cụ nêu trong đề bài chỉ mang tính gợi ý và sinh viên cao học cần đánh giá định lượng ưu, nhược điểm giữa ít nhất hai công cụ trên cùng tập dữ liệu cho mỗi nhóm kỹ năng. Nhằm bảo đảm tính nhất quán khi tổng hợp so sánh ở Chương 3 và Chương 4, nhóm chuẩn hóa bộ sáu tiêu chí đánh giá trong Bảng~\ref{tab:ch1-tieu-chi-so-sanh-cong-cu}.
+
+\begin{table}[H]
+\centering
+\caption{Khung sáu tiêu chí chuẩn hóa dùng để so sánh công cụ miễn phí trong toàn bộ báo cáo}
+\label{tab:ch1-tieu-chi-so-sanh-cong-cu}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{10.5bp}{12.5bp}\selectfont
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}}
+\toprule
+\textbf{Tiêu chí đánh giá} & \textbf{Nội dung kiểm định} & \textbf{Minh chứng áp dụng trong đề tài} \\
+\midrule
+1. Độ chính xác và khả năng tái lập & Mức độ khớp số liệu khi chạy độc lập với cùng \texttt{seed = 42}; khả năng tái chạy tự động và phát hiện lỗi cấu hình mặc định. & So sánh Accuracy, $F_1$, AUC, Silhouette, $R^2$, RMSE giữa KNIME 5.12 và Python \texttt{scikit-learn}; bảng Đúng/Sai giữa AI và phép tính độc lập. \\
+\addlinespace[3pt]
+2. Thời gian và công sức triển khai & Thời gian dựng quy trình, mức độ đòi hỏi kỹ năng lập trình và công sức cập nhật khi thay đổi tham số. & Đối chiếu quy trình kéo thả (KNIME, Looker Studio) với viết mã (Python) và thao tác lặp qua nhiều giá trị $k$ hoặc nhiều mô hình. \\
+\addlinespace[3pt]
+3. Khả năng giải thích và trực quan hóa & Mức độ dễ đọc của cây quyết định, bảng luật, biểu đồ và khả năng tương tác cho người quản lý không chuyên kỹ thuật. & So sánh Decision Tree View, link web tương tác Looker Studio với biểu đồ tĩnh \texttt{matplotlib} và bản cục bộ Power BI Desktop. \\
+\addlinespace[3pt]
+4. Giới hạn dung lượng dữ liệu & Khả năng xử lý trực tiếp tệp 119.203 dòng $\times$ 35 cột (17,3~MB, khoảng 4,17 triệu ô) mà không tràn bộ nhớ hay cắt bớt bản ghi. & Ghi nhận giới hạn tải lên của File Upload Looker Studio (100~MB), giới hạn 2.500 dòng mặc định ở Scatter Plot KNIME và ngữ cảnh tải tệp của AI miễn phí. \\
+\addlinespace[3pt]
+5. Chi phí sử dụng & Tính sẵn sàng của phiên bản miễn phí cho học viên và doanh nghiệp khách sạn quy mô vừa và nhỏ. & Ưu tiên phần mềm mã nguồn mở và gói miễn phí (KNIME, Python, Looker Studio, Google Forms, Gemini, Julius AI). \\
+\addlinespace[3pt]
+6. Bảo mật và quyền riêng tư dữ liệu & Dữ liệu chạy cục bộ hay phải tải lên máy chủ đám mây bên thứ ba; mức độ phù hợp với dữ liệu có yếu tố cá nhân. & Phân biệt công cụ chạy cục bộ (KNIME, Python) với dịch vụ đám mây (Looker Studio, AI); chỉ tải dữ liệu đã ẩn danh và xóa dấu thời gian (Gadotti và cộng sự, 2024). \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả chuẩn hóa theo mục 4 của tài liệu định hướng đề tài và yêu cầu học phần CT999.
 }
 \end{table}
 
