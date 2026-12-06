@@ -1,13 +1,60 @@
 % ==============================================================================
-% PHỤ LỤC 2: MÃ NGUỒN / MINH CHỨNG TRIỂN KHAI
+% PHỤ LỤC 2 (PHỤ LỤC B): NHẬT KÝ CÁC CÂU LỆNH PHÂN TÍCH AI (PROMPT)
 % ==============================================================================
 
-\chapter{Minh chứng Triển khai và Tài nguyên Công khai}\label{app:minh_chung}
+\chapter{Nhật ký các câu lệnh phân tích AI (Prompt)}\label{app:minh_chung}
 
-Liệt kê các đường dẫn kho mã nguồn, bộ dữ liệu hoặc kịch bản thực nghiệm bổ sung (nếu có):
+Theo yêu cầu trình bày lệnh phân tích của giảng viên, phụ lục này tổng hợp toàn bộ nhật ký câu lệnh (\textit{prompt}) đã sử dụng để xây dựng quy trình, viết mã kiểm chứng và đối chiếu kết quả cho Kỹ năng 1--5 (lưu nguyên văn trong thư mục \texttt{prompts/} của từng kỹ năng). Các câu lệnh của Kỹ năng~6 và Kỹ năng~7 trên Google Gemini và Julius AI (cùng bản cập nhật P2 của Kỹ năng~2) sẽ được bổ sung nối tiếp vào cuối phụ lục này ngay sau khi hoàn thành thực nghiệm.
 
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Kho mã nguồn (GitHub):}\\
-  \url{https://github.com/username/project-repo}
-  \item \textbf{Dữ liệu thực nghiệm:} Mô tả ngắn gọn vị trí lưu trữ và hướng dẫn tái lập kết quả.
-\end{enumerate}
+\begin{table}[ht!]
+\centering
+\caption{Danh mục các câu lệnh phân tích AI (Prompt) đã lưu trữ trong kho mã nguồn tính đến 06/12/2026}
+\label{tab:app_danh_muc_prompt}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{9.6bp}{11.6bp}\selectfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\centering\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\centering\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}}
+\toprule
+\textbf{Mã} & \textbf{Tệp lưu trữ} & \textbf{Công cụ AI} & \textbf{Ngày / TV} & \textbf{Mục đích và kết quả kiểm chứng} \\
+\midrule
+P1 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & 02/12 / Ngọc & Hướng dẫn 10 bước dựng KNIME DT; kiểm chứng tỷ lệ hủy 37,07\% và mốc cơ sở 62,93\% \\
+P2 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P2\_\allowbreak doi\_\allowbreak chieu\_\allowbreak python.txt} & Claude Code (Opus 5.5) & 02/12 / Ngọc & Viết và chạy \texttt{doi\_\allowbreak chieu\_\allowbreak sklearn.py}; kiểm chứng Acc 0,807--0,809 khớp KNIME 0,812 \\
+P3 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P3\_\allowbreak doi\_\allowbreak chieu\_\allowbreak nghien\_\allowbreak cuu.txt} & Claude Code (Opus 5.5) & 02/12 / Ngọc & Đối chiếu toàn văn Eşidir (2025) và Yang \& Miao (2024); kiểm tra trực tiếp bảng bài gốc \\
+P4 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & 02/12 / Ngọc & Hướng dẫn 12 bước $k$-Means KNIME; phát hiện thay đổi giao diện KNIME 5.12 và chốt $k=6$ \\
+P5 & \texttt{03\_\allowbreak dashboard/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak va\_\allowbreak phan\_\allowbreak tich\_\allowbreak dashboard.txt} & Antigravity AI & 05/12 / Hằng & Tính 8 bảng CSV kiểm chứng, hướng dẫn Looker Studio 2 trang và script Python đối chiếu \\
+P6 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & 02/12 / Ngọc & Nhân bản cây sang \texttt{dien\_\allowbreak giai\_\allowbreak luat}, trích 20 luật và kiểm chứng khớp ma trận nhầm lẫn \\
+P7 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P2\_\allowbreak muc\_\allowbreak quan\_\allowbreak trong\_\allowbreak va\_\allowbreak nhan\_\allowbreak xet.txt} & Claude Code (Opus 5.5) & 02/12 / Ngọc & Tính 3 thước đo quan trọng, phân tích cơ chế \texttt{Non Refund} (92,3\% đặt khối) và hiệu chỉnh lỗi làm tròn L08 \\
+P8 & \texttt{05\_\allowbreak hoiquy/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & 03/12 / Ngọc & Hướng dẫn 10 bước hồi quy ADR trên KNIME, lọc phòng L (73.383 lượt) và nhánh đối chứng \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section*{B.1. Minh họa định dạng chuẩn một số câu lệnh tiêu biểu}
+
+\noindent\rule{\linewidth}{0.5pt}\\
+\noindent\textbf{Prompt 1 (Kỹ năng 1 --- Hướng dẫn xây dựng workflow KNIME phân loại)}\\
+\textbf{Công cụ:} Claude Code (Claude Opus 5.5) \textbullet\ \textbf{Ngày:} 02/12/2026 \textbullet\ \textbf{Người dùng:} Lâm Bảo Ngọc\\
+\textbf{Nội dung câu lệnh:} \textit{``Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Năng lực số nâng cao (CT999, cao học). Trước tiên hãy đọc hai file \texttt{tong-quan-de-tai.md} và \texttt{huong-dan-lam-viec.md}. Tôi phụ trách Kỹ năng 1: Phân loại, Decision Tree (KNIME). Nhiệm vụ: hướng dẫn tôi từng bước dựng workflow KNIME cho Kỹ năng 1. Yêu cầu: làm đúng phạm vi đầu vào, đầu ra mục 4; viết tiếng Việt, tên file không dấu; mọi số liệu lấy từ kết quả thật, không bịa số; chỉ trích dẫn từ 19 nguồn APA 7 ở mục 8; cuối buổi nhắc cập nhật AI-LOG.md.''}\\
+\textbf{Kiểm chứng kết quả:} Chạy thực tế trên KNIME 5.12.0 thu được Accuracy 0,812, F1(hủy) 0,708 và AUC 0,839; kết quả đối chiếu phù hợp với kịch bản Python \texttt{doi\_\allowbreak chieu\_\allowbreak sklearn.py} (Prompt~2).\\
+\rule{\linewidth}{0.5pt}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.5pt}\\
+\noindent\textbf{Prompt 5 (Kỹ năng 3 --- Thiết kế Dashboard Looker Studio và kiểm chứng số liệu)}\\
+\textbf{Công cụ:} Antigravity AI \textbullet\ \textbf{Ngày:} 05/12/2026 \textbullet\ \textbf{Người dùng:} Trần Thị Thanh Hằng\\
+\textbf{Nội dung câu lệnh (đủ 6 thành phần):} \textit{Vai trò: trợ lý phân tích dữ liệu CT999. Ngữ cảnh: phụ trách Kỹ năng 3 -- Dashboard xu hướng trên Looker Studio cho đề tài khai thác dữ liệu đặt phòng khách sạn. Đầu vào: \texttt{tong-quan-de-tai.md}, \texttt{huong-dan-lam-viec.md}, \texttt{yeu-cau-gv.md}, \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv}. Nhiệm vụ: hướng dẫn dựng Dashboard Looker Studio và tạo bộ số liệu kiểm chứng. Ràng buộc: không bịa số, chỉ trích dẫn mục 8, tách bạch nhận định suy luận.}\\
+\textbf{Kiểm chứng kết quả:} Toàn bộ 5 thẻ Scorecard, 3 Line chart và 4 biểu đồ Trang~2 trên Looker Studio trùng khớp 100\% với 8 tệp CSV xuất từ kịch bản \texttt{03\_\allowbreak dashboard/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak xu\_\allowbreak huong.py}.\\
+\rule{\linewidth}{0.5pt}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.5pt}\\
+\noindent\textbf{Prompt 8 (Kỹ năng 5 --- Xây dựng workflow hồi quy giá phòng ADR)}\\
+\textbf{Công cụ:} Claude Code (Claude Opus 5.5) \textbullet\ \textbf{Ngày:} 03/12/2026 \textbullet\ \textbf{Người dùng:} Lâm Bảo Ngọc\\
+\textbf{Nội dung câu lệnh (đủ 6 thành phần):} \textit{Vai trò: trợ lý phân tích dữ liệu CT999 (cao học). Ngữ cảnh: phụ trách Kỹ năng 5 -- Hồi quy giá phòng (KNIME). Đầu vào: \texttt{tong-quan-de-tai.md}, \texttt{huong-dan-lam-viec.md}. Nhiệm vụ: hướng dẫn từng bước dựng workflow KNIME cho Kỹ năng 5. Yêu cầu: đúng phạm vi mục 4, số liệu thật, chuẩn APA 7 mục 8, ghi rõ tệp tạo/sửa và nhắc cập nhật AI-LOG.md.}\\
+\textbf{Kiểm chứng kết quả:} Xác minh số dòng sau lọc (73.383 lượt không hủy; 117.387 đối chứng), xuất \texttt{he\_\allowbreak so.csv} và \texttt{chi\_\allowbreak so*.csv} trực tiếp từ KNIME; phát hiện và khắc phục sự cố bảng OOB trống của nút \textit{Random Forest Learner} bằng \textit{Tree Ensemble Learner (Regression)}.\\
+\rule{\linewidth}{0.5pt}
+
+\section*{B.2. Các câu lệnh chờ bổ sung}
+
+\noindent\textit{[Chờ bổ sung: Prompt P2 của Kỹ năng~2 (soạn lại sau khi hoàn thiện bảng tổng hợp KNIME), cùng toàn bộ nhật ký Prompt trên Google Gemini và Julius AI kèm ảnh chụp hội thoại của Kỹ năng~6 (\texttt{06\_\allowbreak khaosat/\allowbreak prompts/}) và Kỹ năng~7 (\texttt{07\_\allowbreak moilienhe/\allowbreak prompts/}).]}
+% TODO: Bổ sung P2 (KN2) và các prompt Gemini/Julius AI của KN6 và KN7.

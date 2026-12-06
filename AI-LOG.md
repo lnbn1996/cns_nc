@@ -11,12 +11,12 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong** (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu); prompt P2 soạn sau | 03/12/2026 |
-| 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | Chưa bắt đầu | 01/12/2026 |
+| 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | **Xong** (link Looker Studio Unlisted, 9 ảnh View, 8 CSV, Python đối chiếu, `nhan-xet.md`) | 06/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: tuyến tính (R² 0,541; RMSE 31,83), Random Forest/Tree Ensemble (R² 0,648; RMSE 27,87), đối chứng tất cả lượt (R² 0,523); `.knwf`, CSV, ảnh, `nhan-xet.md` (diễn giải hệ số, so sánh, kết luận) | 04/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Chưa phân công | Chưa bắt đầu (chưa chốt nguồn dữ liệu) | 01/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
-| 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Có khung, chưa có nội dung | 01/12/2026 |
+| 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Đạt **~85%**: xong Chương 1–2, Chương 3 (85%), Chương 4 (4.1–4.6 & 4.9–4.10), Chương 5 (80%), APA 7, Tóm tắt/Abstract, Phụ lục 1–4 & khung Trang đóng góp; chỉ còn chờ KN6–7, `tien_xu_ly.py`, ảnh 3.8, Phụ lục 5 và ảnh/% thành viên | 06/12/2026 |
 
 ## Việc còn mở
 
@@ -42,6 +42,30 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 06/12/2026 (chiều, tiếp) – Trợ lý AI (Antigravity) – Hoàn thiện toàn bộ phần viết được ngay (~85% báo cáo)
+
+- **Phần AI thực hiện:**
+  - **Tối ưu tốc độ biên dịch XeLaTeX (~4× nhanh hơn):** Viết `99_report/baocao_latex/figures/toi_uu_anh_latex.py` xuất 65 bản sao tối ưu JPEG 4:4:4 (`images/opt/`, giữ nguyên 100% PNG gốc trong `01_`–`05_`), giảm thời gian build từ ~22 giây xuống **~5,6 giây/lượt**.
+  - **Cập nhật Tóm tắt & Abstract (`front_04_tomtat_tiengviet.tex`, `front_05_abstract_tienganh.tex`):** Bổ sung đầy đủ số liệu KN3 & KN5 ($R^2 = 0{,}648$), đồng bộ tên công cụ `Gemini và Julius AI`, chỉ còn các ô chờ KN6–7.
+  - **Viết Chương 3 (`chapters/ch03_phuong_phap/ch03_main.tex`):** Trọn bộ Mục 3.1–3.9 trong 1 file duy nhất (sơ đồ TikZ 5 giai đoạn, mô tả dữ liệu, bảng 10 bước tiền xử lý, khung công cụ miễn phí, thiết kế chi tiết 3.5.1–3.5.6 + bảng 7 công thức Looker Studio, thiết kế 14 câu hỏi khảo sát ẩn danh 3.6, khung Prompt 6 thành phần 3.7, tổ chức nhóm & chia sẻ dữ liệu 3.8, Cam kết đạo đức 3.9).
+  - **Mở rộng Chương 4 (`ch04_main.tex`) & Viết Chương 5 (`ch05_main.tex`):** Bổ sung khung chờ 4.7–4.8, bảng tổng hợp so sánh công cụ 4.9 và thảo luận đối chiếu nghiên cứu trước 4.10; viết trọn bộ Chương 5 (5.1 trả lời 4 câu hỏi & bảng kiểm định giả thuyết $H_1$–$H_5$, 5.2 ma trận khuyến nghị quản trị 4 trụ cột có số liệu, 5.3 sáu hạn chế, 5.4 năm hướng phát triển).
+  - **Hoàn thiện Phụ lục 1–3 & khung Trang cuối (`appendices/app_sec01..03, 05`):** Đưa toàn văn 14 câu hỏi khảo sát (Phụ lục 1), tổng hợp 8 Prompt đã dùng KN1–5 (Phụ lục 2), danh mục 14 script Python 2.115 dòng & liên kết tài nguyên (Phụ lục 3) và khung Trang đóng góp/giới thiệu 3 thành viên (cuối báo cáo). Đồng thời cập nhật trạng thái Kỹ năng 3 thành **Xong** trên bảng tiến độ.
+  - **Chuẩn hóa văn phong nghiên cứu:** Rà soát và hiệu chỉnh toàn bộ các cách diễn đạt mang tính nhấn mạnh/cảm tính trong Tóm tắt, Abstract, Chương 3–5 và Phụ lục sang văn phong khoa học trung tính, khách quan; biên dịch kiểm chứng XeLaTeX + Biber đạt **125 trang, 0 lỗi, 0 tham chiếu lỗi**.
+- **Phần con người cần kiểm tra:**
+  - Mở `99_report/baocao_latex/main.pdf` rà soát trực quan Chương 3, 4, 5, Phụ lục 1–4 và Trang đóng góp thành viên.
+  - Tiếp tục triển khai song song 5 đầu việc mở khóa 15% cuối (KN6, KN7, `tien_xu_ly.py` + ảnh 3.8, Phụ lục 5 tại lớp, và ảnh/% thành viên).
+
+### 06/12/2026 (chiều) – Trợ lý AI (Antigravity) – Chuẩn hóa APA 7, sửa bìa, viết Chương 4 (4.1–4.6) và Phụ lục KNIME
+
+- **Phần AI thực hiện:**
+  - **Chuẩn hóa trích dẫn APA 7 & Sửa bìa:** Nạp đủ 19 nguồn APA 7 (18/19 từ 2022–2026 = 94,7%) từ mục 8 `tong-quan-de-tai.md` vào `99_report/baocao_latex/references.bib`; chuyển `main.tex` sang `biblatex` (`backend=biber, style=apa, sorting=nyt`), thêm `csquotes` và `xurl`; sửa tên môn `NĂNG LỰC SỐ NÂNG CAO (CT999)` và lỗi gõ `Hệ thống` trên `front_01_bia.tex`, `front_01b_bia_phu.tex`.
+  - **Chương 4 (`99_report/baocao_latex/chapters/ch04_ket_qua/ch04_main.tex`):** Viết trọn bộ Mục 4.1–4.6 thống nhất trong duy nhất `ch04_main.tex` (không tách file ngoài theo yêu cầu thành viên): 4.1 EDA tổng quan + script `figures/tao_hinh_ch04_eda.py` xuất `ch4_eda_tong_quan.{pdf,png}`; 4.2 Phân loại (KN1, KNIME + Python + đối chiếu Eşidir 2025, Yang & Miao 2024); 4.3 Gom nhóm $k = 6$ (KN2, 6 phân khúc, đối chiếu bỏ `Non Refund` và PRT); 4.4 Dashboard Looker Studio & mùa vụ (KN3, đảo chiều ADR tháng 7–8, đánh giá công cụ); 4.5 Diễn giải 8 luật NẾU… THÌ…, 3 thước đo độ quan trọng, giải mã nghịch lý `Non Refund` và khuyến nghị 2 tầng (KN4); 4.6 Hồi quy giá phòng ADR (KN5, tuyến tính $R^2=0{,}541$, Random Forest/Tree Ensemble $R^2=0{,}648$, đối chứng $R^2=0{,}523$ cùng bảng hệ số đối chiếu chính xác từ CSV và ghi nhận sự cố OOB KNIME 5.12).
+  - **Phụ lục ảnh cấu hình KNIME (`99_report/baocao_latex/appendices/app_sec04_cau_hinh_knime.tex`):** Đóng gói bảng kiểm kê 134 ảnh `pl_*.png` và 40 ảnh cấu hình nút trọng yếu của KN1, KN2, KN4, KN5 (kèm minh chứng OOB trống/hợp lệ của KN5), ghép vào `appendices/app_main.tex`.
+  - **Biên dịch kiểm chứng:** XeLaTeX + Biber ra `main.pdf` (101 trang, 0 lỗi, 0 undefined reference/citation, 0 Overfull `\hbox` ở Chương 4 và Phụ lục KNIME).
+- **Phần con người cần kiểm tra:**
+  - Mở `99_report/baocao_latex/main.pdf` kiểm tra trực quan trang bìa, Chương 4 (4.1–4.6), Danh mục Tài liệu tham khảo APA 7 và Phụ lục ảnh cấu hình KNIME.
+  - Kiểm tra `git status` / `git diff` trước khi commit và `git push`.
 
 ### 06/12/2026 (tiếp) – Trợ lý AI (Antigravity) – Mở rộng Chương 1 (20 trang) và Chương 2 (22 trang)
 
