@@ -110,7 +110,6 @@ Dữ liệu khách sạn không có thông tin cá nhân (Antonio et al., 2019).
 - Dữ liệu khách sạn là dữ liệu quan sát từ 2 khách sạn, giai đoạn 2015–2017, trước đại dịch (Silvestre et al., 2026). Mối liên hệ tìm được không suy rộng cho khách sạn khác và không chứng minh nhân quả.
 - Với n = 30.000, gần như mọi chênh lệch đều có p rất nhỏ; nên đọc độ mạnh (V, r, ε²) thay vì p-value.
 - Khảo sát chỉ có n = 81, mẫu thuận tiện; các cặp "khám phá" được chọn sau khi xem dữ liệu nên chỉ là giả thuyết cần kiểm chứng ở mẫu khác.
-- Thời gian chạy tính từ giờ gửi prompt đến giờ AI trả lời xong, xem lại trong lịch sử trò chuyện; giờ chỉ ghi đến phút nên sai số khoảng ±1 phút.
 - Mỗi công cụ chỉ chạy một lần; câu trả lời của AI có thể khác nếu chạy lại.
 - Gemini dùng gói Education (khảo sát còn ở mức suy luận "High"), không cùng điều kiện với Julius Free plan.
 
