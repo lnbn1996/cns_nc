@@ -1,0 +1,305 @@
+{
+    "compatibilityLevel":  1567,
+    "model":  {
+                  "culture":  "en-US",
+                  "dataAccessOptions":  {
+                                            "legacyRedirects":  true,
+                                            "returnErrorValuesAsNull":  true
+                                        },
+                  "defaultPowerBIDataSourceVersion":  "powerBI_V3",
+                  "sourceQueryCulture":  "en-US",
+                  "tables":  [
+                                 {
+                                     "name":  "hotel_bookings_clean",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "hotel",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "hotel",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "is_canceled",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "is_canceled",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "lead_time",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "lead_time",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "arrival_date_year",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "arrival_date_year",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "arrival_date_month",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "arrival_date_month",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "arrival_date_week_number",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "arrival_date_week_number",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "arrival_date_day_of_month",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "arrival_date_day_of_month",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "stays_in_weekend_nights",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "stays_in_weekend_nights",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "stays_in_week_nights",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "stays_in_week_nights",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "adults",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "adults",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "children",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "children",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "babies",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "babies",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "meal",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "meal",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "country",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "country",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "market_segment",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "market_segment",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "distribution_channel",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "distribution_channel",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "is_repeated_guest",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "is_repeated_guest",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "previous_cancellations",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "previous_cancellations",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "previous_bookings_not_canceled",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "previous_bookings_not_canceled",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "reserved_room_type",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "reserved_room_type",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "assigned_room_type",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "assigned_room_type",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "booking_changes",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "booking_changes",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "deposit_type",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "deposit_type",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "agent",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "agent",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "days_in_waiting_list",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "days_in_waiting_list",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "customer_type",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "customer_type",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "adr",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "adr",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "required_car_parking_spaces",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "required_car_parking_spaces",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "total_of_special_requests",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "total_of_special_requests",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "arrival_month_num",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "arrival_month_num",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "arrival_date",
+                                                         "dataType":  "dateTime",
+                                                         "sourceColumn":  "arrival_date",
+                                                         "summarizeBy":  "none",
+                                                         "formatString":  "yyyy-mm-dd",
+                                                         "annotations":  [
+                                                                             {
+                                                                                 "value":  "Date",
+                                                                                 "name":  "UnderlyingDateTimeDataType"
+                                                                             }
+                                                                         ]
+                                                     },
+                                                     {
+                                                         "name":  "season",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "season",
+                                                         "summarizeBy":  "none",
+                                                         "sortByColumn":  "ThuTuMua"
+                                                     },
+                                                     {
+                                                         "name":  "total_nights",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "total_nights",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "total_guests",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "total_guests",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "revenue_est",
+                                                         "dataType":  "double",
+                                                         "sourceColumn":  "revenue_est",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "ThangNam",
+                                                         "dataType":  "string",
+                                                         "sourceColumn":  "ThangNam",
+                                                         "summarizeBy":  "none"
+                                                     },
+                                                     {
+                                                         "name":  "ThuTuMua",
+                                                         "dataType":  "int64",
+                                                         "sourceColumn":  "ThuTuMua",
+                                                         "summarizeBy":  "none"
+                                                     }
+                                                 ],
+                                     "measures":  [
+                                                      {
+                                                          "name":  "Tong luot dat",
+                                                          "expression":  "COUNTROWS('hotel_bookings_clean')",
+                                                          "formatString":  "#,0"
+                                                      },
+                                                      {
+                                                          "name":  "Ty le huy",
+                                                          "expression":  "AVERAGE('hotel_bookings_clean'[is_canceled])",
+                                                          "formatString":  "0.00%;-0.00%;0.00%"
+                                                      },
+                                                      {
+                                                          "name":  "ADR trung binh",
+                                                          "expression":  "AVERAGE('hotel_bookings_clean'[adr])",
+                                                          "formatString":  "#,0.00 \"€\""
+                                                      },
+                                                      {
+                                                          "name":  "Doanh thu uoc tinh",
+                                                          "expression":  "CALCULATE(SUM('hotel_bookings_clean'[revenue_est]), 'hotel_bookings_clean'[is_canceled] = 0)",
+                                                          "formatString":  "#,0.00 \"€\""
+                                                      },
+                                                      {
+                                                          "name":  "Doanh thu mat do huy",
+                                                          "expression":  "CALCULATE(SUM('hotel_bookings_clean'[revenue_est]), 'hotel_bookings_clean'[is_canceled] = 1)",
+                                                          "formatString":  "#,0.00 \"€\""
+                                                      }
+                                                  ],
+                                     "partitions":  [
+                                                        {
+                                                            "name":  "hotel_bookings_clean",
+                                                            "mode":  "import",
+                                                            "source":  {
+                                                                           "type":  "m",
+                                                                           "expression":  [
+                                                                                              "let",
+                                                                                              "    Source = Csv.Document(File.Contents(\"E:\\THẠC SĨ\\3. Công nghệ số nâng cao\\BTNhom\\cns_nc\\98_data\\hotel_bookings_clean.csv\"),[Delimiter=\",\", Columns=35, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                                                                                              "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                                                                                              "    Typed = Table.TransformColumnTypes(Promoted, {{\"hotel\", type text}, {\"is_canceled\", Int64.Type}, {\"lead_time\", Int64.Type}, {\"arrival_date_year\", Int64.Type}, {\"arrival_date_month\", type text}, {\"arrival_date_week_number\", Int64.Type}, {\"arrival_date_day_of_month\", Int64.Type}, {\"stays_in_weekend_nights\", Int64.Type}, {\"stays_in_week_nights\", Int64.Type}, {\"adults\", Int64.Type}, {\"children\", Int64.Type}, {\"babies\", Int64.Type}, {\"meal\", type text}, {\"country\", type text}, {\"market_segment\", type text}, {\"distribution_channel\", type text}, {\"is_repeated_guest\", Int64.Type}, {\"previous_cancellations\", Int64.Type}, {\"previous_bookings_not_canceled\", Int64.Type}, {\"reserved_room_type\", type text}, {\"assigned_room_type\", type text}, {\"booking_changes\", Int64.Type}, {\"deposit_type\", type text}, {\"agent\", type text}, {\"days_in_waiting_list\", Int64.Type}, {\"customer_type\", type text}, {\"adr\", type number}, {\"required_car_parking_spaces\", Int64.Type}, {\"total_of_special_requests\", Int64.Type}, {\"arrival_month_num\", Int64.Type}, {\"arrival_date\", type date}, {\"season\", type text}, {\"total_nights\", Int64.Type}, {\"total_guests\", Int64.Type}, {\"revenue_est\", type number}}, \"en-US\"),",
+                                                                                              "    AddThangNam = Table.AddColumn(Typed, \"ThangNam\", each Date.ToText([arrival_date], \"yyyy-MM\"), type text),",
+                                                                                              "    AddThuTuMua = Table.AddColumn(AddThangNam, \"ThuTuMua\", each if [season] = \"Xuan\" then 1 else if [season] = \"He\" then 2 else if [season] = \"Thu\" then 3 else if [season] = \"Dong\" then 4 else 5, Int64.Type)",
+                                                                                              "in",
+                                                                                              "    AddThuTuMua"
+                                                                                          ]
+                                                                       }
+                                                        }
+                                                    ]
+                                 }
+                             ],
+                  "annotations":  [
+                                      {
+                                          "value":  "[\"hotel_bookings_clean\"]",
+                                          "name":  "PBI_QueryOrder"
+                                      },
+                                      {
+                                          "value":  "0",
+                                          "name":  "__PBI_TimeIntelligenceEnabled"
+                                      }
+                                  ]
+              }
+}
