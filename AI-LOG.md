@@ -40,7 +40,8 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 6 – chạy prompt P2 trên Gemini và Julius AI, ảnh ở `06_khaosat/hinh/`, `ketqua/bang_kiem_chung_ai.csv`, `nhan-xet.md` (07/12/2026).
 - [ ] Kỹ năng 6 – (tùy chọn) ghi link Form vào `06_khaosat/README.md`; ghi thời gian chạy Gemini/Julius nếu muốn đưa vào tiêu chí "thời gian, công sức" (hiện ghi "chưa ghi lại").
 - [x] Kỹ năng 7 – chạy P1 (khách sạn) và P2 (khảo sát) trên Gemini và Julius AI, `ketqua/bang_moi_lien_he.csv`, `nhan-xet.md` (07/12/2026).
-- [ ] Kỹ năng 7 – (tùy chọn) ghi thời gian chạy Gemini/Julius (tiêu chí 2 ở mục 6 `nhan-xet.md`, hiện ghi "chưa ghi lại").
+- [ ] Kỹ năng 7 – **cần xác nhận**: cột phụ trách hàng 7 bảng tiến độ trước ghi "An", đã đổi thành "Ngọc (tạm ghi, chia lại tên sau)" theo quy tắc chung; quyết định giữ hay trả lại "An" khi chia tên.
+- [ ] Kỹ năng 7 – **cần xác nhận**: thời gian chạy Gemini/Julius (tiêu chí 2 ở mục 6 `07_moilienhe/nhan-xet.md`, hiện ghi "chưa ghi lại"); có số thì bổ sung, không thì giữ nguyên.
 - [ ] Kỹ năng 6 – **cần xác nhận**: `nhan-xet.md` mục 1.1 có 1 câu nêu việc bản xuất trung gian bị chỉnh câu 14 và nhóm đã thu lại; quyết định giữ hay bỏ câu này khi đưa vào báo cáo.
 - [ ] Kiểm tra giấy phép trên trang Kaggle (mục B3 trong `_bk/ghi-chu-tien-xu-ly.md`).
 - [ ] Điền công cụ nhóm dùng để chia sẻ dữ liệu (Drive, GitHub, Zalo...) vào mục Cam kết đạo đức.
