@@ -14,7 +14,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | **Xong** (link Looker Studio Unlisted, 9 ảnh View, 8 CSV, Python đối chiếu, `nhan-xet.md`) | 06/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: tuyến tính (R² 0,541; RMSE 31,83), Random Forest/Tree Ensemble (R² 0,648; RMSE 27,87), đối chứng tất cả lượt (R² 0,523); `.knwf`, CSV, ảnh, `nhan-xet.md` (diễn giải hệ số, so sánh, kết luận) | 04/12/2026 |
-| 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Ngọc (tạm ghi, chia lại tên sau) | **Đang làm**: đã làm sạch dữ liệu (bản cuối 113 phản hồi, 81 trả lời đủ; Form đã tắt nhận câu trả lời), có số kiểm chứng và prompt P2; chưa chạy Gemini/Julius | 07/12/2026 |
+| 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: 113 phản hồi (81 trả lời đủ); Gemini ("Neon", gói Education) và Julius 1.5 Lite (Free) cùng 192/192 chỉ số đúng; `nhan-xet.md` (kết quả, chủ đề câu 14, so sánh công cụ, đối chiếu dữ liệu khách sạn) | 07/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | Chưa bắt đầu | 01/12/2026 |
 | 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Đạt **~85%**: xong Chương 1–2, Chương 3 (85%), Chương 4 (4.1–4.6 & 4.9–4.10), Chương 5 (80%), APA 7, Tóm tắt/Abstract, Phụ lục 1–4 & khung Trang đóng góp; chỉ còn chờ KN6–7, `tien_xu_ly.py`, ảnh 3.8, Phụ lục 5 và ảnh/% thành viên | 06/12/2026 |
 
@@ -37,7 +37,9 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Kỹ năng 3 – **cần xác nhận sau** (báo Hằng): câu ở mục 2.4 `nhan-xet.md` "biến động hủy của City Hotel chịu tác động mạnh từ các đợt đặt khối `Non Refund`" nên viết nhẹ lại (tương quan theo tháng giữa tỷ lệ hủy và tỷ lệ Non Refund của City ≈ 0,43, mức vừa); câu "Direct không tốn hoa hồng đại lý" (mục 2.5) là suy luận, cần thêm nhãn "(suy luận)".
 - [ ] Phân công kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026).
 - [x] Chốt nguồn dữ liệu kỹ năng 6: Google Form tự lập (113 phản hồi, 04–07/12/2026; đã tắt nhận câu trả lời).
-- [ ] Kỹ năng 6 – chạy prompt P2 trên Gemini và Julius AI, chụp ảnh vào `06_khaosat/hinh/`, lập `ketqua/bang_kiem_chung_ai.csv`, viết `nhan-xet.md`.
+- [x] Kỹ năng 6 – chạy prompt P2 trên Gemini và Julius AI, ảnh ở `06_khaosat/hinh/`, `ketqua/bang_kiem_chung_ai.csv`, `nhan-xet.md` (07/12/2026).
+- [ ] Kỹ năng 6 – (tùy chọn) ghi link Form vào `06_khaosat/README.md`; ghi thời gian chạy Gemini/Julius nếu muốn đưa vào tiêu chí "thời gian, công sức" (hiện ghi "chưa ghi lại").
+- [ ] Kỹ năng 6 – **cần xác nhận**: `nhan-xet.md` mục 1.1 có 1 câu nêu việc bản xuất trung gian bị chỉnh câu 14 và nhóm đã thu lại; quyết định giữ hay bỏ câu này khi đưa vào báo cáo.
 - [ ] Kiểm tra giấy phép trên trang Kaggle (mục B3 trong `_bk/ghi-chu-tien-xu-ly.md`).
 - [ ] Điền công cụ nhóm dùng để chia sẻ dữ liệu (Drive, GitHub, Zalo...) vào mục Cam kết đạo đức.
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
@@ -49,6 +51,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - Kiểm tra `06_khaosat/ket_qua_khao_sat.csv`: lần đầu (06/12) câu 14 ở dòng 67–101 có 7 câu trùng nguyên văn; bản sửa sau đó chỉ đổi câu 14, giữ nguyên dấu thời gian và câu trắc nghiệm, nên không dùng. Nhóm thu khảo sát lại: bản xuất ngày 07/12 có 101 phản hồi (65 cũ + 36 mới ngày 07/12), không còn dấu hiệu sửa tay.
 - Viết `06_khaosat/python/lam_sach_khao_sat.py` → `ketqua/phan_hoi_an_danh.csv` (bỏ dấu thời gian, bỏ tiền tố "A. B. ...", tách câu chọn nhiều đáp án theo danh sách đáp án, để trống câu 8 của 16 người chọn câu 7 = "Chưa", 3 câu 14 "Không" coi là không trả lời, ghi nhận 8 người toàn điểm 5), `kiem_chung_tan_suat.csv`, `kiem_chung_likert.csv`, `y_kien_mo.csv`, `nhat_ky_lam_sach.json`. Kết quả: 101 phản hồi, 72 trả lời đủ, 37 từng hủy/đổi lịch, 26 ý kiến mở.
 - Tắt nhận câu trả lời trên Form, xuất lại bản cuối: **113 phản hồi** (101 dòng cũ giữ nguyên thứ tự, thêm 12 dòng ngày 07/12) → **81 trả lời đủ, 42 từng hủy/đổi lịch, 29 ý kiến mở**; 12 dòng mới không có mâu thuẫn câu 7–8 hay chọn toàn một điểm. Lưu ảnh `06_khaosat/hinh/01_form.png`, `01_form_cai_dat.png` (không thu email, không bắt đăng nhập).
+- Chạy P2 trên Gemini (mô hình "Neon", gói Education) và Julius AI (Julius 1.5 Lite, Free plan; prompt dài bị chuyển thành `paste.txt` nhưng vẫn chạy). Tách 7 biểu đồ từ PDF của Julius thành `hinh/03_julius_01..07`. Viết `python/kiem_chung_ai.py` → `ketqua/bang_kiem_chung_ai.csv`: **Gemini 192/192, Julius 192/192** chỉ số đúng. Viết `python/doi_chieu_khach_san.py` → `ketqua/doi_chieu_khach_san.csv` (đối chiếu xu hướng: đặt trước ≤ 7 ngày 84,0% khảo sát so với 16,5% lượt đặt; OTA 60,5% so với 47,3%; hè 44,4% so với 31,4%). Viết `06_khaosat/nhan-xet.md`; cập nhật mục 6 `tong-quan-de-tai.md`.
 - Prompt: `06_khaosat/prompts/P1_kiem_tra_lam_sach_khao_sat.txt` (Claude), `P2_phan_tich_khao_sat_gemini_julius.txt` (cho Gemini và Julius AI, chưa chạy).
 - Quy tắc mới: **tên thành viên chỉ ghi trong `AI-LOG.md`**. Đã bỏ tên ở 10 file prompt, 7 README kỹ năng, `03_dashboard/workflow/link_dashboard.txt`, mục 1, 2, 3, 6 của `tong-quan-de-tai.md`; thêm quy tắc vào mục 3 `huong-dan-lam-viec.md`. Giữ tên ở trang bìa LaTeX.
 

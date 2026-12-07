@@ -487,7 +487,7 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 | 3 | Dashboard | Chưa bắt đầu | Link: … ; tháng cao điểm: … | | |
 | 4 | Diễn giải luật | Xong (đã đối chiếu nhóm khách: xem `02_gomnhom/nhan-xet.md` mục 5) | Số luật: 20 (chọn 8, phủ 86,8% lượt huấn luyện; 20 luật dự đoán lại tập kiểm tra trùng ma trận nhầm lẫn KNIME) ; 3 biến quan trọng nhất: `deposit_type`, `lead_time`, `previous_cancellations` (tổng hạng qua 3 cách đo: Random Forest KNIME, Gini Python, % lượt trên cây) ; Non Refund hủy 99,4%: 92,3% là khối ≥ 10 dòng giống hệt | `04_dien_giai_luat/workflow/dien_giai_luat.knwf`, `04_dien_giai_luat/ketqua/bang_luat.csv`, `04_dien_giai_luat/nhan-xet.md` | 02/12/2026 |
 | 5 | Hồi quy | Xong | Lượt không hủy, bỏ phòng L (73.383; kiểm tra 22.015) ; hồi quy tuyến tính R² = 0,541 ; RMSE = 31,83 ; MAE = 23,35 ; Random Forest (Tree Ensemble) R² = 0,648 ; RMSE = 27,87 ; đối chứng tất cả lượt R² = 0,523 (cùng dấu 26 hệ số) ; tháng 8 đắt hơn tháng 1 ~66 EUR/đêm, Resort rẻ hơn City ~23 EUR | `05_hoiquy/workflow/hoiquy.knwf`, `05_hoiquy/ketqua/he_so.csv`, `chi_so*.csv`, `05_hoiquy/nhan-xet.md` | 04/12/2026 |
-| 6 | Khảo sát | Chưa bắt đầu | N = … phản hồi ; phát hiện chính: … | | |
+| 6 | Khảo sát | Xong | N = 113 phản hồi (81 đã đặt phòng, 42 từng hủy/đổi lịch) ; 84,0% đặt trước ≤ 7 ngày ; OTA 60,5%, gọi điện/nhắn tin 53,1% ; lý do hủy chính: thay đổi kế hoạch 71,4% ; hủy miễn phí giúp dễ đặt TB 4,54 ; yếu tố quan trọng nhất: hình ảnh thực tế 4,62 ; thái độ với AI TB 3,80–3,94 ; Gemini và Julius 192/192 chỉ số đúng | `06_khaosat/ketqua/phan_hoi_an_danh.csv`, `bang_kiem_chung_ai.csv`, `doi_chieu_khach_san.csv`, `06_khaosat/nhan-xet.md` | 07/12/2026 |
 | 7 | Mối liên hệ | Chưa bắt đầu | … mối liên hệ, … đúng sau kiểm chứng | | |
 
 ---

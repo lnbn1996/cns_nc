@@ -1,0 +1,12 @@
+﻿chu_de,nhom,khao_sat_pct,khao_sat_n,khach_san_pct,khach_san_n,ghi_chu
+Thời gian đặt trước,Trong ngày,11.1,81.0,5.3,119203,khảo sát: % người trả lời; khách sạn: % lượt đặt (lead_time)
+Thời gian đặt trước,1–3 ngày,48.1,81.0,6.1,119203,khảo sát: % người trả lời; khách sạn: % lượt đặt (lead_time)
+Thời gian đặt trước,4–7 ngày,24.7,81.0,5.1,119203,khảo sát: % người trả lời; khách sạn: % lượt đặt (lead_time)
+Thời gian đặt trước,8–30 ngày,12.3,81.0,15.9,119203,khảo sát: % người trả lời; khách sạn: % lượt đặt (lead_time)
+Thời gian đặt trước,Trên 30 ngày,3.7,81.0,67.6,119203,khảo sát: % người trả lời; khách sạn: % lượt đặt (lead_time)
+Thời gian đặt trước,Trung vị lead_time (ngày),,,69.0,119203,chỉ có ở dữ liệu khách sạn
+Kênh đặt,Đại lý trực tuyến (OTA),60.5,81.0,47.3,119203,khảo sát: % người có dùng (chọn nhiều); khách sạn: % lượt có market_segment = Online TA
+Kênh đặt,Đặt trực tiếp với khách sạn,35.8,81.0,10.6,119203,"khảo sát: website/app khách sạn (gọi điện/nhắn tin 53,1% không có nhóm tương ứng rõ); khách sạn: market_segment = Direct"
+Kênh đặt,"Đại lý/công ty (ngoại tuyến, doanh nghiệp)",8.6,81.0,24.7,119203,khách sạn: Offline TA/TO + Corporate
+Hủy phòng,Từng hủy/đổi lịch (khảo sát) – lượt bị hủy (khách sạn),51.9,81.0,37.1,119203,khác đơn vị: khảo sát đếm NGƯỜI từng hủy ít nhất 1 lần; khách sạn đếm LƯỢT đặt bị hủy
+Mùa,Nghỉ hè (tháng 6–8),44.4,81.0,31.4,119203,khảo sát: % người thường đi dịp hè (chọn nhiều); khách sạn: % lượt đến tháng 6–8 (3/12 tháng = 25% nếu đều)

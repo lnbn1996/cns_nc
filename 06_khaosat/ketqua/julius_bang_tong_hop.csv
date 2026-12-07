@@ -1,0 +1,159 @@
+﻿cau,dap_an_hoac_chi_so,gia_tri,mau_so
+c01,18–24 — số người,55.0,113
+c01,18–24 — tỷ lệ (%),48.67,113
+c01,25–34 — số người,44.0,113
+c01,25–34 — tỷ lệ (%),38.94,113
+c01,35–44 — số người,12.0,113
+c01,35–44 — tỷ lệ (%),10.62,113
+c01,45 trở lên — số người,2.0,113
+c01,45 trở lên — tỷ lệ (%),1.77,113
+c02,Sinh viên/học viên — số người,51.0,113
+c02,Sinh viên/học viên — tỷ lệ (%),45.13,113
+c02,Nhân viên — số người,45.0,113
+c02,Nhân viên — tỷ lệ (%),39.82,113
+c02,Khác — số người,9.0,113
+c02,Khác — tỷ lệ (%),7.96,113
+c02,"Kinh doanh, tự do — số người",8.0,113
+c02,"Kinh doanh, tự do — tỷ lệ (%)",7.08,113
+c03,1–2 — số người,48.0,113
+c03,1–2 — tỷ lệ (%),42.48,113
+c03,Chưa lần nào — số người,32.0,113
+c03,Chưa lần nào — tỷ lệ (%),28.32,113
+c03,3–5 — số người,22.0,113
+c03,3–5 — tỷ lệ (%),19.47,113
+c03,6 trở lên — số người,11.0,113
+c03,6 trở lên — tỷ lệ (%),9.73,113
+c04,1–3 ngày — số người,39.0,81
+c04,1–3 ngày — tỷ lệ (%),48.15,81
+c04,4–7 ngày — số người,20.0,81
+c04,4–7 ngày — tỷ lệ (%),24.69,81
+c04,8–30 ngày — số người,10.0,81
+c04,8–30 ngày — tỷ lệ (%),12.35,81
+c04,Trong ngày — số người,9.0,81
+c04,Trong ngày — tỷ lệ (%),11.11,81
+c04,Trên 30 ngày — số người,3.0,81
+c04,Trên 30 ngày — tỷ lệ (%),3.7,81
+c05,"Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka — số người",49.0,81
+c05,"Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka — tỷ lệ (%)",60.49,81
+c05,Gọi điện hoặc nhắn tin — số người,43.0,81
+c05,Gọi điện hoặc nhắn tin — tỷ lệ (%),53.09,81
+c05,Website hoặc ứng dụng của khách sạn — số người,29.0,81
+c05,Website hoặc ứng dụng của khách sạn — tỷ lệ (%),35.8,81
+c05,Qua công ty hoặc đại lý du lịch — số người,7.0,81
+c05,Qua công ty hoặc đại lý du lịch — tỷ lệ (%),8.64,81
+c05,Khác — số người,3.0,81
+c05,Khác — tỷ lệ (%),3.7,81
+c06,Cá nhân hoặc cặp đôi — số người,26.0,81
+c06,Cá nhân hoặc cặp đôi — tỷ lệ (%),32.1,81
+c06,Gia đình — số người,25.0,81
+c06,Gia đình — tỷ lệ (%),30.86,81
+c06,Nhóm bạn — số người,21.0,81
+c06,Nhóm bạn — tỷ lệ (%),25.93,81
+c06,Công tác — số người,9.0,81
+c06,Công tác — tỷ lệ (%),11.11,81
+c07,Chưa — số người,39.0,81
+c07,Chưa — tỷ lệ (%),48.15,81
+c07,1 lần — số người,30.0,81
+c07,1 lần — tỷ lệ (%),37.04,81
+c07,2 lần trở lên — số người,12.0,81
+c07,2 lần trở lên — tỷ lệ (%),14.81,81
+c08,Thay đổi kế hoạch — số người,30.0,42
+c08,Thay đổi kế hoạch — tỷ lệ (%),71.43,42
+c08,Tìm được giá tốt hơn — số người,14.0,42
+c08,Tìm được giá tốt hơn — tỷ lệ (%),33.33,42
+c08,Thời tiết hoặc thiên tai — số người,7.0,42
+c08,Thời tiết hoặc thiên tai — tỷ lệ (%),16.67,42
+c08,Công việc hoặc sức khỏe — số người,6.0,42
+c08,Công việc hoặc sức khỏe — tỷ lệ (%),14.29,42
+c08,Khác — số người,3.0,42
+c08,Khác — tỷ lệ (%),7.14,42
+c08,Đặt nhiều nơi để so sánh — số người,1.0,42
+c08,Đặt nhiều nơi để so sánh — tỷ lệ (%),2.38,42
+c11,Cuối tuần — số người,38.0,81
+c11,Cuối tuần — tỷ lệ (%),46.91,81
+c11,"Lễ, Tết — số người",38.0,81
+c11,"Lễ, Tết — tỷ lệ (%)",46.91,81
+c11,Nghỉ hè — số người,36.0,81
+c11,Nghỉ hè — tỷ lệ (%),44.44,81
+c11,Ngày thường — số người,25.0,81
+c11,Ngày thường — tỷ lệ (%),30.86,81
+c11,Cuối năm — số người,20.0,81
+c11,Cuối năm — tỷ lệ (%),24.69,81
+c09,n,81.0,81
+c09,Trung bình,4.5432,81
+c09,Độ lệch chuẩn mẫu,0.7754,81
+c09,Mức 1 — số người,0.0,81
+c09,Mức 2 — số người,1.0,81
+c09,Mức 3 — số người,11.0,81
+c09,Mức 4 — số người,12.0,81
+c09,Mức 5 — số người,57.0,81
+c10_gia,n,81.0,81
+c10_gia,Trung bình,4.5062,81
+c10_gia,Độ lệch chuẩn mẫu,0.7093,81
+c10_gia,Mức 1 — số người,0.0,81
+c10_gia,Mức 2 — số người,1.0,81
+c10_gia,Mức 3 — số người,7.0,81
+c10_gia,Mức 4 — số người,23.0,81
+c10_gia,Mức 5 — số người,50.0,81
+c10_gia,Xếp hạng theo trung bình,3.0,81
+c10_vi_tri,n,81.0,81
+c10_vi_tri,Trung bình,4.3704,81
+c10_vi_tri,Độ lệch chuẩn mẫu,0.7656,81
+c10_vi_tri,Mức 1 — số người,1.0,81
+c10_vi_tri,Mức 2 — số người,0.0,81
+c10_vi_tri,Mức 3 — số người,8.0,81
+c10_vi_tri,Mức 4 — số người,31.0,81
+c10_vi_tri,Mức 5 — số người,41.0,81
+c10_vi_tri,Xếp hạng theo trung bình,4.0,81
+c10_diem_danh_gia,n,81.0,81
+c10_diem_danh_gia,Trung bình,4.2099,81
+c10_diem_danh_gia,Độ lệch chuẩn mẫu,0.8018,81
+c10_diem_danh_gia,Mức 1 — số người,0.0,81
+c10_diem_danh_gia,Mức 2 — số người,1.0,81
+c10_diem_danh_gia,Mức 3 — số người,16.0,81
+c10_diem_danh_gia,Mức 4 — số người,29.0,81
+c10_diem_danh_gia,Mức 5 — số người,35.0,81
+c10_diem_danh_gia,Xếp hạng theo trung bình,5.0,81
+c10_chinh_sach_huy,n,81.0,81
+c10_chinh_sach_huy,Trung bình,4.0988,81
+c10_chinh_sach_huy,Độ lệch chuẩn mẫu,0.8747,81
+c10_chinh_sach_huy,Mức 1 — số người,1.0,81
+c10_chinh_sach_huy,Mức 2 — số người,2.0,81
+c10_chinh_sach_huy,Mức 3 — số người,15.0,81
+c10_chinh_sach_huy,Mức 4 — số người,33.0,81
+c10_chinh_sach_huy,Mức 5 — số người,30.0,81
+c10_chinh_sach_huy,Xếp hạng theo trung bình,6.0,81
+c10_tien_nghi,n,81.0,81
+c10_tien_nghi,Trung bình,4.5185,81
+c10_tien_nghi,Độ lệch chuẩn mẫu,0.7265,81
+c10_tien_nghi,Mức 1 — số người,1.0,81
+c10_tien_nghi,Mức 2 — số người,0.0,81
+c10_tien_nghi,Mức 3 — số người,5.0,81
+c10_tien_nghi,Mức 4 — số người,25.0,81
+c10_tien_nghi,Mức 5 — số người,50.0,81
+c10_tien_nghi,Xếp hạng theo trung bình,2.0,81
+c10_hinh_anh_thuc_te,n,81.0,81
+c10_hinh_anh_thuc_te,Trung bình,4.6173,81
+c10_hinh_anh_thuc_te,Độ lệch chuẩn mẫu,0.5605,81
+c10_hinh_anh_thuc_te,Mức 1 — số người,0.0,81
+c10_hinh_anh_thuc_te,Mức 2 — số người,0.0,81
+c10_hinh_anh_thuc_te,Mức 3 — số người,3.0,81
+c10_hinh_anh_thuc_te,Mức 4 — số người,25.0,81
+c10_hinh_anh_thuc_te,Mức 5 — số người,53.0,81
+c10_hinh_anh_thuc_te,Xếp hạng theo trung bình,1.0,81
+c12,n,81.0,81
+c12,Trung bình,3.8025,81
+c12,Độ lệch chuẩn mẫu,0.9927,81
+c12,Mức 1 — số người,1.0,81
+c12,Mức 2 — số người,6.0,81
+c12,Mức 3 — số người,25.0,81
+c12,Mức 4 — số người,25.0,81
+c12,Mức 5 — số người,24.0,81
+c13,n,81.0,81
+c13,Trung bình,3.9383,81
+c13,Độ lệch chuẩn mẫu,1.0289,81
+c13,Mức 1 — số người,2.0,81
+c13,Mức 2 — số người,5.0,81
+c13,Mức 3 — số người,18.0,81
+c13,Mức 4 — số người,27.0,81
+c13,Mức 5 — số người,29.0,81

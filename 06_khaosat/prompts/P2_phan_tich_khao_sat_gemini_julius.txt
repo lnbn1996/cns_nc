@@ -1,4 +1,4 @@
-Công cụ: Gemini (bản miễn phí, ghi rõ phiên bản khi dùng) và Julius AI (bản miễn phí) – cùng một prompt   Ngày: ../12/2026
+Công cụ: Gemini, mô hình "Neon" (gói Education cấp qua email sinh viên, không trả phí) và Julius AI, mô hình "Julius 1.5 Lite" (Free plan) – cùng một prompt   Ngày: 07/12/2026
 Mục đích: Phân tích khảo sát "Thói quen đặt phòng khách sạn" (Kỹ năng 6): tần suất, Likert, biểu đồ, chủ đề câu mở.
 File đính kèm: ketqua/phan_hoi_an_danh.csv (113 dòng, đã ẩn danh, không có dấu thời gian)
 Cách dùng: mở cuộc trò chuyện MỚI ở mỗi công cụ, đính kèm file, dán nguyên văn phần PROMPT. Chụp màn hình câu trả lời
@@ -42,7 +42,23 @@ Yêu cầu:
 Ví dụ định dạng cho một câu (số minh họa, không phải kết quả thật):
 "c04 – Đặt trước bao lâu (mẫu số n = …): 1–3 ngày a% (x/n); 4–7 ngày b% (y/n); … → **Suy luận: phần lớn người trả lời đặt phòng sát ngày đi** (mức chắc chắn: vừa)."
 --- GHI CHÚ KẾT QUẢ ---
-Gemini: chưa có (phiên bản: …; ảnh: hinh/02_gemini_...png)
-Julius AI: chưa có (ảnh: hinh/03_julius_...png)
+Gemini (mô hình "Neon", gói Education, 07/12/2026): câu trả lời nguyên văn ở ketqua/tra_loi_gemini.md.
+  Gemini tự viết và chạy code Python trên file; tách câu chọn nhiều đáp án đúng theo ";", dùng đúng mẫu số 113/81/42.
+  Ảnh: hinh/02_gemini_01.png (cột chồng c10), 02_gemini_02.png (cột ngang c05, c08, c11), 02_gemini_03.png (tròn c04, c06, c07).
+  Ảnh hội thoại: hinh/02_gemini_04_hoi_thoai.png.
+  Kiểm chứng: 67/67 số trong bảng tổng hợp (mục 7) khớp với số tự tính; các số trong phần nhận xét cũng khớp.
+  Lưu ý nội dung: câu 14 gom 6 chủ đề, phủ đủ 29 ý kiến, nhưng R087 "Phải có visa" bị xếp gượng vào chủ đề dịch vụ/quy trình;
+  nhận xét 4 ("hình ảnh quan trọng ngang hoặc hơn giá") dựa trên chênh lệch trung bình 0,11 (4,62 so với 4,51), chưa kiểm định.
+Julius AI (Julius 1.5 Lite, Free plan, 07/12/2026): câu trả lời ở ketqua/tra_loi_julius.md; biểu đồ Julius xuất thành ketqua/julius_bieu_do_khao_sat.pdf
+  (7 trang, vector), đã tách thành hinh/03_julius_01_c04_tron.png … 03_julius_07_c10_cot_chong.png.
+  Julius tự chuyển đoạn dán dài (~4.100 ký tự) thành tệp paste.txt; gửi kèm CSV + paste.txt vẫn chạy được (ảnh hinh/03_julius_08_hoi_thoai.png).
+  Julius tách câu chọn nhiều đáp án đúng theo ";", dùng đúng mẫu số 113/81/42, ghi trung bình/độ lệch chuẩn 3 chữ số thập phân.
+  Kiểm chứng: 49/49 cụm số ở bảng tần suất (mục 2) và bảng Likert (mục 3) khớp với số tự tính.
+  Câu 14: 6 chủ đề, không liệt kê mã phản hồi cho từng chủ đề nên không kiểm lại được cách xếp; số ý kiến theo chủ đề khác Gemini
+  (bất tiện khi đặt/trao đổi 6 so với 8 của Gemini; chất lượng phòng/dịch vụ 5 so với 4).
+  Nhận xét thận trọng hơn Gemini (nêu rõ thứ hạng c10 không chứng minh chênh lệch rõ rệt; thái độ ≠ hành vi).
+  Bảng tổng hợp Julius xuất ra: ketqua/julius_bang_tong_hop.csv.
+Kiểm chứng tổng hợp: python/kiem_chung_ai.py -> ketqua/bang_kiem_chung_ai.csv: Gemini 192/192, Julius 192/192 chỉ số đúng.
+Nhận xét và so sánh công cụ: nhan-xet.md.
 Kiểm chứng: so từng số trong bảng tổng hợp của AI với ketqua/kiem_chung_tan_suat.csv và ketqua/kiem_chung_likert.csv
 (do python/lam_sach_khao_sat.py tính), ghi kết quả vào ketqua/bang_kiem_chung_ai.csv (cột: cau, chi_so, so_gemini, so_julius, so_tu_tinh, dung_sai).
