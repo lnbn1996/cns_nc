@@ -44,7 +44,7 @@ Quy trình nghiên cứu được thiết kế theo cấu trúc khép kín gồm
   \node[skill] (s3) at (5.0, -4.05) {\textbf{KN 6, 7 (Gemini \& Julius)}\\ Phân tích 14 câu khảo sát\\ Tìm mối liên hệ ẩn\\ Prompt 6 thành phần};
 
   % Tang 4: Kiem chung cheo
-  \node[verify] (ver) at (0, -6.15) {\textbf{Giai đoạn 4 --- Kiểm chứng chéo độc lập \& So sánh công cụ theo 6 tiêu chí}\\ Đối chiếu Python (\texttt{scikit-learn}, \texttt{matplotlib}, kiểm định thống kê) \textbullet\ Xác minh đúng/sai kết quả AI \textbullet\ Nhật ký \texttt{AI-LOG.md}};
+  \node[verify] (ver) at (0, -6.15) {\textbf{Giai đoạn 4 --- Kiểm chứng chéo độc lập \& So sánh công cụ theo 6 tiêu chí}\\ Đối chiếu Python (\texttt{scikit-learn}, \texttt{matplotlib}, kiểm định thống kê) \textbullet\ Xác minh đúng/sai kết quả AI};
 
   % Tang 5: Dau ra
   \node[outbox] (out) at (0, -7.85) {\textbf{Giai đoạn 5 --- Tổng hợp tri thức và Khuyến nghị quản trị doanh thu hai tầng}\\ Gắn cờ nguy cơ từng lượt đặt + Chiến lược đặt cọc, chăm sóc đặt sớm, định giá mùa vụ theo phân khúc};
@@ -291,7 +291,7 @@ Mỗi phiên tương tác tạo ra kết quả hoặc mã nguồn chính đều 
 
 Nhóm gồm ba học viên phối hợp triển khai bảy kỹ năng và soạn thảo báo cáo LaTeX song song thông qua ba công cụ cộng tác miễn phí với phân vai rõ ràng:
 \begin{itemize}
-  \item \textbf{GitHub (kho mã nguồn riêng tư --- \textit{private repository}):} Lưu trữ tập trung toàn bộ mã nguồn báo cáo LaTeX (\texttt{99\_\allowbreak report/}), tệp quy trình KNIME (\texttt{.knwf}), kịch bản Python đối chiếu, bảng kết quả CSV, nhật ký prompt và tệp theo dõi tiến độ \texttt{AI-LOG.md}. Chỉ ba thành viên trong nhóm được cấp quyền ghi; quy trình làm việc tuân thủ chu trình \texttt{git pull} $\rightarrow$ thực hiện trong đúng thư mục kỹ năng (\texttt{01\_\allowbreak phanloai/} đến \texttt{07\_\allowbreak moilienhe/}) $\rightarrow$ cập nhật \texttt{AI-LOG.md} $\rightarrow$ kiểm tra \texttt{git diff} trước khi \texttt{commit} và \texttt{push} (trợ lý AI không được phép tự động \texttt{push}).
+  \item \textbf{GitHub (kho mã nguồn riêng tư --- \textit{private repository}):} Lưu trữ tập trung toàn bộ mã nguồn báo cáo LaTeX (\texttt{99\_\allowbreak report/}), tệp quy trình KNIME (\texttt{.knwf}), kịch bản Python đối chiếu, bảng kết quả CSV, và nhật ký prompt. Chỉ ba thành viên trong nhóm được cấp quyền ghi; quy trình làm việc tuân thủ chu trình \texttt{git pull} $\rightarrow$ thực hiện trong đúng thư mục kỹ năng (\texttt{01\_\allowbreak phanloai/} đến \texttt{07\_\allowbreak moilienhe/}) $\rightarrow$ kiểm tra \texttt{git diff} trước khi \texttt{commit} và \texttt{push} (trợ lý AI không được phép tự động \texttt{push}).
   \item \textbf{Google Drive (chia sẻ giới hạn theo email thành viên):} Lưu trữ dự phòng dữ liệu thô, bản dựng tệp lớn, biểu mẫu Google Forms và ảnh chụp màn hình độ phân giải cao.
   \item \textbf{Zalo (nhóm trao đổi riêng):} Trao đổi nhanh vướng mắc cấu hình KNIME/Looker Studio, phân công công việc và rà soát tiến độ hằng tuần.
 \end{itemize}
