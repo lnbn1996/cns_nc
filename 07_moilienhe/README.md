@@ -1,7 +1,7 @@
 # Kỹ năng 7 – Tìm mối liên hệ
 
 - **Công cụ:** Gemini, đối chiếu bằng Julius AI (bản miễn phí, theo gợi ý của đề và của thầy)
-- **Trạng thái:** Chưa bắt đầu
+- **Trạng thái:** Đang làm (07/12/2026): đã có file mẫu 30.000 dòng, số tự tính để kiểm chứng, prompt P1 (khách sạn) và P2 (khảo sát); chờ chạy Gemini/Julius
 - **Mục tiêu:** Tìm và kiểm chứng mối liên hệ giữa các yếu tố trong dữ liệu.
 - **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
 - **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 7).

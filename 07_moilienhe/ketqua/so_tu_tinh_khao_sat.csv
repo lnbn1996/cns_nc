@@ -1,0 +1,112 @@
+﻿cap,chi_so,gia_tri
+chung,số người trả lời đủ,81.0
+chung,tỷ lệ từng hủy/đổi (%),51.85
+c01 nhóm tuổi × c07 từng hủy,tỷ lệ từng hủy (%) | 18–24,57.58
+c01 nhóm tuổi × c07 từng hủy,số người | 18–24,33.0
+c01 nhóm tuổi × c07 từng hủy,tỷ lệ từng hủy (%) | 25–34,47.22
+c01 nhóm tuổi × c07 từng hủy,số người | 25–34,36.0
+c01 nhóm tuổi × c07 từng hủy,tỷ lệ từng hủy (%) | 35–44,54.55
+c01 nhóm tuổi × c07 từng hủy,số người | 35–44,11.0
+c01 nhóm tuổi × c07 từng hủy,tỷ lệ từng hủy (%) | 45 trở lên,0.0
+c01 nhóm tuổi × c07 từng hủy,số người | 45 trở lên,1.0
+c01 nhóm tuổi × c07 từng hủy,Chi-square,1.851
+c01 nhóm tuổi × c07 từng hủy,p-value,0.6039
+c01 nhóm tuổi × c07 từng hủy,Cramér's V,0.151
+c01 nhóm tuổi × c07 từng hủy,số ô kỳ vọng < 5,2.0
+c01 (gộp 18–24 / 25+) × c07,tỷ lệ từng hủy (%) | 18–24,57.58
+c01 (gộp 18–24 / 25+) × c07,số người | 18–24,33.0
+c01 (gộp 18–24 / 25+) × c07,tỷ lệ từng hủy (%) | 25 trở lên,47.92
+c01 (gộp 18–24 / 25+) × c07,số người | 25 trở lên,48.0
+c01 (gộp 18–24 / 25+) × c07,Fisher exact p-value,0.4981
+c01 (gộp 18–24 / 25+) × c07,odds ratio,0.678
+c05 OTA × c07,tỷ lệ từng hủy (%) | Có dùng,57.14
+c05 OTA × c07,số người | Có dùng,49.0
+c05 OTA × c07,tỷ lệ từng hủy (%) | Không dùng,43.75
+c05 OTA × c07,số người | Không dùng,32.0
+c05 OTA × c07,Fisher exact p-value,0.2634
+c05 OTA × c07,odds ratio,0.583
+c05 Website/app KS × c07,tỷ lệ từng hủy (%) | Có dùng,44.83
+c05 Website/app KS × c07,số người | Có dùng,29.0
+c05 Website/app KS × c07,tỷ lệ từng hủy (%) | Không dùng,55.77
+c05 Website/app KS × c07,số người | Không dùng,52.0
+c05 Website/app KS × c07,Fisher exact p-value,0.3645
+c05 Website/app KS × c07,odds ratio,1.552
+c05 Gọi điện/nhắn tin × c07,tỷ lệ từng hủy (%) | Có dùng,41.86
+c05 Gọi điện/nhắn tin × c07,số người | Có dùng,43.0
+c05 Gọi điện/nhắn tin × c07,tỷ lệ từng hủy (%) | Không dùng,63.16
+c05 Gọi điện/nhắn tin × c07,số người | Không dùng,38.0
+c05 Gọi điện/nhắn tin × c07,Fisher exact p-value,0.0752
+c05 Gọi điện/nhắn tin × c07,odds ratio,2.381
+c05 Công ty/đại lý × c07,tỷ lệ từng hủy (%) | Có dùng,57.14
+c05 Công ty/đại lý × c07,số người | Có dùng,7.0
+c05 Công ty/đại lý × c07,tỷ lệ từng hủy (%) | Không dùng,51.35
+c05 Công ty/đại lý × c07,số người | Không dùng,74.0
+c05 Công ty/đại lý × c07,Fisher exact p-value,1.0
+c05 Công ty/đại lý × c07,odds ratio,0.792
+c05 số kênh × c07,tỷ lệ từng hủy (%) | 1 kênh,53.33
+c05 số kênh × c07,số người | 1 kênh,45.0
+c05 số kênh × c07,tỷ lệ từng hủy (%) | ≥2 kênh,50.0
+c05 số kênh × c07,số người | ≥2 kênh,36.0
+c05 số kênh × c07,Fisher exact p-value,0.825
+c05 số kênh × c07,odds ratio,0.875
+c04 đặt trước × c07,tỷ lệ từng hủy (%) | 1–3 ngày,46.15
+c04 đặt trước × c07,số người | 1–3 ngày,39.0
+c04 đặt trước × c07,tỷ lệ từng hủy (%) | 4–7 ngày,55.0
+c04 đặt trước × c07,số người | 4–7 ngày,20.0
+c04 đặt trước × c07,tỷ lệ từng hủy (%) | 8–30 ngày,60.0
+c04 đặt trước × c07,số người | 8–30 ngày,10.0
+c04 đặt trước × c07,tỷ lệ từng hủy (%) | Trong ngày,66.67
+c04 đặt trước × c07,số người | Trong ngày,9.0
+c04 đặt trước × c07,tỷ lệ từng hủy (%) | Trên 30 ngày,33.33
+c04 đặt trước × c07,số người | Trên 30 ngày,3.0
+c04 đặt trước × c07,Chi-square,2.056
+c04 đặt trước × c07,p-value,0.7255
+c04 đặt trước × c07,Cramér's V,0.159
+c04 đặt trước × c07,số ô kỳ vọng < 5,5.0
+c04 (gộp ≤3 / >3 ngày) × c07,tỷ lệ từng hủy (%) | >3 ngày,54.55
+c04 (gộp ≤3 / >3 ngày) × c07,số người | >3 ngày,33.0
+c04 (gộp ≤3 / >3 ngày) × c07,tỷ lệ từng hủy (%) | ≤3 ngày,50.0
+c04 (gộp ≤3 / >3 ngày) × c07,số người | ≤3 ngày,48.0
+c04 (gộp ≤3 / >3 ngày) × c07,Fisher exact p-value,0.8214
+c04 (gộp ≤3 / >3 ngày) × c07,odds ratio,0.833
+c10 chính sách hủy × c07,TB | Từng hủy/đổi,4.024
+c10 chính sách hủy × c07,TB | Chưa,4.179
+c10 chính sách hủy × c07,n | Từng hủy/đổi,42.0
+c10 chính sách hủy × c07,n | Chưa,39.0
+c10 chính sách hủy × c07,Mann-Whitney U,727.0
+c10 chính sách hủy × c07,p-value,0.3553
+c09 × c07,TB | Từng hủy/đổi,4.571
+c09 × c07,TB | Chưa,4.513
+c09 × c07,n | Từng hủy/đổi,42.0
+c09 × c07,n | Chưa,39.0
+c09 × c07,Mann-Whitney U,817.0
+c09 × c07,p-value,0.9859
+c10_gia × c07,TB | Từng hủy/đổi,4.571
+c10_gia × c07,TB | Chưa,4.436
+c10_gia × c07,p-value (Mann-Whitney),0.5243
+c10_vi_tri × c07,TB | Từng hủy/đổi,4.405
+c10_vi_tri × c07,TB | Chưa,4.333
+c10_vi_tri × c07,p-value (Mann-Whitney),0.5538
+c10_diem_danh_gia × c07,TB | Từng hủy/đổi,4.286
+c10_diem_danh_gia × c07,TB | Chưa,4.128
+c10_diem_danh_gia × c07,p-value (Mann-Whitney),0.5255
+c10_tien_nghi × c07,TB | Từng hủy/đổi,4.643
+c10_tien_nghi × c07,TB | Chưa,4.385
+c10_tien_nghi × c07,p-value (Mann-Whitney),0.1426
+c10_hinh_anh_thuc_te × c07,TB | Từng hủy/đổi,4.69
+c10_hinh_anh_thuc_te × c07,TB | Chưa,4.538
+c10_hinh_anh_thuc_te × c07,p-value (Mann-Whitney),0.1377
+c03 số lần đặt × c12 sẵn sàng dùng AI,Spearman rho,0.0352
+c03 số lần đặt × c12 sẵn sàng dùng AI,p-value,0.7552
+c03 số lần đặt × c12 sẵn sàng dùng AI,TB c12 | 1–2,3.75
+c03 số lần đặt × c12 sẵn sàng dùng AI,n | 1–2,48.0
+c03 số lần đặt × c12 sẵn sàng dùng AI,TB c12 | 3–5,4.0
+c03 số lần đặt × c12 sẵn sàng dùng AI,n | 3–5,22.0
+c03 số lần đặt × c12 sẵn sàng dùng AI,TB c12 | 6 trở lên,3.636
+c03 số lần đặt × c12 sẵn sàng dùng AI,n | 6 trở lên,11.0
+c03 số lần đặt × c12 sẵn sàng dùng AI,Kruskal-Wallis H,1.186
+c03 số lần đặt × c12 sẵn sàng dùng AI,p-value (Kruskal),0.5527
+c12 × c13,Spearman rho,0.6833
+c12 × c13,p-value,0.0
+c01 tuổi × c12,Spearman rho,0.3496
+c01 tuổi × c12,p-value,0.0014

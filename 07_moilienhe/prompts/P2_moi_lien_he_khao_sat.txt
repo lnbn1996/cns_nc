@@ -1,0 +1,51 @@
+Công cụ: Gemini (ghi rõ mô hình khi dùng) và Julius AI (ghi rõ mô hình, gói) – cùng một prompt   Ngày: ../12/2026
+Mục đích: Kỹ năng 7 – tìm và kiểm định mối liên hệ giữa các câu trong khảo sát "Thói quen đặt phòng khách sạn" (dữ liệu Kỹ năng 6).
+File đính kèm: ../06_khaosat/ketqua/phan_hoi_an_danh.csv (113 phản hồi ẩn danh đã làm sạch)
+Cách dùng: mở cuộc trò chuyện MỚI (không dùng lại cuộc trò chuyện của P1), đính kèm file, dán nguyên văn phần PROMPT. Lưu câu trả lời vào
+ketqua/tra_loi_gemini_khao_sat.md và ketqua/tra_loi_julius_khao_sat.md; ảnh vào hinh/ (04_gemini_..., 05_julius_...).
+--- PROMPT ---
+Vai trò: Bạn là chuyên viên phân tích dữ liệu khảo sát trong ngành du lịch – khách sạn, cẩn trọng về thống kê với mẫu nhỏ.
+
+Bối cảnh: File CSV đính kèm (UTF-8) là 113 phản hồi ẩn danh của khảo sát "Thói quen đặt phòng khách sạn" do một nhóm học viên cao học tại Việt Nam thu bằng Google Form (mẫu thuận tiện). Mỗi dòng là một người. Mô tả cột:
+- ma_phan_hoi: mã R001–R113.
+- c01_nhom_tuoi: 18–24 / 25–34 / 35–44 / 45 trở lên.
+- c02_nghe_nghiep: Sinh viên/học viên / Nhân viên / Kinh doanh, tự do / Khác.
+- c03_so_lan_dat_12_thang: Chưa lần nào / 1–2 / 3–5 / 6 trở lên. Người chọn "Chưa lần nào" kết thúc khảo sát nên các cột từ c04 trở đi của họ để trống.
+- c04_dat_truoc: Trong ngày / 1–3 ngày / 4–7 ngày / 8–30 ngày / Trên 30 ngày.
+- c05_kenh_dat (CHỌN NHIỀU, cách nhau bằng ";"; chỉ tách theo ";", không tách theo dấu phẩy): "Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka" / Website hoặc ứng dụng của khách sạn / Gọi điện hoặc nhắn tin / Qua công ty hoặc đại lý du lịch / Khác.
+- c06_loai_chuyen_di: Cá nhân hoặc cặp đôi / Gia đình / Nhóm bạn / Công tác.
+- c07_tung_huy_doi_lich: Chưa / 1 lần / 2 lần trở lên.
+- c08_ly_do_huy (CHỌN NHIỀU, ";"; chỉ người có c07 khác "Chưa" trả lời).
+- c09_huy_mien_phi_de_dat: Likert 1–5, "Chính sách hủy miễn phí khiến tôi dễ quyết định đặt phòng hơn".
+- c10_gia, c10_vi_tri, c10_diem_danh_gia, c10_chinh_sach_huy, c10_tien_nghi, c10_hinh_anh_thuc_te: mức quan trọng khi chọn khách sạn, 1–5.
+- c11_thoi_diem_di (CHỌN NHIỀU, ";"): "Lễ, Tết" (một đáp án) / Nghỉ hè / Cuối năm / Cuối tuần / Ngày thường.
+- c12_san_sang_dung_ai_goi_y: Likert 1–5, "Tôi sẵn sàng dùng gợi ý của AI về giá hoặc thời điểm đặt phòng".
+- c13_chap_nhan_ai_phan_tich_du_lieu: Likert 1–5, "Tôi chấp nhận để nền tảng đặt phòng dùng AI phân tích dữ liệu đặt phòng đã ẩn danh của tôi".
+- c14_y_kien_mo: câu mở.
+
+Quy ước: chỉ phân tích 81 người có c03 khác "Chưa lần nào". Biến "từng hủy" = c07 khác "Chưa" (1 lần hoặc 2 lần trở lên).
+
+Nhiệm vụ: Kiểm định các cặp sau, rồi tìm thêm 2–3 mối liên hệ khác nếu có:
+1. c01 (nhóm tuổi) × từng hủy;
+2. c05 (từng kênh đặt) × từng hủy;
+3. c04 (thời gian đặt trước) × từng hủy;
+4. c10_chinh_sach_huy (và c09) × từng hủy;
+5. c03 (số lần đặt trong 12 tháng) × c12 (sẵn sàng dùng AI).
+
+Với mỗi cặp, hãy cho biết:
+(1) bảng chéo hoặc thống kê theo nhóm, có số người ở từng ô;
+(2) kiểm định phù hợp với cỡ mẫu nhỏ và kiểu biến (ví dụ Fisher exact khi ô có kỳ vọng < 5, gộp nhóm nếu cần và nói rõ cách gộp; Mann-Whitney cho Likert giữa 2 nhóm; Spearman cho 2 biến thứ bậc), kèm p-value và độ mạnh (Cramér's V, odds ratio hoặc hệ số tương quan);
+(3) kết luận: có hay không có bằng chứng về mối liên hệ ở mức ý nghĩa 0,05;
+(4) chuỗi suy luận ngắn và mức độ chắc chắn (cao / vừa / thấp);
+(5) lưu ý tương quan không phải nhân quả.
+
+Yêu cầu thêm:
+- Không kết luận có mối liên hệ chỉ vì tỷ lệ giữa các nhóm khác nhau; phải dựa trên kiểm định. Nếu không có ý nghĩa thống kê thì nói rõ "không đủ bằng chứng".
+- Vẽ ít nhất 2 biểu đồ (ví dụ tỷ lệ từng hủy theo nhóm; điểm c12 theo c03), tiêu đề tiếng Việt, ghi n.
+- **In đậm** những nhận định là suy luận.
+- Chỉ dùng số tính từ file; nếu không tính được thì nói rõ.
+- Cuối câu trả lời, gộp tất cả vào MỘT bảng tổng hợp với các cột: stt | bien_1 | bien_2 | kiem_dinh | so_lieu_chinh | p_value | do_manh | co_y_nghia (có/không) | muc_chac_chan.
+--- GHI CHÚ KẾT QUẢ ---
+Gemini: chưa có
+Julius AI: chưa có
+Kiểm chứng: so với ketqua/so_tu_tinh_khao_sat.csv (python/tinh_moi_lien_he.py); ghi vào ketqua/bang_moi_lien_he.csv.
