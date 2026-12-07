@@ -68,16 +68,19 @@
 \usepackage{calc}
 \usepackage{titlesec}
 
-% Cấu hình biblatex chuẩn numeric
+% Cấu hình biblatex chuẩn APA 7 (Biber)
+\usepackage{csquotes}
 \usepackage[
-    backend=bibtex,
-    style=numeric,
-    backref=true,
-    backrefstyle=three,
+    backend=biber,
+    style=apa,
+    sorting=nyt,
 ]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english-apa}
+\DeclareLanguageMapping{english}{english-apa}
 
 \addbibresource{references.bib}
 
+\usepackage{xurl}
 \definecolor{linkColor}{HTML}{1B365D}
 \usepackage[hidelinks,colorlinks=true,citecolor=linkColor,linkcolor=black,urlcolor=blue]{hyperref}
 
@@ -179,6 +182,7 @@
 \setstretch{1.2}                     % Dãn dòng chuẩn 1.2 theo Mục 1.2.3 QĐ 1799
 \setlength{\parskip}{6bp}            % Khoảng cách giữa các đoạn 6bp (before 6pt, after 0pt)
 \setlength{\parindent}{1.0cm}        % Thụt đầu dòng đoạn văn 1.0cm
+\setlength{\emergencystretch}{2em}   % Tránh tràn lề với định danh \texttt và từ tiếng Anh
 \titlespacing*{\section}{0pt}{0pt}{0pt}
 \titlespacing*{\subsection}{0pt}{0pt}{0pt}
 \titlespacing*{\subsubsection}{0pt}{0pt}{0pt}
@@ -221,11 +225,17 @@
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\nocite{*}
 \begin{singlespace}
-\printbibliography
+\sloppy
+\printbibliography[title={Tài liệu tham khảo}]
+\fussy
 \end{singlespace}
 
 % --- CỤM TIỀN TỐ app_: PHỤ LỤC ---
 \input{appendices/app_main.tex}
+
+% --- TRANG CUỐI CÙNG: ĐÓNG GÓP & GIỚI THIỆU THÀNH VIÊN ---
+\input{appendices/app_sec05_dong_gop.tex}
 
 \end{document}

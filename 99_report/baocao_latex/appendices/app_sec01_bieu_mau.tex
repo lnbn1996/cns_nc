@@ -1,18 +1,64 @@
 % ==============================================================================
-% PHỤ LỤC 1: BIỂU MẪU KHẢO SÁT / TÀI LIỆU BỔ TRỢ
+% PHỤ LỤC 1 (PHỤ LỤC A): BỘ CÂU HỎI KHẢO SÁT HÀNH VI ĐẶT PHÒNG NGƯỜI VIỆT
 % ==============================================================================
 
-\chapter{Biểu mẫu Khảo sát hoặc Bảng số liệu Bổ trợ}\label{app:bieu_mau}
+\chapter{Bộ câu hỏi khảo sát hành vi đặt phòng khách sạn}\label{app:bieu_mau}
 
-Toàn bộ phần Phụ lục được trình bày ở mức giãn dòng 1.0 và đánh số trang lại từ 1 theo Mục 1.3.3.2 QĐ 1799.
+Phụ lục này trình bày toàn văn bộ 14 câu hỏi khảo sát ẩn danh trên Google Forms phục vụ Kỹ năng~6 (\texttt{06\_\allowbreak khaosat/}) và đối chiếu xu hướng với bộ dữ liệu \textit{Hotel Booking Demand} (2015--2017).
 
-\section*{Phần 1: Cấu trúc câu hỏi mẫu}
-\begin{enumerate}[leftmargin=*]
-  \item Câu hỏi khảo sát thứ nhất (giữ nguyên dạng nguyên bản nếu dùng để thu thập dữ liệu).
-  \item Câu hỏi khảo sát thứ hai kèm các phương án lựa chọn:
-  \begin{itemize}
-    \item (A) Phương án 1
-    \item (B) Phương án 2
-    \item (C) Phương án 3
-  \end{itemize}
+\section*{A.1. Lời giới thiệu và cài đặt bảo vệ quyền riêng tư}
+
+\begin{quote}\fontsize{11.5bp}{13.5bp}\selectfont
+\noindent\textbf{Khảo sát thói quen đặt phòng khách sạn.} Khảo sát phục vụ bài tập học phần Công nghệ số nâng cao (CT999). Chỉ dành cho người từ 18 tuổi trở lên, mất khoảng 5 phút. Việc tham gia là tự nguyện, bạn có thể dừng bất cứ lúc nào. Biểu mẫu \textbf{không thu thập họ tên, email, số điện thoại hay nơi ở}; câu trả lời được ẩn danh, chỉ dùng để tổng hợp thống kê chung và không chia sẻ cho bên thứ ba. Bằng việc gửi câu trả lời, bạn đồng ý cho nhóm sử dụng dữ liệu ẩn danh này cho mục đích học tập.
+\end{quote}
+
+\noindent\textbf{Cấu hình bắt buộc trên Google Forms:} (1) tắt tùy chọn \textit{Thu thập địa chỉ email}; (2) không yêu cầu đăng nhập tài khoản Google; (3) không bật \textit{Giới hạn 1 phản hồi} (tránh ép đăng nhập); và (4) xóa cột dấu thời gian (\textit{Timestamp}) khỏi tệp CSV xuất ra trước khi lưu \texttt{phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv} và trước khi tải lên Gemini hoặc Julius AI.
+
+\section*{A.2. Nội dung 14 câu hỏi khảo sát (nhóm A--G)}
+
+\noindent\textbf{Phần A --- Hồ sơ ẩn danh}
+\begin{enumerate}[leftmargin=*, start=1]
+  \item Nhóm tuổi của bạn? \textit{(Chọn 1: 18--24 / 25--34 / 35--44 / 45 trở lên)}
+  \item Bạn thuộc nhóm nào? \textit{(Chọn 1: Sinh viên--học viên / Nhân viên / Kinh doanh, tự do / Khác)}
+  \item Trong 12 tháng qua bạn đặt khách sạn bao nhiêu lần? \textit{(Chọn 1: Chưa lần nào $\rightarrow$ chuyển đến cuối biểu mẫu / 1--2 lần / 3--5 lần / 6 lần trở lên)}
 \end{enumerate}
+
+\noindent\textbf{Phần B --- Hành vi đặt phòng} \textit{(đối chiếu \texttt{lead\_\allowbreak time}, \texttt{market\_\allowbreak segment}, \texttt{customer\_\allowbreak type})}
+\begin{enumerate}[leftmargin=*, start=4]
+  \item Bạn thường đặt phòng trước ngày ở bao lâu? \textit{(Chọn 1: Trong ngày / 1--3 ngày / 4--7 ngày / 8--30 ngày / Trên 30 ngày)}
+  \item Bạn thường đặt qua kênh nào? \textit{(Chọn nhiều: Ứng dụng/trang đặt phòng trực tuyến như Agoda, Booking, Traveloka / Website hoặc ứng dụng khách sạn / Gọi điện hoặc nhắn tin / Qua công ty hoặc đại lý du lịch / Khác)}
+  \item Loại chuyến đi thường gặp nhất của bạn? \textit{(Chọn 1: Cá nhân hoặc cặp đôi / Gia đình / Nhóm bạn / Công tác)}
+\end{enumerate}
+
+\noindent\textbf{Phần C --- Hành vi hủy phòng} \textit{(đối chiếu \texttt{is\_\allowbreak canceled}, \texttt{deposit\_\allowbreak type})}
+\begin{enumerate}[leftmargin=*, start=7]
+  \item Bạn đã từng hủy hoặc đổi lịch đặt phòng chưa? \textit{(Chọn 1: Chưa / 1 lần / 2 lần trở lên)}
+  \item Nếu đã từng, lý do chính là gì? \textit{(Chọn nhiều, không bắt buộc: Thay đổi kế hoạch / Tìm được giá tốt hơn / Công việc hoặc sức khỏe / Thời tiết hoặc thiên tai / Đặt nhiều nơi để so sánh / Khác)}
+  \item Mức độ đồng ý với phát biểu: ``Chính sách hủy miễn phí khiến tôi dễ quyết định đặt phòng hơn.'' \textit{(Thang Likert 1 = Hoàn toàn không đồng ý \ldots{} 5 = Hoàn toàn đồng ý)}
+\end{enumerate}
+
+\noindent\textbf{Phần D --- Yếu tố lựa chọn khách sạn}
+\begin{enumerate}[leftmargin=*, start=10]
+  \item Đánh giá mức độ quan trọng của từng yếu tố khi chọn khách sạn \textit{(Ma trận Likert 1 = Không quan trọng \ldots{} 5 = Rất quan trọng)}: Giá phòng; Vị trí; Điểm đánh giá trực tuyến; Chính sách hủy; Tiện nghi; Hình ảnh thực tế.
+\end{enumerate}
+
+\noindent\textbf{Phần E --- Nhu cầu theo mùa} \textit{(quy ước ``Nghỉ hè'' = tháng 6--8 để đối chiếu \texttt{arrival\_\allowbreak date\_\allowbreak month})}
+\begin{enumerate}[leftmargin=*, start=11]
+  \item Bạn thường đi du lịch/lưu trú vào thời điểm nào? \textit{(Chọn nhiều: Lễ, Tết / Nghỉ hè / Cuối năm / Cuối tuần / Ngày thường)}
+\end{enumerate}
+
+\noindent\textbf{Phần F --- Thái độ với ứng dụng AI trong đặt phòng}
+\begin{enumerate}[leftmargin=*, start=12]
+  \item ``Tôi sẵn sàng dùng gợi ý của AI về giá hoặc thời điểm đặt phòng.'' \textit{(Likert 1--5)}
+  \item ``Tôi chấp nhận để nền tảng đặt phòng dùng AI phân tích dữ liệu đặt phòng đã ẩn danh của tôi để cải thiện giá và dịch vụ.'' \textit{(Likert 1--5)}
+\end{enumerate}
+
+\noindent\textbf{Phần G --- Ý kiến mở}
+\begin{enumerate}[leftmargin=*, start=14]
+  \item Điều khiến bạn ngại đặt phòng hoặc muốn hủy phòng nhất là gì? \textit{(Văn bản ngắn, không bắt buộc)}
+\end{enumerate}
+
+\section*{A.3. Đường dẫn và ảnh chụp biểu mẫu thực tế}
+
+\noindent\textit{[Chờ bổ sung sau khi hoàn thành Kỹ năng 6: đường dẫn Google Forms và ảnh chụp giao diện thực tế lưu tại \texttt{06\_\allowbreak khaosat/\allowbreak hinh/\allowbreak 01\_\allowbreak form.png}.]}
+% TODO: Chèn link Google Forms và hình ảnh 06_khaosat/hinh/01_form.png sau khi thu thập phản hồi.
