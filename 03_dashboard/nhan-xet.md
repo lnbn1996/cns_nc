@@ -1,6 +1,6 @@
 # Nhận xét – Kỹ năng 3: Dashboard xu hướng (Looker Studio)
 
-> **Trạng thái:** **Xong** (06/12/2026). Toàn bộ số liệu trên Dashboard Looker Studio đã được kiểm chứng khớp 100% với các bảng tính độc lập từ `98_data/hotel_bookings_clean.csv` (119.203 lượt đặt) lưu trong `03_dashboard/ketqua/*.csv`. **Link xem công khai (Unlisted – Anyone on the internet with the link can view):** https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG (lưu trong `workflow/link_dashboard.txt`); bộ 9 ảnh chụp chế độ View lưu tại `hinh/01_*.png` – `hinh/09_*.png`.
+> **Trạng thái:** **Xong** (07/12/2026 — đã hoàn tất cả bản chính **Looker Studio** và bản đối chiếu **Power BI Desktop**). Toàn bộ số liệu trên Looker Studio và Power BI Desktop đều đã được kiểm chứng khớp **100%** với các bảng tính độc lập từ `98_data/hotel_bookings_clean.csv` (119.203 lượt đặt) lưu trong `03_dashboard/ketqua/*.csv`. **Link xem công khai Looker Studio (Unlisted – Anyone on the internet with the link can view):** https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG (lưu trong `workflow/link_dashboard.txt`); **file Power BI Desktop đối chiếu:** `workflow/dashboard_xu_huong.pbix` (1,44 MB); bộ 12 ảnh chế độ View/PDF lưu tại `hinh/01_*.png` – `hinh/11_*.png` và `hinh/pl_01_*.png`.
 > Các nhận định **in đậm có ghi "(suy luận)"** là diễn giải nghiệp vụ từ dữ liệu, không phải số đếm trực tiếp. Mọi quan hệ mô tả dưới đây là thống kê mô tả, không hàm ý quan hệ nhân quả.
 
 ---
@@ -140,7 +140,12 @@ Nguồn: `ketqua/theo_phan_khuc.csv`, `ketqua/top_quoc_gia.csv`.
 | **5. Chi phí** | **Miễn phí hoàn toàn** với tài khoản Google. | **Miễn phí**, mã nguồn mở. | **Miễn phí** bản Desktop (chia sẻ online cần giấy phép Pro trả phí). |
 | **6. Bảo mật khi tải dữ liệu** | Dữ liệu phải **tải lên máy chủ đám mây Google** — chỉ phù hợp với dữ liệu đã ẩn danh như *Hotel Booking Demand*; không được tải dữ liệu cá nhân nhạy cảm. | **An toàn nhất:** toàn bộ dữ liệu chạy cục bộ trên máy, không gửi lên bên thứ ba. | **An toàn cao** khi chỉ chạy cục bộ trên máy tính; rủi ro chỉ phát sinh nếu xuất bản lên dịch vụ đám mây. |
 
-**Phương án lựa chọn đề xuất:** Kết hợp **Looker Studio** làm công cụ chính để trình bày dashboard tương tác và chia sẻ link trực tuyến miễn phí cho giảng viên/nhà quản trị, đồng thời dùng **Python** (`python/phan_tich_xu_huong.py`) để kiểm chứng độc lập toàn bộ số liệu và xuất bảng CSV làm nguồn sự thật cho báo cáo khoa học.
+**Phương án lựa chọn đề xuất & kết quả đối chiếu thực nghiệm với Power BI Desktop:**
+Nhóm đã trực tiếp dựng lại **cùng Dashboard 2 trang** trên **Power BI Desktop 2.159** (`workflow/dashboard_xu_huong.pbix`, 1,44 MB; ảnh xuất 200 DPI tại `hinh/10_powerbi_trang_1.png`, `hinh/11_powerbi_trang_2.png`) và đối chiếu với Looker Studio:
+- **Độ khớp số liệu:** Cả 5 chỉ số KPI (`119.203` | `37,07%` | `101,93 €` | `25,99 triệu €` | `16,72 triệu €`), 3 đường xu hướng 26 tháng, 4 mùa, 7 phân khúc và Top 10 quốc gia (riêng Top 10 chiếm `100.644` lượt = `84,43%` tổng lượt và `21,04 triệu €` doanh thu thực) đều **trùng khớp 100%** giữa Looker Studio, Power BI Desktop và các bảng CSV đối chiếu.
+- **Điểm mạnh thực tế quan sát được ở Power BI Desktop:** (1) Nén 17,3 MB CSV còn đúng **1,44 MB** trong file `.pbix` nhờ động cơ cột VertiPaq và chạy ngoại tuyến hoàn toàn an toàn; (2) Hỗ trợ `Sort by column` (`ThuTuMua`) giúp trục 4 mùa hiển thị đúng thứ tự tự nhiên `Xuan → He → Thu → Dong` thay vì sắp xếp theo giá trị hoặc bảng chữ cái; (3) Hỗ trợ xuất PDF sắc nét độ phân giải cao không dính thanh công cụ; (4) Hỗ trợ cấu trúc dự án `.pbip` quản lý được bằng Git (`workflow/powerbi/`).
+- **Điểm mạnh thực tế ở Looker Studio:** Chia sẻ **link web công khai hoàn toàn miễn phí** (*Unlisted — Anyone on the internet with the link can view*) giúp giảng viên và nhà quản trị mở xem và bấm lọc tương tác ngay trên trình duyệt mà không cần cài phần mềm hay mua bản quyền Pro.
+- **Kết luận lựa chọn:** Dùng **Looker Studio** làm công cụ chính để trình bày và chia sẻ trực tuyến miễn phí; dùng **Power BI Desktop** và **Python** làm hai công cụ đối chiếu độc lập để kiểm chứng số liệu và bảo đảm độ tin cậy khoa học.
 
 ---
 
@@ -172,9 +177,12 @@ Nguồn: `ketqua/theo_phan_khuc.csv`, `ketqua/top_quoc_gia.csv`.
 - [x] `hinh/06_toan_trang_2_phan_tich_sau.png` — Toàn trang 2 chế độ View
 - [x] `hinh/07_mua_adr_va_doanh_thu.png` — Cột đôi ADR và Doanh thu ước tính theo mùa
 - [x] `hinh/08_phan_khuc_thi_truong.png` — Combo chart Số lượt đặt & Tỷ lệ hủy theo phân khúc
-- [x] `hinh/09_top_10_quoc_gia.png` — Bảng Heatmap Top 10 quốc gia
+- [x] `hinh/09_top_10_quoc_gia.png` — Bảng Heatmap Top 10 quốc gia (Looker Studio)
+- [x] `hinh/pl_01_nguon_du_lieu_va_cong_thuc.png` — Ảnh cấu hình Data Source Looker Studio (Phụ lục)
+- [x] `workflow/dashboard_xu_huong.pbix`, `workflow/dashboard_xu_huong.pdf`, `workflow/powerbi/` — Bản đối chiếu hoàn chỉnh trên Power BI Desktop (1,44 MB)
+- [x] `hinh/10_powerbi_trang_1.png`, `hinh/11_powerbi_trang_2.png` — 2 ảnh độ phân giải cao (200 DPI) của bản đối chiếu Power BI Desktop
 - [x] `ketqua/mo_ta_chi_so.csv` và 7 bảng số liệu kiểm chứng (`tong_quan_scorecard.csv`, `xu_huong_theo_thang.csv`, `theo_thang_trong_nam.csv`, `theo_mua.csv`, `theo_nam.csv`, `theo_phan_khuc.csv`, `top_quoc_gia.csv`)
-- [x] `workflow/huong_dan_looker_studio.md` & `workflow/dashboard_xem_truoc.html`
+- [x] `workflow/huong_dan_looker_studio.md`, `workflow/huong_dan_power_bi.md` & `workflow/dashboard_xem_truoc.html`
 - [x] `python/phan_tich_xu_huong.py` (Mã Python đối chiếu công cụ)
 - [x] `prompts/P1_huong_dan_va_phan_tich_dashboard.txt`
 - [x] `nhan-xet.md` (file này — sẵn sàng đưa vào mục 3.5.3, 4.4 và 4.9 báo cáo LaTeX)
