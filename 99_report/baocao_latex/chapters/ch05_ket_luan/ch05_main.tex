@@ -25,9 +25,9 @@ Bằng việc xây dựng quy trình khai thác dữ liệu minh bạch, có ki�
   \item \textbf{Câu hỏi 4 --- Nhu cầu theo mùa và trực quan hóa xu hướng (Kỹ năng 3):} Bảng điều khiển tương tác Looker Studio định lượng doanh thu thực thu ước tính 25,99 triệu EUR so với \textbf{16,72 triệu EUR thất thu do hủy} (39,15\% doanh thu tiềm năng). Khi khử hiệu ứng chuỗi 26 tháng, tháng 5 là đỉnh lượt đặt bình quân năm (5.890 lượt/năm); mùa Hè đạt đỉnh ADR (128,91~EUR) với hiện tượng đảo chiều giá vào tháng 7--8 khi Resort Hotel tăng cao hơn City Hotel (đỉnh tháng 08/2017 đạt 207,35~EUR so với 139,51~EUR). Kênh \texttt{Direct} đạt hiệu quả cao nhất về sự cân bằng giữa mức giá (115,64~EUR) và độ ổn định (hủy 15,37\%).
 \end{enumerate}
 
-Bảng~\ref{tab:ch05_kiem_dinh_gia_thuyet} đối chiếu kết quả thực nghiệm với năm giả thuyết nghiên cứu ($H_1$--$H_5$) đã phát biểu tại Mục~\ref{sec:ch1-muc-tieu-gia-thuyet} (Chương~1). Bốn giả thuyết chính ($H_1$--$H_4$) đều được dữ liệu ủng hộ rõ ràng; giả thuyết bổ sung $H_5$ về đối chiếu khảo sát người Việt và kiểm chứng độ tin cậy AI sẽ được cập nhật hoàn tất ngay sau khi Kỹ năng 6--7 có dữ liệu thực nghiệm.
+Bảng~\ref{tab:ch05_kiem_dinh_gia_thuyet} đối chiếu kết quả thực nghiệm với năm giả thuyết nghiên cứu ($H_1$--$H_5$) đã phát biểu tại Mục~\ref{sec:ch1-muc-tieu-gia-thuyet} (Chương~1). Bốn giả thuyết chính ($H_1$--$H_4$) đều được dữ liệu ủng hộ rõ ràng; giả thuyết bổ sung $H_5$ được ủng hộ một phần: khảo sát người Việt cùng xu hướng với dữ liệu Bồ Đào Nha về kênh trực tuyến, mùa hè và vai trò của chính sách hủy, nhưng khác rõ về thời gian đặt trước; các con số do AI đưa ra đều đúng nhưng phần diễn giải cần được thẩm định.
 
-\begin{table}[ht!]
+\begin{table}[!htbp]
 \centering
 \caption{Tổng hợp kết quả kiểm định hệ thống giả thuyết nghiên cứu ($H_1$--$H_5$)}
 \label{tab:ch05_kiem_dinh_gia_thuyet}
@@ -41,7 +41,7 @@ $H_1$ & Hiệu năng phân loại và độ ổn định luật quyết định 
 $H_2$ & Phân hóa tỷ lệ hủy giữa các phân khúc $k$-Means & $k = 6$ (Silhouette 0,260); tỷ lệ hủy trải 21,2\%--64,6\% (bỏ NR vẫn chênh 21,6 đpt: 18,6\%--40,2\%) & \textbf{Được ủng hộ} \\
 $H_3$ & Tính phi tuyến của ADR và sức mạnh Random Forest & Phần dư tuyến tính dạng phễu ($R^2 = 0{,}541$); Random Forest tăng $R^2$ lên 0,648 (+0,107), giảm RMSE 12,4\% & \textbf{Được ủng hộ} \\
 $H_4$ & Khác biệt mùa vụ và đảo chiều ADR City/Resort & Hè đạt đỉnh 128,91~EUR; Resort vượt City vào T7--8 cả 3 năm (đỉnh 207,35 vs 139,51~EUR); City hủy cao hơn ở 24/26 tháng & \textbf{Được ủng hộ} \\
-$H_5$ & Tương đồng xu hướng VN và kiểm chứng kết quả AI & Đang chờ dữ liệu khảo sát ẩn danh (\texttt{06\_\allowbreak khaosat/}) và bảng kiểm chứng AI (\texttt{07\_\allowbreak moilienhe/}) & \textit{Chờ KN 6--7} \\
+$H_5$ & Tương đồng xu hướng VN và kiểm chứng kết quả AI & $N = 113$ phản hồi (81 trả lời đủ); cùng xu hướng về OTA, mùa hè, hủy miễn phí (4,54/5), khác về đặt trước $\le 7$ ngày (84,0\% so với 16,5\%); AI đúng 192/192 (KN6), 96/96 và 57/57 (KN7) nhưng Gemini không hiệu chỉnh kiểm định bội & \textbf{Ủng hộ một phần} \\
 \bottomrule
 \end{tabular}
 }
@@ -55,7 +55,7 @@ $H_5$ & Tương đồng xu hướng VN và kiểm chứng kết quả AI & Đang
 
 Từ các bằng chứng định lượng xuyên suốt bảy kỹ năng, nhóm đề xuất chiến lược quản trị doanh thu theo \textbf{ba trụ cột hành động} (Bảng~\ref{tab:ch05_khuyen_nghi_tong_hop}), nhấn mạnh nguyên tắc chuyển đổi từ chính sách đồng nhất sang chính sách cá thể hóa theo rủi ro từng lượt đặt và từng phân khúc khách hàng:
 
-\begin{table}[ht!]
+\begin{table}[!htbp]
 \centering
 \caption{Ma trận khuyến nghị chiến lược quản trị doanh thu khách sạn gắn với số liệu chứng minh}
 \label{tab:ch05_khuyen_nghi_tong_hop}
@@ -90,7 +90,7 @@ Từ các bằng chứng định lượng xuyên suốt bảy kỹ năng, nhóm 
   \item \textbf{Bản ghi trùng lặp và cấu trúc dữ liệu thiếu mã giao dịch:} Sự tồn tại của 32.246 bản ghi trùng hoàn toàn (trong đó 98,2\% lượt \texttt{Non Refund} trùng lặp) làm tăng trọng số thống kê của các khối đặt phòng trong mô hình cây đơn và hồi quy, dù nhóm đã thực hiện kiểm định đối chứng tách riêng nhóm không \texttt{Non Refund}.
   \item \textbf{Độ dài chuỗi thời gian 26 tháng không tròn năm và định nghĩa doanh thu thuần:} Năm 2015 thiếu 6 tháng đầu và năm 2017 thiếu 4 tháng cuối đòi hỏi quy chuẩn hóa theo bình quân tháng; đồng thời \texttt{revenue\_\allowbreak est} mới tính doanh thu phòng thuần, chưa trừ thuế, hoa hồng OTA hay tính khoản phạt giữ cọc thực thu (nếu có).
   \item \textbf{Dấu hiệu nghi ngờ rò rỉ hậu kiểm ở một biến phụ và cấu trúc cụm chồng lấn:} Tỷ lệ hủy đúng bằng 0,0\% trên toàn bộ 7.408 lượt có yêu cầu chỗ đỗ xe (\texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces}) gợi ý nguy cơ biến này được cập nhật tại quầy lễ tân lúc nhận phòng; tương tự, chỉ số Silhouette 0,26 ở bài toán $k$-Means cho thấy ranh giới giữa các phân khúc (đặc biệt C2 và C3) còn chồng lấn tương đối.
-  \item \textbf{Giới hạn về suy luận nhân quả và phần thực nghiệm AI còn mở:} Mọi kết quả trong báo cáo phản ánh mối liên hệ thống kê mô tả, chưa chứng minh quan hệ nhân quả cho hiệu quả của các biện pháp can thiệp kinh doanh. Ngoài ra, dữ liệu khảo sát thuận tiện người Việt (Kỹ năng~6) và đánh giá độ tin cậy của Gemini/Julius AI (Kỹ năng~7) vẫn đang trong tiến trình thu thập, kiểm chứng và sẽ bổ sung các giới hạn thực tế về sai số tự khai và rủi ro ảo giác của AI \parencite{sop2024what}.
+  \item \textbf{Giới hạn về suy luận nhân quả và phần thực nghiệm AI còn mở:} Mọi kết quả trong báo cáo phản ánh mối liên hệ thống kê mô tả, chưa chứng minh quan hệ nhân quả cho hiệu quả của các biện pháp can thiệp kinh doanh. Ngoài ra, khảo sát người Việt là mẫu thuận tiện ($n = 113$, tập trung ở nhóm 18--34 tuổi chiếm 87,6\%) và hành vi tự khai có thể khác hành vi thật; Kỹ năng~7 phân tích trên mẫu 30.000 lượt, mỗi công cụ AI chỉ chạy một lần nên câu trả lời có thể khác nếu chạy lại \parencite{sop2024what}.
 \end{enumerate}
 
 % ==============================================================================

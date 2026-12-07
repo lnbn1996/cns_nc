@@ -11,7 +11,7 @@ Trong ngành dịch vụ lưu trú, quản trị doanh thu (\textit{revenue mana
 
 Hệ quả trực tiếp của xu hướng này là tỷ lệ hủy phòng và không đến nhận phòng (\textit{no-show}) tại nhiều khách sạn duy trì ở mức cao, thường dao động từ 20\% đến trên 40\% tổng số lượt đặt, thậm chí cao hơn ở nhóm khách sạn đô thị hoặc các lượt đặt qua kênh trung gian (Antonio và cộng sự, 2019; Chalupa và cộng sự, 2026). Thống kê ban đầu trên bộ dữ liệu thực nghiệm của đề tài (Bảng~\ref{tab:ch01_thong_ke_nhanh}) cho thấy tỷ lệ hủy phân hóa rõ theo loại hình khách sạn, thời gian đặt trước và chính sách đặt cọc.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Một số đặc trưng thực nghiệm ban đầu của dữ liệu đặt phòng khách sạn (119.203 lượt sạch)}
 \label{tab:ch01_thong_ke_nhanh}
@@ -43,7 +43,7 @@ Giá phòng mỗi đêm (ADR, toàn tập) & TB 101,93~EUR (TV 95,0) & Độ l�
 
 Để làm rõ quy mô tác động tài chính và mức độ phân hóa rủi ro theo phân khúc thị trường, Hình~\ref{fig:ch1-thuc-trang-huy-doanh-thu} tổng hợp doanh thu phòng ước tính bị mất do hủy theo loại hình khách sạn và tỷ lệ hủy ở năm phân khúc thị trường có quy mô từ 5.000 lượt trở lên. Trên toàn bộ 119.203 lượt đặt sạch, doanh thu phòng ước tính từ 75.009 lượt không hủy đạt 25,99 triệu EUR, trong khi 44.194 lượt bị hủy tương ứng 16,72 triệu EUR doanh thu tiềm năng (chiếm 39,15\% tổng giá trị tiềm năng 42,71 triệu EUR). Xét theo cơ sở lưu trú, City Hotel có tỷ lệ hủy 41,78\%, cao hơn Resort Hotel (27,77\%) đúng 14,01 điểm phần trăm, dẫn tới tỷ trọng doanh thu tiềm năng mất do hủy là 43,06\% (10,88 triệu EUR) so với 33,49\% (5,84 triệu EUR) tại Resort Hotel. Xét theo phân khúc thị trường, tỷ lệ hủy chênh lệch tới 45,74 điểm phần trăm giữa phân khúc đoàn (\texttt{Groups}: 61,11\%, $n = 19.790$) và kênh đặt trực tiếp (\texttt{Direct}: 15,37\%, $n = 12.580$), trong khi kênh đại lý trực tuyến (\texttt{Online TA}) chiếm tỷ trọng lớn nhất với 56.407 lượt (47,32\%) và tỷ lệ hủy 36,76\%.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/ch1_thuc_trang_huy_doanh_thu.pdf}
 \caption{Quy mô doanh thu ước tính bị mất do hủy theo loại khách sạn và tỷ lệ hủy theo năm phân khúc thị trường chính ($N = 119.203$ lượt sạch)}
@@ -65,7 +65,7 @@ Thực tế này cho thấy khách sạn không chỉ cần theo dõi số liệ
 
 Bên cạnh sự chênh lệch theo loại khách sạn và phân khúc thị trường, dữ liệu đặt phòng còn thể hiện hai quy luật nền có tác động trực tiếp đến thiết kế bài toán ở các chương sau: (i) ảnh hưởng của thời gian đặt trước và yếu tố đặt cọc không hoàn tiền (\texttt{Non Refund}) lên xác suất hủy; và (ii) sự đảo chiều mức giá phòng ADR giữa hai loại hình khách sạn theo mùa vụ. Hình~\ref{fig:ch1-leadtime-mua-vu} và Bảng~\ref{tab:ch1-thong-ke-leadtime-mua} tổng hợp các giá trị định lượng tương ứng trên toàn bộ 119.203 lượt đặt sạch.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/ch1_leadtime_mua_vu.pdf}
 \caption{Tỷ lệ hủy phòng theo khoảng thời gian đặt trước (toàn tập và khi loại \texttt{Non Refund}) và biến động ADR theo mùa giữa hai khách sạn}
@@ -76,7 +76,7 @@ Bên cạnh sự chênh lệch theo loại khách sạn và phân khúc thị tr
 
 Số liệu ở Hình~\ref{fig:ch1-leadtime-mua-vu}(a) và Bảng~\ref{tab:ch1-thong-ke-leadtime-mua} cho thấy nếu xét toàn tập, tỷ lệ hủy tăng liên tục từ 6,66\% (đặt trong ngày) lên 67,65\% (đặt trước trên 365 ngày). Tuy nhiên, khi loại bỏ 14.586 lượt \texttt{Non Refund} (còn 104.617 lượt), tỷ lệ hủy ở nhóm đặt trước trên 365 ngày giảm từ 67,65\% xuống còn 20,59\% ($n = 1.282$), trong khi vẫn giữ xu hướng tăng đơn điệu trong phạm vi một năm (từ 6,39\% ở 0 ngày lên 39,80\% ở 181--365 ngày). Kết quả sơ bộ này gợi ý sự hiện diện của biến nhiễu gắn với hành vi đặt khối sớm và củng cố lý do cần phân tích luật quyết định kết hợp phân tầng dữ liệu. Ở chiều mùa vụ (Hình~\ref{fig:ch1-leadtime-mua-vu}(b)), City Hotel duy trì ADR cao hơn Resort Hotel trong ba mùa Xuân, Thu, Đông (chênh từ 27,59 đến 37,93~EUR/đêm), nhưng vào mùa Hè (tháng 6--8), ADR của Resort Hotel tăng lên 156,67~EUR/đêm (gấp 2,69 lần mùa Đông 58,24~EUR/đêm), vượt City Hotel (114,97~EUR/đêm) 41,70~EUR/đêm.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Thống kê đối chiếu tỷ lệ hủy theo khoảng thời gian đặt trước và giá phòng ADR theo mùa ($N = 119.203$)}
 \label{tab:ch1-thong-ke-leadtime-mua}
@@ -156,7 +156,7 @@ Mục tiêu tổng quát của đề tài là xây dựng và thực nghiệm m�
 
 Nhằm bảo đảm các câu hỏi nghiên cứu có thể được kiểm chứng khách quan trên dữ liệu thực, nhóm cụ thể hóa thành năm giả thuyết nghiên cứu ($H_1$--$H_5$) gắn với các chỉ tiêu và ngưỡng đánh giá định lượng trong Bảng~\ref{tab:ch1-muc-tieu-gia-thuyet}. Lưu ý rằng các giả thuyết này kiểm định năng lực dự báo và quan hệ thống kê trong dữ liệu quan sát, không khẳng định quan hệ nhân quả trực tiếp giữa các biến.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Hệ thống giả thuyết nghiên cứu và chỉ tiêu đo lường định lượng cho từng bài toán}
 \label{tab:ch1-muc-tieu-gia-thuyet}
@@ -177,15 +177,14 @@ $H_5$ & Dữ liệu khảo sát người Việt phản ánh tương đồng về
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Ghi chú:} đpt = điểm phần trăm. \textsuperscript{*}Kỹ năng 6 và Kỹ năng 7 đang trong giai đoạn triển khai; số liệu kiểm chứng cụ thể sẽ được cập nhật ở Chương 4.\\
-% TODO: cần số liệu thực tế từ 06_khaosat/ và 07_moilienhe/ sau khi hoàn tất khảo sát và kiểm chứng AI
+\textit{Ghi chú:} đpt = điểm phần trăm. \textsuperscript{*}Kết quả kiểm chứng của Kỹ năng 6 và Kỹ năng 7 trình bày ở Mục~\ref{sec:ch04_khao_sat} và Mục~\ref{sec:ch04_moi_lien_he}.\\
 \textit{Nguồn:} Nhóm tác giả xây dựng dựa trên đề cương CT999, nhận xét tiến độ ngày 21/11/2026 và các mốc cơ sở tính từ \texttt{98\_data/hotel\_bookings\_clean.csv}.
 }
 \end{table}
 
 Kiến trúc tổng thể kết nối hai nguồn dữ liệu, bốn trục câu hỏi nghiên cứu, bảy kỹ năng phân tích, lớp kiểm chứng chéo công cụ và đầu ra quản trị doanh thu được trực quan hóa tại Hình~\ref{fig:ch01_khung_nghien_cuu}, đồng thời chi tiết hóa thành ma trận liên kết trong Bảng~\ref{tab:ch01_lien_ket_muc_tieu}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -293,7 +292,7 @@ Kiến trúc tổng thể kết nối hai nguồn dữ liệu, bốn trục câu
 \textit{Nguồn:} Nhóm tác giả tổng hợp và thiết kế trên cơ sở dữ liệu của Antonio và cộng sự (2019) và yêu cầu học phần CT999.
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Ma trận liên kết giữa câu hỏi nghiên cứu, dữ liệu và kỹ năng triển khai}
 \label{tab:ch01_lien_ket_muc_tieu}
@@ -324,7 +323,7 @@ Bổ sung 2 & Phát hiện và kiểm định thống kê các mối liên hệ 
 
 Để bảo đảm các kết quả phân tích không dừng ở chỉ số mô hình mà gắn trực tiếp với hoạt động vận hành của cơ sở lưu trú, Hình~\ref{fig:ch1-ban-do-quyet-dinh} trình bày sơ đồ chuyển hóa từ bốn câu hỏi nghiên cứu cốt lõi sang các đầu ra định lượng và nhóm quyết định tương ứng của từng bộ phận chức năng trong khách sạn.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -428,7 +427,7 @@ Quy trình nghiên cứu tuân thủ yêu cầu của học phần CT999 về vi
 
 Các khía cạnh phạm vi chính của đề tài được tóm tắt cô đọng trong Bảng~\ref{tab:ch01_pham_vi}.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Tổng hợp phạm vi dữ liệu, công cụ và nguyên tắc kiểm soát rủi ro của nghiên cứu}
 \label{tab:ch01_pham_vi}
@@ -481,7 +480,7 @@ Theo yêu cầu bài tập nhóm cuối kỳ học phần Công nghệ số nân
 
 Bảng~\ref{tab:ch01_doi_chieu_7_kynang} trình bày chi tiết sự tương ứng giữa yêu cầu đề bài CT999, thiết kế bài toán cụ thể của đề tài, cơ chế đối chiếu kiểm chứng và vị trí trình bày trong báo cáo.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Bảng đối chiếu yêu cầu học phần CT999 với thiết kế bảy kỹ năng của đề tài}
 \label{tab:ch01_doi_chieu_7_kynang}
@@ -514,7 +513,7 @@ Bảng~\ref{tab:ch01_doi_chieu_7_kynang} trình bày chi tiết sự tương ứ
 
 Theo yêu cầu học phần CT999, tên công cụ nêu trong đề bài chỉ mang tính gợi ý và sinh viên cao học cần đánh giá định lượng ưu, nhược điểm giữa ít nhất hai công cụ trên cùng tập dữ liệu cho mỗi nhóm kỹ năng. Nhằm bảo đảm tính nhất quán khi tổng hợp so sánh ở Chương 3 và Chương 4, nhóm chuẩn hóa bộ sáu tiêu chí đánh giá trong Bảng~\ref{tab:ch1-tieu-chi-so-sanh-cong-cu}.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Khung sáu tiêu chí chuẩn hóa dùng để so sánh công cụ miễn phí trong toàn bộ báo cáo}
 \label{tab:ch1-tieu-chi-so-sanh-cong-cu}
@@ -559,7 +558,7 @@ Trong phạm vi một báo cáo học phần ở bậc cao học, đề tài hư
 
 Báo cáo được tổ chức thành năm chương nội dung chính kèm hệ thống năm phụ lục và bảng tổng hợp đóng góp thành viên ở trang cuối, tuân thủ quy định trình bày theo Quyết định 1799/QĐ-ĐHCT (Trường Đại học Cần Thơ, 2023). Sơ đồ liên kết logic giữa các chương được minh họa ở Hình~\ref{fig:ch01_bo_cuc_bao_cao}, với nội dung cụ thể từng phần như sau:
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,

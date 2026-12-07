@@ -7,7 +7,6 @@
 % ==============================================================================
 
 \usepackage{fancyhdr}
-\usepackage{lipsum}
 \usepackage{array}
 \usepackage{indentfirst}
 \usepackage{appendix}
@@ -51,6 +50,15 @@
 }
 
 \usepackage{float}
+\usepackage[section]{placeins}   % Bảng/hình không trôi sang mục khác
+% Nới tham số đặt bảng/hình để hạn chế trang trống (bảng được trôi thay vì để khoảng trắng)
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
 \usepackage{multirow}
 \usepackage{minitoc}
 \usepackage{tikz}

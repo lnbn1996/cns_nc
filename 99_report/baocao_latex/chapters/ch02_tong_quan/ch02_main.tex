@@ -31,7 +31,7 @@ Một vấn đề khác được đề cập trong các nghiên cứu gần đâ
 
 Từ góc độ quản trị doanh thu, bài toán hủy phòng cần được xem xét trong một khung phân tích gồm bốn nhóm nhiệm vụ: (i) dự báo xác suất hủy và trích xuất luật giải thích cho từng lượt đặt; (ii) phân khúc hành vi khách hàng theo nhiều biến đặc trưng; (iii) mô hình hóa các yếu tố ảnh hưởng đến giá phòng ADR; và (iv) theo dõi nhu cầu theo chu kỳ mùa vụ (Hình~\ref{fig:ch02_co_che_doanh_thu}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -149,7 +149,7 @@ Các nghiên cứu gần đây chỉ ra ba vấn đề kỹ thuật cần lưu �
 
 Cơ chế phân vùng rủi ro rò rỉ dữ liệu theo dòng thời gian vòng đời một lượt đặt phòng được minh họa tại Hình~\ref{fig:ch2-vong-doi-ro-ri}, và cấu trúc đầy đủ 32 thuộc tính gốc cùng 6 thuộc tính dẫn xuất của tập dữ liệu sạch được hệ thống hóa trong Bảng~\ref{tab:ch2-cau-truc-32-thuoc-tinh}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -291,15 +291,20 @@ Trong giai đoạn 2023--2026, các nghiên cứu khai thác bộ dữ liệu \t
 
 Ở hướng phân khúc khách hàng và dự báo nhu cầu lưu trú, Chalupa và Petricek (2024) phân tích dữ liệu đặt phòng trực tuyến để gom nhóm hành vi khách hàng theo thời gian đặt trước, độ dài lưu trú, mức giá chi trả và kênh đặt, chỉ ra sự khác biệt giữa các phân khúc về ý định đặt và chính sách giá phù hợp. Viverit và cộng sự (2023) áp dụng gom nhóm học máy lên đường cong đặt phòng để cải thiện dự báo nhu cầu, trong khi Kozlovskis và cộng sự (2023) sử dụng các thuật toán học máy để dự báo công suất phòng khách sạn theo mùa vụ. Bảng~\ref{tab:ch02_tong_hop_nghien_cuu} tổng hợp các công trình tiêu biểu liên quan trực tiếp đến đề tài.
 
-\begin{table}[H]
-\centering
-\caption{Tổng hợp các công trình nghiên cứu tiêu biểu liên quan đến hủy phòng, phân khúc và dự báo nhu cầu khách sạn (2019--2026)}
-\label{tab:ch02_tong_hop_nghien_cuu}
 {\renewcommand{\baselinestretch}{1.0}\fontsize{10.5bp}{12.5bp}\selectfont
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}}
+\caption{Tổng hợp các công trình nghiên cứu tiêu biểu liên quan đến hủy phòng, phân khúc và dự báo nhu cầu khách sạn (2019--2026)\label{tab:ch02_tong_hop_nghien_cuu}} \\
 \toprule
 \textbf{Tác giả (Năm)} & \textbf{Dữ liệu / Phạm vi} & \textbf{Phương pháp chính} & \textbf{Kết quả / Nội dung chính} \\
 \midrule
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tiếp tục từ trang trước}} \\
+\toprule
+\textbf{Tác giả (Năm)} & \textbf{Dữ liệu / Phạm vi} & \textbf{Phương pháp chính} & \textbf{Kết quả / Nội dung chính} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
 Antonio và cộng sự (2019) & 119.390 lượt, 2 KS Bồ Đào Nha (2015--2017) & Công bố bộ dữ liệu PMS chuẩn hóa, ẩn danh & Thiết lập tập chuẩn \textit{Hotel Booking Demand} (CC BY 4.0) cho cộng đồng nghiên cứu \\
 \addlinespace[3pt]
 Viverit và cộng sự (2023) & Dữ liệu đặt phòng khách sạn theo thời gian & Gom nhóm học máy đường cong đặt phòng & Cải thiện dự báo nhu cầu lưu trú nhờ phân nhóm cấu trúc đường cong tích lũy \\
@@ -323,13 +328,13 @@ Rodrigues và cộng sự (2025) & \textit{Hotel Booking Demand} & So sánh nhi�
 Mohsin và cộng sự (2026) & \textit{Hotel Booking Demand} & So sánh Logistic Regression, SVM, DT, RF & Ghi nhận hiệu quả của các mô hình dựa trên cây trong phân loại trạng thái hủy \\
 \addlinespace[3pt]
 Silvestre và cộng sự (2026); Kmiecik \& Antonio (2026) & Dữ liệu hủy phòng đa giai đoạn hậu đại dịch & Học máy thích ứng; phân tích rò rỉ giá hủy -- đặt lại & Cảnh báo giới hạn dữ liệu tiền COVID-19 và lượng hóa tổn thất từ hành vi hủy đặt lại \\
-\bottomrule
-\end{tabular}
-\par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\end{longtable}
+\vspace{-6pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
+\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Ghi chú:} Các chỉ số định lượng chi tiết chỉ trích dẫn từ các bài báo nhóm tiếp cận được toàn văn (Eşidir, 2025; Yang \& Miao, 2024); các công trình còn lại trình bày theo phương pháp và đóng góp chính được công bố.\\
 \textit{Nguồn:} Nhóm tác giả tổng hợp từ danh mục tài liệu tham khảo (2019--2026).
-}
-\end{table}
+\par}
+
 
 \subsection{Bài học phương pháp luận rút ra cho thiết kế thực nghiệm}
 
@@ -349,7 +354,7 @@ Từ tổng hợp các nghiên cứu ở Bảng~\ref{tab:ch02_tong_hop_nghien_cu
 
 Các bài toán thực nghiệm trong đề tài được xây dựng dựa trên cơ sở lý thuyết khai thác dữ liệu của Han, Pei và Tong (2022), gồm ba nhánh phương pháp chính: phân loại kèm trích xuất luật, gom nhóm không giám sát và hồi quy dự báo giá trị liên tục. Trước khi trình bày chi tiết từng thuật toán, Bảng~\ref{tab:ch2-thong-ke-mo-ta-bien-so} và Hình~\ref{fig:ch2-phan-bo-thang-do} tóm tắt đặc trưng phân bố của chín biến định lượng chủ chốt trên tệp dữ liệu sạch nhằm làm rõ căn cứ thống kê cho các lựa chọn chuẩn hóa, mô hình phi tuyến và kiểm định phi tham số.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Thống kê mô tả các biến định lượng chủ chốt trong tệp dữ liệu sạch ($N = 119.203$)}
 \label{tab:ch2-thong-ke-mo-ta-bien-so}
@@ -375,7 +380,7 @@ Các bài toán thực nghiệm trong đề tài được xây dựng dựa trê
 }
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/ch2_phan_bo_thang_do.pdf}
 \caption{Đặc trưng phân bố lệch phải, chênh lệch thang đo giữa năm biến gom nhóm và quan hệ phi tuyến của ADR theo 12 tháng lịch ($N = 119.203$)}
@@ -427,7 +432,7 @@ trong đó $\beta_j$ phản ánh mức thay đổi kỳ vọng của ADR (đơn 
 
 Mối liên kết giữa loại dữ liệu, nhóm bài toán học máy và hệ thống độ đo kiểm định tương ứng được khái quát hóa trong Hình~\ref{fig:ch02_khung_phuong_phap}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -560,7 +565,7 @@ trong đó $a(i)$ là khoảng cách trung bình từ điểm $i$ đến các đ
 \end{equation}
 So với MAE, RMSE phạt nặng hơn các sai số dự báo lớn ở nhóm phòng giá cao; sự chênh lệch lớn giữa RMSE và MAE cùng biểu đồ phần dư dạng phễu là dấu hiệu trực quan cho thấy sự hiện diện của ngoại lai hoặc cấu trúc phi tuyến (Han và cộng sự, 2022). Bảng~\ref{tab:ch02_do_do_danh_gia} tóm tắt vai trò và lý do lựa chọn từng độ đo trong đề tài.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Hệ thống các độ đo đánh giá mô hình và lý do lựa chọn cho từng bài toán trong nghiên cứu}
 \label{tab:ch02_do_do_danh_gia}
@@ -623,7 +628,7 @@ Với cặp \textbf{biến định danh -- định lượng}, phương pháp tư
 \end{equation}
 trong đó $\mathrm{Lift} > 1$ cho thấy hai hiện tượng đồng xuất hiện với tần suất cao hơn trường hợp độc lập thống kê; và (ii) \textbf{mức độ quan trọng đặc trưng} từ mô hình học máy, gồm tổng mức giảm Gini chuẩn hóa, tỷ lệ tách nút \texttt{\#splits/\#candidates} qua các tầng đầu của Random Forest và giá trị \textbf{SHAP} dựa trên lý thuyết trò chơi hợp tác (Han và cộng sự, 2022; Eşidir, 2025).
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Khung lựa chọn phương pháp đo lường và diễn giải mối liên hệ thống kê theo loại biến}
 \label{tab:ch02_do_do_moi_lien_he}
@@ -664,7 +669,7 @@ Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượn
 
 Để khai thác lợi thế của AI sinh tạo mà vẫn bảo đảm tính minh bạch, tái lập và chính xác ở bậc cao học, các tài liệu phương pháp luận nhấn mạnh hai yêu cầu song hành: (i) \textbf{thiết kế câu lệnh có cấu trúc đầy đủ sáu thành phần} (vai trò chuyên gia, bối cảnh nghiên cứu, mô tả dữ liệu đầu vào, nhiệm vụ cụ thể, định dạng đầu ra kèm ví dụ mẫu, và các ràng buộc chống bịa số liệu cùng yêu cầu phân tách rõ phần tính từ dữ liệu với phần suy luận); và (ii) \textbf{quy trình kiểm chứng độc lập có con người trong vòng lặp} (\textit{human-in-the-loop verification}), trong đó mọi con số thống kê, bảng chéo và mối liên hệ do AI đề xuất đều phải được tính lại bằng công cụ tất định như KNIME, Python hoặc Google Sheets (Dwivedi và cộng sự, 2024; Sop \& Kurçer, 2024). Quy trình này được mô hình hóa ở Hình~\ref{fig:ch02_quy_trinh_ai}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -733,7 +738,7 @@ Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượn
 
 Để chuẩn hóa cách thiết kế câu lệnh cho Kỹ năng 6 và Kỹ năng 7 theo yêu cầu của giảng viên học phần CT999, Bảng~\ref{tab:ch2-khung-prompt-6-thanh-phan} đặc tả vai trò, rủi ro khi thiếu và cơ chế kiểm chứng tương ứng của từng thành phần trong khung Prompt sáu thành phần.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Đặc tả khung câu lệnh (Prompt) sáu thành phần cho phân tích dữ liệu định lượng có kiểm chứng}
 \label{tab:ch2-khung-prompt-6-thanh-phan}
@@ -779,7 +784,7 @@ Tổng hợp từ bốn phần lược khảo trên cho thấy mặc dù bài to
   \item \textbf{Khoảng trống về quy trình kiểm chứng định lượng khi dùng AI sinh tạo:} Trước cảnh báo về rủi ro ảo giác số liệu và nhầm lẫn nhân quả của mô hình ngôn ngữ lớn (Dwivedi và cộng sự, 2024; Sop \& Kurçer, 2024), đề tài chuẩn hóa bộ câu lệnh sáu thành phần, so sánh song song các công cụ AI miễn phí và kiểm chứng chéo toàn bộ kết quả bằng phép tính độc lập.
 \end{enumerate}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Tổng hợp khoảng trống nghiên cứu từ các công trình trước và định hướng giải quyết của đề tài}
 \label{tab:ch02_khoang_trong}

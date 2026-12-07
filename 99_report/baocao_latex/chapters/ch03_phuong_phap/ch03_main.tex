@@ -18,7 +18,7 @@ Chương này cụ thể hóa nền tảng lý thuyết ở Chương~2 thành th
 
 Quy trình nghiên cứu được thiết kế theo cấu trúc khép kín gồm năm giai đoạn liên hoàn, kết hợp song song nguồn dữ liệu giao dịch thứ cấp quy mô lớn và nguồn dữ liệu khảo sát sơ cấp ẩn danh, đồng thời áp dụng cơ chế kiểm chứng chéo độc lập ở mọi bước phân tích (Hình~\ref{fig:ch03_quy_trinh}). Điểm cốt lõi của thiết kế là tách bạch rõ ràng giữa nhánh \textbf{mô hình hóa định lượng trên công cụ trực quan miễn phí} (KNIME Analytics Platform và Looker Studio cho Kỹ năng 1--5) với nhánh \textbf{khai phá và đối chiếu xu hướng có sự hỗ trợ của AI sinh tạo} (Gemini và Julius AI cho Kỹ năng 6--7), bảo đảm mọi kết quả trước khi đưa vào báo cáo đều được kiểm định tái lập bằng Python hoặc phép tính thống kê độc lập.
 
-\begin{figure}[ht!]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   font=\fontsize{9.5bp}{11.5bp}\selectfont,
@@ -33,7 +33,7 @@ Quy trình nghiên cứu được thiết kế theo cấu trúc khép kín gồm
 ]
   % Tang 1: Hai nguon du lieu
   \node[stage1] (d1) at (-3.8, 0) {\textbf{Giai đoạn 1a --- Dữ liệu thứ cấp (2015--2017)}\\ \textit{Hotel Booking Demand} (119.390 dòng, 32 cột, CC BY 4.0)};
-  \node[stage1, fill=teal!7, draw=teal!70!black] (d2) at (3.8, 0) {\textbf{Giai đoạn 1b --- Dữ liệu sơ cấp (Khảo sát VN)}\\ Google Forms ẩn danh 14 câu (A--G), mục tiêu $\ge 50$ phản hồi};
+  \node[stage1, fill=teal!7, draw=teal!70!black] (d2) at (3.8, 0) {\textbf{Giai đoạn 1b --- Dữ liệu sơ cấp (Khảo sát VN)}\\ Google Forms ẩn danh 14 câu (A--G), 113 phản hồi (04--07/12/2026)};
 
   % Tang 2: Tien xu ly
   \node[stage2] (prep) at (0, -1.85) {\textbf{Giai đoạn 2 --- Tiền xử lý, kiểm soát rò rỉ nhãn và ẩn danh hóa}\\ Loại \texttt{reservation\_status}, \texttt{company}, lỗi/ngoại lai $\rightarrow$ \texttt{hotel\_bookings\_clean.csv} (119.203 $\times$ 35); xóa dấu thời gian khảo sát};
@@ -86,7 +86,7 @@ Sau bước làm sạch thống nhất (Mục~\ref{sec:ch03_tien_xu_ly}), toàn 
 
 Nhằm bảo đảm mọi thành viên cùng thao tác trên một phiên bản dữ liệu sạch thống nhất và loại trừ ngay từ gốc các thuộc tính gây rò rỉ nhãn, dữ liệu gốc được tiền xử lý qua \textbf{mười bước chuẩn hóa} bằng kịch bản Python \texttt{tien\_\allowbreak xu\_\allowbreak ly.py} (Bảng~\ref{tab:ch03_tien_xu_ly}). Nhóm quy ước nghiêm ngặt \textbf{không chỉnh sửa trực tiếp tệp sạch dùng chung}; mọi phép lọc riêng theo từng bài toán (như lọc \texttt{adr} $> 0$ cho gom nhóm hay \texttt{is\_\allowbreak canceled = 0} cho hồi quy) đều được thực hiện minh bạch bằng nút \textit{Row Filter} trong từng quy trình KNIME.
 
-\begin{table}[ht!]
+\begin{table}[!htbp]
 \centering
 \caption{Mười bước tiền xử lý tạo tệp dữ liệu sạch dùng chung \texttt{hotel\_bookings\_clean.csv} (từ 119.390 $\rightarrow$ 119.203 dòng)}
 \label{tab:ch03_tien_xu_ly}
@@ -123,7 +123,7 @@ Ba nhóm bản ghi đặc thù được \textbf{giữ lại có chủ ý} trong 
 
 Đáp ứng định hướng của học phần CT999 (ưu tiên phần mềm miễn phí, dễ tiếp cận và so sánh định lượng công cụ ở bậc cao học), nhóm bố trí cặp \textbf{công cụ chính --- công cụ đối chiếu} cho cả ba nhóm nhiệm vụ (Bảng~\ref{tab:ch03_cong_cu}). Các công cụ được đánh giá nhất quán trên khung sáu tiêu chí đã thiết lập tại Bảng~\ref{tab:ch1-tieu-chi-so-sanh-cong-cu} (Chương~1): độ chính xác/tái lập, thời gian và công sức, khả năng giải thích, giới hạn dung lượng, chi phí và bảo mật dữ liệu. Trợ lý AI lập trình (\textit{Claude} / \textit{Antigravity}) chỉ đóng vai trò hỗ trợ soạn hướng dẫn từng bước và sinh mã kiểm chứng Python; mọi con số trong báo cáo đều xuất trực tiếp từ KNIME, Looker Studio hoặc chạy thực tế trên tệp CSV sạch.
 
-\begin{table}[ht!]
+\begin{table}[!htbp]
 \centering
 \caption{Phân bổ công cụ chính và công cụ đối chiếu miễn phí cho bảy kỹ năng của đề tài}
 \label{tab:ch03_cong_cu}
@@ -135,7 +135,7 @@ Ba nhóm bản ghi đặc thù được \textbf{giữ lại có chủ ý} trong 
 \midrule
 KN 1, 2, 4, 5 (Học máy \& luật) & KNIME Analytics Platform 5.12.0 & Python 3.13 (\texttt{scikit-learn}, \texttt{pandas}) & Kéo-thả trực quan không cần code, chạy cục bộ bảo đảm quyền riêng tư, xuất gói \texttt{.knwf} tái lập được \\
 KN 3 (Dashboard xu hướng) & Looker Studio (miễn phí) & Python (\texttt{matplotlib}); tham chiếu Power BI & Chia sẻ link web tương tác miễn phí, nạp tệp tới 100~MB; Python kiểm chứng 100\% số liệu \\
-KN 6, 7 (Khảo sát \& mối liên hệ) & Google Gemini (bản miễn phí) & Julius AI (bản miễn phí) + Python/Sheets & Đúng gợi ý đề bài, so sánh độ tin cậy giữa hai nền tảng AI miễn phí và kiểm chứng thống kê độc lập \\
+KN 6, 7 (Khảo sát \& mối liên hệ) & Gemini (``Neon'', gói Education) & Julius AI (1.5 Lite, gói Free) + Python & Đúng gợi ý đề bài, so sánh độ tin cậy giữa hai nền tảng AI miễn phí và kiểm chứng thống kê độc lập \\
 \bottomrule
 \end{tabular}
 }
@@ -163,7 +163,7 @@ Quy trình gom nhóm \texttt{02\_\allowbreak gomnhom/\allowbreak workflow/\allow
 
 Bảng điều khiển trên \textbf{Looker Studio} nạp trực tiếp \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} (17,3~MB) qua \textit{CSV File Upload} và khởi tạo trường ngày tính toán \texttt{Ngay den = PARSE\_\allowbreak DATE("\%Y-\%m-\%d", arrival\_\allowbreak date)} hiển thị ở mức \textit{Year Month} (07/2015--08/2017). Thiết kế gồm hai trang đồng bộ qua ba bộ lọc cấp toàn báo cáo (\texttt{hotel}, \texttt{season}, khoảng ngày \texttt{Ngay den}): Trang~1 tập trung vào 5 thẻ \textit{Scorecard} và 3 \textit{Line chart} theo tháng tách theo \texttt{hotel} (lượt đặt, tỷ lệ hủy kèm đường tham chiếu 37,1\%, ADR trung bình); Trang~2 mở rộng sang 2 biểu đồ cột đôi theo mùa, 1 \textit{Combo chart} theo phân khúc và 1 bảng nhiệt Top 10 quốc gia. Hệ thống 7 chỉ số và công thức tính toán được chuẩn hóa tại Bảng~\ref{tab:ch03_mo_ta_chi_so} và kiểm chứng 100\% qua \texttt{03\_\allowbreak dashboard/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak xu\_\allowbreak huong.py}.
 
-\begin{table}[ht!]
+\begin{table}[!htbp]
 \centering
 \caption{Đặc tả hệ thống chỉ số và công thức Calculated Field xây dựng trên Looker Studio}
 \label{tab:ch03_mo_ta_chi_so}
@@ -202,8 +202,12 @@ Quy trình \texttt{05\_\allowbreak hoiquy/\allowbreak workflow/\allowbreak hoiqu
 
 \subsection{Thiết kế bài toán tìm và kiểm chứng mối liên hệ bằng AI (Kỹ năng 7)}\label{sec:ch03_kn7}
 
-Kỹ năng~7 sử dụng \textbf{Google Gemini} (chính) và \textbf{Julius AI} (đối chiếu, cả hai bản miễn phí) nhằm phát hiện 8--10 mối liên hệ đáng chú ý giữa các cặp biến trong \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} (như \texttt{lead\_\allowbreak time} $\times$ \texttt{is\_\allowbreak canceled}, \texttt{deposit\_\allowbreak type} $\times$ \texttt{is\_\allowbreak canceled}, \texttt{market\_\allowbreak segment} $\times$ \texttt{is\_\allowbreak canceled}, \texttt{season} $\times$ \texttt{adr} tách theo \texttt{hotel}, \texttt{country} $\times$ \texttt{is\_\allowbreak canceled}) và các cặp biến từ khảo sát Kỹ năng~6. Nếu kích thước tệp 17,3~MB vượt giới hạn phiên miễn phí, nhóm sẽ lấy mẫu ngẫu nhiên cố định hạt giống (\texttt{seed = 42}, cỡ 20.000--30.000 dòng) và ghi nhận rõ trong kết quả. Mọi mối liên hệ do AI đề xuất đều được kiểm chứng độc lập bằng phép tính thống kê tương ứng theo kiểu biến (tương quan Pearson/Spearman/point-biserial, kiểm định $\chi^2$ và Cramér's $V$, ANOVA/Kruskal--Wallis đã lược khảo ở Bảng~\ref{tab:ch02_do_do_moi_lien_he}), ghi vào bảng \texttt{bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv} gồm: số AI báo cáo, số kiểm chứng lại, kết luận đúng/sai và nhận diện lỗi suy diễn nhân quả hoặc ảo giác số liệu \parencite{sop2024what}.
-% TODO: Sau khi hoàn thành Kỹ năng 7 (07_moilienhe/), bổ sung chi tiết kích thước tệp/mẫu thực tế đã tải lên Gemini và Julius AI.
+Kỹ năng~7 dùng \textbf{Gemini} (mô hình ``Neon'', gói Education cấp qua email sinh viên) làm công cụ chính và \textbf{Julius AI} (mô hình Julius 1.5 Lite, gói Free) làm công cụ đối chiếu. Hai công cụ nhận \textbf{cùng tệp dữ liệu và cùng prompt}, mỗi lần chạy trong một cuộc trò chuyện mới. Thiết kế gồm hai nhánh:
+\begin{enumerate}
+  \item \textbf{Dữ liệu khách sạn (prompt P1):} tệp sạch 17,3~MB có thể vượt giới hạn tải lên của bản miễn phí, nên nhóm lấy mẫu ngẫu nhiên không lặp \textbf{30.000 dòng} (\texttt{seed = 42}, 4,4~MB, giữ nguyên 35 cột) bằng \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak tao\_\allowbreak mau.py}. Mẫu đại diện tốt cho tệp đầy đủ: tỷ lệ hủy 37,50\% so với 37,07\%, mọi hệ số $V$, $r$, $\rho$ lệch dưới 0,01. Prompt yêu cầu AI \textit{tự tìm} 8--10 mối liên hệ, ưu tiên hủy phòng và giá phòng; ghi rõ ranh giới khi chia nhóm biến số; tách City/Resort khi phân tích giá theo mùa; cảnh báo rò rỉ dữ liệu; vẽ tối thiểu 4 biểu đồ có bản đồ nhiệt tương quan.
+  \item \textbf{Dữ liệu khảo sát (prompt P2):} tệp \texttt{phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv} của Kỹ năng~6 ($n = 81$ người đã đặt phòng). Prompt cho trước 5 cặp cần kiểm định theo gợi ý của đề (nhóm tuổi, kênh đặt, thời gian đặt trước, mức coi trọng chính sách hủy với việc từng hủy; số lần đặt với mức sẵn sàng dùng AI) và cho phép AI tìm thêm 2--3 cặp. Vì cỡ mẫu nhỏ, prompt yêu cầu dùng kiểm định phù hợp (Fisher chính xác, Mann--Whitney, Spearman) và chỉ kết luận dựa trên kiểm định.
+\end{enumerate}
+Để kiểm chứng, nhóm tính lại \textbf{từng con số AI đưa ra} trên đúng tệp đã tải lên bằng Python (\texttt{pandas}, \texttt{SciPy}; \texttt{tinh\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.py}, \texttt{kiem\_\allowbreak chung\_\allowbreak ai.py}), theo phép đo phù hợp với kiểu biến đã lược khảo ở Bảng~\ref{tab:ch02_do_do_moi_lien_he}: tỷ lệ theo nhóm, $\chi^2$ và Cramér's $V$, tương quan point-biserial/Pearson/Spearman, Kruskal--Wallis và $\varepsilon^2$. Một số được coi là \textbf{đúng} nếu khớp với số tự tính sau khi làm tròn tới số chữ số AI ghi (cho phép lệch 1 đơn vị ở chữ số cuối). Kết quả ghi vào \texttt{bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv} gồm các cột: mối liên hệ, chỉ số, số Gemini, số Julius, số kiểm chứng, đúng/sai. Ngoài số liệu, nhóm đánh giá các lỗi diễn giải thường gặp của AI: bịa số, nhầm tương quan với nhân quả, bỏ sót, rò rỉ dữ liệu và kiểm định bội \parencite{sop2024what}.
 
 % ==============================================================================
 % MỤC 3.6: THIẾT KẾ KHẢO SÁT NGƯỜI VIỆT (KỸ NĂNG 6)
@@ -211,9 +215,18 @@ Kỹ năng~7 sử dụng \textbf{Google Gemini} (chính) và \textbf{Julius AI} 
 
 \section{Thiết kế khảo sát hành vi đặt phòng người Việt (Kỹ năng 6)}\label{sec:ch03_khao_sat}
 
-Nhằm bổ sung dữ liệu đương đại thu thập trực tiếp từ người dùng Việt Nam theo góp ý của giảng viên, nhóm xây dựng bảng hỏi ẩn danh gồm \textbf{14 câu hỏi chia thành bảy phần A--G} trên Google Forms (Bảng~\ref{tab:ch03_cau_truc_khao_sat}; toàn văn câu hỏi trình bày tại Phụ lục~\ref{app:bieu_mau}). Bảng hỏi dành cho người từ 18 tuổi trở lên, thực hiện trong khoảng 5 phút theo phương pháp lấy mẫu thuận tiện với mục tiêu tối thiểu \textbf{50 phản hồi hợp lệ}.
+Nhằm bổ sung dữ liệu đương đại thu thập trực tiếp từ người dùng Việt Nam theo góp ý của giảng viên, nhóm xây dựng bảng hỏi ẩn danh gồm \textbf{14 câu hỏi chia thành bảy phần A--G} trên Google Forms (Bảng~\ref{tab:ch03_cau_truc_khao_sat}; toàn văn câu hỏi trình bày tại Phụ lục~\ref{app:bieu_mau}). Bảng hỏi dành cho người từ 18 tuổi trở lên, mất khoảng 5 phút, lấy mẫu thuận tiện (bạn bè, lớp học, đồng nghiệp) với mục tiêu tối thiểu 50 phản hồi. Form có logic rẽ nhánh: người chọn ``Chưa lần nào'' ở câu 3 được chuyển thẳng đến cuối Form. Form mở từ \textbf{04/12 đến 07/12/2026} rồi tắt nhận câu trả lời, thu được \textbf{113 phản hồi}, trong đó \textbf{81 người} đã đặt phòng trong 12 tháng và trả lời đủ (Hình~\ref{fig:ch03_form}).
 
-\begin{table}[ht!]
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/opt/06_khaosat/01_form.jpg}
+\caption{Giao diện Google Forms ``Khảo sát thói quen đặt phòng khách sạn'' (113 phản hồi)}
+\label{fig:ch03_form}
+\par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Ảnh chụp của nhóm (\texttt{06\_\allowbreak khaosat/\allowbreak hinh/\allowbreak 01\_\allowbreak form.png}).
+\end{figure}
+
+\begin{table}[!htbp]
 \centering
 \caption{Cấu trúc 14 câu hỏi khảo sát ẩn danh người Việt và trục đối chiếu với dữ liệu \textit{Hotel Booking Demand}}
 \label{tab:ch03_cau_truc_khao_sat}
@@ -235,8 +248,18 @@ G. Ý kiến mở & 14 & Văn bản ngắn: rào cản ngại đặt hoặc lý 
 }
 \end{table}
 
-\textbf{Biện pháp bảo vệ quyền riêng tư và quy trình kiểm chứng:} Biểu mẫu tắt hoàn toàn tính năng \textit{Thu thập địa chỉ email}, không yêu cầu đăng nhập tài khoản Google và không bật \textit{Giới hạn 1 phản hồi} (do tùy chọn này ép buộc đăng nhập). Sau khi kết thúc thu thập, cột dấu thời gian (\textit{Timestamp}) được xóa hoàn toàn trước khi lưu tệp \texttt{phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv} và trước khi tải lên Gemini hoặc Julius AI. Mọi bảng tần suất, điểm trung bình Likert và biểu đồ do AI tạo ra đều phải được nhóm tự đếm lại bằng \textit{Pivot Table} trên Google Sheets hoặc Python để ghi nhận tỷ lệ chính xác.
-% TODO: Sau khi hoàn thành thu thập Kỹ năng 6 (06_khaosat/), điền kênh phát Form, thời gian mở/đóng Form và tổng số phản hồi hợp lệ N thực tế.
+\textbf{Biện pháp bảo vệ quyền riêng tư và quy trình kiểm chứng:} Biểu mẫu tắt hoàn toàn tính năng \textit{Thu thập địa chỉ email}, không yêu cầu đăng nhập tài khoản Google và không bật \textit{Giới hạn 1 phản hồi} (do tùy chọn này ép buộc đăng nhập). Sau khi kết thúc thu thập, cột dấu thời gian (\textit{Timestamp}) được xóa hoàn toàn trước khi lưu tệp \texttt{phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv} và trước khi tải lên Gemini hoặc Julius AI. Mọi bảng tần suất, điểm trung bình Likert và biểu đồ do AI tạo ra đều được nhóm tự đếm lại bằng Python để ghi nhận tỷ lệ chính xác.
+
+\textbf{Làm sạch dữ liệu khảo sát} (\texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.py}, nhật ký ở \texttt{nhat\_\allowbreak ky\_\allowbreak lam\_\allowbreak sach.json}) gồm sáu bước:
+\begin{enumerate}
+  \item Xóa cột dấu thời gian, gán mã ẩn danh R001--R113 (113 phản hồi).
+  \item Bỏ tiền tố ``A.'', ``B.''\ldots{} do Form đổi nhãn đáp án giữa chừng; gộp ``Nghỉ hè (tháng 6--8)'' vào ``Nghỉ hè'' (75 phản hồi).
+  \item Tách các câu chọn nhiều đáp án (câu 5, 8, 11) theo \textit{danh sách đáp án} thay vì theo dấu phẩy, vì các đáp án ``Lễ, Tết'' và ``Agoda, Booking, Traveloka'' có dấu phẩy bên trong; nối lại bằng dấu ``;''.
+  \item Để trống câu 8 (lý do hủy) với 16 người chọn ``Chưa'' ở câu 7 (chưa từng hủy) nhưng vẫn chọn lý do.
+  \item Coi 3 câu trả lời ``Không'', ``Không có'' ở câu 14 là không trả lời.
+  \item Giữ lại 8 người chọn mức 5 ở cả 9 câu Likert, chỉ ghi nhận ở phần hạn chế.
+\end{enumerate}
+Mẫu số được quy ước thống nhất: câu 1--3 tính trên 113 người, câu 4--13 trên 81 người, câu 8 trên 42 người từng hủy hoặc đổi lịch.
 
 % ==============================================================================
 % MỤC 3.7: PHƯƠNG PHÁP THIẾT KẾ CÂU LỆNH AI (PROMPT)
