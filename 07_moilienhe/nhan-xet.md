@@ -94,7 +94,7 @@ Nhận xét chung: với dữ liệu đã làm sạch và prompt ghi rõ cột, 
 | Tiêu chí | Gemini ("Neon", gói Education qua email sinh viên) | Julius AI (Julius 1.5 Lite, Free plan) |
 |---|---|---|
 | 1. Chính xác, tái lập | 96/96 số đúng; code Python nằm trong câu trả lời | 57/57 số đúng; có code |
-| 2. Thời gian, công sức | Dán prompt kèm file bình thường; câu trả lời rất dài (831 và 1.204 dòng, gồm cả code) nên mất công đọc. Thời gian chạy: chưa ghi lại | Prompt dài bị chuyển thành `paste.txt` nhưng vẫn chạy (`hinh/03_julius_hoi_thoai.png`); câu trả lời gọn (68 và 119 dòng). Thời gian chạy: chưa ghi lại |
+| 2. Thời gian, công sức | Dán prompt kèm file bình thường; câu trả lời rất dài (831 và 1.204 dòng, gồm cả code) nên mất công đọc. Thời gian chạy: khoảng 4 phút (khách sạn) và 10 phút (khảo sát, mức "High") | Prompt dài bị chuyển thành `paste.txt` nhưng vẫn chạy (`hinh/03_julius_hoi_thoai.png`); câu trả lời gọn (68 và 119 dòng). Thời gian chạy: khoảng 1 phút (khách sạn) và 2 phút (khảo sát) |
 | 3. Phát hiện, giải thích | Rộng hơn: kiểm tra biến gây nhiễu bằng số liệu, nhận ra 3 biến rò rỉ; nhưng không hiệu chỉnh kiểm định bội | Thận trọng hơn về thống kê (Holm, p hoán vị); nhưng ít mối liên hệ mạnh hơn và không định lượng biến gây nhiễu |
 | 4. Biểu đồ | 4 ảnh (heatmap Spearman, tỷ lệ hủy theo nhóm, ADR theo tháng tách theo khách sạn) + 3 ảnh khảo sát | 4 ảnh (heatmap, tỷ lệ hủy, ADR theo mùa) + 2 ảnh khảo sát |
 | 5. Chi phí | Không trả phí (gói Education; khác bản miễn phí cá nhân) | Free plan, giới hạn lượt dùng |
@@ -110,6 +110,7 @@ Dữ liệu khách sạn không có thông tin cá nhân (Antonio et al., 2019).
 - Dữ liệu khách sạn là dữ liệu quan sát từ 2 khách sạn, giai đoạn 2015–2017, trước đại dịch (Silvestre et al., 2026). Mối liên hệ tìm được không suy rộng cho khách sạn khác và không chứng minh nhân quả.
 - Với n = 30.000, gần như mọi chênh lệch đều có p rất nhỏ; nên đọc độ mạnh (V, r, ε²) thay vì p-value.
 - Khảo sát chỉ có n = 81, mẫu thuận tiện; các cặp "khám phá" được chọn sau khi xem dữ liệu nên chỉ là giả thuyết cần kiểm chứng ở mẫu khác.
+- Thời gian chạy tính từ giờ gửi prompt đến giờ AI trả lời xong, xem lại trong lịch sử trò chuyện; giờ chỉ ghi đến phút nên sai số khoảng ±1 phút.
 - Mỗi công cụ chỉ chạy một lần; câu trả lời của AI có thể khác nếu chạy lại.
 - Gemini dùng gói Education (khảo sát còn ở mức suy luận "High"), không cùng điều kiện với Julius Free plan.
 
