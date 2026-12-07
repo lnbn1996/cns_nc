@@ -15,7 +15,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: tuyến tính (R² 0,541; RMSE 31,83), Random Forest/Tree Ensemble (R² 0,648; RMSE 27,87), đối chứng tất cả lượt (R² 0,523); `.knwf`, CSV, ảnh, `nhan-xet.md` (diễn giải hệ số, so sánh, kết luận) | 04/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: 113 phản hồi (81 trả lời đủ); Gemini ("Neon", gói Education) và Julius 1.5 Lite (Free) cùng 192/192 chỉ số đúng; `nhan-xet.md` (kết quả, chủ đề câu 14, so sánh công cụ, đối chiếu dữ liệu khách sạn) | 07/12/2026 |
-| 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: mẫu 30.000 dòng (seed 42) + khảo sát n = 81; Gemini ("Neon", gói Education) và Julius 1.5 Lite (Free) mỗi công cụ 10 mối liên hệ khách sạn; kiểm chứng Gemini 96/96, Julius 57/57 số đúng; Gemini không hiệu chỉnh kiểm định bội, Julius bỏ sót PRT/previous_cancellations; `nhan-xet.md` | 07/12/2026 |
+| 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | **Xong**: mẫu 30.000 dòng (seed 42) + khảo sát n = 81; Gemini ("Neon", gói Education) và Julius 1.5 Lite (Free) mỗi công cụ 10 mối liên hệ khách sạn; kiểm chứng Gemini 96/96, Julius 57/57 số đúng; Gemini không hiệu chỉnh kiểm định bội, Julius bỏ sót PRT/previous_cancellations; `nhan-xet.md` | 07/12/2026 |
 | 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Đạt **~85%**: xong Chương 1–2, Chương 3 (85%), Chương 4 (4.1–4.6 & 4.9–4.10), Chương 5 (80%), APA 7, Tóm tắt/Abstract, Phụ lục 1–4 & khung Trang đóng góp; chỉ còn chờ KN6–7, `tien_xu_ly.py`, ảnh 3.8, Phụ lục 5 và ảnh/% thành viên | 06/12/2026 |
 
 ## Việc còn mở
@@ -40,7 +40,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 6 – chạy prompt P2 trên Gemini và Julius AI, ảnh ở `06_khaosat/hinh/`, `ketqua/bang_kiem_chung_ai.csv`, `nhan-xet.md` (07/12/2026).
 - [ ] Kỹ năng 6 – (tùy chọn) ghi link Form vào `06_khaosat/README.md`; ghi thời gian chạy Gemini/Julius nếu muốn đưa vào tiêu chí "thời gian, công sức" (hiện ghi "chưa ghi lại").
 - [x] Kỹ năng 7 – chạy P1 (khách sạn) và P2 (khảo sát) trên Gemini và Julius AI, `ketqua/bang_moi_lien_he.csv`, `nhan-xet.md` (07/12/2026).
-- [ ] Kỹ năng 7 – **cần xác nhận**: cột phụ trách hàng 7 bảng tiến độ trước ghi "An", đã đổi thành "Ngọc (tạm ghi, chia lại tên sau)" theo quy tắc chung; quyết định giữ hay trả lại "An" khi chia tên.
+- [x] Kỹ năng 7 – cột phụ trách hàng 7: trả lại "An" theo phân công ban đầu (xác nhận 07/12/2026).
 - [ ] Kỹ năng 7 – **cần xác nhận**: thời gian chạy Gemini/Julius (tiêu chí 2 ở mục 6 `07_moilienhe/nhan-xet.md`, hiện ghi "chưa ghi lại"); có số thì bổ sung, không thì giữ nguyên.
 - [ ] Kỹ năng 6 – **cần xác nhận**: `nhan-xet.md` mục 1.1 có 1 câu nêu việc bản xuất trung gian bị chỉnh câu 14 và nhóm đã thu lại; quyết định giữ hay bỏ câu này khi đưa vào báo cáo.
 - [ ] Kiểm tra giấy phép trên trang Kaggle (mục B3 trong `_bk/ghi-chu-tien-xu-ly.md`).
