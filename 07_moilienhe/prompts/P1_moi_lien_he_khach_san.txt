@@ -1,4 +1,4 @@
-Công cụ: Gemini (ghi rõ mô hình khi dùng) và Julius AI (ghi rõ mô hình, gói) – cùng một prompt   Ngày: ../12/2026
+Công cụ: Gemini (mô hình "Neon", gói Education) và Julius AI (Julius 1.5 Lite, Free plan) – cùng một prompt   Ngày: 07/12/2026
 Mục đích: Kỹ năng 7 – tìm và đề xuất các mối liên hệ giữa các yếu tố trong dữ liệu đặt phòng khách sạn, ưu tiên hủy phòng và giá phòng.
 File đính kèm: ketqua/mau_khach_san_30000.csv (30.000 dòng chọn ngẫu nhiên, seed = 42, từ 98_data/hotel_bookings_clean.csv; 4,4 MB)
 Cách dùng: mở cuộc trò chuyện MỚI ở mỗi công cụ, đính kèm file, dán nguyên văn phần PROMPT. Lưu câu trả lời vào
@@ -54,7 +54,11 @@ Yêu cầu thêm:
 Ví dụ định dạng cho một mối liên hệ (số minh họa, không phải kết quả thật):
 "lead_time × is_canceled — tỷ lệ hủy tăng từ a% (lead_time ≤ 7 ngày, n = …) lên b% (> 365 ngày, n = …); r point-biserial = …, p < …; **suy luận: đặt càng sớm càng dễ hủy, có thể vì kế hoạch xa dễ thay đổi** (mức chắc chắn: cao về liên hệ, thấp về nguyên nhân)."
 --- GHI CHÚ KẾT QUẢ ---
-Gemini: chưa có
-Julius AI: chưa có
+Gemini: 10 mối liên hệ (7 về hủy phòng, 3 về giá); 4 biểu đồ có heatmap Spearman; tự kiểm tra biến gây nhiễu (bỏ Non Refund);
+  nhận ra 3 biến rò rỉ. Lưu: ketqua/tra_loi_gemini_khach_san.md, hinh/02_gemini_01..04.png, hinh/02_gemini_hoi_thoai.png.
+Julius AI: 10 mối liên hệ (8 về hủy phòng, 2 về giá theo mùa); 4 biểu đồ có heatmap; nhận ra rò rỉ ở biến đổi phòng; bỏ sót PRT,
+  previous_cancellations, total_guests × adr. Prompt dài bị chuyển thành paste.txt nhưng vẫn chạy.
+  Lưu: ketqua/tra_loi_julius_khach_san.md, hinh/03_julius_01..04.png, hinh/03_julius_hoi_thoai.png.
 Kiểm chứng: so với ketqua/so_tu_tinh_khach_san.csv (cột mau_30000 = cùng file đã tải lên; cột day_du = 119.203 dòng để tham chiếu),
-do python/tinh_moi_lien_he.py tính; ghi vào ketqua/bang_moi_lien_he.csv.
+do python/tinh_moi_lien_he.py tính; ghi vào ketqua/bang_moi_lien_he.csv (python/kiem_chung_ai.py).
+  Kết quả: Gemini 67/67, Julius 36/36 số đúng. Nhận xét: nhan-xet.md.
