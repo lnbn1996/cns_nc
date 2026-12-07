@@ -14,7 +14,7 @@
 - `workflow/link_dashboard.txt` — Link xem công khai Looker Studio Trang 1 & Trang 2 (Unlisted – Anyone on the internet with the link can view)
 - `workflow/dashboard_xu_huong.pbix` — File Power BI Desktop đối chiếu hoàn chỉnh (1,44 MB, chứa sẵn 119.203 dòng & 2 trang)
 - `workflow/dashboard_xu_huong.pdf` — Bản xuất PDF 2 trang sắc nét từ Power BI Desktop
-- `workflow/powerbi/` — Dự án Power BI dạng thư mục (`.pbip`, `model.bim`, `report.json`) — **chờ bổ sung**, chưa có trên kho
+- `workflow/powerbi/` — Dự án Power BI dạng thư mục (`.pbip`, `model.bim`, `report.json`); mở `dashboard_xu_huong.pbip` bằng Power BI Desktop. Lưu ý: nguồn CSV trong `model.bim` là đường dẫn tuyệt đối trên máy người dựng, máy khác cần sửa lại đường dẫn tới `98_data/hotel_bookings_clean.csv` (Transform data → Data source settings)
 - `workflow/huong_dan_looker_studio.md` — Hướng dẫn từng bước dựng Looker Studio
 - `workflow/huong_dan_power_bi.md` — Hướng dẫn từng bước dựng Power BI Desktop (giao diện tiếng Việt)
 - `workflow/dashboard_xem_truoc.html` — Bản Dashboard tương tác cục bộ kiểm chứng số liệu
