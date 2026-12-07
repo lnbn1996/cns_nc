@@ -129,7 +129,7 @@ Thứ hai, việc sử dụng AI sinh tạo trong phân tích dữ liệu địn
 
 Thứ ba, bộ dữ liệu \textit{Hotel Booking Demand} (Antonio và cộng sự, 2019) tuy có quy mô lớn nhưng phản ánh bối cảnh của hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 (trước đại dịch COVID-19). Theo Silvestre và cộng sự (2026), hành vi đặt và hủy phòng sau đại dịch cũng như đặc thù theo từng thị trường có nhiều thay đổi. Do vậy, chỉ phân tích một bộ dữ liệu lịch sử nước ngoài chưa phản ánh được thói quen đặt phòng, thái độ đối với chính sách hủy miễn phí, mùa cao điểm đặc trưng (như Lễ, Tết, nghỉ hè) hay mức độ sẵn sàng sử dụng gợi ý giá bằng AI của người tiêu dùng Việt Nam hiện nay.
 
-Từ các vấn đề nêu trên, nhóm thực hiện đề tài \textit{``Khai thác dữ liệu đặt phòng khách sạn để hiểu hành vi khách hàng: dự đoán hủy phòng, phân khúc khách hàng, mô hình hóa giá phòng và nhu cầu theo mùa''} trong khuôn khổ học phần Công nghệ số nâng cao (CT999), kết hợp bảy kỹ năng khai thác dữ liệu bằng công cụ miễn phí, bổ sung khảo sát ẩn danh người Việt và thực hiện kiểm chứng chéo trong toàn bộ quy trình.
+Từ các vấn đề nêu trên, nhóm thực hiện đề tài \textit{``Khai thác dữ liệu đặt phòng khách sạn để hiểu hành vi khách hàng: dự đoán hủy phòng, phân khúc khách hàng, mô hình hóa giá phòng và nhu cầu theo mùa''} trong khuôn khổ học phần Năng lực số nâng cao (CT999), kết hợp bảy kỹ năng khai thác dữ liệu bằng công cụ miễn phí, bổ sung khảo sát ẩn danh người Việt và thực hiện kiểm chứng chéo trong toàn bộ quy trình.
 
 % ==============================================================================
 \section{Mục tiêu nghiên cứu}\label{sec:ch01_muc_tieu}
@@ -467,7 +467,7 @@ Nhằm bảo đảm tính khách quan khi diễn giải kết quả ở các ch�
 
 \subsection{Lý do lựa chọn lĩnh vực D (Du lịch -- Khách sạn thông minh)}
 
-Theo yêu cầu bài tập nhóm cuối kỳ học phần Công nghệ số nâng cao (CT999), các nhóm học viên có thể chọn một trong ba lĩnh vực gợi ý gồm A (Giáo dục), B (Đô thị thông minh), C (Y tế thông minh), hoặc đề xuất lĩnh vực D (lĩnh vực tự chọn) với điều kiện đáp ứng đầy đủ bảy bài toán kỹ năng và các yêu cầu về quy mô dữ liệu, đạo đức nghiên cứu cũng như so sánh công cụ tương đương các lĩnh vực A--C. Sau khi khảo sát một số bộ dữ liệu mở, nhóm chọn \textbf{lĩnh vực D --- Du lịch và khách sạn thông minh} dựa trên bốn lý do sau:
+Theo yêu cầu bài tập nhóm cuối kỳ học phần Năng lực số nâng cao (CT999), các nhóm học viên có thể chọn một trong ba lĩnh vực gợi ý gồm A (Giáo dục), B (Đô thị thông minh), C (Y tế thông minh), hoặc đề xuất lĩnh vực D (lĩnh vực tự chọn) với điều kiện đáp ứng đầy đủ bảy bài toán kỹ năng và các yêu cầu về quy mô dữ liệu, đạo đức nghiên cứu cũng như so sánh công cụ tương đương các lĩnh vực A--C. Sau khi khảo sát một số bộ dữ liệu mở, nhóm chọn \textbf{lĩnh vực D --- Du lịch và khách sạn thông minh} dựa trên bốn lý do sau:
 
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Phù hợp với cả bảy kỹ năng của học phần:} Cấu trúc 35 thuộc tính của dữ liệu đặt phòng khách sạn bao gồm biến nhãn nhị phân (\texttt{is\_\allowbreak canceled} cho phân loại và trích xuất luật cây), năm biến hành vi liên tục (thời gian đặt trước, số đêm, số khách, giá phòng và số yêu cầu đặc biệt cho gom nhóm), biến mục tiêu liên tục (\texttt{adr} cho hồi quy), chuỗi thời gian nhiều năm (\texttt{arrival\_\allowbreak date} và \texttt{season} cho dashboard xu hướng), đồng thời gắn với trải nghiệm phổ biến của người dùng nên thuận lợi khi khảo sát người Việt và kiểm chứng mối liên hệ bằng AI. Nhờ đó, bảy kỹ năng liên kết trên cùng một chủ đề thay vì triển khai rời rạc.
@@ -505,7 +505,7 @@ Bảng~\ref{tab:ch01_doi_chieu_7_kynang} trình bày chi tiết sự tương ứ
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả xây dựng đối chiếu với đề bài tập nhóm cuối kỳ học phần Công nghệ số nâng cao (CT999), Trường Công nghệ Thông tin và Truyền thông, Đại học Cần Thơ.
+\textit{Nguồn:} Nhóm tác giả xây dựng đối chiếu với đề bài tập nhóm cuối kỳ học phần Năng lực số nâng cao (CT999), Trường Công nghệ Thông tin và Truyền thông, Đại học Cần Thơ.
 }
 \end{table}
 
