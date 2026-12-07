@@ -1,0 +1,40 @@
+% Tự sinh từ 06_khaosat/prompts/P2_phan_tich_khao_sat_gemini_julius.txt bằng tao_prompt_tex.py; không sửa tay.
+{\ttfamily\fontsize{8.5bp}{10.4bp}\selectfont\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\par\hangindent=1.5em\hangafter=1 Vai trò: Bạn là chuyên viên phân tích dữ liệu khảo sát trong ngành du lịch – khách sạn.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Bối cảnh: File CSV đính kèm (UTF-{}8) là 113 phản hồi ẩn danh của khảo sát \textquotedbl{}Thói quen đặt phòng khách sạn\textquotedbl{} do một nhóm học viên cao học tại Việt Nam thu bằng Google Form (mẫu thuận tiện: bạn bè, lớp học, đồng nghiệp). Mỗi dòng là một người. Mô tả cột:
+\par\hangindent=1.5em\hangafter=1 -{} ma\_\allowbreak{}phan\_\allowbreak{}hoi: mã R001–R113, không mang thông tin cá nhân.
+\par\hangindent=1.5em\hangafter=1 -{} c01\_\allowbreak{}nhom\_\allowbreak{}tuoi: 18–24 /\allowbreak{} 25–34 /\allowbreak{} 35–44 /\allowbreak{} 45 trở lên.
+\par\hangindent=1.5em\hangafter=1 -{} c02\_\allowbreak{}nghe\_\allowbreak{}nghiep: Sinh viên/\allowbreak{}học viên /\allowbreak{} Nhân viên /\allowbreak{} Kinh doanh, tự do /\allowbreak{} Khác.
+\par\hangindent=1.5em\hangafter=1 -{} c03\_\allowbreak{}so\_\allowbreak{}lan\_\allowbreak{}dat\_\allowbreak{}12\_\allowbreak{}thang: Chưa lần nào /\allowbreak{} 1–2 /\allowbreak{} 3–5 /\allowbreak{} 6 trở lên. Người chọn \textquotedbl{}Chưa lần nào\textquotedbl{} kết thúc khảo sát, nên mọi cột từ c04 trở đi của họ để trống.
+\par\hangindent=1.5em\hangafter=1 -{} c04\_\allowbreak{}dat\_\allowbreak{}truoc (đặt trước ngày ở bao lâu): Trong ngày /\allowbreak{} 1–3 ngày /\allowbreak{} 4–7 ngày /\allowbreak{} 8–30 ngày /\allowbreak{} Trên 30 ngày.
+\par\hangindent=1.5em\hangafter=1 -{} c05\_\allowbreak{}kenh\_\allowbreak{}dat (CHỌN NHIỀU): các đáp án cách nhau bằng dấu chấm phẩy \textquotedbl{};\textquotedbl{}. Đáp án: \textquotedbl{}Ứng dụng/\allowbreak{}trang đặt phòng như Agoda, Booking, Traveloka\textquotedbl{} (một đáp án, có dấu phẩy bên trong) /\allowbreak{} Website hoặc ứng dụng của khách sạn /\allowbreak{} Gọi điện hoặc nhắn tin /\allowbreak{} Qua công ty hoặc đại lý du lịch /\allowbreak{} Khác.
+\par\hangindent=1.5em\hangafter=1 -{} c06\_\allowbreak{}loai\_\allowbreak{}chuyen\_\allowbreak{}di: Cá nhân hoặc cặp đôi /\allowbreak{} Gia đình /\allowbreak{} Nhóm bạn /\allowbreak{} Công tác.
+\par\hangindent=1.5em\hangafter=1 -{} c07\_\allowbreak{}tung\_\allowbreak{}huy\_\allowbreak{}doi\_\allowbreak{}lich: Chưa /\allowbreak{} 1 lần /\allowbreak{} 2 lần trở lên.
+\par\hangindent=1.5em\hangafter=1 -{} c08\_\allowbreak{}ly\_\allowbreak{}do\_\allowbreak{}huy (CHỌN NHIỀU, cách nhau bằng \textquotedbl{};\textquotedbl{}; chỉ người có c07 khác \textquotedbl{}Chưa\textquotedbl{} mới trả lời): Thay đổi kế hoạch /\allowbreak{} Tìm được giá tốt hơn /\allowbreak{} Công việc hoặc sức khỏe /\allowbreak{} Thời tiết hoặc thiên tai /\allowbreak{} Đặt nhiều nơi để so sánh /\allowbreak{} Khác.
+\par\hangindent=1.5em\hangafter=1 -{} c09\_\allowbreak{}huy\_\allowbreak{}mien\_\allowbreak{}phi\_\allowbreak{}de\_\allowbreak{}dat: Likert 1–5, \textquotedbl{}Chính sách hủy miễn phí khiến tôi dễ quyết định đặt phòng hơn\textquotedbl{} (1 = hoàn toàn không đồng ý … 5 = hoàn toàn đồng ý).
+\par\hangindent=1.5em\hangafter=1 -{} c10\_\allowbreak{}gia, c10\_\allowbreak{}vi\_\allowbreak{}tri, c10\_\allowbreak{}diem\_\allowbreak{}danh\_\allowbreak{}gia, c10\_\allowbreak{}chinh\_\allowbreak{}sach\_\allowbreak{}huy, c10\_\allowbreak{}tien\_\allowbreak{}nghi, c10\_\allowbreak{}hinh\_\allowbreak{}anh\_\allowbreak{}thuc\_\allowbreak{}te: câu ma trận, mức quan trọng của từng yếu tố khi chọn khách sạn (1 = không quan trọng … 5 = rất quan trọng).
+\par\hangindent=1.5em\hangafter=1 -{} c11\_\allowbreak{}thoi\_\allowbreak{}diem\_\allowbreak{}di (CHỌN NHIỀU, cách nhau bằng \textquotedbl{};\textquotedbl{}): \textquotedbl{}Lễ, Tết\textquotedbl{} (một đáp án, có dấu phẩy bên trong) /\allowbreak{} Nghỉ hè (quy ước tháng 6–8) /\allowbreak{} Cuối năm /\allowbreak{} Cuối tuần /\allowbreak{} Ngày thường.
+\par\hangindent=1.5em\hangafter=1 -{} c12\_\allowbreak{}san\_\allowbreak{}sang\_\allowbreak{}dung\_\allowbreak{}ai\_\allowbreak{}goi\_\allowbreak{}y: Likert 1–5, \textquotedbl{}Tôi sẵn sàng dùng gợi ý của AI về giá hoặc thời điểm đặt phòng\textquotedbl{}.
+\par\hangindent=1.5em\hangafter=1 -{} c13\_\allowbreak{}chap\_\allowbreak{}nhan\_\allowbreak{}ai\_\allowbreak{}phan\_\allowbreak{}tich\_\allowbreak{}du\_\allowbreak{}lieu: Likert 1–5, \textquotedbl{}Tôi chấp nhận để nền tảng đặt phòng dùng AI phân tích dữ liệu đặt phòng đã ẩn danh của tôi để cải thiện giá và dịch vụ\textquotedbl{}.
+\par\hangindent=1.5em\hangafter=1 -{} c14\_\allowbreak{}y\_\allowbreak{}kien\_\allowbreak{}mo: câu mở, không bắt buộc, \textquotedbl{}Điều khiến bạn ngại đặt phòng hoặc muốn hủy phòng nhất là gì?\textquotedbl{}.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Quy ước mẫu số (bắt buộc theo):
+\par\hangindent=1.5em\hangafter=1 -{} c01–c03: tính trên toàn bộ 113 người.
+\par\hangindent=1.5em\hangafter=1 -{} c04–c13: chỉ tính trên những người có c03 khác \textquotedbl{}Chưa lần nào\textquotedbl{}.
+\par\hangindent=1.5em\hangafter=1 -{} c08: chỉ tính trên những người có c07 khác \textquotedbl{}Chưa\textquotedbl{}.
+\par\hangindent=1.5em\hangafter=1 -{} Câu chọn nhiều: \% = số người chọn đáp án /\allowbreak{} mẫu số của câu (tổng có thể vượt 100\%). Chỉ tách theo dấu \textquotedbl{};\textquotedbl{}, KHÔNG tách theo dấu phẩy.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Yêu cầu:
+\par\hangindent=1.5em\hangafter=1 1. Làm sạch và mô tả mẫu: số phản hồi, số người trả lời đủ, số người từng hủy/\allowbreak{}đổi lịch; cho biết bạn đã tách câu chọn nhiều đáp án như thế nào.
+\par\hangindent=1.5em\hangafter=1 2. Bảng tần suất (số lượng và \%) cho từng câu c01–c08 và c11, ghi rõ mẫu số.
+\par\hangindent=1.5em\hangafter=1 3. Với 9 câu Likert (c09, sáu cột c10, c12, c13): n, trung bình, độ lệch chuẩn mẫu (chia n − 1), số người chọn mỗi mức 1–5. Xếp hạng sáu yếu tố c10 theo trung bình.
+\par\hangindent=1.5em\hangafter=1 4. Vẽ biểu đồ: tròn cho c04, c06, c07; cột ngang cho c05, c08, c11; cột (nhóm hoặc chồng) cho ma trận c10. Mỗi biểu đồ có tiêu đề tiếng Việt, ghi n và nhãn \%.
+\par\hangindent=1.5em\hangafter=1 5. Gom các ý kiến c14 có nội dung thành 3–6 chủ đề; mỗi chủ đề ghi số ý kiến và 1 trích dẫn nguyên văn. Một ý kiến có thể thuộc nhiều chủ đề; nêu rõ cách bạn xếp.
+\par\hangindent=1.5em\hangafter=1 6. Nêu 4–6 nhận xét chính. Với mỗi nhận xét, trình bày chuỗi suy luận ngắn (dựa trên con số nào); **in đậm** những nhận định là suy luận hoặc diễn giải, không phải số đếm trực tiếp; cho biết mức độ chắc chắn (cao /\allowbreak{} vừa /\allowbreak{} thấp) có tính đến cỡ mẫu nhỏ và mẫu thuận tiện.
+\par\hangindent=1.5em\hangafter=1 7. Chỉ dùng số tính từ file, không dùng kiến thức bên ngoài để thay cho số liệu. Nếu không tính được điều gì thì nói rõ.
+\par\hangindent=1.5em\hangafter=1 8. Cuối câu trả lời, gộp mọi con số ở bước 2–3 vào MỘT bảng tổng hợp với các cột: cau \textbar{} dap\_\allowbreak{}an\_\allowbreak{}hoac\_\allowbreak{}chi\_\allowbreak{}so \textbar{} gia\_\allowbreak{}tri \textbar{} mau\_\allowbreak{}so.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Ví dụ định dạng cho một câu (số minh họa, không phải kết quả thật):
+\par\hangindent=1.5em\hangafter=1 \textquotedbl{}c04 – Đặt trước bao lâu (mẫu số n = …): 1–3 ngày a\% (x/\allowbreak{}n); 4–7 ngày b\% (y/\allowbreak{}n); … → **Suy luận: phần lớn người trả lời đặt phòng sát ngày đi** (mức chắc chắn: vừa).\textquotedbl{}
+\par}

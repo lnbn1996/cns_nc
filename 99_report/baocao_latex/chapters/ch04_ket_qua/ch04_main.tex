@@ -851,7 +851,7 @@ Tháng 11 / 2 / 1 & $-$19,96 / $-$24,65 / \textbf{$-$26,22} & 0,72--0,79 & $-$18
 Phòng H / G / F & \textbf{+71,22 / +66,84 / +49,45} & 0,98--2,09 & +75,28 / +69,56 / +53,75 & Hạng cao đắt hơn A từ 49--71~EUR \\
 Phòng C / E / D / B & +41,15 / +32,69 / +20,88 / $-$10,66 & 0,40--1,68 & +43,32 / +36,37 / +22,63 / $-$8,14 & Chỉ phòng B rẻ hơn phòng A \\
 Bữa ăn FB / HB & \textbf{+42,85 / +22,42} & 2,26/0,45 & +32,68 / +21,95 & Cộng thêm chi phí 3 bữa / 2 bữa \\
-Bữa ăn SC (không ăn) & +2,51 & 0,50 & +1,52 & Chênh nhỏ (+2,5~EUR), ngược kỳ vọng \\
+Bữa ăn SC (không ăn) & +2,51 & 0,50 & +1,52 & Dương do thiếu biến năm và phân khúc (xem giải thích dưới bảng) \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
@@ -859,12 +859,12 @@ Bữa ăn SC (không ăn) & +2,51 & 0,50 & +1,52 & Chênh nhỏ (+2,5~EUR), ngư
 }
 \end{table}
 
-Từ Bảng~\ref{tab:ch04_kn5_he_so}, \textbf{thứ bậc tác động định lượng} lên giá phòng ADR được xác lập rõ ràng theo biên độ chênh lệch thực tế: \textbf{Loại phòng} ($\sim 82$~EUR giữa phòng B và phòng H) $\approx$ \textbf{Tháng mùa vụ} ($\sim 66$~EUR giữa tháng 1 và tháng 8) $>$ \textbf{Gói bữa ăn} ($\sim 43$~EUR cho gói ba bữa FB) $>$ \textbf{Loại khách sạn} ($\sim 23$~EUR giữa City và Resort) $\approx$ \textbf{Số khách} (+15,5 đến +17,3~EUR mỗi người thêm) $>$ \textbf{Thời gian đặt trước} ($\sim 8{,}9$~EUR cho 100 ngày đặt sớm) $>$ \textbf{Số đêm lưu trú} ($\sim 4{,}9$~EUR cho 7 đêm). Một ngoại lệ nhỏ đáng ghi nhận là hệ số \texttt{meal = SC} (không kèm bữa ăn) dương nhẹ (+2,51~EUR so với \texttt{BB}), trái kỳ vọng thông thường; nhiều khả năng nhóm \texttt{SC} tập trung ở phân khúc hoặc khách sạn đặc thù không đưa vào 8 biến mô hình (suy luận cần kiểm chứng riêng).
+Từ Bảng~\ref{tab:ch04_kn5_he_so}, \textbf{thứ bậc tác động định lượng} lên giá phòng ADR được xác lập rõ ràng theo biên độ chênh lệch thực tế: \textbf{Loại phòng} ($\sim 82$~EUR giữa phòng B và phòng H) $\approx$ \textbf{Tháng mùa vụ} ($\sim 66$~EUR giữa tháng 1 và tháng 8) $>$ \textbf{Gói bữa ăn} ($\sim 43$~EUR cho gói ba bữa FB) $>$ \textbf{Loại khách sạn} ($\sim 23$~EUR giữa City và Resort) $\approx$ \textbf{Số khách} (+15,5 đến +17,3~EUR mỗi người thêm) $>$ \textbf{Thời gian đặt trước} ($\sim 8{,}9$~EUR cho 100 ngày đặt sớm) $>$ \textbf{Số đêm lưu trú} ($\sim 4{,}9$~EUR cho 7 đêm). Một ngoại lệ đáng ghi nhận là hệ số \texttt{meal = SC} (không kèm bữa ăn) dương nhẹ (+2,51~EUR so với \texttt{BB}), trái kỳ vọng. Kiểm tra bổ sung cho thấy đây là \textbf{sai lệch do thiếu biến}: tỷ lệ lượt \texttt{SC} tăng từ 3,7\% (2015) lên 13,7\% (2017) đúng lúc ADR trung bình tăng từ 92,14 lên 113,16~EUR, và 81,0\% lượt \texttt{SC} thuộc \texttt{Online TA} (so với 47,7\% của \texttt{BB}), trong khi ngay trong \texttt{Online TA} thì \texttt{SC} rẻ hơn \texttt{BB} (100,82 so với 114,27~EUR). Ước lượng lại trên toàn bộ 73.383 lượt, hệ số \texttt{SC} là +2,53~EUR với 8 biến của mô hình, đổi thành $-1{,}18$ khi thêm năm đến, $-2{,}86$ khi thêm phân khúc thị trường và $-5{,}55$~EUR ($t = -14{,}1$) khi thêm cả hai (\texttt{05\_\allowbreak hoiquy/\allowbreak ketqua/\allowbreak kiem\_\allowbreak tra\_\allowbreak meal\_\allowbreak sc.csv}). Như vậy, khi so sánh trong cùng năm và cùng phân khúc, phòng không kèm bữa rẻ hơn gói bữa sáng khoảng 5,5~EUR/đêm, đúng kỳ vọng.
 
 Quan trọng hơn, kết quả \textbf{mô hình đối chứng} trên toàn bộ 117.387 lượt giữ nguyên dấu của \textbf{cả 26/26 hệ số}, cho thấy các phát hiện cốt lõi về mùa vụ, hạng phòng, gói bữa ăn và chênh lệch City/Resort ổn định trước quyết định lọc lượt hủy. Khác biệt đáng kể duy nhất là biên độ đỉnh Hè tháng 7--8 thu hẹp khoảng 3--4~EUR và hệ số \texttt{total\_\allowbreak nights} giảm gần về 0 ($-0{,}14$~EUR, $p = 0{,}004$) khi gộp lượt hủy --- phản ánh đúng khác biệt giá giữa lượt hủy và lượt lưu trú tại Resort Hotel đã chỉ ra ở Mục~\ref{sec:ch04_dashboard}. Tóm lại, trong quản trị doanh thu khách sạn, \textbf{hồi quy tuyến tính} đóng vai trò công cụ \textit{giải thích} minh bạch mức đóng góp từng yếu tố bằng đơn vị tiền tệ EUR/đêm, trong khi \textbf{Random Forest} đóng vai trò công cụ \textit{dự báo} chính xác hơn nhờ nắm bắt cấu trúc phi tuyến và tương tác mùa vụ.
 
 % ==============================================================================
-% MỤC 4.7: KẾT QUẢ KHẢO SÁT NGƯỜI VIỆT (KỸ NĂNG 6 — CHỜ DỮ LIỆU THỰC THU)
+% MỤC 4.7: KẾT QUẢ KHẢO SÁT NGƯỜI VIỆT (KỸ NĂNG 6)
 % ==============================================================================
 
 \section{Kết quả phân tích khảo sát hành vi đặt phòng người Việt}\label{sec:ch04_khao_sat}

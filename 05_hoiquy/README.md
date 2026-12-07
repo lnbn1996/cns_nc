@@ -41,6 +41,7 @@ Workflow có 3 nhánh từ cùng một CSV Reader:
 ├── workflow/     # hoiquy.knwf (3 nhánh, kèm kết quả đã chạy)
 ├── hinh/         # 01–05: workflow, hệ số, chỉ số, biểu đồ; pl_01–pl_18: cấu hình và kết quả từng node (Phụ lục)
 ├── prompts/      # P1_huong_dan_workflow_knime.txt
-├── ketqua/       # he_so.csv, chi_so.csv (chính); chi_so_random_forest.csv; he_so_doi_chung.csv, chi_so_doi_chung.csv
+├── ketqua/       # he_so.csv, chi_so.csv (chính); chi_so_random_forest.csv; he_so_doi_chung.csv, chi_so_doi_chung.csv; kiem_tra_meal_sc.csv
+├── python/       # kiem_tra_meal_sc.py (vì sao hệ số meal=SC dương)
 └── nhan-xet.md   # diễn giải kết quả để đưa vào báo cáo (mục 3.5.5 và 4.6)
 ```

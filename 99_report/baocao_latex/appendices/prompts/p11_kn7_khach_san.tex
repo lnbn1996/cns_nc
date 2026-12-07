@@ -1,0 +1,51 @@
+% Tự sinh từ 07_moilienhe/prompts/P1_moi_lien_he_khach_san.txt bằng tao_prompt_tex.py; không sửa tay.
+{\ttfamily\fontsize{8.5bp}{10.4bp}\selectfont\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\par\hangindent=1.5em\hangafter=1 Vai trò: Bạn là nhà khoa học dữ liệu nghiên cứu hành vi khách hàng khách sạn.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Bối cảnh: File CSV đính kèm là 30.000 lượt đặt phòng chọn ngẫu nhiên (seed = 42) từ bộ Hotel Booking Demand (Antonio và cộng sự, 2019) đã làm sạch: 2 khách sạn ở Bồ Đào Nha (City Hotel ở Lisbon, Resort Hotel ở Algarve), ngày đến từ 07/\allowbreak{}2015 đến 08/\allowbreak{}2017. Mỗi dòng là một lượt đặt. Mô tả cột:
+\par\hangindent=1.5em\hangafter=1 -{} hotel: City Hotel /\allowbreak{} Resort Hotel.
+\par\hangindent=1.5em\hangafter=1 -{} is\_\allowbreak{}canceled: 1 = hủy, 0 = không hủy.
+\par\hangindent=1.5em\hangafter=1 -{} lead\_\allowbreak{}time: số ngày từ lúc đặt đến ngày đến.
+\par\hangindent=1.5em\hangafter=1 -{} arrival\_\allowbreak{}date\_\allowbreak{}year, arrival\_\allowbreak{}date\_\allowbreak{}month (tên tháng tiếng Anh), arrival\_\allowbreak{}date\_\allowbreak{}week\_\allowbreak{}number, arrival\_\allowbreak{}date\_\allowbreak{}day\_\allowbreak{}of\_\allowbreak{}month: thời điểm đến.
+\par\hangindent=1.5em\hangafter=1 -{} stays\_\allowbreak{}in\_\allowbreak{}weekend\_\allowbreak{}nights, stays\_\allowbreak{}in\_\allowbreak{}week\_\allowbreak{}nights: số đêm cuối tuần /\allowbreak{} ngày thường.
+\par\hangindent=1.5em\hangafter=1 -{} adults, children, babies: số người lớn, trẻ em, em bé.
+\par\hangindent=1.5em\hangafter=1 -{} meal: gói ăn BB (bữa sáng), HB (2 bữa), FB (3 bữa), SC (không có).
+\par\hangindent=1.5em\hangafter=1 -{} country: quốc gia (mã ISO 3 chữ, PRT = Bồ Đào Nha), \textquotedbl{}Unknown\textquotedbl{} nếu thiếu.
+\par\hangindent=1.5em\hangafter=1 -{} market\_\allowbreak{}segment: phân khúc thị trường (Online TA, Offline TA/\allowbreak{}TO, Direct, Groups, Corporate, Complementary, Aviation).
+\par\hangindent=1.5em\hangafter=1 -{} distribution\_\allowbreak{}channel: kênh phân phối (TA/\allowbreak{}TO, Direct, Corporate, GDS).
+\par\hangindent=1.5em\hangafter=1 -{} is\_\allowbreak{}repeated\_\allowbreak{}guest: 1 = khách quay lại.
+\par\hangindent=1.5em\hangafter=1 -{} previous\_\allowbreak{}cancellations: số lượt khách đã hủy trước đó; previous\_\allowbreak{}bookings\_\allowbreak{}not\_\allowbreak{}canceled: số lượt không hủy trước đó.
+\par\hangindent=1.5em\hangafter=1 -{} reserved\_\allowbreak{}room\_\allowbreak{}type: mã loại phòng đã đặt (ẩn danh). assigned\_\allowbreak{}room\_\allowbreak{}type: mã loại phòng được giao, ghi nhận lúc nhận phòng hoặc hủy nên có thể \textquotedbl{}rò rỉ\textquotedbl{} thông tin về việc hủy.
+\par\hangindent=1.5em\hangafter=1 -{} booking\_\allowbreak{}changes: số lần sửa lượt đặt (cập nhật đến lúc nhận phòng hoặc hủy).
+\par\hangindent=1.5em\hangafter=1 -{} deposit\_\allowbreak{}type: No Deposit /\allowbreak{} Non Refund /\allowbreak{} Refundable.
+\par\hangindent=1.5em\hangafter=1 -{} agent: mã đại lý (ẩn danh), \textquotedbl{}None\textquotedbl{} = không qua đại lý.
+\par\hangindent=1.5em\hangafter=1 -{} days\_\allowbreak{}in\_\allowbreak{}waiting\_\allowbreak{}list: số ngày trong danh sách chờ.
+\par\hangindent=1.5em\hangafter=1 -{} customer\_\allowbreak{}type: Transient /\allowbreak{} Transient-{}Party /\allowbreak{} Contract /\allowbreak{} Group.
+\par\hangindent=1.5em\hangafter=1 -{} adr: giá phòng trung bình mỗi đêm (EUR).
+\par\hangindent=1.5em\hangafter=1 -{} required\_\allowbreak{}car\_\allowbreak{}parking\_\allowbreak{}spaces: số chỗ đỗ xe yêu cầu.
+\par\hangindent=1.5em\hangafter=1 -{} total\_\allowbreak{}of\_\allowbreak{}special\_\allowbreak{}requests: số yêu cầu đặc biệt.
+\par\hangindent=1.5em\hangafter=1 -{} arrival\_\allowbreak{}month\_\allowbreak{}num: tháng đến 1–12; arrival\_\allowbreak{}date: ngày đến YYYY-{}MM-{}DD; season: Xuan (3–5), He (6–8), Thu (9–11), Dong (12–2).
+\par\hangindent=1.5em\hangafter=1 -{} total\_\allowbreak{}nights = đêm cuối tuần + đêm ngày thường; total\_\allowbreak{}guests = người lớn + trẻ em + em bé; revenue\_\allowbreak{}est = adr × total\_\allowbreak{}nights.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Nhiệm vụ: Tìm 8–10 mối liên hệ đáng chú ý giữa các yếu tố, ưu tiên các yếu tố liên quan đến việc hủy phòng (is\_\allowbreak{}canceled) và giá phòng (adr).
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Với mỗi mối liên hệ, hãy cho biết:
+\par\hangindent=1.5em\hangafter=1 (1) hai biến (hoặc nhóm biến);
+\par\hangindent=1.5em\hangafter=1 (2) phép tính hoặc kiểm định đã dùng (ví dụ: tỷ lệ hủy theo nhóm, bảng chéo + Chi-{}square + Cramér's V, tương quan point-{}biserial /\allowbreak{} Pearson /\allowbreak{} Spearman, trung bình theo nhóm + Kruskal-{}Wallis);
+\par\hangindent=1.5em\hangafter=1 (3) con số cụ thể (tỷ lệ theo từng nhóm, hệ số, p-{}value, cỡ mẫu);
+\par\hangindent=1.5em\hangafter=1 (4) chuỗi suy luận ngắn;
+\par\hangindent=1.5em\hangafter=1 (5) mức độ chắc chắn (cao /\allowbreak{} vừa /\allowbreak{} thấp) và vì sao;
+\par\hangindent=1.5em\hangafter=1 (6) lưu ý tương quan không phải nhân quả, và biến gây nhiễu có thể có.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Yêu cầu thêm:
+\par\hangindent=1.5em\hangafter=1 -{} Vẽ ít nhất 4 biểu đồ, trong đó có 1 heatmap tương quan các biến số và ít nhất 1 biểu đồ tỷ lệ hủy theo nhóm; tiêu đề tiếng Việt, ghi n.
+\par\hangindent=1.5em\hangafter=1 -{} Khi chia nhóm một biến số (ví dụ lead\_\allowbreak{}time), ghi rõ ranh giới các nhóm.
+\par\hangindent=1.5em\hangafter=1 -{} Phân tích giá (adr) theo tháng hoặc mùa phải tách riêng City Hotel và Resort Hotel.
+\par\hangindent=1.5em\hangafter=1 -{} Nếu một mối liên hệ có thể do rò rỉ dữ liệu hoặc do đặc điểm thu thập dữ liệu (ví dụ cột ghi nhận sau khi hủy), hãy nói rõ.
+\par\hangindent=1.5em\hangafter=1 -{} **In đậm** những nhận định là suy luận, phân biệt với số tính trực tiếp từ file.
+\par\hangindent=1.5em\hangafter=1 -{} Chỉ dùng số tính từ file, không dùng kiến thức bên ngoài để thay cho số liệu; nếu không tính được thì nói rõ.
+\par\hangindent=1.5em\hangafter=1 -{} Cuối câu trả lời, gộp tất cả vào MỘT bảng tổng hợp với các cột: stt \textbar{} bien\_\allowbreak{}1 \textbar{} bien\_\allowbreak{}2 \textbar{} phep\_\allowbreak{}tinh \textbar{} so\_\allowbreak{}lieu\_\allowbreak{}chinh \textbar{} p\_\allowbreak{}value \textbar{} do\_\allowbreak{}manh (Cramér's V hoặc hệ số tương quan) \textbar{} muc\_\allowbreak{}chac\_\allowbreak{}chan.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Ví dụ định dạng cho một mối liên hệ (số minh họa, không phải kết quả thật):
+\par\hangindent=1.5em\hangafter=1 \textquotedbl{}lead\_\allowbreak{}time × is\_\allowbreak{}canceled — tỷ lệ hủy tăng từ a\% (lead\_\allowbreak{}time ≤ 7 ngày, n = …) lên b\% (\textgreater{} 365 ngày, n = …); r point-{}biserial = …, p \textless{} …; **suy luận: đặt càng sớm càng dễ hủy, có thể vì kế hoạch xa dễ thay đổi** (mức chắc chắn: cao về liên hệ, thấp về nguyên nhân).\textquotedbl{}
+\par}

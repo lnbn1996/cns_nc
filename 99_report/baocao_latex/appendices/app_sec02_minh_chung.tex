@@ -4,11 +4,11 @@
 
 \chapter{Nhật ký các câu lệnh phân tích AI (Prompt)}\label{app:minh_chung}
 
-Theo yêu cầu trình bày lệnh phân tích của giảng viên, phụ lục này tổng hợp toàn bộ nhật ký câu lệnh (\textit{prompt}) đã sử dụng để xây dựng quy trình, viết mã kiểm chứng và đối chiếu kết quả cho Kỹ năng 1--5 (lưu nguyên văn trong thư mục \texttt{prompts/} của từng kỹ năng). Các câu lệnh của Kỹ năng~6 và Kỹ năng~7 trên Google Gemini và Julius AI (cùng bản cập nhật P2 của Kỹ năng~2) sẽ được bổ sung nối tiếp vào cuối phụ lục này ngay sau khi hoàn thành thực nghiệm.
+Theo yêu cầu trình bày lệnh phân tích của giảng viên, phụ lục này tổng hợp toàn bộ nhật ký câu lệnh (\textit{prompt}) đã sử dụng để xây dựng quy trình, viết mã kiểm chứng và đối chiếu kết quả cho Kỹ năng 1--5 (lưu nguyên văn trong thư mục \texttt{prompts/} của từng kỹ năng). Các câu lệnh của Kỹ năng~6 và Kỹ năng~7 (P9--P12) được bổ sung ở cuối bảng; nguyên văn ba câu lệnh chạy trên Gemini và Julius AI trình bày ở Mục~B.2.
 
-\begin{table}[ht!]
+\begin{table}[!htbp]
 \centering
-\caption{Danh mục các câu lệnh phân tích AI (Prompt) đã lưu trữ trong kho mã nguồn tính đến 06/12/2026}
+\caption{Danh mục các câu lệnh phân tích AI (Prompt) đã lưu trữ trong kho mã nguồn tính đến 07/12/2026}
 \label{tab:app_danh_muc_prompt}
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.6bp}{11.6bp}\selectfont
 \setlength{\tabcolsep}{3pt}
@@ -24,6 +24,10 @@ P5 & \texttt{03\_\allowbreak dashboard/\allowbreak prompts/\allowbreak P1\_\allo
 P6 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & 02/12 / Ngọc & Nhân bản cây sang \texttt{dien\_\allowbreak giai\_\allowbreak luat}, trích 20 luật và kiểm chứng khớp ma trận nhầm lẫn \\
 P7 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P2\_\allowbreak muc\_\allowbreak quan\_\allowbreak trong\_\allowbreak va\_\allowbreak nhan\_\allowbreak xet.txt} & Claude Code (Opus 5.5) & 02/12 / Ngọc & Tính 3 thước đo quan trọng, phân tích cơ chế \texttt{Non Refund} (92,3\% đặt khối) và hiệu chỉnh lỗi làm tròn L08 \\
 P8 & \texttt{05\_\allowbreak hoiquy/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & 03/12 / Ngọc & Hướng dẫn 10 bước hồi quy ADR trên KNIME, lọc phòng L (73.383 lượt) và nhánh đối chứng \\
+P9 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P1\_\allowbreak kiem\_\allowbreak tra\_\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.txt} & Claude Code (Opus 5.5) & 06--07/12 / Nhóm & Kiểm tra CSV phản hồi Form, viết script làm sạch và ẩn danh (113 phản hồi, 81 trả lời đủ), tính số kiểm chứng \\
+P10 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P2\_\allowbreak phan\_\allowbreak tich\_\allowbreak khao\_\allowbreak sat\_\allowbreak gemini\_\allowbreak julius.txt} & Gemini (``Neon'') và Julius AI (1.5 Lite) & 07/12 / Nhóm & Phân tích khảo sát Kỹ năng 6 (tần suất, Likert, biểu đồ, chủ đề ý kiến mở); Gemini và Julius cùng đúng 192/192 chỉ số \\
+P11 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P1\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khach\_\allowbreak san.txt} & Gemini (``Neon'') và Julius AI (1.5 Lite) & 07/12 / Nhóm & Tìm mối liên hệ trên mẫu 30.000 lượt đặt (Kỹ năng 7); Gemini đúng 67/67 số, Julius đúng 36/36 số \\
+P12 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P2\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khao\_\allowbreak sat.txt} & Gemini (``Neon'') và Julius AI (1.5 Lite) & 07/12 / Nhóm & Kiểm định mối liên hệ trong dữ liệu khảo sát $n = 81$ (Kỹ năng 7); Gemini đúng 29/29 số, Julius đúng 21/21 số \\
 \bottomrule
 \end{tabular}
 }
@@ -54,7 +58,43 @@ P8 & \texttt{05\_\allowbreak hoiquy/\allowbreak prompts/\allowbreak P1\_\allowbr
 \textbf{Kiểm chứng kết quả:} Xác minh số dòng sau lọc (73.383 lượt không hủy; 117.387 đối chứng), xuất \texttt{he\_\allowbreak so.csv} và \texttt{chi\_\allowbreak so*.csv} trực tiếp từ KNIME; phát hiện và khắc phục sự cố bảng OOB trống của nút \textit{Random Forest Learner} bằng \textit{Tree Ensemble Learner (Regression)}.\\
 \rule{\linewidth}{0.5pt}
 
-\section*{B.2. Các câu lệnh chờ bổ sung}
+\section*{B.2. Câu lệnh phân tích trên Gemini và Julius AI (Kỹ năng 6 và Kỹ năng 7)}
 
-\noindent\textit{[Chờ bổ sung: Prompt P2 của Kỹ năng~2 (soạn lại sau khi hoàn thiện bảng tổng hợp KNIME), cùng toàn bộ nhật ký Prompt trên Google Gemini và Julius AI kèm ảnh chụp hội thoại của Kỹ năng~6 (\texttt{06\_\allowbreak khaosat/\allowbreak prompts/}) và Kỹ năng~7 (\texttt{07\_\allowbreak moilienhe/\allowbreak prompts/}).]}
-% TODO: Bổ sung P2 (KN2) và các prompt Gemini/Julius AI của KN6 và KN7.
+Ba câu lệnh dưới đây tạo ra kết quả chính của Mục~\ref{sec:ch04_khao_sat} và Mục~\ref{sec:ch04_moi_lien_he}. Phần đầu tệp (công cụ, ngày, cách dùng) và phần ghi chú kết quả được lược bỏ; nội dung câu lệnh giữ nguyên văn như đã gửi cho công cụ.
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.5pt}\\
+\noindent\textbf{Prompt 10 (Kỹ năng 6 --- Phân tích khảo sát hành vi đặt phòng)}\\
+\textbf{Công cụ:} Gemini (mô hình ``Neon'', gói Education) và Julius AI (Julius 1.5 Lite, gói Free), cùng một câu lệnh, mỗi công cụ một cuộc trò chuyện mới \textbullet\ \textbf{Ngày:} 07/12/2026 \textbullet\ \textbf{Tệp:} \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P2\_\allowbreak phan\_\allowbreak tich\_\allowbreak khao\_\allowbreak sat\_\allowbreak gemini\_\allowbreak julius.txt}\\
+\textbf{Mục đích:} Thống kê tần suất, Likert, vẽ biểu đồ và gom chủ đề ý kiến mở từ 113 phản hồi ẩn danh.\\
+\textbf{Nội dung câu lệnh (nguyên văn):}
+\par\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}
+\input{appendices/prompts/p10_kn6_khao_sat.tex}
+\noindent\rule{\linewidth}{0.3pt}\par
+\textbf{Kiểm chứng kết quả:} Nhóm so từng con số với bảng tự tính bằng Python: Gemini đúng 192/192 và Julius AI đúng 192/192 chỉ số (\texttt{06\_\allowbreak khaosat/\allowbreak ketqua/\allowbreak bang\_\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.csv}).\\
+\rule{\linewidth}{0.5pt}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.5pt}\\
+\noindent\textbf{Prompt 11 (Kỹ năng 7 --- Mối liên hệ trong dữ liệu khách sạn)}\\
+\textbf{Công cụ:} Gemini (mô hình ``Neon'', gói Education) và Julius AI (Julius 1.5 Lite, gói Free), cùng một câu lệnh, mỗi công cụ một cuộc trò chuyện mới \textbullet\ \textbf{Ngày:} 07/12/2026 \textbullet\ \textbf{Tệp:} \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P1\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khach\_\allowbreak san.txt}\\
+\textbf{Mục đích:} Tìm và định lượng mối liên hệ giữa các yếu tố với hủy phòng và giá phòng trên mẫu 30.000 lượt đặt (seed = 42).\\
+\textbf{Nội dung câu lệnh (nguyên văn):}
+\par\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}
+\input{appendices/prompts/p11_kn7_khach_san.tex}
+\noindent\rule{\linewidth}{0.3pt}\par
+\textbf{Kiểm chứng kết quả:} Gemini đúng 67/67 số, Julius AI đúng 36/36 số so với số nhóm tự tính (\texttt{07\_\allowbreak moilienhe/\allowbreak ketqua/\allowbreak bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv}).\\
+\rule{\linewidth}{0.5pt}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.5pt}\\
+\noindent\textbf{Prompt 12 (Kỹ năng 7 --- Mối liên hệ trong dữ liệu khảo sát)}\\
+\textbf{Công cụ:} Gemini (mô hình ``Neon'', gói Education) và Julius AI (Julius 1.5 Lite, gói Free), cùng một câu lệnh, mỗi công cụ một cuộc trò chuyện mới \textbullet\ \textbf{Ngày:} 07/12/2026 \textbullet\ \textbf{Tệp:} \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P2\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khao\_\allowbreak sat.txt}\\
+\textbf{Mục đích:} Kiểm định mối liên hệ giữa các câu khảo sát với mẫu nhỏ ($n = 81$), có hiệu chỉnh nhiều phép kiểm định.\\
+\textbf{Nội dung câu lệnh (nguyên văn):}
+\par\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}
+\input{appendices/prompts/p12_kn7_khao_sat.tex}
+\noindent\rule{\linewidth}{0.3pt}\par
+\textbf{Kiểm chứng kết quả:} Gemini đúng 29/29 số, Julius AI đúng 21/21 số so với số nhóm tự tính (\texttt{07\_\allowbreak moilienhe/\allowbreak ketqua/\allowbreak bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv}).\\
+\rule{\linewidth}{0.5pt}
+

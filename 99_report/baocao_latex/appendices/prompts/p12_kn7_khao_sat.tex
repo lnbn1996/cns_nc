@@ -1,0 +1,44 @@
+% Tự sinh từ 07_moilienhe/prompts/P2_moi_lien_he_khao_sat.txt bằng tao_prompt_tex.py; không sửa tay.
+{\ttfamily\fontsize{8.5bp}{10.4bp}\selectfont\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\par\hangindent=1.5em\hangafter=1 Vai trò: Bạn là chuyên viên phân tích dữ liệu khảo sát trong ngành du lịch – khách sạn, cẩn trọng về thống kê với mẫu nhỏ.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Bối cảnh: File CSV đính kèm (UTF-{}8) là 113 phản hồi ẩn danh của khảo sát \textquotedbl{}Thói quen đặt phòng khách sạn\textquotedbl{} do một nhóm học viên cao học tại Việt Nam thu bằng Google Form (mẫu thuận tiện). Mỗi dòng là một người. Mô tả cột:
+\par\hangindent=1.5em\hangafter=1 -{} ma\_\allowbreak{}phan\_\allowbreak{}hoi: mã R001–R113.
+\par\hangindent=1.5em\hangafter=1 -{} c01\_\allowbreak{}nhom\_\allowbreak{}tuoi: 18–24 /\allowbreak{} 25–34 /\allowbreak{} 35–44 /\allowbreak{} 45 trở lên.
+\par\hangindent=1.5em\hangafter=1 -{} c02\_\allowbreak{}nghe\_\allowbreak{}nghiep: Sinh viên/\allowbreak{}học viên /\allowbreak{} Nhân viên /\allowbreak{} Kinh doanh, tự do /\allowbreak{} Khác.
+\par\hangindent=1.5em\hangafter=1 -{} c03\_\allowbreak{}so\_\allowbreak{}lan\_\allowbreak{}dat\_\allowbreak{}12\_\allowbreak{}thang: Chưa lần nào /\allowbreak{} 1–2 /\allowbreak{} 3–5 /\allowbreak{} 6 trở lên. Người chọn \textquotedbl{}Chưa lần nào\textquotedbl{} kết thúc khảo sát nên các cột từ c04 trở đi của họ để trống.
+\par\hangindent=1.5em\hangafter=1 -{} c04\_\allowbreak{}dat\_\allowbreak{}truoc: Trong ngày /\allowbreak{} 1–3 ngày /\allowbreak{} 4–7 ngày /\allowbreak{} 8–30 ngày /\allowbreak{} Trên 30 ngày.
+\par\hangindent=1.5em\hangafter=1 -{} c05\_\allowbreak{}kenh\_\allowbreak{}dat (CHỌN NHIỀU, cách nhau bằng \textquotedbl{};\textquotedbl{}; chỉ tách theo \textquotedbl{};\textquotedbl{}, không tách theo dấu phẩy): \textquotedbl{}Ứng dụng/\allowbreak{}trang đặt phòng như Agoda, Booking, Traveloka\textquotedbl{} /\allowbreak{} Website hoặc ứng dụng của khách sạn /\allowbreak{} Gọi điện hoặc nhắn tin /\allowbreak{} Qua công ty hoặc đại lý du lịch /\allowbreak{} Khác.
+\par\hangindent=1.5em\hangafter=1 -{} c06\_\allowbreak{}loai\_\allowbreak{}chuyen\_\allowbreak{}di: Cá nhân hoặc cặp đôi /\allowbreak{} Gia đình /\allowbreak{} Nhóm bạn /\allowbreak{} Công tác.
+\par\hangindent=1.5em\hangafter=1 -{} c07\_\allowbreak{}tung\_\allowbreak{}huy\_\allowbreak{}doi\_\allowbreak{}lich: Chưa /\allowbreak{} 1 lần /\allowbreak{} 2 lần trở lên.
+\par\hangindent=1.5em\hangafter=1 -{} c08\_\allowbreak{}ly\_\allowbreak{}do\_\allowbreak{}huy (CHỌN NHIỀU, \textquotedbl{};\textquotedbl{}; chỉ người có c07 khác \textquotedbl{}Chưa\textquotedbl{} trả lời).
+\par\hangindent=1.5em\hangafter=1 -{} c09\_\allowbreak{}huy\_\allowbreak{}mien\_\allowbreak{}phi\_\allowbreak{}de\_\allowbreak{}dat: Likert 1–5, \textquotedbl{}Chính sách hủy miễn phí khiến tôi dễ quyết định đặt phòng hơn\textquotedbl{}.
+\par\hangindent=1.5em\hangafter=1 -{} c10\_\allowbreak{}gia, c10\_\allowbreak{}vi\_\allowbreak{}tri, c10\_\allowbreak{}diem\_\allowbreak{}danh\_\allowbreak{}gia, c10\_\allowbreak{}chinh\_\allowbreak{}sach\_\allowbreak{}huy, c10\_\allowbreak{}tien\_\allowbreak{}nghi, c10\_\allowbreak{}hinh\_\allowbreak{}anh\_\allowbreak{}thuc\_\allowbreak{}te: mức quan trọng khi chọn khách sạn, 1–5.
+\par\hangindent=1.5em\hangafter=1 -{} c11\_\allowbreak{}thoi\_\allowbreak{}diem\_\allowbreak{}di (CHỌN NHIỀU, \textquotedbl{};\textquotedbl{}): \textquotedbl{}Lễ, Tết\textquotedbl{} (một đáp án) /\allowbreak{} Nghỉ hè /\allowbreak{} Cuối năm /\allowbreak{} Cuối tuần /\allowbreak{} Ngày thường.
+\par\hangindent=1.5em\hangafter=1 -{} c12\_\allowbreak{}san\_\allowbreak{}sang\_\allowbreak{}dung\_\allowbreak{}ai\_\allowbreak{}goi\_\allowbreak{}y: Likert 1–5, \textquotedbl{}Tôi sẵn sàng dùng gợi ý của AI về giá hoặc thời điểm đặt phòng\textquotedbl{}.
+\par\hangindent=1.5em\hangafter=1 -{} c13\_\allowbreak{}chap\_\allowbreak{}nhan\_\allowbreak{}ai\_\allowbreak{}phan\_\allowbreak{}tich\_\allowbreak{}du\_\allowbreak{}lieu: Likert 1–5, \textquotedbl{}Tôi chấp nhận để nền tảng đặt phòng dùng AI phân tích dữ liệu đặt phòng đã ẩn danh của tôi\textquotedbl{}.
+\par\hangindent=1.5em\hangafter=1 -{} c14\_\allowbreak{}y\_\allowbreak{}kien\_\allowbreak{}mo: câu mở.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Quy ước: chỉ phân tích 81 người có c03 khác \textquotedbl{}Chưa lần nào\textquotedbl{}. Biến \textquotedbl{}từng hủy\textquotedbl{} = c07 khác \textquotedbl{}Chưa\textquotedbl{} (1 lần hoặc 2 lần trở lên).
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Nhiệm vụ: Kiểm định các cặp sau, rồi tìm thêm 2–3 mối liên hệ khác nếu có:
+\par\hangindent=1.5em\hangafter=1 1. c01 (nhóm tuổi) × từng hủy;
+\par\hangindent=1.5em\hangafter=1 2. c05 (từng kênh đặt) × từng hủy;
+\par\hangindent=1.5em\hangafter=1 3. c04 (thời gian đặt trước) × từng hủy;
+\par\hangindent=1.5em\hangafter=1 4. c10\_\allowbreak{}chinh\_\allowbreak{}sach\_\allowbreak{}huy (và c09) × từng hủy;
+\par\hangindent=1.5em\hangafter=1 5. c03 (số lần đặt trong 12 tháng) × c12 (sẵn sàng dùng AI).
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Với mỗi cặp, hãy cho biết:
+\par\hangindent=1.5em\hangafter=1 (1) bảng chéo hoặc thống kê theo nhóm, có số người ở từng ô;
+\par\hangindent=1.5em\hangafter=1 (2) kiểm định phù hợp với cỡ mẫu nhỏ và kiểu biến (ví dụ Fisher exact khi ô có kỳ vọng \textless{} 5, gộp nhóm nếu cần và nói rõ cách gộp; Mann-{}Whitney cho Likert giữa 2 nhóm; Spearman cho 2 biến thứ bậc), kèm p-{}value và độ mạnh (Cramér's V, odds ratio hoặc hệ số tương quan);
+\par\hangindent=1.5em\hangafter=1 (3) kết luận: có hay không có bằng chứng về mối liên hệ ở mức ý nghĩa 0,05;
+\par\hangindent=1.5em\hangafter=1 (4) chuỗi suy luận ngắn và mức độ chắc chắn (cao /\allowbreak{} vừa /\allowbreak{} thấp);
+\par\hangindent=1.5em\hangafter=1 (5) lưu ý tương quan không phải nhân quả.
+\par\vspace{4pt}
+\par\hangindent=1.5em\hangafter=1 Yêu cầu thêm:
+\par\hangindent=1.5em\hangafter=1 -{} Không kết luận có mối liên hệ chỉ vì tỷ lệ giữa các nhóm khác nhau; phải dựa trên kiểm định. Nếu không có ý nghĩa thống kê thì nói rõ \textquotedbl{}không đủ bằng chứng\textquotedbl{}.
+\par\hangindent=1.5em\hangafter=1 -{} Vẽ ít nhất 2 biểu đồ (ví dụ tỷ lệ từng hủy theo nhóm; điểm c12 theo c03), tiêu đề tiếng Việt, ghi n.
+\par\hangindent=1.5em\hangafter=1 -{} **In đậm** những nhận định là suy luận.
+\par\hangindent=1.5em\hangafter=1 -{} Chỉ dùng số tính từ file; nếu không tính được thì nói rõ.
+\par\hangindent=1.5em\hangafter=1 -{} Cuối câu trả lời, gộp tất cả vào MỘT bảng tổng hợp với các cột: stt \textbar{} bien\_\allowbreak{}1 \textbar{} bien\_\allowbreak{}2 \textbar{} kiem\_\allowbreak{}dinh \textbar{} so\_\allowbreak{}lieu\_\allowbreak{}chinh \textbar{} p\_\allowbreak{}value \textbar{} do\_\allowbreak{}manh \textbar{} co\_\allowbreak{}y\_\allowbreak{}nghia (có/\allowbreak{}không) \textbar{} muc\_\allowbreak{}chac\_\allowbreak{}chan.
+\par}

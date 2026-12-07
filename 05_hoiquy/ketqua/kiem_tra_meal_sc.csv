@@ -1,0 +1,15 @@
+﻿mo_hinh,he_so_meal_SC,sai_so_chuan,t,R2
+M0: 8 biến như KNIME,2.53,0.41,6.1,0.538
+M1: + năm đến,-1.18,0.4,-3.0,0.574
+M2: + phân khúc thị trường,-2.86,0.41,-7.0,0.576
+M3: + năm đến + phân khúc,-5.55,0.39,-14.1,0.603
+
+chi_so,SC,BB
+so_luot,7329.0,56453.0
+adr_trung_binh,99.87,99.45
+ty_le_online_ta_%,81.0,47.7
+ty_le_city_hotel_%,88.1,61.6
+adr_tb_trong_online_ta,100.82,114.27
+ty_le_trong_nam_2015_%,3.7,79.1
+ty_le_trong_nam_2016_%,9.8,78.2
+ty_le_trong_nam_2017_%,13.7,74.0
