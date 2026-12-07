@@ -533,7 +533,25 @@ Trên Trang 2 của bảng điều khiển (Hình~\ref{fig:ch04_kn3_pk_qg}), ph�
 \textit{Nguồn:} Trích xuất từ Trang 2 Looker Studio (\texttt{03\_\allowbreak dashboard/\allowbreak hinh/\allowbreak 08\_*}, \texttt{09\_*}).
 \end{figure}
 
-Về \textbf{đánh giá công cụ trực quan hóa}, nhóm thực nghiệm trực tiếp hai công cụ miễn phí là \textbf{Looker Studio} và \textbf{Python (\texttt{matplotlib})}: Looker Studio có ưu thế về tốc độ dựng dashboard tương tác (30--45 phút, không cần lập trình), hỗ trợ tải tệp tới 100~MB và chia sẻ liên kết trực tuyến miễn phí cho người quản lý lọc dữ liệu tức thời, nhưng đòi hỏi đưa dữ liệu lên đám mây Google (nên chỉ phù hợp với dữ liệu đã ẩn danh). Ngược lại, Python chạy hoàn toàn cục bộ, tái lập 100\% bằng mã nguồn và kiểm chứng hàng loạt số liệu trong dưới 2 giây, nhưng biểu đồ tĩnh thiếu tương tác trực tiếp. Nhóm không triển khai thực nghiệm trên Power BI Desktop do phiên bản miễn phí không hỗ trợ chia sẻ liên kết web tương tác công khai (chỉ tham chiếu theo tài liệu kỹ thuật). Sự kết hợp Looker Studio (trình bày tương tác) và Python (kiểm chứng số liệu nguồn) do đó là phương án cân bằng nhất; hướng phân tích đường cong đặt phòng theo cụm mùa vụ cũng tương thích với cách tiếp cận dự báo nhu cầu của \textcite{viverit2023application} và \textcite{kozlovskis2023application}.
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{images/opt/03_dashboard/10_powerbi_trang_1.jpg}
+  \caption{Trang 1: thẻ KPI và ba biểu đồ đường theo tháng}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{images/opt/03_dashboard/11_powerbi_trang_2.jpg}
+  \caption{Trang 2: theo mùa, phân khúc và Top 10 quốc gia}
+\end{subfigure}
+\caption{Dashboard xu hướng dựng lại trên Power BI Desktop để đối chiếu với Looker Studio}
+\label{fig:ch04_kn3_powerbi}
+\par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak workflow/\allowbreak dashboard\_\allowbreak xu\_\allowbreak huong.pbix}. Power BI hiển thị số theo định dạng Hoa Kỳ (dấu phẩy ngăn cách hàng nghìn, dấu chấm thập phân).
+\end{figure}
+
+Về \textbf{đánh giá công cụ trực quan hóa}, nhóm thực nghiệm trực tiếp ba công cụ miễn phí là \textbf{Looker Studio}, \textbf{Power BI Desktop} và \textbf{Python (\texttt{matplotlib})}. Bản dựng lại trên Power BI Desktop (Hình~\ref{fig:ch04_kn3_powerbi}) cho kết quả trùng khớp với Looker Studio và các bảng CSV kiểm chứng ở cả 5 chỉ số tổng quan (119.203 lượt; 37,07\%; 101,93~EUR; 25,99 triệu EUR; 16,72 triệu EUR), 3 đường xu hướng 26 tháng, 4 mùa, 7 phân khúc và Top 10 quốc gia (100.644 lượt, chiếm 84,43\% tổng lượt đặt). Looker Studio có ưu thế về tốc độ dựng dashboard tương tác (30--45 phút, không cần lập trình), hỗ trợ tải tệp tới 100~MB và chia sẻ liên kết trực tuyến miễn phí cho người quản lý lọc dữ liệu tức thời, nhưng đòi hỏi đưa dữ liệu lên đám mây Google (nên chỉ phù hợp với dữ liệu đã ẩn danh). Power BI Desktop chạy cục bộ, nén tệp CSV 17,3~MB thành tệp \texttt{.pbix} 1,44~MB, cho phép sắp trục theo cột phụ (thứ tự Xuân--Hè--Thu--Đông) và xuất PDF sắc nét; đổi lại cần làm quen cú pháp DAX và bản miễn phí không chia sẻ được liên kết web công khai (cần giấy phép Pro trả phí). Python chạy hoàn toàn cục bộ, tái lập 100\% bằng mã nguồn và kiểm chứng hàng loạt số liệu trong dưới 2 giây, nhưng biểu đồ tĩnh thiếu tương tác trực tiếp. Vì vậy nhóm chọn Looker Studio làm công cụ trình bày chính, Power BI Desktop và Python làm hai công cụ đối chiếu độc lập; hướng phân tích đường cong đặt phòng theo cụm mùa vụ cũng tương thích với cách tiếp cận dự báo nhu cầu của \textcite{viverit2023application} và \textcite{kozlovskis2023application}.
 
 % ==============================================================================
 % MỤC 4.5: DIỄN GIẢI LUẬT CÂY QUYẾT ĐỊNH (KỸ NĂNG 4)
@@ -1081,27 +1099,27 @@ Tóm lại, với dữ liệu đã làm sạch và prompt ghi rõ cột, cách c
 \centering
 \caption{Bảng tổng hợp so sánh các công cụ phân tích miễn phí theo sáu tiêu chí bậc cao học}
 \label{tab:ch04_so_sanh_cong_cu_tong_hop}
-{\renewcommand{\baselinestretch}{1.0}\fontsize{9.2bp}{11.2bp}\selectfont
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}}
+{\renewcommand{\baselinestretch}{1.0}\fontsize{8.8bp}{10.6bp}\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.195\textwidth}>{\raggedright\arraybackslash}p{0.195\textwidth}}
 \toprule
-\textbf{Tiêu chí} & \textbf{KNIME 5.12 (KN 1, 2, 4, 5)} & \textbf{Python \texttt{scikit-learn} / \texttt{matplotlib} (Đối chiếu)} & \textbf{Looker Studio (KN 3)} \\
+\textbf{Tiêu chí} & \textbf{KNIME 5.12 (KN 1, 2, 4, 5)} & \textbf{Python \texttt{scikit-learn} / \texttt{matplotlib} (Đối chiếu)} & \textbf{Looker Studio (KN 3)} & \textbf{Power BI Desktop (Đối chiếu KN 3)} \\
 \midrule
-1. Độ chính xác \& tái lập & Cao (trùng Python ở DT, $k$-Means $k=6$, OLS); lưu gói \texttt{.knwf}. Cần kiểm chứng nút đóng gói sẵn (lỗi OOB ở RF 5.12; giới hạn 10.000 ở GroupBy). & Độ chính xác cao, tái lập hoàn toàn bằng mã nguồn và hạt giống \texttt{seed = 42}; cho phép dò nhanh $k = 2\text{--}8$ và tinh chỉnh siêu tham số. & Khớp 100\% số kiểm chứng khi xử lý đúng kiểu \texttt{PARSE\_\allowbreak DATE}; tái lập thao tác kéo-thả phải dựa vào tài liệu hướng dẫn và ảnh chụp. \\
+1. Độ chính xác \& tái lập & Cao (trùng Python ở DT, $k$-Means $k=6$, OLS); lưu gói \texttt{.knwf}. Cần kiểm chứng nút đóng gói sẵn (lỗi OOB ở RF 5.12; giới hạn 10.000 ở GroupBy). & Độ chính xác cao, tái lập hoàn toàn bằng mã nguồn và hạt giống \texttt{seed = 42}; cho phép dò nhanh $k = 2\text{--}8$ và tinh chỉnh siêu tham số. & Khớp 100\% số kiểm chứng khi xử lý đúng kiểu \texttt{PARSE\_\allowbreak DATE}; tái lập thao tác kéo-thả phải dựa vào tài liệu hướng dẫn và ảnh chụp. & Khớp 100\% với Looker Studio và bảng CSV (5 KPI, 26 tháng, 4 mùa, 7 phân khúc, Top 10); lưu tệp \texttt{.pbix} mở lại nguyên trạng. \\
 \midrule
-2. Thời gian \& công sức & Nhanh khi dựng luồng chuẩn không cần lập trình; nhưng thêm nhánh lọc/tính chỉ số phụ đòi hỏi nhiều nút nối. & Đòi hỏi kỹ năng lập trình ban đầu; khi đã có khung mã, việc chạy lại hoặc mở rộng kiểm chứng chỉ mất vài giây. & Nhanh nhất (30--45 phút cho 2 trang tương tác); không cần viết code, chỉ cần tạo vài trường tính toán ngắn. \\
+2. Thời gian \& công sức & Nhanh khi dựng luồng chuẩn không cần lập trình; nhưng thêm nhánh lọc/tính chỉ số phụ đòi hỏi nhiều nút nối. & Đòi hỏi kỹ năng lập trình ban đầu; khi đã có khung mã, việc chạy lại hoặc mở rộng kiểm chứng chỉ mất vài giây. & Nhanh nhất (30--45 phút cho 2 trang tương tác); không cần viết code, chỉ cần tạo vài trường tính toán ngắn. & Trung bình (45--60 phút); cần làm quen cú pháp DAX cho chỉ số có điều kiện. \\
 \midrule
-3. Khả năng giải thích & Tốt: luồng trực quan dễ trình bày, \textit{Decision Tree View} và \textit{Ruleset} trích luật không cần code. & Xuất biểu đồ vector 300 dpi cho báo cáo LaTeX, cung cấp sẵn \texttt{feature\_\allowbreak importances\_}; biểu đồ tĩnh thiếu tương tác. & Thuận lợi cho nhà quản lý: lọc trực tiếp trên trình duyệt theo khách sạn, mùa, khoảng ngày qua liên kết web. \\
+3. Khả năng giải thích & Tốt: luồng trực quan dễ trình bày, \textit{Decision Tree View} và \textit{Ruleset} trích luật không cần code. & Xuất biểu đồ vector 300 dpi cho báo cáo LaTeX, cung cấp sẵn \texttt{feature\_\allowbreak importances\_}; biểu đồ tĩnh thiếu tương tác. & Thuận lợi cho nhà quản lý: lọc trực tiếp trên trình duyệt theo khách sạn, mùa, khoảng ngày qua liên kết web. & Tương tác cục bộ mạnh (bộ cắt đồng bộ hai trang, sắp trục theo cột phụ); bản miễn phí không chia sẻ liên kết web công khai. \\
 \midrule
-4. Giới hạn dung lượng & Xử lý ổn định 119 nghìn dòng cục bộ; nút Scatter Plot mặc định giới hạn 2.500 dòng (cần qua \textit{Row Sampler}). & Chỉ phụ thuộc RAM máy tính; xử lý 119.203 dòng dưới 2 giây. & \textit{File Upload} hỗ trợ 100~MB/tệp (tệp 17,3~MB xử lý ổn định); tránh nối qua Google Sheets vì chậm ở 4,17 triệu ô. \\
+4. Giới hạn dung lượng & Xử lý ổn định 119 nghìn dòng cục bộ; nút Scatter Plot mặc định giới hạn 2.500 dòng (cần qua \textit{Row Sampler}). & Chỉ phụ thuộc RAM máy tính; xử lý 119.203 dòng dưới 2 giây. & \textit{File Upload} hỗ trợ 100~MB/tệp (tệp 17,3~MB xử lý ổn định); tránh nối qua Google Sheets vì chậm ở 4,17 triệu ô. & Nén tệp CSV 17,3~MB thành tệp \texttt{.pbix} 1,44~MB; xử lý 119.203 dòng cục bộ. \\
 \midrule
-5. Chi phí & Miễn phí (mã nguồn mở). & Miễn phí (mã nguồn mở). & Miễn phí với tài khoản Google. \\
+5. Chi phí & Miễn phí (mã nguồn mở). & Miễn phí (mã nguồn mở). & Miễn phí với tài khoản Google. & Miễn phí bản Desktop; chia sẻ trực tuyến cần giấy phép Pro trả phí. \\
 \midrule
-6. Bảo mật dữ liệu & \textbf{Cao:} chạy hoàn toàn cục bộ trên máy, không gửi dữ liệu ra ngoài. & \textbf{Cao:} chạy cục bộ 100\%, kiểm soát toàn bộ tệp nguồn. & \textbf{Trung bình:} tải dữ liệu lên đám mây Google --- chỉ áp dụng cho dữ liệu đã ẩn danh. \\
+6. Bảo mật dữ liệu & \textbf{Cao:} chạy hoàn toàn cục bộ trên máy, không gửi dữ liệu ra ngoài. & \textbf{Cao:} chạy cục bộ 100\%, kiểm soát toàn bộ tệp nguồn. & \textbf{Trung bình:} tải dữ liệu lên đám mây Google --- chỉ áp dụng cho dữ liệu đã ẩn danh. & \textbf{Cao:} chạy cục bộ; rủi ro chỉ phát sinh khi xuất bản lên dịch vụ đám mây. \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Ghi chú:} Power BI Desktop miễn phí không được chọn thực nghiệm vì thiếu tính năng chia sẻ link web tương tác công khai. So sánh Gemini và Julius AI ở Bảng~\ref{tab:ch04_so_sanh_gemini_julius}.
+\textit{Ghi chú:} Power BI Desktop được dựng lại cùng dashboard của Kỹ năng 3 để đối chiếu (Hình~\ref{fig:ch04_kn3_powerbi}); Looker Studio vẫn là công cụ chính vì chia sẻ được liên kết web công khai miễn phí. So sánh Gemini và Julius AI ở Bảng~\ref{tab:ch04_so_sanh_gemini_julius}.
 }
 \end{table}
 

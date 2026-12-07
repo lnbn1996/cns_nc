@@ -2,7 +2,6 @@
 
 - **Công cụ chính:** Looker Studio / Google Data Studio (2 trang: 5 Scorecard, 3 Line chart, 2 Column chart, 1 Combo chart, 1 Heatmap table, 3 Controls Report-level)
 - **Công cụ đối chiếu:** **Power BI Desktop 2.159 (miễn phí)** (`workflow/dashboard_xu_huong.pbix`, `hinh/10–11_*.png`) và **Python (`matplotlib`)** (`python/phan_tich_xu_huong.py`)
-- **Phụ trách:** Hằng (Trần Thị Thanh Hằng – M2526004)
 - **Trạng thái:** **Xong** (07/12/2026 — hoàn tất cả Looker Studio và bản đối chiếu Power BI Desktop)
 - **Link Dashboard Looker Studio (chế độ xem công khai – Unlisted):** https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG
 - **Mục tiêu:** Theo dõi lượt đặt, tỷ lệ hủy, giá phòng (ADR) và doanh thu ước tính theo tháng; so sánh City Hotel và Resort Hotel; phân tích nhu cầu theo mùa, phân khúc và quốc gia.
@@ -15,7 +14,7 @@
 - `workflow/link_dashboard.txt` — Link xem công khai Looker Studio Trang 1 & Trang 2 (Unlisted – Anyone on the internet with the link can view)
 - `workflow/dashboard_xu_huong.pbix` — File Power BI Desktop đối chiếu hoàn chỉnh (1,44 MB, chứa sẵn 119.203 dòng & 2 trang)
 - `workflow/dashboard_xu_huong.pdf` — Bản xuất PDF 2 trang sắc nét từ Power BI Desktop
-- `workflow/powerbi/` — Dự án Power BI mã nguồn mở (`.pbip`, `model.bim`, `report.json`)
+- `workflow/powerbi/` — Dự án Power BI dạng thư mục (`.pbip`, `model.bim`, `report.json`) — **chờ bổ sung**, chưa có trên kho
 - `workflow/huong_dan_looker_studio.md` — Hướng dẫn từng bước dựng Looker Studio
 - `workflow/huong_dan_power_bi.md` — Hướng dẫn từng bước dựng Power BI Desktop (giao diện tiếng Việt)
 - `workflow/dashboard_xem_truoc.html` — Bản Dashboard tương tác cục bộ kiểm chứng số liệu

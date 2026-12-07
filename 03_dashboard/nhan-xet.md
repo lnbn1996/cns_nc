@@ -143,8 +143,9 @@ Nguồn: `ketqua/theo_phan_khuc.csv`, `ketqua/top_quoc_gia.csv`.
 **Phương án lựa chọn đề xuất & kết quả đối chiếu thực nghiệm với Power BI Desktop:**
 Nhóm đã trực tiếp dựng lại **cùng Dashboard 2 trang** trên **Power BI Desktop 2.159** (`workflow/dashboard_xu_huong.pbix`, 1,44 MB; ảnh xuất 200 DPI tại `hinh/10_powerbi_trang_1.png`, `hinh/11_powerbi_trang_2.png`) và đối chiếu với Looker Studio:
 - **Độ khớp số liệu:** Cả 5 chỉ số KPI (`119.203` | `37,07%` | `101,93 €` | `25,99 triệu €` | `16,72 triệu €`), 3 đường xu hướng 26 tháng, 4 mùa, 7 phân khúc và Top 10 quốc gia (riêng Top 10 chiếm `100.644` lượt = `84,43%` tổng lượt và `21,04 triệu €` doanh thu thực) đều **trùng khớp 100%** giữa Looker Studio, Power BI Desktop và các bảng CSV đối chiếu.
-- **Điểm mạnh thực tế quan sát được ở Power BI Desktop:** (1) Nén 17,3 MB CSV còn đúng **1,44 MB** trong file `.pbix` nhờ động cơ cột VertiPaq và chạy ngoại tuyến hoàn toàn an toàn; (2) Hỗ trợ `Sort by column` (`ThuTuMua`) giúp trục 4 mùa hiển thị đúng thứ tự tự nhiên `Xuan → He → Thu → Dong` thay vì sắp xếp theo giá trị hoặc bảng chữ cái; (3) Hỗ trợ xuất PDF sắc nét độ phân giải cao không dính thanh công cụ; (4) Hỗ trợ cấu trúc dự án `.pbip` quản lý được bằng Git (`workflow/powerbi/`).
+- **Điểm mạnh thực tế quan sát được ở Power BI Desktop:** (1) Nén 17,3 MB CSV còn đúng **1,44 MB** trong file `.pbix` nhờ động cơ cột VertiPaq và chạy ngoại tuyến hoàn toàn an toàn; (2) Hỗ trợ `Sort by column` (`ThuTuMua`) giúp trục 4 mùa hiển thị đúng thứ tự tự nhiên `Xuan → He → Thu → Dong` thay vì sắp xếp theo giá trị hoặc bảng chữ cái; (3) Hỗ trợ xuất PDF sắc nét độ phân giải cao không dính thanh công cụ; (4) Hỗ trợ lưu dạng dự án `.pbip` (thư mục văn bản) để quản lý bằng Git (`workflow/powerbi/` — chờ bổ sung).
 - **Điểm mạnh thực tế ở Looker Studio:** Chia sẻ **link web công khai hoàn toàn miễn phí** (*Unlisted — Anyone on the internet with the link can view*) giúp giảng viên và nhà quản trị mở xem và bấm lọc tương tác ngay trên trình duyệt mà không cần cài phần mềm hay mua bản quyền Pro.
+- **Lưu ý khi dùng ảnh Power BI:** ảnh `hinh/10–11_*.png` hiển thị số theo định dạng Hoa Kỳ (`119,203`; `37.07%`) do Power BI Desktop dùng ngôn ngữ báo cáo mặc định en-US; giá trị trùng với số kiểu Việt Nam trong báo cáo (`119.203`; `37,07%`). Ở biểu đồ 6 (trang 2), nhãn của đường tỷ lệ hủy đè lên cột, và cột Aviation hiện nhãn `0 nghìn` do làm tròn theo nghìn (thực tế 235 lượt).
 - **Kết luận lựa chọn:** Dùng **Looker Studio** làm công cụ chính để trình bày và chia sẻ trực tuyến miễn phí; dùng **Power BI Desktop** và **Python** làm hai công cụ đối chiếu độc lập để kiểm chứng số liệu và bảo đảm độ tin cậy khoa học.
 
 ---
@@ -179,7 +180,7 @@ Nhóm đã trực tiếp dựng lại **cùng Dashboard 2 trang** trên **Power 
 - [x] `hinh/08_phan_khuc_thi_truong.png` — Combo chart Số lượt đặt & Tỷ lệ hủy theo phân khúc
 - [x] `hinh/09_top_10_quoc_gia.png` — Bảng Heatmap Top 10 quốc gia (Looker Studio)
 - [x] `hinh/pl_01_nguon_du_lieu_va_cong_thuc.png` — Ảnh cấu hình Data Source Looker Studio (Phụ lục)
-- [x] `workflow/dashboard_xu_huong.pbix`, `workflow/dashboard_xu_huong.pdf`, `workflow/powerbi/` — Bản đối chiếu hoàn chỉnh trên Power BI Desktop (1,44 MB)
+- [x] `workflow/dashboard_xu_huong.pbix`, `workflow/dashboard_xu_huong.pdf` — Bản đối chiếu hoàn chỉnh trên Power BI Desktop (1,44 MB)
 - [x] `hinh/10_powerbi_trang_1.png`, `hinh/11_powerbi_trang_2.png` — 2 ảnh độ phân giải cao (200 DPI) của bản đối chiếu Power BI Desktop
 - [x] `ketqua/mo_ta_chi_so.csv` và 7 bảng số liệu kiểm chứng (`tong_quan_scorecard.csv`, `xu_huong_theo_thang.csv`, `theo_thang_trong_nam.csv`, `theo_mua.csv`, `theo_nam.csv`, `theo_phan_khuc.csv`, `top_quoc_gia.csv`)
 - [x] `workflow/huong_dan_looker_studio.md`, `workflow/huong_dan_power_bi.md` & `workflow/dashboard_xem_truoc.html`
