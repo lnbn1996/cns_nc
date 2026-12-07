@@ -1,13 +1,13 @@
 Công cụ: Gemini (bản miễn phí, ghi rõ phiên bản khi dùng) và Julius AI (bản miễn phí) – cùng một prompt   Ngày: ../12/2026
 Mục đích: Phân tích khảo sát "Thói quen đặt phòng khách sạn" (Kỹ năng 6): tần suất, Likert, biểu đồ, chủ đề câu mở.
-File đính kèm: ketqua/phan_hoi_an_danh.csv (101 dòng, đã ẩn danh, không có dấu thời gian)
+File đính kèm: ketqua/phan_hoi_an_danh.csv (113 dòng, đã ẩn danh, không có dấu thời gian)
 Cách dùng: mở cuộc trò chuyện MỚI ở mỗi công cụ, đính kèm file, dán nguyên văn phần PROMPT. Chụp màn hình câu trả lời
 và từng biểu đồ, lưu vào hinh/ (02_gemini_..., 03_julius_...). Nếu AI hỏi lại, ghi câu hỏi và câu trả lời vào GHI CHÚ.
 --- PROMPT ---
 Vai trò: Bạn là chuyên viên phân tích dữ liệu khảo sát trong ngành du lịch – khách sạn.
 
-Bối cảnh: File CSV đính kèm (UTF-8) là 101 phản hồi ẩn danh của khảo sát "Thói quen đặt phòng khách sạn" do một nhóm học viên cao học tại Việt Nam thu bằng Google Form (mẫu thuận tiện: bạn bè, lớp học, đồng nghiệp). Mỗi dòng là một người. Mô tả cột:
-- ma_phan_hoi: mã R001–R101, không mang thông tin cá nhân.
+Bối cảnh: File CSV đính kèm (UTF-8) là 113 phản hồi ẩn danh của khảo sát "Thói quen đặt phòng khách sạn" do một nhóm học viên cao học tại Việt Nam thu bằng Google Form (mẫu thuận tiện: bạn bè, lớp học, đồng nghiệp). Mỗi dòng là một người. Mô tả cột:
+- ma_phan_hoi: mã R001–R113, không mang thông tin cá nhân.
 - c01_nhom_tuoi: 18–24 / 25–34 / 35–44 / 45 trở lên.
 - c02_nghe_nghiep: Sinh viên/học viên / Nhân viên / Kinh doanh, tự do / Khác.
 - c03_so_lan_dat_12_thang: Chưa lần nào / 1–2 / 3–5 / 6 trở lên. Người chọn "Chưa lần nào" kết thúc khảo sát, nên mọi cột từ c04 trở đi của họ để trống.
@@ -24,7 +24,7 @@ Bối cảnh: File CSV đính kèm (UTF-8) là 101 phản hồi ẩn danh của 
 - c14_y_kien_mo: câu mở, không bắt buộc, "Điều khiến bạn ngại đặt phòng hoặc muốn hủy phòng nhất là gì?".
 
 Quy ước mẫu số (bắt buộc theo):
-- c01–c03: tính trên toàn bộ 101 người.
+- c01–c03: tính trên toàn bộ 113 người.
 - c04–c13: chỉ tính trên những người có c03 khác "Chưa lần nào".
 - c08: chỉ tính trên những người có c07 khác "Chưa".
 - Câu chọn nhiều: % = số người chọn đáp án / mẫu số của câu (tổng có thể vượt 100%). Chỉ tách theo dấu ";", KHÔNG tách theo dấu phẩy.

@@ -100,3 +100,15 @@ R098,18–24,Sinh viên/học viên,1–2,Trong ngày,Gọi điện hoặc nhắ
 R099,35–44,"Kinh doanh, tự do",3–5,1–3 ngày,Website hoặc ứng dụng của khách sạn,Gia đình,1 lần,Thay đổi kế hoạch,5,5,4,4,4,5,5,Nghỉ hè;Cuối năm,5,5,
 R100,18–24,Sinh viên/học viên,1–2,1–3 ngày,"Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka;Website hoặc ứng dụng của khách sạn;Gọi điện hoặc nhắn tin",Công tác,1 lần,Thay đổi kế hoạch,5,5,5,5,5,5,5,Cuối tuần;Ngày thường,5,5,
 R101,35–44,Khác,1–2,1–3 ngày,Website hoặc ứng dụng của khách sạn;Gọi điện hoặc nhắn tin,Nhóm bạn,Chưa,,5,5,4,5,5,5,4,Nghỉ hè;Cuối năm,5,5,
+R102,18–24,Sinh viên/học viên,3–5,1–3 ngày,"Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka;Website hoặc ứng dụng của khách sạn;Gọi điện hoặc nhắn tin",Cá nhân hoặc cặp đôi,1 lần,Thay đổi kế hoạch;Tìm được giá tốt hơn,3,3,4,4,3,4,4,"Lễ, Tết;Ngày thường",3,4,
+R103,35–44,Sinh viên/học viên,1–2,1–3 ngày,Gọi điện hoặc nhắn tin,Cá nhân hoặc cặp đôi,2 lần trở lên,Thay đổi kế hoạch,5,4,4,4,4,4,4,Ngày thường,3,3,Vệ sinh không đảm bảo
+R104,18–24,Nhân viên,1–2,4–7 ngày,Gọi điện hoặc nhắn tin,Gia đình,1 lần,Thay đổi kế hoạch,5,5,5,4,4,5,5,"Lễ, Tết",3,5,Ngại vì thay đổi kế hoạch
+R105,18–24,Nhân viên,1–2,8–30 ngày,"Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka;Gọi điện hoặc nhắn tin",Cá nhân hoặc cặp đôi,Chưa,,4,5,5,4,5,5,5,"Lễ, Tết",4,4,
+R106,45 trở lên,Khác,Chưa lần nào,,,,,,,,,,,,,,,,
+R107,18–24,Sinh viên/học viên,1–2,1–3 ngày,"Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka",Cá nhân hoặc cặp đôi,Chưa,,5,5,5,4,5,5,5,Ngày thường,4,4,
+R108,18–24,Sinh viên/học viên,Chưa lần nào,,,,,,,,,,,,,,,,
+R109,18–24,Khác,1–2,1–3 ngày,Website hoặc ứng dụng của khách sạn;Gọi điện hoặc nhắn tin,Cá nhân hoặc cặp đôi,1 lần,Thay đổi kế hoạch,3,5,4,5,3,4,4,Cuối tuần,2,2,
+R110,18–24,Sinh viên/học viên,3–5,1–3 ngày,Gọi điện hoặc nhắn tin,Nhóm bạn,Chưa,,5,4,3,4,5,3,4,Cuối tuần;Ngày thường,4,3,do sự thay đổi lịch trình bất ngờ
+R111,25–34,Sinh viên/học viên,Chưa lần nào,,,,,,,,,,,,,,,,
+R112,35–44,Nhân viên,1–2,4–7 ngày,"Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka;Gọi điện hoặc nhắn tin",Công tác,1 lần,Thay đổi kế hoạch,5,5,5,3,3,5,5,"Lễ, Tết",4,4,
+R113,25–34,Khác,1–2,4–7 ngày,"Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka;Gọi điện hoặc nhắn tin",Công tác,Chưa,,3,4,4,3,4,3,4,Cuối tuần;Ngày thường,3,3,

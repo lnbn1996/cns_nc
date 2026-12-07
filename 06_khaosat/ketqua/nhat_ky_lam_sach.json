@@ -1,18 +1,18 @@
 {
   "file_vao": "ket_qua_khao_sat.csv",
-  "so_phan_hoi": 101,
+  "so_phan_hoi": 113,
   "buoc": [
     {
       "buoc": "Xóa cột dấu thời gian",
       "so_phan_hoi_theo_ngay": {
-        "04/12/2026": 60,
-        "05/12/2026": 5,
-        "07/12/2026": 36
+        "2026/12/04": 60,
+        "2026/12/05": 5,
+        "2026/12/07": 48
       }
     },
     {
       "buoc": "Bỏ tiền tố 'A. ', 'B. '... (chữ đậm) và gộp 'Nghỉ hè (tháng 6–8)' vào 'Nghỉ hè'",
-      "so_dong_co_tien_to": 63
+      "so_dong_co_tien_to": 75
     },
     {
       "buoc": "Tách câu 5, 8, 11 theo danh sách đáp án, nối lại bằng ';'"
@@ -62,11 +62,11 @@
     }
   ],
   "ket_qua": {
-    "tong_phan_hoi": 101,
-    "chua_dat_lan_nao": 29,
-    "tra_loi_du": 72,
-    "da_tung_huy_doi_lich": 37,
-    "co_ly_do_huy_sau_lam_sach": 37,
-    "co_y_kien_mo": 26
+    "tong_phan_hoi": 113,
+    "chua_dat_lan_nao": 32,
+    "tra_loi_du": 81,
+    "da_tung_huy_doi_lich": 42,
+    "co_ly_do_huy_sau_lam_sach": 42,
+    "co_y_kien_mo": 29
   }
 }

@@ -31,4 +31,6 @@ AI viết python/lam_sach_khao_sat.py: xóa dấu thời gian, bỏ tiền tố 
 tách câu chọn nhiều đáp án theo danh sách đáp án (vì "Lễ, Tết" và "Agoda, Booking, Traveloka" chứa dấu phẩy),
 để trống câu 8 của 16 người chọn câu 7 = "Chưa", coi 3 câu 14 "Không/Không có ý kiến" là không trả lời,
 ghi nhận (không loại) 8 người chọn toàn điểm 5 ở cả 9 câu Likert.
-Kết quả: 101 phản hồi, 72 trả lời đủ, 37 từng hủy/đổi lịch, 26 ý kiến mở. Chi tiết ở ketqua/nhat_ky_lam_sach.json.
+Kết quả lần làm sạch đầu: 101 phản hồi, 72 trả lời đủ, 37 từng hủy/đổi lịch, 26 ý kiến mở.
+Sau khi tắt nhận câu trả lời và xuất lại (bản cuối, 113 phản hồi; 101 dòng cũ giữ nguyên, thêm 12 dòng ngày 07/12):
+113 phản hồi, 81 trả lời đủ, 42 từng hủy/đổi lịch, 29 ý kiến mở. Chi tiết ở ketqua/nhat_ky_lam_sach.json.
