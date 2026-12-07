@@ -1,0 +1,41 @@
+﻿cau,loai,dap_an,so_luot,mau_so,phan_tram
+c01_nhom_tuoi,một,18–24,48,101,47.5
+c01_nhom_tuoi,một,25–34,42,101,41.6
+c01_nhom_tuoi,một,35–44,10,101,9.9
+c01_nhom_tuoi,một,45 trở lên,1,101,1.0
+c02_nghe_nghiep,một,Sinh viên/học viên,45,101,44.6
+c02_nghe_nghiep,một,Nhân viên,42,101,41.6
+c02_nghe_nghiep,một,"Kinh doanh, tự do",8,101,7.9
+c02_nghe_nghiep,một,Khác,6,101,5.9
+c03_so_lan_dat_12_thang,một,Chưa lần nào,29,101,28.7
+c03_so_lan_dat_12_thang,một,1–2,41,101,40.6
+c03_so_lan_dat_12_thang,một,3–5,20,101,19.8
+c03_so_lan_dat_12_thang,một,6 trở lên,11,101,10.9
+c04_dat_truoc,một,Trong ngày,9,72,12.5
+c04_dat_truoc,một,1–3 ngày,34,72,47.2
+c04_dat_truoc,một,4–7 ngày,17,72,23.6
+c04_dat_truoc,một,8–30 ngày,9,72,12.5
+c04_dat_truoc,một,Trên 30 ngày,3,72,4.2
+c06_loai_chuyen_di,một,Cá nhân hoặc cặp đôi,21,72,29.2
+c06_loai_chuyen_di,một,Gia đình,24,72,33.3
+c06_loai_chuyen_di,một,Nhóm bạn,20,72,27.8
+c06_loai_chuyen_di,một,Công tác,7,72,9.7
+c07_tung_huy_doi_lich,một,Chưa,35,72,48.6
+c07_tung_huy_doi_lich,một,1 lần,26,72,36.1
+c07_tung_huy_doi_lich,một,2 lần trở lên,11,72,15.3
+c05_kenh_dat,nhiều,"Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka",44,72,61.1
+c05_kenh_dat,nhiều,Website hoặc ứng dụng của khách sạn,27,72,37.5
+c05_kenh_dat,nhiều,Gọi điện hoặc nhắn tin,35,72,48.6
+c05_kenh_dat,nhiều,Qua công ty hoặc đại lý du lịch,7,72,9.7
+c05_kenh_dat,nhiều,Khác,3,72,4.2
+c08_ly_do_huy,nhiều,Thay đổi kế hoạch,25,37,67.6
+c08_ly_do_huy,nhiều,Tìm được giá tốt hơn,13,37,35.1
+c08_ly_do_huy,nhiều,Công việc hoặc sức khỏe,6,37,16.2
+c08_ly_do_huy,nhiều,Thời tiết hoặc thiên tai,7,37,18.9
+c08_ly_do_huy,nhiều,Đặt nhiều nơi để so sánh,1,37,2.7
+c08_ly_do_huy,nhiều,Khác,3,37,8.1
+c11_thoi_diem_di,nhiều,"Lễ, Tết",34,72,47.2
+c11_thoi_diem_di,nhiều,Nghỉ hè,36,72,50.0
+c11_thoi_diem_di,nhiều,Cuối năm,20,72,27.8
+c11_thoi_diem_di,nhiều,Cuối tuần,35,72,48.6
+c11_thoi_diem_di,nhiều,Ngày thường,20,72,27.8

@@ -1,4 +1,4 @@
-Công cụ: Antigravity (trợ lý AI tích hợp workspace)   Ngày: 05/12/2026   Người dùng: Hằng
+Công cụ: Antigravity (trợ lý AI tích hợp workspace)   Ngày: 05/12/2026
 Mục đích: Đọc yêu cầu Kỹ năng 3, tính toán toàn bộ số liệu thực tế từ hotel_bookings_clean.csv, tạo hướng dẫn từng bước dựng Dashboard trên Looker Studio kèm bảng mô tả chỉ số, bản dashboard xem trước tương tác, script Python đối chiếu và bản thảo nhan-xet.md.
 File đính kèm: tong-quan-de-tai.md, huong-dan-lam-viec.md, yeu-cau-gv.md, 98_data/hotel_bookings_clean.csv (AI tự đọc trong repo)
 --- PROMPT ---
@@ -38,5 +38,5 @@ AI đọc tong-quan-de-tai.md, huong-dan-lam-viec.md, yeu-cau-gv.md và kiểm t
 - 03_dashboard/python/phan_tich_xu_huong.py (mã Python đối chiếu công cụ);
 - 03_dashboard/nhan-xet.md (phân tích xu hướng, bảng mô tả chỉ số, so sánh 3 công cụ, khuyến nghị, trích dẫn APA 7 từ mục 8).
 Cập nhật hoàn tất (06/12/2026):
-Đã dựng hoàn chỉnh Dashboard 2 trang trên Looker Studio (Google Data Studio) với tài khoản Google của Hằng, xử lý lỗi arrival_date bằng trường tính toán Ngay den = PARSE_DATE("%Y-%m-%d", arrival_date), tạo đủ 4 trường tính toán KPI, 3 bộ lọc Report-level, 5 thẻ Scorecard tô màu, 3 Line Chart (Trang 1) và 4 biểu đồ bổ sung (Trang 2: cột đôi ADR theo mùa, cột đôi doanh thu theo mùa, Combo chart phân khúc, bảng Heatmap Top 10 quốc gia).
+Đã dựng hoàn chỉnh Dashboard 2 trang trên Looker Studio (Google Data Studio) bằng tài khoản Google của nhóm, xử lý lỗi arrival_date bằng trường tính toán Ngay den = PARSE_DATE("%Y-%m-%d", arrival_date), tạo đủ 4 trường tính toán KPI, 3 bộ lọc Report-level, 5 thẻ Scorecard tô màu, 3 Line Chart (Trang 1) và 4 biểu đồ bổ sung (Trang 2: cột đôi ADR theo mùa, cột đôi doanh thu theo mùa, Combo chart phân khúc, bảng Heatmap Top 10 quốc gia).
 Đã bật chia sẻ công khai Unlisted (Anyone on the internet with the link can view), lưu link vào workflow/link_dashboard.txt (https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG) và lưu đủ 9 ảnh chụp chế độ View vào 03_dashboard/hinh/01_*.png – 09_*.png. Toàn bộ số liệu hiển thị khớp 100% với 03_dashboard/ketqua/*.csv.

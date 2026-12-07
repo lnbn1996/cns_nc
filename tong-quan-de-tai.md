@@ -11,7 +11,7 @@
 ### 1.1. Môn học và đề bài
 
 - **Môn:** Năng lực số nâng cao, mã **CT999**, chương trình cao học, Trường CNTT&TT, Đại học Cần Thơ.
-- **Đề bài:** `docs/BTH-nhom.pdf` (ngoài repo, ở máy của Ngọc), tóm tắt như sau:
+- **Đề bài:** `docs/BTH-nhom.pdf` (ngoài repo, ở máy của một thành viên), tóm tắt như sau:
   - Chọn 1 lĩnh vực trong A (Giáo dục), B (Đô thị thông minh), C (Y tế thông minh). Nhóm chọn **D (lĩnh vực tự chọn)**, được phép nếu đáp ứng đủ các yêu cầu như A–C.
   - Làm **đủ 7 bài toán**. Giảng viên đã xác nhận phải làm cả 7 bài.
   - Báo cáo soạn bằng **LaTeX**, trình bày như một báo cáo khoa học.
@@ -67,14 +67,14 @@ Thông tin cần thu từ mỗi thành viên cho bìa và trang cuối: họ tê
 
 - **Bộ dữ liệu:** *Hotel Booking Demand*. Tải từ Kaggle: https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
 - **Bài báo gốc:** Antonio, N., de Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets. *Data in Brief, 22*, 41–49. https://doi.org/10.1016/j.dib.2018.11.126
-- **Giấy phép:** **CC BY 4.0**. Bài báo gốc ghi CC BY (đã xác nhận). Trang Kaggle cũng ghi CC BY 4.0, nhưng Ngọc còn phải tự mở trang để kiểm tra lại.
+- **Giấy phép:** **CC BY 4.0**. Bài báo gốc ghi CC BY (đã xác nhận). Trang Kaggle cũng ghi CC BY 4.0, nhưng nhóm còn phải tự mở trang để kiểm tra lại.
 - **Ẩn danh:** theo tác giả, mọi trường định danh khách sạn và khách hàng đã bị xóa; mã đại lý, mã công ty và loại phòng được mã hóa "for anonymity reasons". Dữ liệu không có họ tên, liên hệ hay thông tin thanh toán.
 - **Quy mô gốc:** 119.390 lượt đặt, 32 cột, 16,9 MB. Gồm 2 khách sạn ở Bồ Đào Nha: City Hotel (Lisbon) và Resort Hotel (Algarve). Ngày đến từ 01/07/2015 đến 31/08/2017.
 
 ### 2.2. File dùng chung: `98_data/hotel_bookings_clean.csv`
 
 - **119.203 dòng, 35 cột, 17,3 MB.** Mã hóa UTF-8, phân cách bằng dấu phẩy, ngày dạng `YYYY-MM-DD`.
-- Do Ngọc tạo ngày 23/11/2026 bằng script `tien_xu_ly.py`. Script hiện chỉ có ở máy Ngọc, sẽ được đưa vào gói nộp.
+- Tạo ngày 23/11/2026 bằng script `tien_xu_ly.py`. Script hiện chỉ có ở máy một thành viên, sẽ được đưa vào gói nộp.
 - **Các bước tiền xử lý** (dùng cho mục 3.3 báo cáo):
 
 | # | Bước | Lý do | Ảnh hưởng |
@@ -170,7 +170,7 @@ Trong mỗi thư mục kỹ năng:
 
 ```
 0N_.../
-├── README.md      # trạng thái, người làm
+├── README.md      # trạng thái
 ├── workflow/      # .knwf (KNIME: File > Export Workflow), link dashboard, mã nguồn
 ├── hinh/          # ảnh chụp: 01_..., 02_... (PNG, rõ chữ)
 ├── prompts/       # P<n>_<ten>.txt – nguyên văn prompt + công cụ + ngày dùng
@@ -181,7 +181,7 @@ Trong mỗi thư mục kỹ năng:
 **Mẫu `prompts/P<n>_<ten>.txt`:**
 
 ```
-Công cụ: [tên và phiên bản, ví dụ Gemini 2.x / Julius AI – ghi rõ bản miễn phí]   Ngày: dd/mm/yyyy   Người dùng: [Tên]
+Công cụ: [tên và phiên bản, ví dụ Gemini 2.x / Julius AI – ghi rõ bản miễn phí]   Ngày: dd/mm/yyyy
 Mục đích: [...]
 File đính kèm: [...]
 --- PROMPT ---
@@ -479,14 +479,14 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 
 ## 6. Kết quả thu được (mỗi người tự điền khi xong)
 
-| # | Kỹ năng | Trạng thái | Kết quả chính (số liệu) | File/ảnh chính | Người làm, ngày |
+| # | Kỹ năng | Trạng thái | Kết quả chính (số liệu) | File/ảnh chính | Ngày |
 |---|---|---|---|---|---|
-| 0 | Tiền xử lý | Xong | 119.390 → 119.203 dòng, 35 cột, 17,3 MB; tỷ lệ hủy 37,1% | `98_data/hotel_bookings_clean.csv` | Ngọc, 23/11/2026 |
-| 1 | Phân loại | Xong | Accuracy = 0,812 ; Recall(hủy) = 0,614 ; F1(hủy) = 0,708 ; AUC = 0,839 ; nút gốc = `deposit_type` (tách tiếp `lead_time` 13,5 ngày) ; Python sklearn: Accuracy 0,807–0,809 | `01_phanloai/workflow/phanloai.knwf`, `01_phanloai/ketqua/chi_so.csv`, `01_phanloai/nhan-xet.md` | Ngọc, 02/12/2026 |
-| 2 | Gom nhóm | Xong (còn prompt P2) | 117.393 lượt (`adr` > 0), 5 biến z-score ; k = 6 ; Silhouette KNIME 0,260 / Python 0,257 ; 6 nhóm: C0 nhiều yêu cầu đặc biệt (hủy 21,2%), C1 phổ thông (35,1%), C2 gia đình giá cao (40,5%), C3 nghỉ dài ngày (34,5%), C4 đặt rất sớm/đặt khối (64,6%; bỏ Non Refund còn 40,1%), C5 đi một mình (28,7%) | `02_gomnhom/workflow/gomnhom.knwf`, `02_gomnhom/ketqua/dac_diem_nhom.csv`, `02_gomnhom/nhan-xet.md` | Ngọc (tạm ghi), 03/12/2026 |
+| 0 | Tiền xử lý | Xong | 119.390 → 119.203 dòng, 35 cột, 17,3 MB; tỷ lệ hủy 37,1% | `98_data/hotel_bookings_clean.csv` | 23/11/2026 |
+| 1 | Phân loại | Xong | Accuracy = 0,812 ; Recall(hủy) = 0,614 ; F1(hủy) = 0,708 ; AUC = 0,839 ; nút gốc = `deposit_type` (tách tiếp `lead_time` 13,5 ngày) ; Python sklearn: Accuracy 0,807–0,809 | `01_phanloai/workflow/phanloai.knwf`, `01_phanloai/ketqua/chi_so.csv`, `01_phanloai/nhan-xet.md` | 02/12/2026 |
+| 2 | Gom nhóm | Xong (còn prompt P2) | 117.393 lượt (`adr` > 0), 5 biến z-score ; k = 6 ; Silhouette KNIME 0,260 / Python 0,257 ; 6 nhóm: C0 nhiều yêu cầu đặc biệt (hủy 21,2%), C1 phổ thông (35,1%), C2 gia đình giá cao (40,5%), C3 nghỉ dài ngày (34,5%), C4 đặt rất sớm/đặt khối (64,6%; bỏ Non Refund còn 40,1%), C5 đi một mình (28,7%) | `02_gomnhom/workflow/gomnhom.knwf`, `02_gomnhom/ketqua/dac_diem_nhom.csv`, `02_gomnhom/nhan-xet.md` | 03/12/2026 |
 | 3 | Dashboard | Chưa bắt đầu | Link: … ; tháng cao điểm: … | | |
-| 4 | Diễn giải luật | Xong (đã đối chiếu nhóm khách: xem `02_gomnhom/nhan-xet.md` mục 5) | Số luật: 20 (chọn 8, phủ 86,8% lượt huấn luyện; 20 luật dự đoán lại tập kiểm tra trùng ma trận nhầm lẫn KNIME) ; 3 biến quan trọng nhất: `deposit_type`, `lead_time`, `previous_cancellations` (tổng hạng qua 3 cách đo: Random Forest KNIME, Gini Python, % lượt trên cây) ; Non Refund hủy 99,4%: 92,3% là khối ≥ 10 dòng giống hệt | `04_dien_giai_luat/workflow/dien_giai_luat.knwf`, `04_dien_giai_luat/ketqua/bang_luat.csv`, `04_dien_giai_luat/nhan-xet.md` | Ngọc, 02/12/2026 |
-| 5 | Hồi quy | Xong | Lượt không hủy, bỏ phòng L (73.383; kiểm tra 22.015) ; hồi quy tuyến tính R² = 0,541 ; RMSE = 31,83 ; MAE = 23,35 ; Random Forest (Tree Ensemble) R² = 0,648 ; RMSE = 27,87 ; đối chứng tất cả lượt R² = 0,523 (cùng dấu 26 hệ số) ; tháng 8 đắt hơn tháng 1 ~66 EUR/đêm, Resort rẻ hơn City ~23 EUR | `05_hoiquy/workflow/hoiquy.knwf`, `05_hoiquy/ketqua/he_so.csv`, `chi_so*.csv`, `05_hoiquy/nhan-xet.md` | Ngọc (tạm ghi), 04/12/2026 |
+| 4 | Diễn giải luật | Xong (đã đối chiếu nhóm khách: xem `02_gomnhom/nhan-xet.md` mục 5) | Số luật: 20 (chọn 8, phủ 86,8% lượt huấn luyện; 20 luật dự đoán lại tập kiểm tra trùng ma trận nhầm lẫn KNIME) ; 3 biến quan trọng nhất: `deposit_type`, `lead_time`, `previous_cancellations` (tổng hạng qua 3 cách đo: Random Forest KNIME, Gini Python, % lượt trên cây) ; Non Refund hủy 99,4%: 92,3% là khối ≥ 10 dòng giống hệt | `04_dien_giai_luat/workflow/dien_giai_luat.knwf`, `04_dien_giai_luat/ketqua/bang_luat.csv`, `04_dien_giai_luat/nhan-xet.md` | 02/12/2026 |
+| 5 | Hồi quy | Xong | Lượt không hủy, bỏ phòng L (73.383; kiểm tra 22.015) ; hồi quy tuyến tính R² = 0,541 ; RMSE = 31,83 ; MAE = 23,35 ; Random Forest (Tree Ensemble) R² = 0,648 ; RMSE = 27,87 ; đối chứng tất cả lượt R² = 0,523 (cùng dấu 26 hệ số) ; tháng 8 đắt hơn tháng 1 ~66 EUR/đêm, Resort rẻ hơn City ~23 EUR | `05_hoiquy/workflow/hoiquy.knwf`, `05_hoiquy/ketqua/he_so.csv`, `chi_so*.csv`, `05_hoiquy/nhan-xet.md` | 04/12/2026 |
 | 6 | Khảo sát | Chưa bắt đầu | N = … phản hồi ; phát hiện chính: … | | |
 | 7 | Mối liên hệ | Chưa bắt đầu | … mối liên hệ, … đúng sau kiểm chứng | | |
 

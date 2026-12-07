@@ -1,4 +1,4 @@
-Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026   Người dùng: Ngọc
+Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026
 Mục đích: Viết đoạn đối chiếu kết quả Kỹ năng 1 với các nghiên cứu trước (chỉ nguồn mục 8 file tổng quan)
 File đính kèm: không (AI đọc nhan-xet.md, ketqua/, danh mục tham khảo và mở toàn văn bài báo trên web)
 --- PROMPT ---

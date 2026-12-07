@@ -1,4 +1,4 @@
-Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026   Người dùng: Ngọc
+Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026
 Mục đích: Tiếp nối P1 – tính mức quan trọng đặc trưng, chọn luật chính, phân tích nghịch lý Non Refund, viết khuyến nghị và nhan-xet.md
 File đính kèm: ảnh chụp KNIME (bảng Attribute Statistics, workflow); AI tự đọc ketqua/*.csv và 98_data/hotel_bookings_clean.csv trong repo
 --- PROMPT ---

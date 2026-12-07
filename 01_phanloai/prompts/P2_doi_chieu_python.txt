@@ -1,4 +1,4 @@
-Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026   Người dùng: Ngọc
+Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026
 Mục đích: Viết và chạy script Python scikit-learn đối chiếu kết quả Decision Tree KNIME (phục vụ so sánh công cụ)
 File đính kèm: không (AI đọc 98_data/hotel_bookings_clean.csv và 01_phanloai/ketqua/chi_so.csv trong repo)
 --- PROMPT ---

@@ -1,8 +1,7 @@
 # Kỹ năng 6 – Phân tích khảo sát
 
 - **Công cụ:** Google Form + Gemini, đối chiếu bằng Julius AI (bản miễn phí, theo gợi ý của đề và của thầy)
-- **Phụ trách:** Chưa phân công
-- **Trạng thái:** Chưa bắt đầu
+- **Trạng thái:** Đang làm: đã làm sạch dữ liệu (101 phản hồi, 72 trả lời đủ), có prompt P2; chưa chạy Gemini/Julius (07/12/2026)
 - **Mục tiêu:** Hiểu hành vi và thái độ đặt, hủy phòng của khách hàng qua khảo sát ẩn danh.
 - **Dữ liệu:** Google Form do nhóm tự thu (ẩn danh)
 - **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 6).

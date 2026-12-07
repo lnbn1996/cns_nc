@@ -1,4 +1,4 @@
-Công cụ: Claude Opus 5.5 (Claude Code, tiện ích VS Code)   Ngày: 03/12/2026   Người dùng: Ngọc
+Công cụ: Claude Opus 5.5 (Claude Code, tiện ích VS Code)   Ngày: 03/12/2026
 Mục đích: Nhờ AI hướng dẫn từng bước dựng workflow KNIME cho Kỹ năng 5 (hồi quy giá phòng ADR).
 File đính kèm: tong-quan-de-tai.md, huong-dan-lam-viec.md (AI tự đọc trong repo)
 --- PROMPT ---

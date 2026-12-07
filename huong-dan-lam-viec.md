@@ -54,6 +54,7 @@ Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Năng lự
 - **Không sửa** `98_data/hotel_bookings_clean.csv`. Mọi lọc hay biến đổi phải làm trong KNIME hoặc script riêng, rồi ghi lại các bước.
 - **Không bịa** số liệu, trích dẫn hay link. Chưa chạy thì ghi "chưa có".
 - Prompt nào dùng để ra kết quả chính đều phải lưu thành `prompts/P<n>_<ten>.txt` (mẫu ở mục 3 của file tổng quan), vì giảng viên yêu cầu minh họa prompt.
+- **Tên thành viên chỉ ghi trong `AI-LOG.md`.** Không ghi tên người làm trong prompt (`prompts/P*.txt`), README kỹ năng, `nhan-xet.md`, mục 6 của file tổng quan hay bất kỳ file kết quả nào. Trang bìa báo cáo LaTeX là ngoại lệ.
 - Ảnh đặt tên có số thứ tự (`hinh/01_workflow.png`, `hinh/02_cay.png`…), để chèn vào LaTeX cho dễ.
 - Chỉ sửa file trong phạm vi phần việc của mình. Muốn sửa file chung (`tong-quan-de-tai.md`, `main.tex`, `references.bib`) thì sửa đúng mục liên quan, không viết lại cả file.
 - **AI chỉ được commit, không được push.** Push là việc của thành viên: người push chịu trách nhiệm cuối cùng nên phải tự kiểm tra lại commit (`git show`, `git log`) trước khi `git push`.

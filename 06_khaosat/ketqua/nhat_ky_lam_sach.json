@@ -1,0 +1,72 @@
+{
+  "file_vao": "ket_qua_khao_sat.csv",
+  "so_phan_hoi": 101,
+  "buoc": [
+    {
+      "buoc": "Xóa cột dấu thời gian",
+      "so_phan_hoi_theo_ngay": {
+        "04/12/2026": 60,
+        "05/12/2026": 5,
+        "07/12/2026": 36
+      }
+    },
+    {
+      "buoc": "Bỏ tiền tố 'A. ', 'B. '... (chữ đậm) và gộp 'Nghỉ hè (tháng 6–8)' vào 'Nghỉ hè'",
+      "so_dong_co_tien_to": 63
+    },
+    {
+      "buoc": "Tách câu 5, 8, 11 theo danh sách đáp án, nối lại bằng ';'"
+    },
+    {
+      "buoc": "Câu 7 = 'Chưa' nhưng có chọn câu 8: để trống câu 8",
+      "so_phan_hoi": 16,
+      "dong_trong_file_goc": [
+        8,
+        16,
+        29,
+        38,
+        39,
+        45,
+        55,
+        66,
+        71,
+        72,
+        75,
+        82,
+        87,
+        90,
+        99,
+        102
+      ]
+    },
+    {
+      "buoc": "Câu 14 'Không', 'Không có', 'Không có ý kiến' coi là không trả lời",
+      "so_phan_hoi": 3
+    },
+    {
+      "buoc": "Ghi nhận, không loại: cùng một điểm ở cả 9 câu Likert",
+      "so_phan_hoi": 8,
+      "dong_trong_file_goc": [
+        20,
+        87,
+        90,
+        92,
+        94,
+        96,
+        98,
+        101
+      ],
+      "diem": {
+        "5": 8
+      }
+    }
+  ],
+  "ket_qua": {
+    "tong_phan_hoi": 101,
+    "chua_dat_lan_nao": 29,
+    "tra_loi_du": 72,
+    "da_tung_huy_doi_lich": 37,
+    "co_ly_do_huy_sau_lam_sach": 37,
+    "co_y_kien_mo": 26
+  }
+}

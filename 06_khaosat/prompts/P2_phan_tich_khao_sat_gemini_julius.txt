@@ -1,0 +1,48 @@
+Công cụ: Gemini (bản miễn phí, ghi rõ phiên bản khi dùng) và Julius AI (bản miễn phí) – cùng một prompt   Ngày: ../12/2026
+Mục đích: Phân tích khảo sát "Thói quen đặt phòng khách sạn" (Kỹ năng 6): tần suất, Likert, biểu đồ, chủ đề câu mở.
+File đính kèm: ketqua/phan_hoi_an_danh.csv (101 dòng, đã ẩn danh, không có dấu thời gian)
+Cách dùng: mở cuộc trò chuyện MỚI ở mỗi công cụ, đính kèm file, dán nguyên văn phần PROMPT. Chụp màn hình câu trả lời
+và từng biểu đồ, lưu vào hinh/ (02_gemini_..., 03_julius_...). Nếu AI hỏi lại, ghi câu hỏi và câu trả lời vào GHI CHÚ.
+--- PROMPT ---
+Vai trò: Bạn là chuyên viên phân tích dữ liệu khảo sát trong ngành du lịch – khách sạn.
+
+Bối cảnh: File CSV đính kèm (UTF-8) là 101 phản hồi ẩn danh của khảo sát "Thói quen đặt phòng khách sạn" do một nhóm học viên cao học tại Việt Nam thu bằng Google Form (mẫu thuận tiện: bạn bè, lớp học, đồng nghiệp). Mỗi dòng là một người. Mô tả cột:
+- ma_phan_hoi: mã R001–R101, không mang thông tin cá nhân.
+- c01_nhom_tuoi: 18–24 / 25–34 / 35–44 / 45 trở lên.
+- c02_nghe_nghiep: Sinh viên/học viên / Nhân viên / Kinh doanh, tự do / Khác.
+- c03_so_lan_dat_12_thang: Chưa lần nào / 1–2 / 3–5 / 6 trở lên. Người chọn "Chưa lần nào" kết thúc khảo sát, nên mọi cột từ c04 trở đi của họ để trống.
+- c04_dat_truoc (đặt trước ngày ở bao lâu): Trong ngày / 1–3 ngày / 4–7 ngày / 8–30 ngày / Trên 30 ngày.
+- c05_kenh_dat (CHỌN NHIỀU): các đáp án cách nhau bằng dấu chấm phẩy ";". Đáp án: "Ứng dụng/trang đặt phòng như Agoda, Booking, Traveloka" (một đáp án, có dấu phẩy bên trong) / Website hoặc ứng dụng của khách sạn / Gọi điện hoặc nhắn tin / Qua công ty hoặc đại lý du lịch / Khác.
+- c06_loai_chuyen_di: Cá nhân hoặc cặp đôi / Gia đình / Nhóm bạn / Công tác.
+- c07_tung_huy_doi_lich: Chưa / 1 lần / 2 lần trở lên.
+- c08_ly_do_huy (CHỌN NHIỀU, cách nhau bằng ";"; chỉ người có c07 khác "Chưa" mới trả lời): Thay đổi kế hoạch / Tìm được giá tốt hơn / Công việc hoặc sức khỏe / Thời tiết hoặc thiên tai / Đặt nhiều nơi để so sánh / Khác.
+- c09_huy_mien_phi_de_dat: Likert 1–5, "Chính sách hủy miễn phí khiến tôi dễ quyết định đặt phòng hơn" (1 = hoàn toàn không đồng ý … 5 = hoàn toàn đồng ý).
+- c10_gia, c10_vi_tri, c10_diem_danh_gia, c10_chinh_sach_huy, c10_tien_nghi, c10_hinh_anh_thuc_te: câu ma trận, mức quan trọng của từng yếu tố khi chọn khách sạn (1 = không quan trọng … 5 = rất quan trọng).
+- c11_thoi_diem_di (CHỌN NHIỀU, cách nhau bằng ";"): "Lễ, Tết" (một đáp án, có dấu phẩy bên trong) / Nghỉ hè (quy ước tháng 6–8) / Cuối năm / Cuối tuần / Ngày thường.
+- c12_san_sang_dung_ai_goi_y: Likert 1–5, "Tôi sẵn sàng dùng gợi ý của AI về giá hoặc thời điểm đặt phòng".
+- c13_chap_nhan_ai_phan_tich_du_lieu: Likert 1–5, "Tôi chấp nhận để nền tảng đặt phòng dùng AI phân tích dữ liệu đặt phòng đã ẩn danh của tôi để cải thiện giá và dịch vụ".
+- c14_y_kien_mo: câu mở, không bắt buộc, "Điều khiến bạn ngại đặt phòng hoặc muốn hủy phòng nhất là gì?".
+
+Quy ước mẫu số (bắt buộc theo):
+- c01–c03: tính trên toàn bộ 101 người.
+- c04–c13: chỉ tính trên những người có c03 khác "Chưa lần nào".
+- c08: chỉ tính trên những người có c07 khác "Chưa".
+- Câu chọn nhiều: % = số người chọn đáp án / mẫu số của câu (tổng có thể vượt 100%). Chỉ tách theo dấu ";", KHÔNG tách theo dấu phẩy.
+
+Yêu cầu:
+1. Làm sạch và mô tả mẫu: số phản hồi, số người trả lời đủ, số người từng hủy/đổi lịch; cho biết bạn đã tách câu chọn nhiều đáp án như thế nào.
+2. Bảng tần suất (số lượng và %) cho từng câu c01–c08 và c11, ghi rõ mẫu số.
+3. Với 9 câu Likert (c09, sáu cột c10, c12, c13): n, trung bình, độ lệch chuẩn mẫu (chia n − 1), số người chọn mỗi mức 1–5. Xếp hạng sáu yếu tố c10 theo trung bình.
+4. Vẽ biểu đồ: tròn cho c04, c06, c07; cột ngang cho c05, c08, c11; cột (nhóm hoặc chồng) cho ma trận c10. Mỗi biểu đồ có tiêu đề tiếng Việt, ghi n và nhãn %.
+5. Gom các ý kiến c14 có nội dung thành 3–6 chủ đề; mỗi chủ đề ghi số ý kiến và 1 trích dẫn nguyên văn. Một ý kiến có thể thuộc nhiều chủ đề; nêu rõ cách bạn xếp.
+6. Nêu 4–6 nhận xét chính. Với mỗi nhận xét, trình bày chuỗi suy luận ngắn (dựa trên con số nào); **in đậm** những nhận định là suy luận hoặc diễn giải, không phải số đếm trực tiếp; cho biết mức độ chắc chắn (cao / vừa / thấp) có tính đến cỡ mẫu nhỏ và mẫu thuận tiện.
+7. Chỉ dùng số tính từ file, không dùng kiến thức bên ngoài để thay cho số liệu. Nếu không tính được điều gì thì nói rõ.
+8. Cuối câu trả lời, gộp mọi con số ở bước 2–3 vào MỘT bảng tổng hợp với các cột: cau | dap_an_hoac_chi_so | gia_tri | mau_so.
+
+Ví dụ định dạng cho một câu (số minh họa, không phải kết quả thật):
+"c04 – Đặt trước bao lâu (mẫu số n = …): 1–3 ngày a% (x/n); 4–7 ngày b% (y/n); … → **Suy luận: phần lớn người trả lời đặt phòng sát ngày đi** (mức chắc chắn: vừa)."
+--- GHI CHÚ KẾT QUẢ ---
+Gemini: chưa có (phiên bản: …; ảnh: hinh/02_gemini_...png)
+Julius AI: chưa có (ảnh: hinh/03_julius_...png)
+Kiểm chứng: so từng số trong bảng tổng hợp của AI với ketqua/kiem_chung_tan_suat.csv và ketqua/kiem_chung_likert.csv
+(do python/lam_sach_khao_sat.py tính), ghi kết quả vào ketqua/bang_kiem_chung_ai.csv (cột: cau, chi_so, so_gemini, so_julius, so_tu_tinh, dung_sai).

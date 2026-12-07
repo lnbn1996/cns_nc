@@ -1,7 +1,6 @@
 # Kỹ năng 1 – Phân loại
 
 - **Công cụ:** KNIME Analytics Platform 5.12.0 (Decision Tree)
-- **Phụ trách:** Ngọc
 - **Trạng thái:** Xong (02/12/2026): KNIME và đối chiếu Python scikit-learn.
 - **Mục tiêu:** Dự đoán một lượt đặt có bị hủy hay không (`is_canceled`).
 - **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`

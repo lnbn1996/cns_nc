@@ -2,7 +2,6 @@
 
 - **Công cụ chính:** Looker Studio / Google Data Studio (2 trang: 5 Scorecard, 3 Line chart, 2 Column chart, 1 Combo chart, 1 Heatmap table, 3 Controls Report-level)
 - **Công cụ đối chiếu:** Python (`matplotlib`), so sánh thêm Power BI Desktop (miễn phí)
-- **Phụ trách:** Hằng (Trần Thị Thanh Hằng – M2526004)
 - **Trạng thái:** **Xong** (06/12/2026)
 - **Link Dashboard (chế độ xem công khai – Unlisted):** https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG
 - **Mục tiêu:** Theo dõi lượt đặt, tỷ lệ hủy, giá phòng (ADR) và doanh thu ước tính theo tháng; so sánh City Hotel và Resort Hotel; phân tích nhu cầu theo mùa, phân khúc và quốc gia.

@@ -1,7 +1,6 @@
 # Kỹ năng 5 – Hồi quy
 
 - **Công cụ:** KNIME Analytics Platform 5.12 (Linear Regression; Tree Ensemble cấu hình Random Forest)
-- **Phụ trách:** Ngọc (tạm ghi, chia lại tên cuối kỳ)
 - **Trạng thái:** Xong (04/12/2026): 3 mô hình trên KNIME, diễn giải trong `nhan-xet.md`.
 - **Mục tiêu:** Dự đoán giá phòng trung bình mỗi đêm (`adr`, EUR).
 - **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
