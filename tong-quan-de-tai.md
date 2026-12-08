@@ -74,7 +74,7 @@ Thông tin cần thu từ mỗi thành viên cho bìa và trang cuối: họ tê
 ### 2.2. File dùng chung: `98_data/hotel_bookings_clean.csv`
 
 - **119.203 dòng, 35 cột, 17,3 MB.** Mã hóa UTF-8, phân cách bằng dấu phẩy, ngày dạng `YYYY-MM-DD`.
-- Tạo ngày 23/11/2026 bằng script `tien_xu_ly.py`. Script hiện chỉ có ở máy một thành viên, sẽ được đưa vào gói nộp.
+- Tạo ngày 23/11/2026 bằng script `98_data/tien_xu_ly.py` từ file gốc `98_data/hotel_bookings.csv.zip` (bản tải từ Kaggle, 1,3 MB nén, nộp kèm). Chạy lại script sẽ ghi đè file sạch; kết quả chạy lại ngày 08/12/2026 trùng khớp hoàn toàn với file hiện tại.
 - **Các bước tiền xử lý** (dùng cho mục 3.3 báo cáo):
 
 | # | Bước | Lý do | Ảnh hưởng |

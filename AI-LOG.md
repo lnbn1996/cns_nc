@@ -7,7 +7,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 
 | # | Việc | Thư mục | Phụ trách | Trạng thái | Cập nhật |
 |---|---|---|---|---|---|
-| 0 | Tiền xử lý dữ liệu | `98_data/` (script và ghi chú ở `_bk/`, chỉ có ở máy Ngọc) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 23/11/2026 |
+| 0 | Tiền xử lý dữ liệu | `98_data/` (script `tien_xu_ly.py` đã đưa vào repo; ghi chú vẫn ở `_bk/`, chỉ có ở máy Ngọc) | Ngọc | Xong (còn kiểm tra giấy phép trên Kaggle) | 08/12/2026 |
 | 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong** (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu); prompt P2 soạn sau | 03/12/2026 |
@@ -16,7 +16,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: tuyến tính (R² 0,541; RMSE 31,83), Random Forest/Tree Ensemble (R² 0,648; RMSE 27,87), đối chứng tất cả lượt (R² 0,523); `.knwf`, CSV, ảnh, `nhan-xet.md` (diễn giải hệ số, so sánh, kết luận) | 04/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: 113 phản hồi (81 trả lời đủ); Gemini ("Neon", gói Education) và Julius 1.5 Lite (Free) cùng 192/192 chỉ số đúng; `nhan-xet.md` (kết quả, chủ đề câu 14, so sánh công cụ, đối chiếu dữ liệu khách sạn) | 07/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | **Xong**: mẫu 30.000 dòng (seed 42) + khảo sát n = 81; Gemini ("Neon", gói Education) và Julius 1.5 Lite (Free) mỗi công cụ 10 mối liên hệ khách sạn; kiểm chứng Gemini 96/96, Julius 57/57 số đúng; Gemini không hiệu chỉnh kiểm định bội, Julius bỏ sót PRT/previous_cancellations; `nhan-xet.md` | 07/12/2026 |
-| 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | **Hoàn thiện nội dung 7/7 kỹ năng** (Tóm tắt/Abstract, Chương 1–5, APA 7, Phụ lục 1–4, Trang đóng góp 34/33/33%); đã đổi tên môn *Công nghệ số nâng cao*, bổ sung link Form & GitHub, chuẩn hóa 145 tham chiếu chéo và văn phong học thuật; chỉ còn bổ sung `tien_xu_ly.py` và ảnh chân dung/đơn vị công tác khi đóng gói zip | 08/12/2026 |
+| 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | **Hoàn thiện nội dung 7/7 kỹ năng** (Tóm tắt/Abstract, Chương 1–5, APA 7, Phụ lục 1–4, Trang đóng góp 34/33/33%); đã đổi tên môn *Công nghệ số nâng cao*, bổ sung link Form & GitHub, chuẩn hóa 145 tham chiếu chéo và văn phong học thuật; chỉ còn bổ sung ảnh chân dung/đơn vị công tác khi đóng gói zip (`tien_xu_ly.py` đã có ở `98_data/`) | 08/12/2026 |
 
 ## Việc còn mở
 
@@ -48,6 +48,14 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 08/12/2026 (chiều) – Ngọc (cùng Claude) – Đưa script tiền xử lý vào repo, đổi tên môn còn sót
+
+- Chép `_bk/tien_xu_ly.py` vào `98_data/tien_xu_ly.py` (sửa docstring: đường dẫn chạy `assignment\98_data\...`, lưu ý chạy lại sẽ ghi đè file sạch; logic xử lý giữ nguyên). Chạy thử bản sao ở thư mục tạm: 119.390 → 119.203 dòng, 35 cột, trùng khớp hoàn toàn với `98_data/hotel_bookings_clean.csv`.
+- Chép file gốc `datasets/hotel_bookings.csv.zip` vào `98_data/hotel_bookings.csv.zip` (1,3 MB, hash trùng bản gốc) để nộp kèm; sửa script đọc file gốc cùng thư mục. Chạy thử lại ở thư mục tạm: vẫn 119.203 × 35, trùng khớp file sạch.
+- Phụ lục 3.1 mục 5 (`app_sec03_ma_nguon.tex`): đổi thành "Kịch bản tiền xử lý và dữ liệu gốc", nêu đường dẫn script và file gốc nộp kèm; bỏ comment chờ bổ sung script. Biên dịch lại `main.pdf` (latexmk XeLaTeX): vẫn 138 trang, không tràn trang. Cập nhật mục 2.2 `tong-quan-de-tai.md`.
+- Ghi nhận: Phụ lục đánh số trang lại từ 1 là do template (`app_main.tex`, có từ commit đầu `82b225a`, README template ghi theo QĐ 1799), không phải sơ suất; hệ quả là 24 cảnh báo `Object @page.N already defined` khi biên dịch (vô hại). Chưa đổi, chờ nhóm quyết định.
+- Đổi tên môn còn sót sang *Công nghệ số nâng cao*: `03_dashboard/workflow/dashboard_xem_truoc.html`, `powerbi/dashboard_xu_huong.Report/report.json`. **Còn lại:** phụ đề trang 1 trong `dashboard_xu_huong.pbix` (cần mở Power BI Desktop sửa tay, xuất lại `.pdf`).
 
 ### 08/12/2026 – Trợ lý AI (Antigravity) – Rà soát tổng thể báo cáo, đồng bộ 7 kỹ năng và chuẩn hóa văn phong học thuật
 
