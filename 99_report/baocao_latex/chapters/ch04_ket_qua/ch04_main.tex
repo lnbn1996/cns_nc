@@ -8,7 +8,7 @@
 
 \startcontents[chapters]
 \printmyminitoc{
-Chương này trình bày chi tiết kết quả thực nghiệm của các bài toán khai thác dữ liệu trên bộ dữ liệu sạch \textit{Hotel Booking Demand} (119.203 lượt đặt phòng), bao gồm: phân tích khám phá dữ liệu tổng quan (Mục~4.1), dự đoán nguy cơ hủy phòng bằng cây quyết định (Mục~4.2), phân khúc hành vi khách hàng bằng thuật toán $k$-Means (Mục~4.3), bảng điều khiển trực quan xu hướng và nhu cầu theo mùa trên Looker Studio (Mục~4.4), diễn giải các luật quyết định dạng NẾU\ldots{} THÌ\ldots{} cùng mức độ quan trọng đặc trưng (Mục~4.5), mô hình hồi quy giá phòng ADR (Mục~4.6), kết quả khảo sát người Việt (Mục~4.7), các mối liên hệ do AI phát hiện và độ tin cậy của AI (Mục~4.8), so sánh công cụ (Mục~4.9) và thảo luận chung (Mục~4.10). Mỗi bài toán đều được đối chiếu chéo với công cụ độc lập và liên hệ với các công trình nghiên cứu trước đây nhằm bảo đảm độ tin cậy khoa học.
+Chương này trình bày chi tiết kết quả thực nghiệm của các bài toán khai thác dữ liệu trên bộ dữ liệu sạch \textit{Hotel Booking Demand} (119.203 lượt đặt phòng), bao gồm: phân tích khám phá dữ liệu tổng quan (Mục~4.1), dự đoán nguy cơ hủy phòng bằng cây quyết định (Mục~4.2), phân nhóm hành vi lượt đặt phòng bằng thuật toán $k$-Means (Mục~4.3), bảng điều khiển trực quan xu hướng và nhu cầu theo mùa trên Looker Studio (Mục~4.4), diễn giải các luật quyết định dạng NẾU\ldots{} THÌ\ldots{} cùng mức độ quan trọng đặc trưng (Mục~4.5), mô hình hồi quy giá phòng ADR (Mục~4.6), kết quả khảo sát người Việt (Mục~4.7), các mối liên hệ do AI phát hiện và độ tin cậy của AI (Mục~4.8), so sánh công cụ (Mục~4.9) và thảo luận chung (Mục~4.10). Mỗi bài toán đều được đối chiếu chéo với công cụ độc lập và liên hệ với các công trình nghiên cứu trước đây nhằm bảo đảm độ tin cậy khoa học.
 }
 
 % ==============================================================================
@@ -349,7 +349,7 @@ Sau khi giải chuẩn hóa (\textit{Denormalizer}) về đơn vị gốc và t�
 
 \begin{table}[!htbp]
 \centering
-\caption{Đặc điểm hành vi và tỷ lệ hủy của sáu phân khúc khách hàng ($k = 6$; $N = 117.393$ lượt có \texttt{adr} $> 0$)}
+\caption{Đặc điểm hành vi và tỷ lệ hủy của sáu nhóm hồ sơ lượt đặt phòng ($k = 6$; $N = 117.393$ lượt có \texttt{adr} $> 0$)}
 \label{tab:ch04_kn2_ho_so}
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.2bp}{11.2bp}\selectfont
 \setlength{\tabcolsep}{2.5pt}
@@ -409,7 +409,7 @@ C5 & Online 26\%, Offline 22\%, \textbf{Corp. 21\%} & 12,7\% & 15,5\% & 56,9\% &
   \includegraphics[width=\textwidth]{images/opt/02_gomnhom/14_ty_le_huy_nhom.jpg}
   \caption{Tỷ lệ hủy phòng của sáu cụm so với mốc 37,5\%}
 \end{subfigure}
-\caption{Hồ sơ đặc trưng chuẩn hóa và mức độ rủi ro hủy phòng của sáu phân khúc khách~hàng}
+\caption{Hồ sơ đặc trưng chuẩn hóa và mức độ rủi ro hủy phòng của sáu nhóm hành vi đặt~phòng}
 \label{fig:ch04_kn2_hoso_huy}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Biểu đồ tổng hợp từ bảng xuất KNIME (\texttt{02\_\allowbreak gomnhom/\allowbreak hinh/\allowbreak 13\_\allowbreak ho\_\allowbreak so\_\allowbreak nhom.png}, \texttt{14\_\allowbreak ty\_\allowbreak le\_\allowbreak huy\_\allowbreak nhom.png}).
@@ -425,15 +425,15 @@ C5 & Online 26\%, Offline 22\%, \textbf{Corp. 21\%} & 12,7\% & 15,5\% & 56,9\% &
 \begin{subfigure}[t]{0.49\textwidth}
   \centering
   \includegraphics[width=\textwidth]{images/opt/02_gomnhom/15_kenh_dat_phong_nhom.jpg}
-  \caption{Cơ cấu kênh đặt phòng theo từng phân khúc}
+  \caption{Cơ cấu kênh đặt phòng theo từng nhóm hồ sơ}
 \end{subfigure}
-\caption{Phân bố không gian hành vi (dấu hiệu đặt khối giá 62~EUR ở cụm C4) và cơ cấu kênh đặt phòng của sáu phân khúc}
+\caption{Phân bố không gian hành vi (dấu hiệu đặt khối giá 62~EUR ở cụm C4) và cơ cấu kênh đặt phòng của sáu nhóm lượt đặt}
 \label{fig:ch04_kn2_scatter_kenh}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} KNIME Scatter Plot và kịch bản \texttt{ve\_\allowbreak bieu\_\allowbreak do\_\allowbreak nhom.py} (\texttt{02\_\allowbreak gomnhom/\allowbreak hinh/\allowbreak 07\_*}, \texttt{15\_*}).
 \end{figure}
 
-Sáu phân khúc được đặt tên và diễn giải nghiệp vụ như sau:
+Sáu nhóm hồ sơ lượt đặt phòng (C0--C5, phản ánh nhóm lượt đặt chứ không phải sáu nhóm khách hàng cá nhân) được đặt tên và diễn giải nghiệp vụ như sau:
 \begin{itemize}
   \item \textbf{C0 --- Khách chu đáo, nhiều yêu cầu đặc biệt (11,2\%; hủy thấp nhất 21,2\%):} Ghi nhận trung bình 2,23 yêu cầu đặc biệt mỗi lượt (gấp gần 4 lần mức chung), ADR khá cao (113~EUR), 82\% đặt qua Online TA, hầu như không dùng \texttt{Non Refund} (chỉ 1 lượt) và chủ yếu là khách quốc tế (PRT thấp nhất, 23,7\%). Việc chủ động nêu yêu cầu riêng phản ánh mức gắn kết chuyến đi cao, nhất quán với nhánh cây ở \mucref{sec:ch04_phan_loai}.
   \item \textbf{C1 --- Khách phổ thông (38,8\%; hủy 35,1\%):} Nhóm lớn nhất với mọi chỉ số gần trung bình chung (đặt trước 59 ngày, ADR 96~EUR, 2 khách, 2--3 đêm, đa dạng kênh). Vì quy mô lớn và tính đồng nhất thấp, nhóm này cần quản trị rủi ro ở cấp từng lượt đặt thông qua mô hình phân loại của Kỹ năng 1.
@@ -1207,9 +1207,9 @@ Từ \bangref{tab:ch04_so_sanh_gemini_julius}, nhóm chọn \textbf{Gemini để
 
 Tổng hợp kết quả bảy kỹ năng đã triển khai cho thấy mức độ tương thích cao với mạch nghiên cứu quốc tế giai đoạn 2023--2026, đồng thời bổ sung một số quan sát thực~tiễn:
 \begin{itemize}
-  \item \textbf{Hiệu quả của mô hình dễ diễn giải so với mô hình tổ hợp phức tạp:} Kết quả cây quyết định 20 lá trên KNIME (Accuracy 0,812; Precision 0,836; Recall 0,614; F1 0,708; AUC 0,839) tương đương hiệu năng của Random Forest tinh chỉnh kèm SMOTE trong \textcite{esidir2025veri} (0,81 / 0,84 / 0,62 / 0,71 / 0,89) và nằm trong vùng hiệu năng tương ứng khi đối chiếu hướng tiếp cận cây tổ hợp của \textcite{herrera2024forecasting} và \textcite{mohsin2026predicting}. Trong khi đó, việc loại bỏ \texttt{assigned\_\allowbreak room\_\allowbreak type} và \texttt{country} cùng phát hiện 97,2\% lượt \texttt{Non Refund} mang mã \texttt{PRT} ủng hộ lập luận kiểm soát rò rỉ hậu kiểm của \textcite{yang2024predicting}.
+  \item \textbf{Phân biệt hiệu năng đánh giá nội bộ và kiểm định theo thời gian (\bangref{tab:ch04_kn1_do_nhay}):} Trong kịch bản chia ngẫu nhiên 70/30 ban đầu trên KNIME, cây quyết định 20 lá đạt Accuracy 0,812, F1 0,708 và AUC 0,839 --- tương đương Random Forest kèm SMOTE trong \textcite{esidir2025veri} (0,81 / 0,71 / 0,89) và hướng cây tổ hợp của \textcite{herrera2024forecasting}, \textcite{mohsin2026predicting}. Tuy nhiên, kiểm định độ nhạy ở \bangref{tab:ch04_kn1_do_nhay} chỉ rõ có 31,08\% dòng kiểm tra trùng 35 cột với tập huấn luyện; khi loại bỏ chồng lấn (không trùng train: AUC 0,806; khử trùng toàn tập 86.957 dòng: AUC 0,795) hoặc chia theo trình tự thời gian 2015--2016 $\rightarrow$ 2017 (tập đầy đủ: AUC 0,818; vừa bỏ trùng vừa chia theo thời gian: AUC 0,760, Accuracy 73,7\% so với mốc cơ sở 68,2\%), hiệu năng giảm xuống vùng sát với kết quả chia theo thời gian của \textcite{yang2024predicting} (AUC 0,743--0,784). Vì vậy, \textbf{kịch bản chia theo thời gian (đặc biệt khi kết hợp khử trùng lặp) phản ánh năng lực dự báo vận hành thực tế đáng tin cậy hơn}, còn mô hình KNIME 70/30 được giữ làm kết quả chính nhằm: (i) bảo đảm tái lập trực tiếp quy trình KNIME và 20 luật NẾU\ldots{} THÌ\ldots{} ở Kỹ năng~4; (ii) duy trì chuẩn đối chiếu đồng nhất với các nghiên cứu chia ngẫu nhiên trên cùng tập dữ liệu; và (iii) giữ nguyên cấu trúc các khối đặt phòng để lý giải hiện tượng 99,4\% hủy ở \texttt{Non Refund}.
   \item \textbf{Tính nhất quán của hành vi rò rỉ doanh thu và phân nhóm hành vi đặt phòng:} Tỷ trọng 39,15\% giá trị doanh thu phòng tiềm năng gắn với các lượt bị hủy (16,72 triệu EUR) cùng tỷ lệ hủy 40,2\% ở nhóm giá cao C2 (ADR 188~EUR, gần như không có \texttt{Non Refund}) phản ánh cơ chế hủy và đặt lại phòng gây rò rỉ doanh thu tiềm năng được phân tích bởi \textcite{kmiecik2026cancel} và \textcite{ramosmir2026decoding}. Việc phân nhóm hành vi lượt đặt dựa trên năm biến định lượng chuẩn hóa $z$-score cũng tiếp nối hướng tiếp cận gom nhóm ý định đặt phòng của \textcite{chalupa2024understanding} và phân cụm đường cong cầu của \textcite{viverit2023application}.
-  \item \textbf{Bối cảnh thời gian và yêu cầu mô hình thích ứng:} Khác biệt giữa chiến lược chia ngẫu nhiên phân tầng của nhóm với chia theo trình tự thời gian của \textcite{yang2024predicting}, cùng cảnh báo về dịch chuyển hành vi hậu đại dịch của \textcite{silvestre2026navigating}, cho thấy các ngưỡng cắt cụ thể (như 13,5 ngày hay 101,7~EUR) cần được hiệu chỉnh định kỳ khi triển khai trên dữ liệu mới.
+  \item \textbf{Bối cảnh thời gian và yêu cầu mô hình thích ứng:} Sự suy giảm hiệu năng khi kiểm định theo thời gian (kể cả độ lệch $+15{,}98$~EUR của OLS năm 2017 do mặt bằng ADR tăng) cùng cảnh báo dịch chuyển hành vi hậu đại dịch của \textcite{silvestre2026navigating} cho thấy các ngưỡng cắt cụ thể (như 13,5 ngày hay 101,7~EUR) cần được hiệu chỉnh định kỳ khi triển khai trên dữ liệu mới.
   \item \textbf{Kiểm chứng đầu ra của AI sinh tạo trong nghiên cứu du lịch:} Thực nghiệm Kỹ năng~6 và Kỹ năng~7 ghi nhận cả Gemini và Julius AI đều tính đúng toàn bộ số liệu khi thực thi mã Python trên dữ liệu đã làm sạch (192/192 ở Kỹ năng~6; 96/96 và 57/57 ở Kỹ năng~7), song vẫn phát sinh sai khác ở khâu hiệu chỉnh kiểm định bội và diễn giải chênh lệch nhỏ --- phù hợp với khuyến nghị thẩm định độc lập của \textcite{dwivedi2024leveraging} và \textcite{sop2024what}.
 \end{itemize}
 
@@ -1220,7 +1220,7 @@ Tổng hợp kết quả bảy kỹ năng đã triển khai cho thấy mức đ�
   \item \textbf{Kỹ năng 4 làm rõ cơ chế cho Kỹ năng 1, 2 và 3:} Phát hiện 92,3\% lượt \texttt{Non Refund} là các khối $\ge 10$ dòng giống hệt không chỉ giải thích nút gốc của Cây quyết định (Kỹ năng~1), mà còn lý giải vì sao cụm C4 có tỷ lệ hủy giảm từ 64,6\% xuống 40,1\% khi loại \texttt{Non Refund} (Kỹ năng~2) và vì sao các tháng có tỷ lệ hủy cao của City Hotel đồng biến ở mức vừa với tỷ trọng \texttt{Non Refund} trên Looker Studio (Kỹ năng~3).
   \item \textbf{Kỹ năng 3 giải thích giới hạn tuyến tính của Kỹ năng 5:} Hiện tượng đảo chiều giá phòng ADR vào tháng 7--8 trên Looker Studio (Resort tăng lên 207,35~EUR, cao hơn City Hotel gần 68~EUR dù thấp hơn 20--45~EUR suốt 10 tháng còn lại) lý giải trực quan vì sao mô hình OLS không có tương tác chỉ đạt $R^2 = 0{,}541$ với phần dư dạng phễu, trong khi Random Forest nắm bắt tương tác \texttt{hotel} $\times$ \texttt{tháng} đã nâng $R^2$ lên 0,648 (giảm RMSE 12,4\%).
   \item \textbf{Kỹ năng 6 và Kỹ năng 7 kiểm định ranh giới áp dụng và kiểm soát nhiễu:} Phân tích mối liên hệ ở Kỹ năng~7 xác nhận độc lập ba biến rò rỉ và tác động gây nhiễu của \texttt{Non Refund} lên \texttt{PRT} và \texttt{Groups}; đồng thời khảo sát người Việt ở Kỹ năng~6 cho thấy hành vi đặt sát ngày (84,0\% $\le 7$ ngày) và mức coi trọng hủy miễn phí (4,54/5), giúp hiệu chỉnh ranh giới khi chuyển giao khuyến nghị sang thị trường nội địa.
-  \item \textbf{Kết hợp hai tầng quyết định vận hành:} Tầng vi mô sử dụng xác suất dự báo (Kỹ năng~1) và cờ luật (Kỹ năng~4) để can thiệp ngay khi phát sinh lượt đặt rủi ro; tầng vĩ mô sử dụng sáu phân khúc hành vi (Kỹ năng~2), nhịp cầu mùa vụ (Kỹ năng~3), độ nhạy giá theo hạng phòng/mùa (Kỹ năng~5) và đặc thù hành vi tự khai (Kỹ năng~6) để thiết kế hợp đồng đặt khối, chính sách giữ chân khách giá cao và biểu giá linh hoạt.
+  \item \textbf{Kết hợp hai tầng quyết định vận hành:} Tầng vi mô sử dụng xác suất dự báo (Kỹ năng~1) và cờ luật (Kỹ năng~4) để can thiệp ngay khi phát sinh lượt đặt rủi ro; tầng vĩ mô sử dụng sáu nhóm hồ sơ hành vi lượt đặt phòng (Kỹ năng~2), nhịp cầu mùa vụ (Kỹ năng~3), độ nhạy giá theo hạng phòng/mùa (Kỹ năng~5) và đặc thù hành vi tự khai trong mẫu khảo sát (Kỹ năng~6) để đề xuất hợp đồng đặt khối, chính sách giữ chỗ cho nhóm giá cao và biểu giá linh hoạt.
 \end{enumerate}
 
 \subsection{Đối chiếu xu hướng giữa khảo sát người Việt và dữ liệu Bồ Đào Nha}

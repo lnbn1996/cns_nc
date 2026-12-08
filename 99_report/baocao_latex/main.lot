@@ -35,7 +35,7 @@
 \contentsline {table}{\numberline {4.5}{\ignorespaces Đối chiếu kết quả phân loại hủy phòng của nhóm với các nghiên cứu gần đây trên cùng bộ dữ liệu \textit {Hotel Booking Demand}}}{59}{table.caption.48}%
 \contentsline {table}{\numberline {4.6}{\ignorespaces Kiểm định độ nhạy của mô hình Cây quyết định trước bản ghi trùng lặp, chia theo thời gian và loại biến chỗ đỗ xe}}{60}{table.caption.49}%
 \contentsline {table}{\numberline {4.7}{\ignorespaces Đánh giá chất lượng phân cụm theo số cụm $k$ trên KNIME và Python \texttt {scikit-learn} ($N = 117.393$; mẫu Silhouette = 10.000)}}{62}{table.caption.51}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces Đặc điểm hành vi và tỷ lệ hủy của sáu phân khúc khách hàng ($k = 6$; $N = 117.393$ lượt có \texttt {adr} $> 0$)}}{63}{table.caption.53}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Đặc điểm hành vi và tỷ lệ hủy của sáu nhóm hồ sơ lượt đặt phòng ($k = 6$; $N = 117.393$ lượt có \texttt {adr} $> 0$)}}{63}{table.caption.53}%
 \contentsline {table}{\numberline {4.9}{\ignorespaces Cơ cấu kênh đặt phòng, tỷ trọng \texttt {Non Refund}, khách nội địa (PRT), khách quay lại và tỷ lệ hủy sau khi loại \texttt {Non Refund} theo từng cụm}}{64}{table.caption.54}%
 \contentsline {table}{\numberline {4.10}{\ignorespaces Đối chiếu các chỉ số tổng quan trên Scorecard giữa City Hotel và Resort Hotel ($N = 119.203$)}}{67}{table.caption.58}%
 \contentsline {table}{\numberline {4.11}{\ignorespaces Biến động ADR, giá trị doanh thu phòng ước tính và tỷ lệ hủy theo bốn mùa (lưu ý số tháng dữ liệu từng mùa)}}{69}{table.caption.59}%

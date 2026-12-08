@@ -61,7 +61,7 @@ Từ số liệu ở \bangref{tab:ch01_thong_ke_nhanh}, có thể thấy hiện 
   \item \textbf{Hạn chế của chính sách áp dụng đồng nhất:} Việc áp dụng một chính sách đặt cọc hay điều kiện hủy giống nhau cho mọi nhóm khách có thể làm giảm tỷ lệ đặt phòng ở nhóm khách trung thành hoặc khách đặt sát ngày (tỷ lệ hủy 9,6\% ở nhóm $\le 7$ ngày), trong khi vẫn khó kiểm soát nhóm đặt sớm hoặc đặt khối có tỷ lệ hủy trên 67\% (Chalupa \& Petricek, 2024; Ramos Mir và cộng sự, 2026).
 \end{itemize}
 
-Thực tế này cho thấy khách sạn không chỉ cần theo dõi số liệu tổng hợp sau sự việc mà cần dự đoán sớm nguy cơ hủy của từng lượt đặt, nhận diện các phân khúc khách hàng, phân tích các yếu tố ảnh hưởng đến giá phòng ADR và theo dõi biến động nhu cầu theo mùa.
+Thực tế này cho thấy khách sạn không chỉ cần theo dõi số liệu tổng hợp sau sự việc mà cần dự đoán sớm nguy cơ hủy của từng lượt đặt, nhận diện các nhóm hành vi đặt phòng, phân tích các yếu tố ảnh hưởng đến giá phòng ADR và theo dõi biến động nhu cầu theo mùa.
 
 Bên cạnh sự chênh lệch theo loại khách sạn và phân khúc thị trường, dữ liệu đặt phòng còn thể hiện hai quy luật nền có tác động trực tiếp đến thiết kế bài toán ở các chương sau: (i) ảnh hưởng của thời gian đặt trước và yếu tố đặt cọc không hoàn tiền (\texttt{Non Refund}) lên xác suất hủy; và (ii) sự đảo chiều mức giá phòng ADR giữa hai loại hình khách sạn theo mùa vụ. \hinhref{fig:ch1-leadtime-mua-vu} và \bangref{tab:ch1-thong-ke-leadtime-mua} tổng hợp các giá trị định lượng tương ứng trên toàn bộ 119.203 lượt đặt sạch.
 
@@ -137,7 +137,7 @@ Từ các vấn đề nêu trên, nhóm thực hiện đề tài \textit{``Khai 
 
 \subsection{Mục tiêu tổng quát}
 
-Mục tiêu tổng quát của đề tài là xây dựng và thực nghiệm một quy trình khai thác dữ liệu khách sạn có khả năng tái lập dựa trên các công cụ miễn phí (KNIME, Looker Studio, Power BI Desktop, Google Forms, AI sinh tạo và Python đối chiếu), nhằm phân tích hành vi đặt và hủy phòng, nhận diện các phân khúc khách hàng, mô hình hóa giá phòng trung bình mỗi đêm (ADR), theo dõi biến động nhu cầu theo mùa, đồng thời đối chiếu xu hướng với dữ liệu khảo sát hành vi tự khai của người Việt để đề xuất các khuyến nghị quản trị doanh thu có căn cứ định lượng.
+Mục tiêu tổng quát của đề tài là xây dựng và thực nghiệm một quy trình khai thác dữ liệu khách sạn có khả năng tái lập dựa trên các công cụ miễn phí (KNIME, Looker Studio, Power BI Desktop, Google Forms, AI sinh tạo và Python đối chiếu), nhằm phân tích hành vi đặt và hủy phòng, phân nhóm hành vi đặt phòng, mô hình hóa giá phòng trung bình mỗi đêm (ADR), theo dõi biến động nhu cầu theo mùa, đồng thời đối chiếu xu hướng với dữ liệu khảo sát hành vi tự khai trong mẫu người Việt để đề xuất các khuyến nghị quản trị doanh thu có căn cứ định lượng.
 
 \subsection{Các câu hỏi nghiên cứu và mục tiêu cụ thể}
 
@@ -145,7 +145,7 @@ Mục tiêu tổng quát của đề tài là xây dựng và thực nghiệm m�
 
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Câu hỏi nghiên cứu 1 (Dự đoán và giải thích hủy phòng):} \textit{Những yếu tố nào làm một lượt đặt phòng dễ bị hủy, mô hình cây quyết định dự đoán nguy cơ hủy chính xác đến mức nào và có thể rút ra những luật quyết định NẾU\ldots{} THÌ\ldots{} nào để giải thích nguyên nhân hủy?} (gắn với Kỹ năng 1 và Kỹ năng 4).
-  \item \textbf{Câu hỏi nghiên cứu 2 (Phân khúc khách hàng):} \textit{Khách hàng đặt phòng được phân tách thành những nhóm hành vi đặc trưng nào theo thời gian đặt trước, số đêm lưu trú, số lượng khách, mức giá chi trả và mức độ yêu cầu đặc biệt, và tỷ lệ hủy phòng khác biệt ra sao giữa các nhóm?} (gắn với Kỹ năng 2).
+  \item \textbf{Câu hỏi nghiên cứu 2 (Phân nhóm hành vi đặt phòng):} \textit{Các lượt đặt phòng được phân tách thành những nhóm hồ sơ hành vi đặc trưng nào theo thời gian đặt trước, số đêm lưu trú, số lượng khách, mức giá chi trả và mức độ yêu cầu đặc biệt, và tỷ lệ hủy phòng khác biệt ra sao giữa các nhóm?} (gắn với Kỹ năng~2).
   \item \textbf{Câu hỏi nghiên cứu 3 (Mô hình hóa giá phòng):} \textit{Giá phòng trung bình mỗi đêm (ADR) của các lượt thực sự lưu trú phụ thuộc như thế nào vào loại hình khách sạn, loại phòng, gói ăn, quy mô khách và thời điểm trong năm; mô hình hồi quy tuyến tính giải thích được bao nhiêu phần trăm biến động giá và mối quan hệ này có mang tính phi tuyến hay không?} (gắn với Kỹ năng 5).
   \item \textbf{Câu hỏi nghiên cứu 4 (Nhu cầu theo mùa):} \textit{Số lượt đặt phòng, tỷ lệ hủy và giá phòng ADR biến động ra sao theo tháng và theo mùa giữa hai loại hình City Hotel và Resort Hotel?} (gắn với Kỹ năng 3).
   \item \textbf{Mục tiêu bổ sung 1 (Khảo sát hành vi người Việt):} Thu thập dữ liệu sơ cấp ẩn danh thông qua Google Forms về thói quen đặt phòng, kênh đặt, lý do hủy, tiêu chí chọn khách sạn, thời điểm du lịch và thái độ với AI của người Việt, phân tích bằng AI sinh tạo có kiểm chứng thủ công và đối chiếu xu hướng với dữ liệu Bồ Đào Nha (gắn với Kỹ năng 6).
@@ -165,15 +165,15 @@ Nhằm bảo đảm các câu hỏi nghiên cứu có thể được kiểm ch�
 \toprule
 \textbf{Ký hiệu} & \textbf{Phát biểu giả thuyết nghiên cứu} & \textbf{Chỉ tiêu đo lường cụ thể} & \textbf{Nguồn kiểm định} \\
 \midrule
-$H_1$ & Mô hình cây quyết định dùng các biến sẵn có tại thời điểm đặt dự đoán nguy cơ hủy phòng tốt hơn mốc đoán lớp đa số và trích xuất được các luật NẾU\ldots{} THÌ\ldots{} ổn định. & Accuracy $> 78\%$ (vượt mốc cơ sở 62,93\% tối thiểu 15 đpt); ROC-AUC $> 0{,}80$; sai lệch tỷ lệ hủy của luật chọn giữa tập huấn luyện và kiểm tra $< 1$ đpt. & Tập sạch (Kỹ năng 1 \& 4; KNIME đối chiếu Python) \\
+$H_1$ & Mô hình cây quyết định dùng các biến sẵn có tại thời điểm đặt dự đoán nguy cơ hủy phòng tốt hơn mốc đoán lớp đa số trong đánh giá nội bộ lịch sử, duy trì năng lực phân biệt khi kiểm định độ nhạy (khử trùng lặp, chia theo thời gian) và trích xuất được các luật NẾU\ldots{} THÌ\ldots{} ổn định. & Đánh giá nội bộ 70/30: Accuracy $> 78\%$ (vượt mốc cơ sở 62,93\% tối thiểu 15 đpt), ROC-AUC $> 0{,}80$, lệch luật HL/KT $< 1$ đpt; kiểm định bỏ trùng và chia theo thời gian vẫn vượt mốc cơ sở tương ứng. & Tập sạch (Kỹ năng 1 \& 4; KNIME đối chiếu Python) \\
 \addlinespace[3pt]
-$H_2$ & Các biến hành vi đặt phòng chuẩn hóa $z$-score (không dùng nhãn hủy) phân tách khách hàng thành các phân khúc có tỷ lệ hủy quan sát khác nhau đáng kể. & Hệ số Silhouette đạt cực đại trong $k \in \{3\text{--}8\}$; chênh lệch tỷ lệ hủy giữa cụm cao nhất và thấp nhất $\ge 20$ đpt (kể cả sau khi loại lượt \texttt{Non Refund}). & 117.393 lượt \texttt{adr} $> 0$ (Kỹ năng 2; KNIME đối chiếu Python) \\
+$H_2$ & Các biến hành vi đặt phòng chuẩn hóa $z$-score (không dùng nhãn hủy) phân tách các lượt đặt phòng thành các nhóm hồ sơ hành vi có tỷ lệ hủy quan sát khác nhau đáng kể. & Hệ số Silhouette đạt cực đại trong $k \in \{3\text{--}8\}$; chênh lệch tỷ lệ hủy giữa nhóm cao nhất và thấp nhất $\ge 20$ đpt (kể cả sau khi loại lượt \texttt{Non Refund}). & 117.393 lượt \texttt{adr} $> 0$ (Kỹ năng 2; KNIME đối chiếu Python) \\
 \addlinespace[3pt]
-$H_3$ & Giá phòng ADR của lượt thực sự lưu trú liên hệ có ý nghĩa thống kê với mùa vụ, loại phòng, bữa ăn, khách sạn và số khách; mối quan hệ có thành phần phi tuyến. & Hồi quy tuyến tính đạt $R^2 > 0{,}50$; mô hình phi tuyến (Tree Ensemble/RF) tăng $R^2$ và giảm RMSE tối thiểu 10\% so với tuyến tính; kiểm định ổn định trên mô hình đối chứng. & 73.383 lượt không hủy và 117.387 lượt đối chứng (Kỹ năng 5) \\
+$H_3$ & Giá phòng ADR của lượt thực sự lưu trú liên hệ có ý nghĩa thống kê với mùa vụ, loại phòng, bữa ăn, khách sạn và số khách; mối quan hệ có thành phần phi tuyến. & Hồi quy tuyến tính đạt $R^2 > 0{,}50$ (kiểm chứng dấu trên mô hình đối chứng và sai số chuẩn vững HC3); mô hình phi tuyến (Tree Ensemble/RF) tăng $R^2$ và giảm RMSE tối thiểu 10\% so với tuyến~tính. & 73.383 lượt không hủy và 117.387 lượt đối chứng (Kỹ năng 5) \\
 \addlinespace[3pt]
-$H_4$ & Lượt đặt, tỷ lệ hủy và ADR biến động theo chu kỳ mùa vụ và khác biệt giữa City Hotel với Resort Hotel, gồm hiện tượng đảo chiều ADR vào mùa Hè. & Chuỗi 26 tháng quy về trung bình/năm cho từng tháng lịch; đối chiếu ADR và doanh thu ước tính giữa 4 mùa và 2 khách sạn. & 119.203 lượt sạch (Kỹ năng 3; Looker Studio đối chiếu Python) \\
+$H_4$ & Lượt đặt, tỷ lệ hủy và ADR biến động theo chu kỳ mùa vụ và khác biệt giữa City Hotel với Resort Hotel, gồm hiện tượng đảo chiều ADR vào mùa Hè. & Chuỗi 26 tháng quy về trung bình/năm cho từng tháng lịch; đối chiếu ADR và giá trị doanh thu phòng ước tính giữa 4 mùa và 2 khách sạn. & 119.203 lượt sạch (Kỹ năng 3; Looker Studio, Power BI \& Python) \\
 \addlinespace[3pt]
-$H_5$ & Dữ liệu khảo sát người Việt phản ánh tương đồng về xu hướng nhạy cảm với chính sách hủy và mùa cao điểm; kết quả phân tích bằng AI sinh tạo cần kiểm chứng định lượng để phát hiện sai lệch. & Cỡ mẫu khảo sát $N \ge 50$ phản hồi hợp lệ; lập bảng kiểm chứng tỷ lệ đúng/sai giữa số AI (Gemini, Julius AI) và số tính độc lập. & Khảo sát Google Forms và dữ liệu sạch (Kỹ năng 6 \& 7)\textsuperscript{*} \\
+$H_5$ & Trong phạm vi mẫu khảo sát thuận tiện tại Việt Nam, hành vi tự khai có một số xu hướng tương đồng với dữ liệu Bồ Đào Nha về kênh đặt, mùa cao điểm và chính sách hủy; đầu ra của AI sinh tạo cần kiểm chứng định lượng độc lập để phát hiện sai lệch. & Cỡ mẫu khảo sát thuận tiện $N \ge 50$ phản hồi hợp lệ (không suy rộng đại diện toàn quốc); lập bảng kiểm chứng tỷ lệ đúng/sai giữa số AI (Gemini, Julius AI) và số tính độc lập. & Khảo sát Google Forms và dữ liệu sạch (Kỹ năng 6 \& 7)\textsuperscript{*} \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
@@ -237,7 +237,7 @@ Kiến trúc tổng thể kết nối hai nguồn dữ liệu, bốn trục câu
   \node[qBox, draw=linkColor, fill=gray!7] (q2) at (5.50, 6.20)
     {\textbf{Câu hỏi 2}\\[2pt]
      Kỹ năng 2\\
-     Phân khúc khách\\
+     Phân nhóm lượt đặt\\
      $k$-Means ($k = 6$)\\
      (\textit{KNIME})};
 
@@ -303,7 +303,7 @@ Kiến trúc tổng thể kết nối hai nguồn dữ liệu, bốn trục câu
 \midrule
 Câu hỏi 1 & Dự đoán nguy cơ hủy phòng và trích xuất luật NẾU\ldots{} THÌ\ldots{} giải thích nguyên nhân hủy & Kỹ năng 1 (Decision Tree); Kỹ năng 4 (Ruleset \& Feature Importance) & KNIME 5.12 / Python \texttt{scikit-learn} \\
 \addlinespace[4pt]
-Câu hỏi 2 & Phân khúc khách hàng theo hành vi đặt phòng và đối chiếu rủi ro hủy theo từng nhóm & Kỹ năng 2 (Gom nhóm $k$-Means chuẩn hóa $z$-score, Silhouette, SSE) & KNIME 5.12 / Python \texttt{scikit-learn} \\
+Câu hỏi 2 & Phân nhóm hành vi lượt đặt phòng và đối chiếu rủi ro hủy theo từng nhóm hồ sơ & Kỹ năng 2 (Gom nhóm $k$-Means chuẩn hóa $z$-score, Silhouette, SSE) & KNIME 5.12 / Python \texttt{scikit-learn} \\
 \addlinespace[4pt]
 Câu hỏi 3 & Mô hình hóa giá phòng ADR của lượt lưu trú thực tế và kiểm tra tính phi tuyến & Kỹ năng 5 (Linear Regression, phân tích phần dư, Tree Ensemble/RF) & KNIME 5.12 / Python \texttt{scikit-learn} \\
 \addlinespace[4pt]
@@ -360,9 +360,9 @@ Bổ sung 2 & Phát hiện và kiểm định thống kê các mối liên hệ 
 
   % Hang 2: Cau hoi 2
   \node[leftBox] (l2) at (1.90, 5.95)
-    {\textbf{Câu hỏi 2}\\[2pt]Cấu trúc phân khúc\\hành vi khách hàng};
+    {\textbf{Câu hỏi 2}\\[2pt]Cấu trúc nhóm hồ sơ\\hành vi lượt đặt phòng};
   \node[midBox] (m2) at (6.80, 5.95)
-    {6 phân khúc hành vi $k$-Means\\(C0--C5), tỷ lệ hủy trước và sau\\khi loại lượt \texttt{Non Refund}};
+    {6 nhóm hồ sơ lượt đặt $k$-Means\\(C0--C5), tỷ lệ hủy trước và sau\\khi loại lượt \texttt{Non Refund}};
   \node[rightBox] (r2) at (12.30, 5.95)
     {\textbf{Bộ phận Kinh doanh \& Đại lý}\\[2pt]Hợp đồng giữ khối phòng (C4),\\ưu đãi giữ chân nhóm giá cao (C2)};
 
@@ -549,7 +549,7 @@ Trong phạm vi một báo cáo học phần ở bậc cao học, đề tài hư
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Đóng góp về quy trình khai thác dữ liệu miễn phí có kiểm chứng và so sánh công cụ:} Đề tài xây dựng quy trình thực nghiệm tái lập được với mã nguồn tiền xử lý, tệp quy trình KNIME (\texttt{.knwf}), hạt giống ngẫu nhiên cố định và bộ câu lệnh AI theo cấu trúc sáu thành phần. Việc đối chiếu song song KNIME với Python, Looker Studio với các công cụ trực quan hóa khác, cũng như các công cụ AI miễn phí trên cùng tập dữ liệu cung cấp số liệu so sánh về độ chính xác, khả năng tái lập, công sức triển khai, giới hạn dung lượng và độ tin cậy. Ngoài ra, quá trình kiểm chứng chéo ghi nhận khác biệt ở cấu hình mặc định của nút công cụ đóng gói sẵn (như không lấy mẫu bootstrap mặc định ở nút \textit{Random Forest Learner} trên KNIME 5.12), cung cấp kinh nghiệm thực tế khi sử dụng phần mềm trực quan.
   \item \textbf{Đóng góp về kết quả thực nghiệm và đối chiếu đa nguồn:} Trên hơn 119 nghìn lượt đặt, nghiên cứu xây dựng các mô hình có khả năng diễn giải và làm rõ bản chất một số hiện tượng đáng chú ý trong dữ liệu --- cụ thể là chỉ ra tỷ lệ hủy 99,4\% ở nhóm đặt cọc không hoàn tiền (\texttt{Non Refund}) gắn với các khối phòng đặt đoàn, qua đó phân biệt nhóm khách có rủi ro hủy thực chất (nhóm gia đình giá cao C2) với nhóm chịu ảnh hưởng bởi đặt khối (nhóm C4). Đồng thời, khảo sát ẩn danh 14 câu hỏi tại Việt Nam bổ sung góc nhìn đối chiếu từ dữ liệu lịch sử châu Âu sang hành vi và thái độ với AI của người tiêu dùng Việt Nam hiện nay (Silvestre và cộng sự, 2026).
-  \item \textbf{Đóng góp về khung khuyến nghị quản trị doanh thu hai tầng:} Thay vì đưa ra nhận định chung chung, đề tài kết nối kết quả từ bảy kỹ năng để đề xuất các biện pháp có số liệu minh chứng theo hai cấp độ: (a) \textit{cấp độ từng lượt đặt cá nhân}, sử dụng mô hình phân loại và các luật NẾU\ldots{} THÌ\ldots{} làm tín hiệu cảnh báo sớm để xác nhận, nhắc lịch hoặc yêu cầu đặt cọc; và (b) \textit{cấp độ từng phân khúc khách hàng}, điều chỉnh chính sách đặt cọc, chăm sóc khách đặt sớm, ưu đãi kênh đặt trực tiếp và định giá theo mùa phù hợp đặc điểm từng nhóm khách (Kmiecik \& Antonio, 2026; Ramos Mir và cộng sự, 2026).
+  \item \textbf{Đóng góp về khung khuyến nghị quản trị doanh thu hai tầng:} Thay vì đưa ra nhận định chung chung, đề tài kết nối kết quả từ bảy kỹ năng để đề xuất các biện pháp có số liệu minh chứng theo hai cấp độ: (a) \textit{cấp độ từng lượt đặt cá nhân}, sử dụng mô hình phân loại và các luật NẾU\ldots{} THÌ\ldots{} làm tín hiệu cảnh báo sớm để xác nhận, nhắc lịch hoặc yêu cầu đặt cọc; và (b) \textit{cấp độ từng nhóm hồ sơ hành vi lượt đặt phòng}, điều chỉnh chính sách đặt cọc, chăm sóc đặt sớm, ưu đãi kênh đặt trực tiếp và định giá theo mùa phù hợp đặc điểm từng nhóm (Kmiecik \& Antonio, 2026; Ramos Mir và cộng sự, 2026).
 \end{enumerate}
 
 % ==============================================================================
@@ -637,7 +637,7 @@ Báo cáo được tổ chức thành năm chương nội dung chính kèm hệ 
   \item \textbf{Chương 2 --- Tổng quan tài liệu:} Hệ thống hóa các nghiên cứu gần đây (giai đoạn 2021--2026) về bài toán hủy phòng và quản trị doanh thu khách sạn, tổng hợp kết quả các công trình tiêu biểu trên cùng bộ dữ liệu \textit{Hotel Booking Demand}, lược khảo cơ sở phương pháp của các thuật toán học máy, các độ đo đánh giá mô hình và phương pháp đo mối liên hệ thống kê, đồng thời phân tích cơ hội cùng rủi ro của AI sinh tạo trong nghiên cứu du lịch để chỉ ra khoảng trống nghiên cứu của nhóm.
   \item \textbf{Chương 3 --- Dữ liệu và phương pháp:} Mô tả quy trình nghiên cứu tổng thể, nguồn gốc, giấy phép và 10 bước tiền xử lý dữ liệu; trình bày thiết kế chi tiết cho bảy bài toán kỹ năng cùng tiêu chí so sánh công cụ; mô tả cấu trúc khảo sát 14 câu hỏi trên Google Forms, nguyên tắc thiết kế câu lệnh (prompt) sáu thành phần, quy trình làm việc nhóm --- chia sẻ dữ liệu an toàn và mục Cam kết đạo đức nghiên cứu.
   \item \textbf{Chương 4 --- Kết quả và thảo luận:} Trình bày đầy đủ kết quả phân tích khám phá (EDA) và kết quả thực nghiệm của cả bảy kỹ năng kèm hệ thống bảng số liệu, ảnh quy trình và biểu đồ trực quan; tổng hợp bảng so sánh hiệu năng --- độ tin cậy giữa các công cụ (KNIME/Python, Looker Studio/Power BI/Python, Gemini/Julius AI); đồng thời thảo luận đối chiếu với các công trình quốc tế trước đây và so sánh xu hướng giữa khảo sát người Việt với dữ liệu Bồ Đào Nha.
-  \item \textbf{Chương 5 --- Kết luận và đề xuất:} Tổng kết câu trả lời định lượng cho bốn câu hỏi nghiên cứu, đề xuất hệ thống khuyến nghị hành động hai tầng (theo từng lượt đặt và theo từng phân khúc khách hàng) có số liệu chứng minh, chỉ rõ các hạn chế khách quan của dữ liệu và phương pháp, và gợi mở các hướng nghiên cứu phát triển trong tương lai.
+  \item \textbf{Chương 5 --- Kết luận và đề xuất:} Tổng kết câu trả lời định lượng cho bốn câu hỏi nghiên cứu, đề xuất hệ thống khuyến nghị hành động hai tầng (theo từng lượt đặt và theo từng nhóm hồ sơ hành vi đặt phòng) có số liệu chứng minh, chỉ rõ các hạn chế khách quan của dữ liệu và phương pháp, và gợi mở các hướng nghiên cứu phát triển trong tương lai.
   \item \textbf{Tài liệu tham khảo, Phụ lục và Đóng góp thành viên:} Bao gồm danh mục 19 tài liệu tham khảo định dạng chuẩn APA 7 (18/19 nguồn, tương đương 94,7\% xuất bản từ năm 2022 trở đi); bốn phụ lục trình bày bộ câu hỏi cùng ảnh chụp biểu mẫu khảo sát (Phụ lục~1), nhật ký câu lệnh AI đã sử dụng (Phụ lục~2), danh mục mã nguồn Python đối chiếu và tài nguyên triển khai (Phụ lục~3), ảnh chụp cấu hình các nút KNIME (Phụ lục~4); và trang cuối ghi rõ tỷ lệ đóng góp cùng thông tin giới thiệu của từng thành viên trong nhóm.
 \end{itemize}
 
