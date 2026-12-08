@@ -1,49 +1,71 @@
 % ==============================================================================
-% PHỤ LỤC 3 (PHỤ LỤC C): DANH MỤC MÃ NGUỒN PYTHON VÀ TÀI NGUYÊN TRIỂN KHAI
+% PHỤ LỤC 3: DANH MỤC MÃ NGUỒN PYTHON VÀ TÀI NGUYÊN TRIỂN KHAI
 % ==============================================================================
 
 \chapter{Danh mục mã nguồn Python đối chiếu và tài nguyên triển khai}\label{app:ma_nguon}
 
-Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME, đối chiếu số liệu Looker Studio và tái tạo biểu đồ khoa học trong báo cáo (tổng cộng \textbf{14 tệp kịch bản với 2.115 dòng mã}, cố định hạt giống \texttt{RANDOM\_\allowbreak SEED = 42}) được lưu đầy đủ trong kho mã nguồn và gói nén nộp bài (Bảng~\ref{tab:app_danh_muc_code}).
+Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME, kiểm định độ nhạy, đối chiếu số liệu Looker Studio và Power BI Desktop, làm sạch dữ liệu khảo sát, xác minh đầu ra AI và tái tạo biểu đồ trong báo cáo (tổng cộng \textbf{25 tệp kịch bản với 3.782 dòng mã}, cố định hạt giống \texttt{RANDOM\_\allowbreak SEED = 42}) được lưu đầy đủ trong kho mã nguồn và gói nén nộp bài (\bangref{tab:app_danh_muc_code}).
 
-\begin{table}[ht!]
-\centering
-\caption{Danh mục toàn bộ 14 kịch bản Python kiểm chứng thực nghiệm và tái tạo hình vẽ trong dự án}
-\label{tab:app_danh_muc_code}
-{\renewcommand{\baselinestretch}{1.0}\fontsize{9.5bp}{11.5bp}\selectfont
+{\renewcommand{\baselinestretch}{1.0}\fontsize{9.2bp}{11.0bp}\selectfont
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedleft\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedleft\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
+\caption{Danh mục toàn bộ 25 kịch bản Python kiểm chứng thực nghiệm và tái tạo hình vẽ trong dự án}
+\label{tab:app_danh_muc_code} \\
 \toprule
 \textbf{Phạm vi} & \textbf{Đường dẫn tệp mã nguồn} & \textbf{Số dòng} & \textbf{Chức năng chính và đầu ra} \\
 \midrule
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tiếp theo \bangref{tab:app_danh_muc_code}}} \\
+\toprule
+\textbf{Phạm vi} & \textbf{Đường dẫn tệp mã nguồn} & \textbf{Số dòng} & \textbf{Chức năng chính và đầu ra} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\textit{Xem tiếp trang sau}} \\
+\endfoot
+\bottomrule
+\endlastfoot
 KN 1 & \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak sklearn.py} & 269 & Đối chiếu Decision Tree (\texttt{min\_\allowbreak leaf=500}, 20 lá), xuất ROC và \texttt{so\_\allowbreak sanh\_\allowbreak knime\_\allowbreak python.csv} \\
+KN 1 & \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay\_\allowbreak kn1.py} & 236 & Kiểm định chồng lấn bản ghi trùng (31,08\%), tập bỏ trùng (86.957), chia theo thời gian 2015--2016 $\rightarrow$ 2017 và loại biến chỗ đỗ xe \\
 KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak chon\_\allowbreak k\_\allowbreak sklearn.py} & 113 & Tính SSE và Silhouette cho $k = 2\text{--}8$ (\texttt{k-means++}), vẽ \texttt{03\_\allowbreak chon\_\allowbreak k.png} \\
 KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak ve\_\allowbreak bieu\_\allowbreak do\_\allowbreak nhom.py} & 139 & Vẽ heatmap hồ sơ cụm, tỷ lệ hủy kèm mốc 37,5\% và cơ cấu kênh từ CSV KNIME \\
-KN 3 & \texttt{03\_\allowbreak dashboard/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak xu\_\allowbreak huong.py} & 177 & Kiểm chứng độc lập 100\% số liệu Looker Studio và xuất 8 tệp CSV tại \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/} \\
+KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak on\_\allowbreak dinh\_\allowbreak cum.py} & 172 & Kiểm định độ ổn định $k = 6$ qua 5 hạt giống (ARI = 0,9997) và tỷ lệ Silhouette âm theo từng cụm \\
+KN 3 & \texttt{03\_\allowbreak dashboard/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak xu\_\allowbreak huong.py} & 177 & Kiểm chứng độc lập 100\% số liệu Looker Studio và Power BI; xuất 8 tệp CSV tại \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/} \\
 KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak kiem\_\allowbreak tra\_\allowbreak luat.py} & 173 & Dịch 20 luật sang tiếng Việt, áp lên 35.761 lượt kiểm tra tái tạo khớp ma trận nhầm lẫn KNIME \\
 KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak muc\_\allowbreak quan\_\allowbreak trong.py} & 109 & Tổng hợp và vẽ biểu đồ 3 thước đo mức độ quan trọng đặc trưng (\texttt{muc\_\allowbreak quan\_\allowbreak trong.csv}) \\
 KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak chung\_\allowbreak minh.py} & 205 & Phân tích hồ sơ \texttt{Non Refund} (92,3\% đặt khối), tỷ lệ hủy theo \texttt{lead\_\allowbreak time} khi bỏ NR và chọn 8 luật \\
 KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak danh\_\allowbreak dau\_\allowbreak cay.py} & 62 & Đánh dấu các nhánh trọng yếu trên ảnh cây quyết định \\
 KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak so\_\allowbreak do\_\allowbreak doc\_\allowbreak luat.py} & 116 & Vẽ sơ đồ minh họa quy trình đọc nhánh thành luật NẾU\ldots{} THÌ\ldots{} (ví dụ L20) \\
-\midrule
-Báo cáo & \texttt{99\_\allowbreak report/\allowbreak baocao\_\allowbreak latex/\allowbreak figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01.py} & 180 & Xuất Hình~1.1 (doanh thu thực thu/thất thu và tỷ lệ hủy theo phân khúc, Okabe--Ito 300~dpi) \\
+KN 5 & \texttt{05\_\allowbreak hoiquy/\allowbreak python/\allowbreak kiem\_\allowbreak tra\_\allowbreak meal\_\allowbreak sc.py} & 75 & Kiểm chứng nguyên nhân hệ số dương của \texttt{meal=SC} do thiếu biến năm đến và phân khúc (\texttt{kiem\_\allowbreak tra\_\allowbreak meal\_\allowbreak sc.csv}) \\
+KN 5 & \texttt{05\_\allowbreak hoiquy/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak bo\_\allowbreak sung\_\allowbreak kn5.py} & 140 & Kiểm chứng sai số chuẩn vững HC3 (26/26 biến $p_{\text{HC3}} < 0{,}001$) và chia theo thời gian 2015--2016 $\rightarrow$ 2017 cho OLS \\
+KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.py} & 174 & Xóa dấu thời gian, ẩn danh 113 phản hồi, chuẩn hóa câu chọn nhiều và xuất bảng tần suất/Likert kiểm chứng \\
+KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.py} & 115 & Đối chiếu 192 chỉ số của Gemini và Julius AI với số tự tính (\texttt{bang\_\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.csv}) \\
+KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.py} & 76 & Tính bảng đối chiếu xu hướng giữa khảo sát người Việt ($n=81$) và dữ liệu khách sạn (\texttt{doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.csv}) \\
+KN 7 & \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak tao\_\allowbreak mau.py} & 33 & Lấy mẫu ngẫu nhiên không lặp 30.000 dòng (\texttt{seed=42}, 4,4~MB) phục vụ tải lên AI miễn phí \\
+KN 7 & \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak tinh\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.py} & 218 & Tính độc lập $\chi^2$, Cramér's $V$, $r$, $\rho$, Kruskal--Wallis, $\varepsilon^2$ và Fisher cho cả hai tập dữ liệu \\
+KN 7 & \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.py} & 378 & Kiểm chứng từng con số của Gemini (96/96) và Julius AI (57/57), xuất \texttt{bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv} \\
+\addlinespace[4pt]
+Báo cáo & \texttt{99\_\allowbreak report/\allowbreak baocao\_\allowbreak latex/\allowbreak figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01.py} & 180 & Xuất Hình~1.1 (giá trị doanh thu phòng ước tính/tiềm năng và tỷ lệ hủy theo phân khúc, Okabe--Ito 300~dpi) \\
 Báo cáo & \texttt{99\_\allowbreak report/\allowbreak baocao\_\allowbreak latex/\allowbreak figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01\_\allowbreak mo\_\allowbreak rong.py} & 145 & Xuất Hình~1.2 (tỷ lệ hủy theo 8 khoảng \texttt{lead\_\allowbreak time} và ADR 4 mùa) \\
 Báo cáo & \texttt{99\_\allowbreak report/\allowbreak baocao\_\allowbreak latex/\allowbreak figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch02.py} & 164 & Tính thống kê 9 biến định lượng và xuất Hình~2.3 (phân bố lệch phải và đường cong ADR 12 tháng) \\
 Báo cáo & \texttt{99\_\allowbreak report/\allowbreak baocao\_\allowbreak latex/\allowbreak figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch04\_\allowbreak eda.py} & 174 & Xuất Hình~4.1 (EDA 4 khung về đặt cọc, yêu cầu đặc biệt, loại khách và rò rỉ hậu kiểm) \\
 Báo cáo & \texttt{99\_\allowbreak report/\allowbreak baocao\_\allowbreak latex/\allowbreak figures/\allowbreak toi\_\allowbreak uu\_\allowbreak anh\_\allowbreak latex.py} & 89 & Tạo bản sao JPEG 4:4:4 tối ưu cho biên dịch XeLaTeX nhanh, giữ nguyên 100\% PNG gốc \\
-\bottomrule
-\end{tabular}
+Báo cáo & \texttt{99\_\allowbreak report/\allowbreak baocao\_\allowbreak latex/\allowbreak appendices/\allowbreak prompts/\allowbreak tao\_\allowbreak prompt\_\allowbreak tex.py} & 50 & Chuyển nguyên văn câu lệnh P10--P12 từ tệp văn bản sang mã nguồn LaTeX cho Phụ lục~2 \\
+\end{longtable}
 }
-\end{table}
 
-\section*{C.1. Tài nguyên trực tuyến và hướng dẫn tái lập}
+\section*{3.1. Tài nguyên trực tuyến và hướng dẫn tái lập}
 
+{\fontsize{12bp}{14bp}\selectfont\sloppy
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Bảng điều khiển tương tác Looker Studio (Kỹ năng~3, chế độ xem công khai Unlisted):}\\
-  \url{https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG}
+  \item \textbf{Bảng điều khiển tương tác Looker Studio và bản đối chiếu Power BI Desktop (Kỹ năng~3):}\\
+  Liên kết Looker Studio (chế độ xem công khai Unlisted): \url{https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG}.\\
+  Bản dựng lại trên Power BI Desktop lưu cục bộ tại \texttt{03\_\allowbreak dashboard/\allowbreak workflow/\allowbreak dashboard\_\allowbreak xu\_\allowbreak huong.pbix} (1,44~MB), kèm bản xuất \texttt{dashboard\_\allowbreak xu\_\allowbreak huong.pdf} và hướng dẫn cấu hình DAX tại \texttt{huong\_\allowbreak dan\_\allowbreak power\_\allowbreak bi.md}.
   \item \textbf{Dữ liệu nguồn công khai (CC BY 4.0):}\\
   \url{https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand} (tệp sạch dùng chung lưu tại \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv}, 119.203 dòng $\times$ 35 cột, 17,3~MB).
   \item \textbf{Gói quy trình KNIME 5.12.0 đã lưu kèm kết quả chạy:} gồm bốn tệp \texttt{01\_\allowbreak phanloai/\allowbreak workflow/\allowbreak phanloai.knwf}, \texttt{02\_\allowbreak gomnhom/\allowbreak workflow/\allowbreak gomnhom.knwf}, \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak workflow/\allowbreak dien\_\allowbreak giai\_\allowbreak luat.knwf} và \texttt{05\_\allowbreak hoiquy/\allowbreak workflow/\allowbreak hoiquy.knwf}.
-  \item \textbf{Kịch bản tiền xử lý và kho GitHub:} \textit{[Chờ bổ sung kịch bản \texttt{tien\_\allowbreak xu\_\allowbreak ly.py} từ máy thành viên phụ trách tiền xử lý và đường dẫn kho GitHub của nhóm trước khi đóng gói zip nộp bài.]}
+  \item \textbf{Kho mã nguồn GitHub của nhóm:} \url{https://github.com/lnbn1996/cns_nc} (lưu trữ toàn bộ mã nguồn LaTeX, tệp quy trình KNIME, bảng điều khiển Power BI, 25 kịch bản Python đối chiếu, bảng kết quả CSV và nhật ký câu lệnh AI).
+  \item \textbf{Kịch bản tiền xử lý dữ liệu:} Quy trình 10 bước chuẩn hóa (\bangref{tab:ch03_tien_xu_ly}) tạo tệp dùng chung \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv}; kịch bản \texttt{tien\_\allowbreak xu\_\allowbreak ly.py} được đính kèm trong gói nén nộp bài cùng toàn bộ mã nguồn và dữ liệu của nhóm.
 \end{enumerate}
-% TODO: Đính kèm trích đoạn tien_xu_ly.py và link kho GitHub của nhóm khi chốt nộp bài.
+}
+% Ghi chú: bổ sung tệp tien_xu_ly.py từ máy thành viên vào gói nén nộp bài trước khi gửi.

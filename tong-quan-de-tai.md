@@ -10,7 +10,7 @@
 
 ### 1.1. Môn học và đề bài
 
-- **Môn:** Năng lực số nâng cao, mã **CT999**, chương trình cao học, Trường CNTT&TT, Đại học Cần Thơ.
+- **Môn:** Công nghệ số nâng cao, mã **CT999**, chương trình cao học, Trường CNTT&TT, Đại học Cần Thơ.
 - **Đề bài:** `docs/BTH-nhom.pdf` (ngoài repo, ở máy của một thành viên), tóm tắt như sau:
   - Chọn 1 lĩnh vực trong A (Giáo dục), B (Đô thị thông minh), C (Y tế thông minh). Nhóm chọn **D (lĩnh vực tự chọn)**, được phép nếu đáp ứng đủ các yêu cầu như A–C.
   - Làm **đủ 7 bài toán**. Giảng viên đã xác nhận phải làm cả 7 bài.
@@ -431,7 +431,7 @@ Chỉ dùng số tính từ file, không dùng kiến thức bên ngoài; nếu 
 
 **Lời giới thiệu đầu Form:**
 
-> **Khảo sát thói quen đặt phòng khách sạn.** Khảo sát phục vụ bài tập học phần Năng lực số nâng cao (CT999). Chỉ dành cho người từ 18 tuổi trở lên, mất khoảng 5 phút. Việc tham gia là tự nguyện, bạn có thể dừng bất cứ lúc nào. Form **không thu thập họ tên, email, số điện thoại hay nơi ở**; câu trả lời được ẩn danh, chỉ dùng để tổng hợp thống kê chung và không chia sẻ cho bên thứ ba. Bằng việc gửi câu trả lời, bạn đồng ý cho nhóm sử dụng dữ liệu ẩn danh này cho mục đích học tập.
+> **Khảo sát thói quen đặt phòng khách sạn.** Khảo sát phục vụ bài tập học phần Công nghệ số nâng cao (CT999). Chỉ dành cho người từ 18 tuổi trở lên, mất khoảng 5 phút. Việc tham gia là tự nguyện, bạn có thể dừng bất cứ lúc nào. Form **không thu thập họ tên, email, số điện thoại hay nơi ở**; câu trả lời được ẩn danh, chỉ dùng để tổng hợp thống kê chung và không chia sẻ cho bên thứ ba. Bằng việc gửi câu trả lời, bạn đồng ý cho nhóm sử dụng dữ liệu ẩn danh này cho mục đích học tập.
 
 **Cài đặt Form:**
 - tắt "Thu thập địa chỉ email";
@@ -502,7 +502,7 @@ Bảng kết quả sẽ có khoảng 20–25 cột, do có câu ma trận và c�
 - Các đoạn văn mẫu (lipsum) phải xóa.
 
 ### Phần đầu
-1. **Bìa chính và bìa phụ** (`front_01_bia.tex`, `front_01b_bia_phu.tex`): ĐẠI HỌC CẦN THƠ – TRƯỜNG CNTT&TT; "BÁO CÁO BÀI TẬP NHÓM CUỐI KỲ – HỌC PHẦN: NĂNG LỰC SỐ NÂNG CAO (CT999)"; tên đề tài tiếng Việt và tiếng Anh; giảng viên hướng dẫn; 3 học viên kèm mã số; chuyên ngành, lớp; "Cần Thơ, tháng 12/2026".
+1. **Bìa chính và bìa phụ** (`front_01_bia.tex`, `front_01b_bia_phu.tex`): ĐẠI HỌC CẦN THƠ – TRƯỜNG CNTT&TT; "BÁO CÁO BÀI TẬP NHÓM CUỐI KỲ – HỌC PHẦN: CÔNG NGHỆ SỐ NÂNG CAO (CT999)"; tên đề tài tiếng Việt và tiếng Anh; giảng viên hướng dẫn; 3 học viên kèm mã số; chuyên ngành, lớp; "Cần Thơ, tháng 12/2026".
 2. **Lời cảm ơn** (tùy chọn).
 3. **Tóm tắt** tiếng Việt và **Abstract** tiếng Anh, 200–300 từ: bối cảnh, dữ liệu, 7 phương pháp, kết quả chính có số liệu, kết luận. Thêm 4–6 từ khóa. *Viết sau cùng.*
 4. **Mục lục, Danh sách bảng, Danh sách hình**: tự sinh.

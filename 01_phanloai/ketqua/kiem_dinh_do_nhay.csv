@@ -1,0 +1,7 @@
+kich_ban,n_train,n_test,ty_le_huy_test_pct,moc_co_so_pct,accuracy,precision_huy,recall_huy,f1_huy,roc_auc,so_la,chong_lan_35_cot_pct
+70/30 ngau nhien - Tap day du (119.203),83442,35761,37.07,62.93,0.8099,0.8119,0.6343,0.7122,0.868,92,31.08
+70/30 ngau nhien - Chi dong test khong trung train,83442,24647,26.74,73.26,0.7903,0.6423,0.4871,0.554,0.8057,92,0.0
+70/30 ngau nhien - Tap bo trung lap (86.957),60869,26088,27.31,72.69,0.7861,0.6667,0.4337,0.5256,0.7954,87,0.0
+Theo thoi gian (2015-2016 -> 2017) - Tap day du,78584,40619,38.74,61.26,0.7589,0.771,0.5369,0.633,0.8176,92,0.0
+Theo thoi gian (2015-2016 -> 2017) - Tap bo trung,55413,31544,31.77,68.23,0.7374,0.6402,0.396,0.4893,0.7603,77,0.0
+70/30 ngau nhien - Loai bien cho do xe (11 bien),83442,35761,37.07,62.93,0.809,0.8245,0.6161,0.7052,0.8596,101,31.08

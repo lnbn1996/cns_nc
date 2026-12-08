@@ -6,15 +6,15 @@
 
 Phụ lục này trình bày toàn văn bộ 14 câu hỏi khảo sát ẩn danh trên Google Forms phục vụ Kỹ năng~6 (\texttt{06\_\allowbreak khaosat/}) và đối chiếu xu hướng với bộ dữ liệu \textit{Hotel Booking Demand} (2015--2017).
 
-\section*{A.1. Lời giới thiệu và cài đặt bảo vệ quyền riêng tư}
+\section*{1.1. Lời giới thiệu và cài đặt bảo vệ quyền riêng tư}
 
 \begin{quote}\fontsize{11.5bp}{13.5bp}\selectfont
-\noindent\textbf{Khảo sát thói quen đặt phòng khách sạn.} Khảo sát phục vụ bài tập học phần Năng lực số nâng cao (CT999). Chỉ dành cho người từ 18 tuổi trở lên, mất khoảng 5 phút. Việc tham gia là tự nguyện, bạn có thể dừng bất cứ lúc nào. Biểu mẫu \textbf{không thu thập họ tên, email, số điện thoại hay nơi ở}; câu trả lời được ẩn danh, chỉ dùng để tổng hợp thống kê chung và không chia sẻ cho bên thứ ba. Bằng việc gửi câu trả lời, bạn đồng ý cho nhóm sử dụng dữ liệu ẩn danh này cho mục đích học tập.
+\noindent\textbf{Khảo sát thói quen đặt phòng khách sạn.} Khảo sát phục vụ bài tập học phần Công nghệ số nâng cao (CT999). Chỉ dành cho người từ 18 tuổi trở lên, mất khoảng 5 phút. Việc tham gia là tự nguyện, bạn có thể dừng bất cứ lúc nào. Biểu mẫu \textbf{không thu thập họ tên, email, số điện thoại hay nơi ở}; câu trả lời được ẩn danh, chỉ dùng để tổng hợp thống kê chung và không chia sẻ cho bên thứ ba. Bằng việc gửi câu trả lời, bạn đồng ý cho nhóm sử dụng dữ liệu ẩn danh này cho mục đích học tập.
 \end{quote}
 
 \noindent\textbf{Cấu hình bắt buộc trên Google Forms:} (1) tắt tùy chọn \textit{Thu thập địa chỉ email}; (2) không yêu cầu đăng nhập tài khoản Google; (3) không bật \textit{Giới hạn 1 phản hồi} (tránh ép đăng nhập); và (4) xóa cột dấu thời gian (\textit{Timestamp}) khỏi tệp CSV xuất ra trước khi lưu \texttt{phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv} và trước khi tải lên Gemini hoặc Julius AI.
 
-\section*{A.2. Nội dung 14 câu hỏi khảo sát (nhóm A--G)}
+\section*{1.2. Nội dung 14 câu hỏi khảo sát (nhóm A--G)}
 
 \noindent\textbf{Phần A --- Hồ sơ ẩn danh}
 \begin{enumerate}[leftmargin=*, start=1]
@@ -32,9 +32,9 @@ Phụ lục này trình bày toàn văn bộ 14 câu hỏi khảo sát ẩn danh
 
 \noindent\textbf{Phần C --- Hành vi hủy phòng} \textit{(đối chiếu \texttt{is\_\allowbreak canceled}, \texttt{deposit\_\allowbreak type})}
 \begin{enumerate}[leftmargin=*, start=7]
-  \item Bạn đã từng hủy hoặc đổi lịch đặt phòng chưa? \textit{(Chọn 1: Chưa / 1 lần / 2 lần trở lên)}
+  \item Bạn đã từng hủy hoặc đổi lịch đặt phòng chưa? \textit{(Chọn 1: Chưa / 1 lần / 2~lần trở~lên)}
   \item Nếu đã từng, lý do chính là gì? \textit{(Chọn nhiều, không bắt buộc: Thay đổi kế hoạch / Tìm được giá tốt hơn / Công việc hoặc sức khỏe / Thời tiết hoặc thiên tai / Đặt nhiều nơi để so sánh / Khác)}
-  \item Mức độ đồng ý với phát biểu: ``Chính sách hủy miễn phí khiến tôi dễ quyết định đặt phòng hơn.'' \textit{(Thang Likert 1 = Hoàn toàn không đồng ý \ldots{} 5 = Hoàn toàn đồng ý)}
+  \item Mức độ đồng ý với phát biểu: ``Chính sách hủy miễn phí khiến tôi dễ quyết định đặt phòng hơn.'' \textit{(Thang Likert 1 = Hoàn toàn không đồng ý \ldots{} 5 = Hoàn~toàn đồng~ý)}
 \end{enumerate}
 
 \noindent\textbf{Phần D --- Yếu tố lựa chọn khách sạn}
@@ -58,11 +58,11 @@ Phụ lục này trình bày toàn văn bộ 14 câu hỏi khảo sát ẩn danh
   \item Điều khiến bạn ngại đặt phòng hoặc muốn hủy phòng nhất là gì? \textit{(Văn bản ngắn, không bắt buộc)}
 \end{enumerate}
 
-\section*{A.3. Đường dẫn và ảnh chụp biểu mẫu thực tế}
+\section*{1.3. Đường dẫn và ảnh chụp biểu mẫu thực tế}
 
-Biểu mẫu được mở trên Google Forms trong các ngày 04--07/12/2026 và thu được 113 phản hồi. Hình~\ref{fig:app_form} là ảnh chụp giao diện biểu mẫu thực tế (bản gốc: \texttt{06\_\allowbreak khaosat/\allowbreak hinh/\allowbreak 01\_\allowbreak form.png}).
+Biểu mẫu được mở trên Google Forms trong các ngày 04--07/12/2026 và thu được 113 phản hồi. \hinhref{fig:app_form} là ảnh chụp giao diện biểu mẫu thực tế (bản gốc: \texttt{06\_\allowbreak khaosat/\allowbreak hinh/\allowbreak 01\_\allowbreak form.png}).
 
-\noindent\textbf{Đường dẫn biểu mẫu:} \textit{[chờ bổ sung đường dẫn Google Forms]}
+\noindent\textbf{Đường dẫn biểu mẫu:} \url{https://forms.gle/Mbu4atW2HNXnvoYw5} (đã đóng nhận phản hồi sau ngày 07/12/2026).
 
 \begin{figure}[!htbp]
 \centering
@@ -70,4 +70,3 @@ Biểu mẫu được mở trên Google Forms trong các ngày 04--07/12/2026 v�
 \caption{Giao diện biểu mẫu khảo sát ``Thói quen đặt phòng khách sạn'' trên Google Forms}
 \label{fig:app_form}
 \end{figure}
-% TODO: Điền đường dẫn Google Forms khi nhóm cung cấp.

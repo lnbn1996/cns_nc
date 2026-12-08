@@ -1,0 +1,4 @@
+kich_ban,n_test,r2,rmse,mae,ghi_chu
+OLS Python (70/30 ngau nhien),22015,0.5304,32.38,23.76,"HC3 vung: 26/26 bien p<0.001, 26/26 bien p<0.05; SE_HC3/SE_OLS max=1.73x"
+OLS Python (theo thoi gian 2015-2016 -> 2017),24528,0.5136,35.97,25.7,"n_train=48855, lech trung binh +15.98 EUR do xu huong tang gia 2017"
+OLS Python (70/30 + kiem soat bien nam),22015,0.5652,31.15,23.06,Tang R2 do nam bat xu huong gia tang qua 2015-2017

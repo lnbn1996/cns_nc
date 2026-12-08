@@ -2,7 +2,7 @@ Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026
 Mục đích: Nhờ AI hướng dẫn từng bước dựng workflow KNIME cho Kỹ năng 4 (diễn giải luật cây quyết định của Kỹ năng 1)
 File đính kèm: không (AI tự đọc tong-quan-de-tai.md, huong-dan-lam-viec.md và kết quả 01_phanloai/ trong repo)
 --- PROMPT ---
-Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Năng lực số nâng cao (CT999, cao học).
+Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Công nghệ số nâng cao (CT999, cao học).
 Trước tiên hãy đọc hai file ở thư mục gốc repo:
 - tong-quan-de-tai.md: thông tin đề tài, dữ liệu, cách làm từng kỹ năng, outline báo cáo (nguồn thông tin chính);
 - huong-dan-lam-viec.md: quy tắc làm việc (mục 3).

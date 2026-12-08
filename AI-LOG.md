@@ -11,12 +11,12 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 | 0 | Báo cáo tiến độ, chọn đề tài | `_bk/baocao_tiendo/` (chỉ có ở máy Ngọc) | Ngọc | Xong slide, kịch bản, danh mục tham khảo | 01/12/2026 |
 | 1 | Phân loại (KNIME) | `01_phanloai/` | Ngọc | Xong (KNIME + đối chiếu Python) | 02/12/2026 |
 | 2 | Gom nhóm (KNIME) | `02_gomnhom/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong** (k = 6, KNIME + đối chiếu Python, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu); prompt P2 soạn sau | 03/12/2026 |
-| 3 | Dashboard (Looker Studio) | `03_dashboard/` | Hằng | **Xong** (link Looker Studio Unlisted, 9 ảnh View, 8 CSV, Python đối chiếu, `nhan-xet.md`) | 06/12/2026 |
+| 3 | Dashboard (Looker Studio & Power BI) | `03_dashboard/` | Hằng | **Xong** (link Looker Studio Unlisted, Power BI `.pbix`/`.pdf` + 2 ảnh, 9 ảnh Looker View, 8 CSV, Python đối chiếu, `nhan-xet.md`) | 08/12/2026 |
 | 4 | Diễn giải luật cây (KNIME) | `04_dien_giai_luat/` | Ngọc | Xong (KNIME + kiểm chứng Python, `nhan-xet.md`); đã đối chiếu nhóm khách ở kỹ năng 2 | 02/12/2026 |
 | 5 | Hồi quy (KNIME) | `05_hoiquy/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: tuyến tính (R² 0,541; RMSE 31,83), Random Forest/Tree Ensemble (R² 0,648; RMSE 27,87), đối chứng tất cả lượt (R² 0,523); `.knwf`, CSV, ảnh, `nhan-xet.md` (diễn giải hệ số, so sánh, kết luận) | 04/12/2026 |
 | 6 | Phân tích khảo sát (AI) | `06_khaosat/` | Ngọc (tạm ghi, chia lại tên sau) | **Xong**: 113 phản hồi (81 trả lời đủ); Gemini ("Neon", gói Education) và Julius 1.5 Lite (Free) cùng 192/192 chỉ số đúng; `nhan-xet.md` (kết quả, chủ đề câu 14, so sánh công cụ, đối chiếu dữ liệu khách sạn) | 07/12/2026 |
 | 7 | Tìm mối liên hệ (AI) | `07_moilienhe/` | An | **Xong**: mẫu 30.000 dòng (seed 42) + khảo sát n = 81; Gemini ("Neon", gói Education) và Julius 1.5 Lite (Free) mỗi công cụ 10 mối liên hệ khách sạn; kiểm chứng Gemini 96/96, Julius 57/57 số đúng; Gemini không hiệu chỉnh kiểm định bội, Julius bỏ sót PRT/previous_cancellations; `nhan-xet.md` | 07/12/2026 |
-| 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | Đạt **~85%**: xong Chương 1–2, Chương 3 (85%), Chương 4 (4.1–4.6 & 4.9–4.10), Chương 5 (80%), APA 7, Tóm tắt/Abstract, Phụ lục 1–4 & khung Trang đóng góp; chỉ còn chờ KN6–7, `tien_xu_ly.py`, ảnh 3.8, Phụ lục 5 và ảnh/% thành viên | 06/12/2026 |
+| 8 | Báo cáo LaTeX | `99_report/baocao_latex/` | Cả nhóm | **Hoàn thiện nội dung 7/7 kỹ năng** (Tóm tắt/Abstract, Chương 1–5, APA 7, Phụ lục 1–4, Trang đóng góp 34/33/33%); đã đổi tên môn *Công nghệ số nâng cao*, bổ sung link Form & GitHub, chuẩn hóa 145 tham chiếu chéo và văn phong học thuật; chỉ còn bổ sung `tien_xu_ly.py` và ảnh chân dung/đơn vị công tác khi đóng gói zip | 08/12/2026 |
 
 ## Việc còn mở
 
@@ -30,15 +30,15 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 5 – ảnh toàn workflow `hinh/01_workflow.png`, export `workflow/hoiquy.knwf` (04/12/2026; export lại sau khi sửa tiêu đề biểu đồ).
 - [ ] Kỹ năng 5 – (tùy chọn) đối chiếu Python `LinearRegression` cùng biến, chia 70/30.
 - [x] Kỹ năng 5 – **đã kiểm tra 08/12/2026** (`05_hoiquy/python/kiem_tra_meal_sc.py`): dấu dương do thiếu biến năm đến và phân khúc; thêm cả hai thì SC = −5,55 EUR so với BB. Đã sửa `nhan-xet.md` và Mục 4.6 báo cáo. Ghi chú gốc: hệ số `meal=SC` = +2,51 (p = 4,3·10⁻⁷), tức không ăn lại đắt hơn BB, ngược kỳ vọng. `nhan-xet.md` mục 3.1 mới nêu khả năng "SC tập trung ở một số kênh/khách sạn mà mô hình không đưa vào", **chưa kiểm chứng**. Hướng kiểm tra: phân bố SC theo `hotel`, `market_segment`, `distribution_channel` và ADR trung bình của SC so với BB trong từng nhóm. Kiểm tra xong thì sửa hoặc giữ câu trong `nhan-xet.md`.
-- [ ] Kỹ năng 5 – **cần xác nhận sau** (người dùng sẽ quay lại): Random Forest KNIME (Tree Ensemble) R² 0,648, còn bản đối chiếu Python (scikit-learn, 100 cây) R² ~0,73. `nhan-xet.md` mục 2 ghi nguyên nhân "có thể do cách xử lý biến định danh (KNIME tách nhị phân trên chuỗi, scikit-learn dùng biến giả)", **chưa kiểm chứng**; số chính thức lấy từ KNIME. Hướng kiểm tra: so cấu hình hai bên (số biến mỗi nút, kích thước nút tối thiểu, cách mã hóa biến định danh) hoặc chạy Python với cấu hình gần KNIME nhất. Quyết định có nêu chênh lệch này trong báo cáo (phần so sánh công cụ) hay không.
+- [x] Kỹ năng 5 – **đã xử lý 08/12/2026** (`05_hoiquy/python/kiem_dinh_bo_sung_kn5.py`): giải thích rõ chênh lệch RF KNIME ($R^2 = 0{,}648$, tách nhị phân trên biến chuỗi, $\sqrt{p}$ thuộc tính/nút) và Python chẩn đoán ($\sim 0{,}73$, one-hot 26 biến giả, `max_features=1,0`); đồng thời kiểm chứng sai số chuẩn vững HC3 (26/26 biến giữ $p_{\text{HC3}} < 0{,}001$) và chia theo thời gian 2015–2016 $\rightarrow$ 2017 ($R^2 = 0{,}514$, lệch $+15{,}98$ EUR).
 - [x] Kỹ năng 5 – `nhan-xet.md` mục 3 (diễn giải hệ số) và 5 (kết luận); mục 6 `tong-quan-de-tai.md`; `05_hoiquy/README.md` (04/12/2026).
 - [ ] Kỹ năng 2 – (tùy chọn) đổi cách gọi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md` và chú thích hình 03; ghi rõ đồ thị SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
-- [ ] Kỹ năng 3 – **cần xác nhận sau khi xong các kỹ năng chính** (báo Hằng): bảng so sánh công cụ ở mục 3 `03_dashboard/nhan-xet.md` có cột **Power BI Desktop** nhưng nhóm không làm thật (không có `.pbix`/ảnh); các nhận định như "45–60 phút, cần làm quen DAX" là ước đoán. Đề không yêu cầu Power BI; Looker Studio + Python (có script thật) đã đủ "≥ 2 công cụ". Chọn: (a) bỏ cột Power BI, thêm 1 câu lý do không chọn; hoặc (b) giữ nhưng ghi rõ "đánh giá theo tài liệu, không thực nghiệm".
+- [x] Kỹ năng 3 – **đã dựng bản Power BI Desktop thực tế (08/12/2026)**: `03_dashboard/workflow/dashboard_xu_huong.pbix`, `dashboard_xu_huong.pdf`, 2 ảnh đối chiếu và cập nhật vào Chương 1, 3, 4.
 - [ ] Kỹ năng 3 – **cần xác nhận sau** (báo Hằng): câu ở mục 2.4 `nhan-xet.md` "biến động hủy của City Hotel chịu tác động mạnh từ các đợt đặt khối `Non Refund`" nên viết nhẹ lại (tương quan theo tháng giữa tỷ lệ hủy và tỷ lệ Non Refund của City ≈ 0,43, mức vừa); câu "Direct không tốn hoa hồng đại lý" (mục 2.5) là suy luận, cần thêm nhãn "(suy luận)".
-- [ ] Phân công kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026).
+- [x] Phân công và hoàn thành Kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026; kỹ năng 6 hoàn thành 07/12/2026).
 - [x] Chốt nguồn dữ liệu kỹ năng 6: Google Form tự lập (113 phản hồi, 04–07/12/2026; đã tắt nhận câu trả lời).
 - [x] Kỹ năng 6 – chạy prompt P2 trên Gemini và Julius AI, ảnh ở `06_khaosat/hinh/`, `ketqua/bang_kiem_chung_ai.csv`, `nhan-xet.md` (07/12/2026).
-- [ ] Kỹ năng 6 – (tùy chọn) ghi link Form vào `06_khaosat/README.md`; ghi thời gian chạy Gemini/Julius nếu muốn đưa vào tiêu chí "thời gian, công sức" (hiện ghi "chưa ghi lại").
+- [x] Kỹ năng 6 – đã ghi link Form (`https://forms.gle/Mbu4atW2HNXnvoYw5`) vào `06_khaosat/README.md` và Phụ lục 1 báo cáo (08/12/2026); thời gian chạy Gemini/Julius của KN6 chưa ghi lại.
 - [x] Kỹ năng 7 – chạy P1 (khách sạn) và P2 (khảo sát) trên Gemini và Julius AI, `ketqua/bang_moi_lien_he.csv`, `nhan-xet.md` (07/12/2026).
 - [x] Kỹ năng 7 – cột phụ trách hàng 7: trả lại "An" theo phân công ban đầu (xác nhận 07/12/2026).
 - [x] Kỹ năng 7 – thời gian chạy (giờ gửi prompt → giờ trả lời xong, ngày 07/12/2026, chính xác đến phút): Gemini P1 15:29–15:33 (4 phút), P2 15:55–16:05 (10 phút); Julius P1 15:35–15:36 (1 phút), P2 16:22–16:24 (2 phút). Đã ghi vào tiêu chí 2, mục 6 `07_moilienhe/nhan-xet.md`.
@@ -48,6 +48,19 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
 
 ## Nhật ký
+
+### 08/12/2026 – Trợ lý AI (Antigravity) – Rà soát tổng thể báo cáo, đồng bộ 7 kỹ năng và chuẩn hóa văn phong học thuật
+
+- **Đồng bộ nội dung toàn báo cáo sau khi hoàn thành KN6, KN7 và Power BI Desktop:**
+  - Cập nhật Chương 1 (`ch01_sec01_dat_van_de.tex`): bổ sung Power BI Desktop vào Mục tiêu tổng quát, Hình 1.4, Bảng 1.4, Hình 1.5 và Bố cục; thống nhất ký hiệu hệ thống `Phụ lục 1--4` khớp cấu hình QĐ 1799 ở `app_main.tex`.
+  - Cập nhật Chương 4 (`ch04_main.tex`): đồng bộ Mục 4.10.1–4.10.2 từ "năm kỹ năng/năm bài toán" sang đầy đủ bảy kỹ năng kèm liên kết KN6–7; xóa ghi chú chờ cũ ở Mục 4.8.
+  - Cập nhật Chương 5 (`ch05_main.tex`): bổ sung Power BI Desktop, Gemini và Julius AI ở Mục 5.1; sửa mâu thuẫn "ba trụ cột" và mở rộng Bảng 5.2 lên 5 trụ cột (tích hợp khuyến nghị từ khảo sát người Việt KN6); bỏ cụm "phần thực nghiệm AI còn mở" ở Mục 5.3.
+  - Cập nhật Phụ lục 1–4 (`app_sec01..04`) và Từ viết tắt (`front_09_danhmuc_viettat.tex`): thống nhất đánh số tiểu mục `1.1–4.4`, bổ sung đủ **22 script Python (3.234 dòng mã)** và tài nguyên Power BI vào Phụ lục 3, ẩn tên thành viên cá nhân ở Phụ lục 2 theo quy tắc `huong-dan-lam-viec.md`, bổ sung từ viết tắt `BI, DAX, IQR, OLS, PMS`.
+- **Chuẩn hóa văn phong nghiên cứu nghiêm túc & sửa cảnh báo bố cục LaTeX:**
+  - Hiệu chỉnh 9 vị trí diễn đạt cảm tính/khẩu ngữ ở Tóm tắt, Chương 2, 4, 5 sang văn phong khoa học trung tính; bổ sung từ khóa `Power BI, Gemini, Julius AI` ở Tóm tắt/Abstract.
+  - Sửa cảnh báo `Float too large` ở Phụ lục 4 (`fig:app_kn5_cfg2`), `Overfull \hbox` ở Trang đóng góp (`app_sec05_dong_gop.tex`) và Phụ lục 2 (`app_sec02_minh_chung.tex`).
+  - Đổi đồng bộ toàn bộ tên học phần từ `Năng lực số nâng cao (CT999)` sang `Công nghệ số nâng cao (CT999)` trên toàn bộ báo cáo LaTeX (bìa chính, bìa phụ, Chương 1, Phụ lục 1–2), tài liệu gốc (`README.md`, `tong-quan-de-tai.md`, `huong-dan-lam-viec.md`) và các tệp prompt (`01_`–`06_`).
+  - **Hoàn thiện theo báo cáo phản biện học thuật sơ bộ:** chuẩn hóa 145 tham chiếu chéo bấm được cả cụm (màu đen), chuẩn hóa 48/48 bảng theo mẫu 3 đường ngang `booktabs`, xử lý từ mồ côi & khoảng trống dư thừa; bổ sung 3 kịch bản Python kiểm định độ nhạy (`kiem_dinh_do_nhay_kn1.py`, `kiem_dinh_on_dinh_cum.py`, `kiem_dinh_bo_sung_kn5.py`), bảng luồng lọc cỡ mẫu thống nhất (`119.203 → 117.393 → 117.387 → 73.383`), bảng kiểm tra thời điểm khả dụng 12 biến KN1, quy ước đơn vị phân tích nhóm hồ sơ hành vi lượt đặt phòng, cách gọi giá trị doanh thu phòng ước tính/tiềm năng, sai số chuẩn vững HC3 và kiểm chứng chia theo thời gian.
 
 ### 07/12/2026 (tối) – Ngọc (cùng Claude) – Kỹ năng 7: tìm và kiểm chứng mối liên hệ
 

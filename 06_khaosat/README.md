@@ -4,6 +4,7 @@
 - **Trạng thái:** Xong (07/12/2026): 113 phản hồi (81 trả lời đủ); Gemini và Julius 192/192 chỉ số đúng; `nhan-xet.md` gồm kết quả, so sánh công cụ, đối chiếu dữ liệu khách sạn
 - **Mục tiêu:** Hiểu hành vi và thái độ đặt, hủy phòng của khách hàng qua khảo sát ẩn danh.
 - **Dữ liệu:** Google Form do nhóm tự thu (ẩn danh)
+- **Link Google Form:** https://forms.gle/Mbu4atW2HNXnvoYw5 (đã đóng nhận phản hồi sau 07/12/2026)
 - **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 6).
 
 ## Đầu ra cần có

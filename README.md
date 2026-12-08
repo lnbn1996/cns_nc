@@ -2,7 +2,7 @@
 
 *Mining Hotel Booking Data to Understand Customer Behavior: Cancellation Prediction, Customer Segmentation, Room Price Modeling and Seasonal Demand*
 
-Bài tập nhóm cuối kỳ môn **Năng lực số nâng cao (CT999)**, chương trình cao học.
+Bài tập nhóm cuối kỳ môn **Công nghệ số nâng cao (CT999)**, chương trình cao học.
 
 ## Giới thiệu
 

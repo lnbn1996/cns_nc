@@ -24,6 +24,7 @@
 \setmonofont{Courier New}
 \usepackage{graphicx}
 \usepackage{setspace}
+\usepackage[all]{nowidow}        % Ngăn dòng mồ côi đầu/cuối trang (widow/orphan lines)
 \usepackage{caption}
 
 % Ngăn chặn hoàn toàn việc chèn trang trắng rỗng giữa các chương
@@ -38,7 +39,7 @@
   labelsep=colon,
   justification=raggedright,
   singlelinecheck=false,
-  skip=6pt
+  skip=4pt
 }
 \captionsetup[figure]{
   font={size12},
@@ -46,7 +47,7 @@
   textfont=normalfont,
   labelsep=colon,
   justification=centering,
-  skip=6pt
+  skip=4pt
 }
 
 \usepackage{float}
@@ -62,9 +63,13 @@
 % Trang chỉ có bảng/hình: căn lên đầu trang thay vì căn giữa theo chiều dọc (mặc định của LaTeX)
 \makeatletter
 \setlength{\@fptop}{0pt}
-\setlength{\@fpsep}{12pt plus 2pt}
+\setlength{\@fpsep}{8pt plus 2pt}
 \setlength{\@fpbot}{0pt plus 1fil}
 \makeatother
+% Co gọn khoảng trống giữa văn bản và bảng/hình để dàn trang chặt chẽ
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \usepackage{multirow}
 \usepackage{minitoc}
 \usepackage{tikz}
@@ -98,13 +103,20 @@
 \definecolor{linkColor}{HTML}{1B365D}
 \usepackage[hidelinks,colorlinks=true,citecolor=linkColor,linkcolor=black,urlcolor=blue]{hyperref}
 
+% Tham chiếu chéo (cross-reference) bấm được cả cụm, giữ màu đen theo chuẩn QĐ 1799
+\DeclareRobustCommand{\hinhref}[1]{\hyperref[#1]{Hình~\ref*{#1}}}
+\DeclareRobustCommand{\bangref}[1]{\hyperref[#1]{Bảng~\ref*{#1}}}
+\DeclareRobustCommand{\mucref}[1]{\hyperref[#1]{Mục~\ref*{#1}}}
+\DeclareRobustCommand{\chuongref}[1]{\hyperref[#1]{Chương~\ref*{#1}}}
+\DeclareRobustCommand{\phulucref}[1]{\hyperref[#1]{Phụ lục~\ref*{#1}}}
+
 % Cấu hình cỡ chữ 13bp (tương đương 13pt Word với font Times New Roman từ fontspec)
 \makeatletter
 \DeclareRobustCommand\normalsize{%
    \@setfontsize\normalsize{13bp}{15bp}%
-   \abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@
-   \abovedisplayshortskip \z@ \@plus3\p@
-   \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+   \abovedisplayskip 8\p@ \@plus2\p@ \@minus3\p@
+   \abovedisplayshortskip \z@ \@plus2\p@
+   \belowdisplayshortskip 5\p@ \@plus2\p@ \@minus2\p@
    \belowdisplayskip \abovedisplayskip
    \let\@listi\@listI}
 \let\@normalsize\normalsize
@@ -133,7 +145,7 @@
   {0.5ex}
   {\fontsize{14bp}{17bp}\selectfont\bfseries\MakeUppercase}
   []
-\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+\titlespacing*{\chapter}{0pt}{-22pt}{14pt}
 \titleformat{name=\chapter,numberless}[display]
   {\normalfont\fontsize{14bp}{17bp}\selectfont\bfseries\centering}
   {}
