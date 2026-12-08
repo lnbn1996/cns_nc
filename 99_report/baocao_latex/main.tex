@@ -168,6 +168,10 @@
 % Vô hiệu hóa khoảng trắng 10pt chèn tự động giữa các chương trong .lof và .lot
 \pretocmd{\@starttoc}{\begingroup\ifstrequal{#1}{lof}{\renewcommand{\addvspace}[1]{}}{}\ifstrequal{#1}{lot}{\renewcommand{\addvspace}[1]{}}{}}{}{}
 \apptocmd{\@starttoc}{\endgroup}{}{}
+% Mục lục: từ Phụ lục trở đi (cờ \apptoctrue ghi vào .toc ở app_main.tex), dòng chương hiện "Phụ lục N: ..."
+\newif\ifapptoc
+\newcommand{\apptocnumberline}[1]{Phụ lục~#1:\ }
+\pretocmd{\l@chapter}{\ifapptoc\let\numberline\apptocnumberline\fi}{}{}
 \makeatother
 
 % Đổi tiêu đề "Danh sách hình vẽ" thành "Danh sách hình" (Mục 1.3.1.9 QĐ 1799)
@@ -223,7 +227,11 @@
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{Mục lục}
+\begingroup
+\setlength{\parskip}{0pt}            % Bỏ khoảng 6bp giữa các dòng mục lục cho đều, tránh tràn trang
+\setstretch{1.0}
 \tableofcontents
+\endgroup
 
 \clearpage
 \phantomsection

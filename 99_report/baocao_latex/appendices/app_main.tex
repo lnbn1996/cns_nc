@@ -8,6 +8,8 @@
   \singlespacing                                 % Dãn dòng Phụ lục = 1.0 theo Mục 1.2.3 QĐ 1799
   \renewcommand{\thechapter}{\arabic{chapter}}   % Đánh số bằng chữ số (1, 2, 3) thay vì (A, B, C)
   \renewcommand{\appendixname}{Phụ lục}
+  % Mục lục ghi "Phụ lục 1: ..." để không nhầm với Chương 1 (Phụ lục đánh số trang lại từ 1)
+  \addtocontents{toc}{\protect\apptoctrue}
   \pagenumbering{arabic}                         % Đánh số trang Phụ lục lại từ 1
   \setcounter{page}{1}
   % Tiêu đề Phụ lục chữ in thường, in đậm, cỡ 14bp, canh giữa theo Mục 1.3.3.2
