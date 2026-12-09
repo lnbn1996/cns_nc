@@ -28,34 +28,34 @@
 \contentsline {table}{\numberline {3.6}{\ignorespaces Cấu trúc 14 câu hỏi khảo sát ẩn danh người Việt và trục đối chiếu với dữ liệu \textit {Hotel Booking Demand}}}{48}{table.caption.39}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{Kết quả và Thảo luận}{52}{chapter.4}%
-\contentsline {table}{\numberline {4.1}{\ignorespaces Tổng hợp phân bố số lượt đặt và tỷ lệ hủy theo các nhóm thuộc tính phân loại chủ chốt ($N = 119.203$)}}{54}{table.caption.40}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Ma trận nhầm lẫn của mô hình Cây quyết định KNIME trên tập kiểm tra ($n = 35.761$ lượt)}}{56}{table.caption.43}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Các chỉ số đánh giá chi tiết theo từng lớp của mô hình Cây quyết định KNIME ($n = 35.761$)}}{56}{table.caption.44}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Đối chiếu hiệu năng mô hình Cây quyết định giữa KNIME 5.12 và Python \texttt {scikit-learn} trên tập kiểm tra ($n = 35.761$)}}{59}{table.caption.47}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Đối chiếu kết quả phân loại hủy phòng của nhóm với các nghiên cứu gần đây trên cùng bộ dữ liệu \textit {Hotel Booking Demand}}}{59}{table.caption.48}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Kiểm định độ nhạy của mô hình Cây quyết định trước bản ghi trùng lặp, chia theo thời gian và loại biến chỗ đỗ xe}}{60}{table.caption.49}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Đánh giá chất lượng phân cụm theo số cụm $k$ trên KNIME và Python \texttt {scikit-learn} ($N = 117.393$; mẫu Silhouette = 10.000)}}{62}{table.caption.51}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces Đặc điểm hành vi và tỷ lệ hủy của sáu nhóm hồ sơ lượt đặt phòng ($k = 6$; $N = 117.393$ lượt có \texttt {adr} $> 0$)}}{63}{table.caption.53}%
-\contentsline {table}{\numberline {4.9}{\ignorespaces Cơ cấu kênh đặt phòng, tỷ trọng \texttt {Non Refund}, khách nội địa (PRT), khách quay lại và tỷ lệ hủy sau khi loại \texttt {Non Refund} theo từng cụm}}{64}{table.caption.54}%
-\contentsline {table}{\numberline {4.10}{\ignorespaces Đối chiếu các chỉ số tổng quan trên Scorecard giữa City Hotel và Resort Hotel ($N = 119.203$)}}{67}{table.caption.58}%
-\contentsline {table}{\numberline {4.11}{\ignorespaces Biến động ADR, giá trị doanh thu phòng ước tính và tỷ lệ hủy theo bốn mùa (lưu ý số tháng dữ liệu từng mùa)}}{69}{table.caption.59}%
-\contentsline {table}{\numberline {4.12}{\ignorespaces Tám luật quyết định dạng NẾU\ldots {} THÌ\ldots {} trọng yếu trích từ cây quyết định và kết quả kiểm chứng trên tập kiểm tra}}{72}{table.caption.64}%
-\contentsline {table}{\numberline {4.13}{\ignorespaces Xếp hạng mức độ quan trọng của 12 biến đầu vào theo ba thước đo độc lập}}{73}{table.caption.65}%
-\contentsline {table}{\numberline {4.14}{\ignorespaces Đối chiếu hồ sơ giữa nhóm đặt cọc \texttt {Non Refund} ($n = 14.586$) và nhóm còn lại ($n = 104.617$)}}{74}{table.caption.67}%
-\contentsline {table}{\numberline {4.15}{\ignorespaces Khuyến nghị quản trị rủi ro hủy phòng theo hai tầng (từng lượt đặt và từng nhóm khách) gắn với luật quyết định}}{75}{table.caption.69}%
-\contentsline {table}{\numberline {4.16}{\ignorespaces So sánh hiệu năng ba mô hình hồi quy giá phòng ADR trên tập kiểm tra độc lập (KNIME 5.12.0)}}{77}{table.caption.71}%
-\contentsline {table}{\numberline {4.17}{\ignorespaces Bảng hệ số hồi quy tuyến tính dự báo giá phòng ADR (mô hình chính so với mô hình đối chứng)}}{79}{table.caption.73}%
-\contentsline {table}{\numberline {4.18}{\ignorespaces Hành vi đặt phòng, hủy phòng và thái độ với AI của người tham gia khảo~sát~($n = 81$)}}{80}{table.caption.74}%
-\contentsline {table}{\numberline {4.19}{\ignorespaces Mười bốn mối liên hệ do Gemini (G) và Julius AI (J) phát hiện trên mẫu 30.000 lượt đặt, đã kiểm chứng}}{83}{table.caption.77}%
-\contentsline {table}{\numberline {4.20}{\ignorespaces Kiểm định các cặp mối liên hệ trong dữ liệu khảo sát ($n = 81$), đã kiểm chứng}}{85}{table.caption.80}%
-\contentsline {table}{\numberline {4.21}{\ignorespaces Đánh giá độ tin cậy của Gemini và Julius AI khi tìm mối liên hệ}}{86}{table.caption.82}%
-\contentsline {table}{\numberline {4.22}{\ignorespaces Bảng tổng hợp so sánh các công cụ phân tích miễn phí theo sáu tiêu chí bậc cao học}}{87}{table.caption.83}%
-\contentsline {table}{\numberline {4.23}{\ignorespaces So sánh Gemini và Julius AI theo sáu tiêu chí qua Kỹ năng 6 và Kỹ năng 7}}{88}{table.caption.84}%
-\contentsline {table}{\numberline {4.24}{\ignorespaces Đối chiếu xu hướng giữa khảo sát người Việt và dữ liệu \textit {Hotel Booking Demand}}}{90}{table.caption.85}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Tổng hợp phân bố số lượt đặt và tỷ lệ hủy theo các nhóm thuộc tính phân loại chủ chốt ($N = 119.203$)}}{54}{table.caption.41}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Ma trận nhầm lẫn của mô hình Cây quyết định KNIME trên tập kiểm tra ($n = 35.761$ lượt)}}{56}{table.caption.44}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Các chỉ số đánh giá chi tiết theo từng lớp của mô hình Cây quyết định KNIME ($n = 35.761$)}}{56}{table.caption.45}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Đối chiếu hiệu năng mô hình Cây quyết định giữa KNIME 5.12 và Python \texttt {scikit-learn} trên tập kiểm tra ($n = 35.761$)}}{59}{table.caption.48}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Đối chiếu kết quả phân loại hủy phòng của nhóm với các nghiên cứu gần đây trên cùng bộ dữ liệu \textit {Hotel Booking Demand}}}{59}{table.caption.49}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Kiểm định độ nhạy của mô hình Cây quyết định trước bản ghi trùng lặp, chia theo thời gian và loại biến chỗ đỗ xe}}{60}{table.caption.50}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Đánh giá chất lượng phân cụm theo số cụm $k$ trên KNIME và Python \texttt {scikit-learn} ($N = 117.393$; mẫu Silhouette = 10.000)}}{62}{table.caption.52}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Đặc điểm hành vi và tỷ lệ hủy của sáu nhóm hồ sơ lượt đặt phòng ($k = 6$; $N = 117.393$ lượt có \texttt {adr} $> 0$)}}{63}{table.caption.54}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Cơ cấu kênh đặt phòng, tỷ trọng \texttt {Non Refund}, khách nội địa (PRT), khách quay lại và tỷ lệ hủy sau khi loại \texttt {Non Refund} theo từng cụm}}{64}{table.caption.55}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Đối chiếu các chỉ số tổng quan trên Scorecard giữa City Hotel và Resort Hotel ($N = 119.203$)}}{67}{table.caption.59}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Biến động ADR, giá trị doanh thu phòng ước tính và tỷ lệ hủy theo bốn mùa (lưu ý số tháng dữ liệu từng mùa)}}{69}{table.caption.60}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Tám luật quyết định dạng NẾU\ldots {} THÌ\ldots {} trọng yếu trích từ cây quyết định và kết quả kiểm chứng trên tập kiểm tra}}{72}{table.caption.65}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces Xếp hạng mức độ quan trọng của 12 biến đầu vào theo ba thước đo độc lập}}{73}{table.caption.66}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Đối chiếu hồ sơ giữa nhóm đặt cọc \texttt {Non Refund} ($n = 14.586$) và nhóm còn lại ($n = 104.617$)}}{74}{table.caption.68}%
+\contentsline {table}{\numberline {4.15}{\ignorespaces Khuyến nghị quản trị rủi ro hủy phòng theo hai tầng (từng lượt đặt và từng nhóm khách) gắn với luật quyết định}}{75}{table.caption.70}%
+\contentsline {table}{\numberline {4.16}{\ignorespaces So sánh hiệu năng ba mô hình hồi quy giá phòng ADR trên tập kiểm tra độc lập (KNIME 5.12.0)}}{77}{table.caption.72}%
+\contentsline {table}{\numberline {4.17}{\ignorespaces Bảng hệ số hồi quy tuyến tính dự báo giá phòng ADR (mô hình chính so với mô hình đối chứng)}}{79}{table.caption.74}%
+\contentsline {table}{\numberline {4.18}{\ignorespaces Hành vi đặt phòng, hủy phòng và thái độ với AI của người tham gia khảo~sát~($n = 81$)}}{80}{table.caption.75}%
+\contentsline {table}{\numberline {4.19}{\ignorespaces Mười bốn mối liên hệ do Gemini (G) và Julius AI (J) phát hiện trên mẫu 30.000 lượt đặt, đã kiểm chứng}}{83}{table.caption.78}%
+\contentsline {table}{\numberline {4.20}{\ignorespaces Kiểm định các cặp mối liên hệ trong dữ liệu khảo sát ($n = 81$), đã kiểm chứng}}{85}{table.caption.81}%
+\contentsline {table}{\numberline {4.21}{\ignorespaces Đánh giá độ tin cậy của Gemini và Julius AI khi tìm mối liên hệ}}{86}{table.caption.83}%
+\contentsline {table}{\numberline {4.22}{\ignorespaces Bảng tổng hợp so sánh các công cụ phân tích miễn phí theo sáu tiêu chí bậc cao học}}{87}{table.caption.84}%
+\contentsline {table}{\numberline {4.23}{\ignorespaces So sánh Gemini và Julius AI theo sáu tiêu chí qua Kỹ năng 6 và Kỹ năng 7}}{88}{table.caption.85}%
+\contentsline {table}{\numberline {4.24}{\ignorespaces Đối chiếu xu hướng giữa khảo sát người Việt và dữ liệu \textit {Hotel Booking Demand}}}{90}{table.caption.86}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{Kết luận và Đề xuất}{91}{chapter.5}%
-\contentsline {table}{\numberline {5.1}{\ignorespaces Tổng hợp kết quả kiểm định hệ thống giả thuyết nghiên cứu ($H_1$--$H_5$)}}{93}{table.caption.86}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Ma trận khuyến nghị chiến lược quản trị doanh thu khách sạn gắn với số~liệu chứng~minh}}{94}{table.caption.87}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Tổng hợp kết quả kiểm định hệ thống giả thuyết nghiên cứu ($H_1$--$H_5$)}}{93}{table.caption.87}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Ma trận khuyến nghị chiến lược quản trị doanh thu khách sạn gắn với số~liệu chứng~minh}}{94}{table.caption.88}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{Bộ câu hỏi khảo sát hành vi đặt phòng khách sạn}{1}{appendix.1.A}%
 \addvspace {10\p@ }
@@ -66,5 +66,5 @@
 \contentsline {table}{\numberline {3.1}{\ignorespaces Danh mục toàn bộ 25 kịch bản Python kiểm chứng thực nghiệm và tái tạo hình vẽ trong dự án}}{10}{table.1.C.1}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{Ảnh cấu hình các nút thực nghiệm trên KNIME Analytics Platform}{13}{appendix.1.D}%
-\contentsline {table}{\numberline {4.1}{\ignorespaces Tổng hợp gói quy trình KNIME và số lượng ảnh chụp cấu hình minh chứng theo từng kỹ năng}}{13}{table.caption.91}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Tổng hợp gói quy trình KNIME và số lượng ảnh chụp cấu hình minh chứng theo từng kỹ năng}}{13}{table.caption.92}%
 \contentsfinish 

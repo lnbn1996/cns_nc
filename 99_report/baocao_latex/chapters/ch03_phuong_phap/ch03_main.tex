@@ -272,8 +272,8 @@ Quy trình \texttt{05\_\allowbreak hoiquy/\allowbreak workflow/\allowbreak hoiqu
 
 Kỹ năng~7 dùng \textbf{Gemini} (mô hình ``Neon'', gói Education cấp qua email sinh viên) làm công cụ chính và \textbf{Julius AI} (mô hình Julius 1.5 Lite, gói Free) làm công cụ đối chiếu. Hai công cụ nhận \textbf{cùng tệp dữ liệu và cùng prompt}, mỗi lần chạy trong một cuộc trò chuyện mới. Thiết kế gồm hai nhánh:
 \begin{enumerate}
-  \item \textbf{Dữ liệu khách sạn (prompt P1):} tệp sạch 17,3~MB có thể vượt giới hạn tải lên của bản miễn phí, nên nhóm lấy mẫu ngẫu nhiên không lặp \textbf{30.000 dòng} (\texttt{seed = 42}, 4,4~MB, giữ nguyên 35 cột) bằng \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak tao\_\allowbreak mau.py}. Mẫu đại diện tốt cho tệp đầy đủ: tỷ lệ hủy 37,50\% so với 37,07\%, mọi hệ số $V$, $r$, $\rho$ lệch dưới 0,01. Prompt yêu cầu AI \textit{tự tìm} 8--10 mối liên hệ, ưu tiên hủy phòng và giá phòng; ghi rõ ranh giới khi chia nhóm biến số; tách City/Resort khi phân tích giá theo mùa; cảnh báo rò rỉ dữ liệu; vẽ tối thiểu 4 biểu đồ có bản đồ nhiệt tương~quan.
-  \item \textbf{Dữ liệu khảo sát (prompt P2):} tệp \texttt{phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv} của Kỹ năng~6 ($n = 81$ người đã đặt phòng). Prompt cho trước 5 cặp cần kiểm định theo gợi ý của đề (nhóm tuổi, kênh đặt, thời gian đặt trước, mức coi trọng chính sách hủy với việc từng hủy; số lần đặt với mức sẵn sàng dùng AI) và cho phép AI tìm thêm 2--3 cặp. Vì cỡ mẫu nhỏ, prompt yêu cầu dùng kiểm định phù hợp (Fisher chính xác, Mann--Whitney, Spearman) và chỉ kết luận dựa trên kiểm định.
+  \item \textbf{Dữ liệu khách sạn (Prompt~11):} tệp sạch 17,3~MB có thể vượt giới hạn tải lên của bản miễn phí, nên nhóm lấy mẫu ngẫu nhiên không lặp \textbf{30.000 dòng} (\texttt{seed = 42}, 4,4~MB, giữ nguyên 35 cột) bằng \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak tao\_\allowbreak mau.py}. Mẫu đại diện tốt cho tệp đầy đủ: tỷ lệ hủy 37,50\% so với 37,07\%, mọi hệ số $V$, $r$, $\rho$ lệch dưới 0,01. Prompt yêu cầu AI \textit{tự tìm} 8--10 mối liên hệ, ưu tiên hủy phòng và giá phòng; ghi rõ ranh giới khi chia nhóm biến số; tách City/Resort khi phân tích giá theo mùa; cảnh báo rò rỉ dữ liệu; vẽ tối thiểu 4 biểu đồ có bản đồ nhiệt tương~quan.
+  \item \textbf{Dữ liệu khảo sát (Prompt~12):} tệp \texttt{phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv} của Kỹ năng~6 ($n = 81$ người đã đặt phòng). Prompt cho trước 5 cặp cần kiểm định theo gợi ý của đề (nhóm tuổi, kênh đặt, thời gian đặt trước, mức coi trọng chính sách hủy với việc từng hủy; số lần đặt với mức sẵn sàng dùng AI) và cho phép AI tìm thêm 2--3 cặp. Vì cỡ mẫu nhỏ, prompt yêu cầu dùng kiểm định phù hợp (Fisher chính xác, Mann--Whitney, Spearman) và chỉ kết luận dựa trên kiểm định.
 \end{enumerate}
 Để kiểm chứng, nhóm tính lại \textbf{từng con số AI đưa ra} trên đúng tệp đã tải lên bằng Python (\texttt{pandas}, \texttt{SciPy}; \texttt{tinh\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.py}, \texttt{kiem\_\allowbreak chung\_\allowbreak ai.py}), theo phép đo phù hợp với kiểu biến đã lược khảo ở \bangref{tab:ch02_do_do_moi_lien_he}: tỷ lệ theo nhóm, $\chi^2$ và Cramér's $V$, tương quan point-biserial/Pearson/Spearman, Kruskal--Wallis và $\varepsilon^2$. Một số được coi là \textbf{đúng} nếu khớp với số tự tính sau khi làm tròn tới số chữ số AI ghi (cho phép lệch 1 đơn vị ở chữ số cuối). Kết quả ghi vào \texttt{bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv} gồm các cột: mối liên hệ, chỉ số, số Gemini, số Julius, số kiểm chứng, đúng/sai. Ngoài số liệu, nhóm đánh giá các lỗi diễn giải thường gặp của AI: bịa số, nhầm tương quan với nhân quả, bỏ sót, rò rỉ dữ liệu và kiểm định bội \parencite{sop2024what}.
 
@@ -361,13 +361,30 @@ Mỗi phiên tương tác tạo ra kết quả hoặc mã nguồn chính đều 
 
 Nhóm gồm ba học viên phối hợp triển khai bảy kỹ năng và soạn thảo báo cáo LaTeX song song thông qua ba công cụ cộng tác miễn phí với phân vai rõ ràng:
 \begin{itemize}
-  \item \textbf{GitHub (kho mã nguồn riêng tư --- \textit{private repository}):} Lưu trữ tập trung toàn bộ mã nguồn báo cáo LaTeX (\texttt{99\_\allowbreak report/}), tệp quy trình KNIME (\texttt{.knwf}), kịch bản Python đối chiếu, bảng kết quả CSV, và nhật ký prompt. Chỉ ba thành viên trong nhóm được cấp quyền ghi; quy trình làm việc tuân thủ chu trình \texttt{git pull} $\rightarrow$ thực hiện trong đúng thư mục kỹ năng (\texttt{01\_\allowbreak phanloai/} đến \texttt{07\_\allowbreak moilienhe/}) $\rightarrow$ kiểm tra \texttt{git diff} trước khi \texttt{commit} và \texttt{push} (trợ lý AI không được phép tự động \texttt{push}).
+  \item \textbf{GitHub (kho riêng tư --- \textit{private repository}, chỉ dùng nội bộ, \hinhref{fig:ch03_lam_viec_nhom}a):} Lưu trữ tập trung toàn bộ mã nguồn báo cáo LaTeX (\texttt{99\_\allowbreak report/}), tệp quy trình KNIME (\texttt{.knwf}), kịch bản Python đối chiếu, bảng kết quả CSV, và nhật ký prompt. Chỉ ba thành viên trong nhóm được cấp quyền ghi; quy trình làm việc tuân thủ chu trình \texttt{git pull} $\rightarrow$ thực hiện trong đúng thư mục kỹ năng (\texttt{01\_\allowbreak phanloai/} đến \texttt{07\_\allowbreak moilienhe/}) $\rightarrow$ kiểm tra \texttt{git diff} trước khi \texttt{commit} và \texttt{push} (trợ lý AI không được phép tự động \texttt{push}).
   \item \textbf{Google Drive (chia sẻ giới hạn theo email thành viên):} Lưu trữ dự phòng dữ liệu thô, bản dựng tệp lớn, biểu mẫu Google Forms và ảnh chụp màn hình độ phân~giải~cao.
-  \item \textbf{Zalo (nhóm trao đổi riêng):} Trao đổi nhanh vướng mắc cấu hình KNIME/Looker Studio, phân công công việc và rà soát tiến độ hằng tuần.
+  \item \textbf{Zalo (nhóm trao đổi riêng ``CNS\_NC'' gồm ba thành viên, \hinhref{fig:ch03_lam_viec_nhom}b):} Trao đổi nhanh vướng mắc cấu hình KNIME/Looker Studio, phân công công việc, rà soát tiến độ hằng tuần và chia sẻ liên kết làm việc chung (bảng điều khiển Looker Studio, thông tin ORCID).
 \end{itemize}
 
 Về nguyên tắc \textbf{chia sẻ dữ liệu an toàn}: nhóm chỉ lưu hành và tải lên công cụ phân tích các tệp đã ẩn danh; không đưa thông tin định danh cá nhân (họ tên, email, số điện thoại, dấu thời gian khảo sát) lên kho GitHub hay các dịch vụ AI đám mây.
-% TODO: Bổ sung ảnh chụp kho GitHub riêng tư, thư mục Google Drive và nhóm Zalo (đã che thông tin cá nhân) trước khi nộp bản cuối.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.70\textwidth}
+\centering
+\includegraphics[height=8.6cm]{images/opt/lam_viec_nhom/github_repo.png}
+\caption{Kho GitHub riêng tư: thư mục theo từng kỹ năng và lịch sử cập nhật}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.27\textwidth}
+\centering
+\includegraphics[height=8.6cm]{images/opt/lam_viec_nhom/zalo_nhom.png}
+\caption{Nhóm Zalo ``CNS\_NC''}
+\end{subfigure}
+\caption{Công cụ làm việc nhóm: kho GitHub riêng tư và nhóm Zalo}
+\label{fig:ch03_lam_viec_nhom}
+\par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Ảnh chụp màn hình của nhóm (đường dẫn kho được lược bỏ để giữ tính riêng tư).
+\end{figure}
 
 % ==============================================================================
 % MỤC 3.9: CAM KẾT ĐẠO ĐỨC NGHIÊN CỨU
