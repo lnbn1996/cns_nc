@@ -267,7 +267,7 @@ giá phụ thuộc <b>phi tuyến</b>. Chênh giá lớn nhất: loại phòng (
 <h3>Giá trung bình mỗi đêm (€), 7/2015 – 8/2017</h3>
 <div class="legend"><i style="background:{C_CITY}"></i>Khách sạn thành phố (City Hotel)<i style="background:{C_RESORT}"></i>Khu nghỉ dưỡng (Resort Hotel)</div>
 {svg_adr_theo_thang(w=650, h=300)}
-<p class="cap">Bảng điều khiển Looker Studio 2 trang, dựng lại trên Power BI khớp 100%. Khu nghỉ dưỡng đắt hơn khách
+<p class="cap">Dashboard được tạo bằng Looker Studio và Power BI, kết quả khớp 100%. Khu nghỉ dưỡng đắt hơn khách
 sạn thành phố vào <b>tháng 7–8 cả ba năm</b>, mùa hè đắt hơn mùa đông 71%. <b>Tháng 5</b> nhiều lượt đặt nhất. Khách sạn
 thành phố bị hủy nhiều hơn ở 24/26 tháng.</p>"""
 
