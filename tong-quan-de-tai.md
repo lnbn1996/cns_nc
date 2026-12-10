@@ -29,8 +29,8 @@
 
 ### 1.2. Đề tài
 
-- **Tên tiếng Việt:** Khai thác dữ liệu đặt phòng khách sạn để hiểu hành vi khách hàng: dự đoán hủy phòng, phân khúc khách hàng, mô hình hóa giá phòng và nhu cầu theo mùa
-- **Tên tiếng Anh:** *Mining Hotel Booking Data to Understand Customer Behavior: Cancellation Prediction, Customer Segmentation, Room Price Modeling and Seasonal Demand*
+- **Tên tiếng Việt:** Khai thác dữ liệu đặt phòng khách sạn để hiểu hành vi khách hàng
+- **Tên tiếng Anh:** *Mining Hotel Booking Data to Understand Customer Behavior*
 - **Lĩnh vực:** D – Du lịch, khách sạn thông minh (tự chọn).
 - **Bốn câu hỏi nghiên cứu:**
   1. **Dự đoán hủy phòng:** yếu tố nào làm một lượt đặt dễ bị hủy? (kỹ năng 1, 4)

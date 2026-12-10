@@ -70,7 +70,7 @@ Từ góc độ quản trị doanh thu, bài toán hủy phòng cần được x
      giảm giá kích cầu phút chót};
 
   \node[causeBox] (m3) at (12.475, 7.65)
-    {\textbf{Đặt khối \& \textit{No-show}}\\[2pt]
+    {\textbf{Đặt theo đoàn \& \textit{No-show}}\\[2pt]
      Hủy cả loạt từ đại lý/đoàn,\\
      hủy sát giờ khó bán bù phòng};
 
@@ -144,7 +144,7 @@ Các nghiên cứu gần đây chỉ ra ba vấn đề kỹ thuật cần lưu �
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Rò rỉ nhãn và rò rỉ thông tin theo thời điểm (\textit{data leakage}):} Hai thuộc tính \texttt{reservation\_status} và \texttt{reservation\_status\_date} phản ánh trực tiếp trạng thái cuối cùng của lượt đặt nên cần loại bỏ. Hơn nữa, biến loại phòng được giao (\texttt{assigned\_room\_type}) thường chỉ thay đổi khi khách đến nhận phòng (khiến nhóm đổi phòng có tỷ lệ hủy rất thấp), trong khi Yang và Miao (2024) lưu ý thuộc tính \texttt{country} cũng thường chỉ được xác nhận hoặc cập nhật tại thời điểm nhận phòng. Nếu giữ lại các biến mang thông tin sau thời điểm đặt, hiệu năng mô hình sẽ bị ước lượng cao hơn thực tế và không phù hợp để~triển~khai.
   \item \textbf{Cơ chế phân chia tập huấn luyện -- kiểm tra:} Phân chia ngẫu nhiên phân tầng (\textit{stratified random split}) cho phép đánh giá ổn định trên toàn tập nhưng các lượt đặt trong cùng giai đoạn thời gian có thể xuất hiện ở cả hai tập. Ngược lại, chia theo trình tự thời gian (\textit{temporal split}) như cách làm của Yang và Miao (2024) gần với bối cảnh dự báo tương lai hơn nhưng thường cho kết quả đánh~giá thấp~hơn.
-  \item \textbf{Mất cân bằng lớp và cấu trúc đặt khối:} Tỷ lệ hủy chung khoảng 37,1\% tạo ra mức lệch lớp vừa phải, làm giảm độ nhạy (Recall) của lớp hủy nếu mô hình chỉ tối ưu độ chính xác tổng thể (Accuracy). Đồng thời, tập dữ liệu không có mã định danh cho từng lượt đặt và có tỷ lệ lớn các bản ghi trùng thuộc tính --- tập trung ở nhóm \texttt{Non Refund} --- nên cần diễn giải cẩn trọng theo bối cảnh đặt đoàn hoặc đặt khối qua đại lý thay vì suy diễn nhân quả trực tiếp.
+  \item \textbf{Mất cân bằng lớp và cấu trúc đặt theo đoàn:} Tỷ lệ hủy chung khoảng 37,1\% tạo ra mức lệch lớp vừa phải, làm giảm độ nhạy (Recall) của lớp hủy nếu mô hình chỉ tối ưu độ chính xác tổng thể (Accuracy). Đồng thời, tập dữ liệu không có mã định danh cho từng lượt đặt và có tỷ lệ lớn các bản ghi trùng thuộc tính --- tập trung ở nhóm \texttt{Non Refund} --- nên cần diễn giải cẩn trọng theo bối cảnh đại lý đặt phòng theo đoàn thay vì suy diễn nhân quả trực tiếp.
 \end{enumerate}
 
 Cơ chế phân vùng rủi ro rò rỉ dữ liệu theo dòng thời gian vòng đời một lượt đặt phòng được minh họa tại \hinhref{fig:ch2-vong-doi-ro-ri}, và cấu trúc đầy đủ 32 thuộc tính gốc cùng 6 thuộc tính dẫn xuất của tập dữ liệu sạch được hệ thống hóa trong \bangref{tab:ch2-cau-truc-32-thuoc-tinh}.
@@ -653,7 +653,7 @@ Mẫu đồng xuất hiện & Luật kết hợp (\textit{Support, Confidence, L
 }
 \end{table}
 
-Một nguyên tắc phương pháp luận cần lưu ý khi diễn giải \bangref{tab:ch02_do_do_moi_lien_he} là \textbf{tương quan thống kê không đồng nghĩa với quan hệ nhân quả} (\textit{correlation does not imply causation}). Sự tồn tại của biến nhiễu ẩn (\textit{confounding variable}) có thể dẫn đến nhận định sai lệch nếu diễn giải trực tiếp --- ví dụ như trường hợp lượt đặt \texttt{Non Refund} trong tập dữ liệu có tỷ lệ hủy 99,4\%, không phải vì chính sách không hoàn tiền khiến khách hủy nhiều hơn, mà do biến này gắn với các khối phòng đặt đoàn qua đại lý thường bị hủy hàng loạt. Do đó, các kết luận về mối liên hệ cần được kiểm tra phân tầng theo biến nền trước khi đề xuất khuyến nghị.
+Một nguyên tắc phương pháp luận cần lưu ý khi diễn giải \bangref{tab:ch02_do_do_moi_lien_he} là \textbf{tương quan thống kê không đồng nghĩa với quan hệ nhân quả} (\textit{correlation does not imply causation}). Sự tồn tại của biến nhiễu ẩn (\textit{confounding variable}) có thể dẫn đến nhận định sai lệch nếu diễn giải trực tiếp --- ví dụ như trường hợp lượt đặt \texttt{Non Refund} trong tập dữ liệu có tỷ lệ hủy 99,4\%, không phải vì chính sách không hoàn tiền khiến khách hủy nhiều hơn, mà do biến này gắn với các lô phòng đại lý đặt theo đoàn thường bị hủy hàng loạt. Do đó, các kết luận về mối liên hệ cần được kiểm tra phân tầng theo biến nền trước khi đề xuất khuyến nghị.
 
 % ==============================================================================
 \section{Trí tuệ nhân tạo sinh tạo và đạo đức dữ liệu trong phân tích du lịch}\label{sec:ch02_ai_dao_duc}
