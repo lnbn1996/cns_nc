@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Poster – Khai thác dữ liệu đặt phòng khách sạn</title>
+<style>
+@page { size: 594mm 841mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 2245px; height: 3178px; overflow: hidden; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #1b2a3d; background: #eef5fc;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; position: relative; overflow: hidden; }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+.ax { font-size: 16px; fill: #5a6a80; }
+.lbl { font-size: 18px; fill: #1b2a3d; }
+.lbl.b { font-weight: 700; }
+.val { font-size: 18px; font-weight: 700; fill: #1b2a3d; }
+.note { font-size: 16px; font-weight: 600; fill: #1b2a3d; }
+
+.topbar { height: 124px; background: #fff; display: flex; align-items: center; gap: 26px; padding: 0 70px;
+          border-top: 12px solid #5b9bd5; }
+.topbar img { height: 86px; width: auto; }
+header { height: 460px; background: #1f5fa8; color: #fff; display: flex; align-items: center;
+         padding: 40px 70px; gap: 50px; border-bottom: 10px solid #8ec2ec; }
+.htext { flex: 1; }
+.org { color: #d6e8f8; font-weight: 700; font-size: 25px; letter-spacing: 1px; }
+h1 { font-size: 64px; line-height: 1.1; font-weight: 800; margin: 10px 0 8px; letter-spacing: .5px; }
+.en { font-size: 28px; color: #d6e8f8; }
+.mems { display: flex; gap: 44px; margin-top: 14px; }
+.mem { display: flex; align-items: center; gap: 16px; }
+.mem img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center 20%;
+           border: 4px solid #fff; background: #fff; }
+.mem b { display: block; font-size: 27px; white-space: nowrap; color: #fff; }
+.mem span { font-size: 19px; color: #d6e8f8; white-space: nowrap; }
+.meta { font-size: 22px; color: #d6e8f8; margin-top: 10px; }
+.meta b { color: #fff; font-size: 24px; }
+.hside { flex: none; width: 300px; border-left: 2px solid rgba(255,255,255,.35); text-align: center; padding: 20px 0; }
+.hn { font-size: 140px; font-weight: 800; line-height: 1; }
+.hl { font-size: 26px; font-weight: 700; color: #d6e8f8; margin-top: 8px; line-height: 1.25; }
+
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; padding: 28px 56px 0; }
+.kpi { background: #fff; border-radius: 14px; border: 1px solid #c9dff2; border-top: 10px solid var(--c); padding: 10px 22px;
+       text-align: center; }
+.kv { font-size: 46px; font-weight: 800; color: var(--c); line-height: 1.1; }
+.kl { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.ks { font-size: 18px; color: #5a6a80; }
+
+main { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; padding: 22px 56px 0; }
+.col { display: flex; flex-direction: column; gap: 22px; }
+.card { background: #fff; border-radius: 16px; border: 1px solid #c9dff2; overflow: hidden; }
+.card h2 { background: #d9eaf8; color: #174a85; font-size: 30px; font-weight: 700; padding: 12px 24px;
+           display: flex; align-items: center; gap: 16px; }
+.card h2 .no { background: #1f5fa8; color: #fff; width: 46px; height: 46px; border-radius: 50%;
+               display: inline-flex; align-items: center; justify-content: center; font-size: 26px; flex: none; }
+.body { padding: 14px 24px 16px; font-size: 20px; line-height: 1.42; }
+.body p + p, .body p + h3, .body svg + p, .body table + h3 { margin-top: 10px; }
+.body h3 { color: #1f5fa8; font-size: 23px; margin: 12px 0 8px; }
+.body h3:first-child { margin-top: 0; }
+.body b { color: #174a85; }
+.cap { font-size: 19px; color: #2c3546; margin-top: 8px; }
+ul, ol { padding-left: 28px; }
+li { margin: 4px 0; }
+li::marker { color: #1f5fa8; font-weight: 700; }
+ol.rq { padding-left: 30px; }
+
+.flow { display: flex; flex-direction: column; align-items: stretch; }
+.fb { border-radius: 10px; color: #fff; text-align: center; padding: 7px 10px; font-size: 17px; line-height: 1.25; }
+.fb b { display: block; color: #fff; font-size: 20px; }
+.f1 { background: #1f5fa8; } .f2 { background: #3f8fd2; } .f3 { background: #2d77bd; }
+.f4 { background: #4a90cf; } .f5 { background: #1f5fa8; } .f6 { background: #174a85; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.arr { text-align: center; color: #8ab4dc; font-size: 15px; line-height: 1.1; }
+
+.split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
+table.cm { border-collapse: separate; border-spacing: 4px; width: 100%; font-size: 18px; }
+table.cm th { font-weight: 600; color: #5a6a80; font-size: 16px; line-height: 1.2; }
+table.cm td { background: #d9eaf8; text-align: center; font-size: 30px; font-weight: 800; padding: 14px 4px;
+              border-radius: 8px; color: #174a85; }
+table.cm td.ok { background: #1f5fa8; color: #fff; }
+.mets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 34px; }
+.mets div { background: #eef5fc; border-radius: 10px; padding: 8px; text-align: center; font-size: 17px; line-height: 1.25; }
+.mets span { display: block; font-size: 32px; font-weight: 800; color: #1f5fa8; }
+.mets small { color: #5a6a80; font-size: 15px; }
+.legend { font-size: 18px; color: #5a6a80; margin-bottom: 8px; }
+.legend i { display: inline-block; width: 18px; height: 18px; border-radius: 4px; vertical-align: -3px; margin: 0 8px 0 18px; }
+.legend i:first-child { margin-left: 0; }
+.split2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 6px; }
+.big { background: #eef5fc; border-radius: 12px; padding: 12px; text-align: center; font-size: 18px; line-height: 1.3; }
+.big span { display: block; font-size: 46px; font-weight: 800; color: #1f5fa8; }
+.big small { color: #5a6a80; font-size: 16px; }
+table.tools { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.25; }
+table.tools th { text-align: left; background: #d9eaf8; color: #174a85; padding: 5px 8px; }
+table.tools td { padding: 5px 8px; border-bottom: 1px solid #e3ecf5; vertical-align: top; }
+
+.band { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 40px; padding: 22px 56px 0; }
+table.gt { width: 100%; border-collapse: collapse; font-size: 18px; line-height: 1.25; }
+table.gt td { padding: 6px 6px; border-bottom: 1px solid #e3ecf5; vertical-align: middle; }
+table.gt td.hc { font-weight: 800; color: #1f5fa8; width: 48px; }
+table.gt td.ev { color: #5a6a80; font-size: 17px; }
+.badge { display: inline-block; white-space: nowrap; padding: 4px 12px; border-radius: 6px; color: #fff;
+         font-weight: 700; font-size: 16px; }
+.badge.ok { background: #1f7a4d; } .badge.part { background: #b26a00; }
+.card.dark { background: #1f5fa8; color: #eef5fc; border-color: #1f5fa8; }
+.card.dark h2 { background: #174a85; color: #fff; }
+.card.dark h2 .no { background: #fff; color: #1f5fa8; }
+.card.dark b { color: #fff; }
+.card.dark li::marker { color: #bfe0fb; }
+.lim { font-size: 17px; color: #cfe3f6; margin-top: 10px; border-top: 1px solid #5b8fc9; padding-top: 10px; }
+
+footer { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: #fff; color: #1b2a3d;
+         border-top: 6px solid #1f5fa8; padding: 14px 56px 14px; }
+.refs h4 { color: #1f5fa8; font-size: 23px; margin-bottom: 6px; }
+.refs ol { column-count: 2; column-gap: 60px; padding-left: 30px; }
+.refs li { font-size: 17px; color: #5a6a80; line-height: 1.32; margin: 0 0 6px; break-inside: avoid; }
+.refs li::marker { color: #1f5fa8; font-weight: 700; }
+</style></head>
+<body>
+<div class="topbar">
+  <img src="assets/water_mark_cit.jpg" alt="Trường Công nghệ Thông tin và Truyền thông – College of Information and Communication Technology">
+</div>
+<header>
+  <div class="htext">
+    <div class="org">BÁO CÁO KHOA HỌC NHÓM CUỐI KỲ · HỌC PHẦN CÔNG NGHỆ SỐ NÂNG CAO (CT999)</div>
+    <h1>KHAI THÁC DỮ LIỆU ĐẶT PHÒNG KHÁCH SẠN<br>ĐỂ HIỂU HÀNH VI KHÁCH HÀNG</h1>
+    <div class="en">Mining Hotel Booking Data to Understand Customer Behavior</div>
+    <div class="mems"><div class="mem"><img src="assets/LeNguyenBaoNgoc.jpg" alt="Lê Nguyễn Bảo Ngọc"><div><b>Lê Nguyễn Bảo Ngọc</b><span>MSHV: M2526009 · đóng góp 34%</span></div></div><div class="mem"><img src="assets/TranThiThanhHang.jpg" alt="Trần Thị Thanh Hằng"><div><b>Trần Thị Thanh Hằng</b><span>MSHV: M2526004 · đóng góp 33%</span></div></div><div class="mem"><img src="assets/NguyenThanhAn.jpg" alt="Nguyễn Thành An"><div><b>Nguyễn Thành An</b><span>MSHV: M2526001 · đóng góp 33%</span></div></div></div>
+    <div class="meta"><b>Giảng viên hướng dẫn: PGS. TS. Nguyễn Thanh Hải</b> &nbsp;|&nbsp; Ngành Hệ thống thông tin (mã số 8480104)
+    &nbsp;|&nbsp; Lĩnh vực: Du lịch và khách sạn thông minh &nbsp;|&nbsp; Năm 2026</div>
+  </div>
+  <div class="hside"><div class="hn">7</div><div class="hl">KỸ NĂNG<br>KHAI THÁC DỮ LIỆU</div></div>
+</header>
+<div class="kpis"><div class="kpi" style="--c:#1f5fa8"><div class="kv">119.203</div><div class="kl">lượt đặt phòng được phân tích</div><div class="ks">2 khách sạn · 2015–2017</div></div><div class="kpi" style="--c:#1f5fa8"><div class="kv">37,07%</div><div class="kl">lượt đặt bị hủy</div><div class="ks">44.194 lượt</div></div><div class="kpi" style="--c:#1f5fa8"><div class="kv">81,2%</div><div class="kl">dự đoán đúng hủy / không hủy</div><div class="ks">mô hình cây quyết định</div></div><div class="kpi" style="--c:#1f5fa8"><div class="kv">16,72 triệu €</div><div class="kl">giá trị phòng bị hủy (ước tính)</div><div class="ks">39,15% tổng giá trị đặt phòng</div></div><div class="kpi" style="--c:#1f5fa8"><div class="kv">113</div><div class="kl">người Việt trả lời khảo sát</div><div class="ks">ẩn danh · 81 người trả lời đầy đủ</div></div></div>
+<main>
+  <div class="col"><section class="card "><h2><span class="no">1</span>Bối cảnh và câu hỏi nghiên cứu</h2><div class="body">
+<p>Hủy phòng làm khách sạn thất thu, khó dự báo số phòng có khách và khó định giá. Nhóm phân tích bộ dữ liệu
+mở <b>Hotel Booking Demand</b> (Antonio và cộng sự, 2019) bằng <b>công cụ miễn phí</b>, tính lại mọi kết quả
+bằng Python và so sánh với khảo sát người Việt.</p>
+<h3>Câu hỏi nghiên cứu</h3>
+<ol class="rq">
+<li>Yếu tố nào khiến một lượt đặt dễ bị hủy? Có dự đoán trước được không, và rút ra được những quy tắc nào?</li>
+<li>Các lượt đặt chia thành những nhóm hành vi nào, nhóm nào hay hủy nhất?</li>
+<li>Giá phòng trung bình mỗi đêm phụ thuộc vào những yếu tố nào?</li>
+<li>Lượt đặt, tỷ lệ hủy và giá phòng thay đổi ra sao theo tháng, theo mùa ở khách sạn thành phố và khu nghỉ dưỡng?</li>
+</ol></div></section><section class="card "><h2><span class="no">2</span>Dữ liệu và quy trình</h2><div class="body">
+<div class="flow">
+  <div class="row2">
+    <div class="fb f1"><b>Dữ liệu đặt phòng</b>119.390 lượt · 2 khách sạn · giấy phép mở CC BY 4.0</div>
+    <div class="fb f2"><b>Khảo sát người Việt</b>Google Forms · 14 câu · ẩn danh · 113 phản hồi</div>
+  </div>
+  <div class="arr">▼</div>
+  <div class="fb f3"><b>Làm sạch dữ liệu (10 bước)</b>bỏ cột tiết lộ trước kết quả hủy, bỏ dòng lỗi → còn 119.203 lượt</div>
+  <div class="arr">▼</div>
+  <div class="row3">
+    <div class="fb f4"><b>KNIME</b>Phân loại · Gom nhóm<br>Quy tắc · Dự đoán giá</div>
+    <div class="fb f4"><b>Looker Studio</b>Bảng điều khiển<br>(đối chiếu Power BI)</div>
+    <div class="fb f4"><b>Gemini · Julius AI</b>Phân tích khảo sát<br>Tìm mối liên hệ</div>
+  </div>
+  <div class="arr">▼</div>
+  <div class="fb f5"><b>Kiểm tra lại bằng Python</b>tính lại độc lập mọi con số, kể cả số do AI đưa ra</div>
+  <div class="arr">▼</div>
+  <div class="fb f6"><b>Khuyến nghị cho khách sạn</b>cảnh báo từng lượt đặt + chính sách riêng cho từng nhóm khách</div>
+</div></div></section><section class="card "><h2><span class="no">3</span>Đạo đức và chia sẻ dữ liệu</h2><div class="body">
+<ul>
+<li><b>Dữ liệu mở</b> (giấy phép CC BY 4.0), đã xóa mọi thông tin nhận diện khách và khách sạn.</li>
+<li><b>Khảo sát ẩn danh:</b> không thu tên, email, số điện thoại, xóa cả thời điểm trả lời.</li>
+<li><b>Chỉ đưa dữ liệu đã ẩn danh</b> lên Looker Studio, Gemini, Julius AI.</li>
+<li><b>Chia sẻ an toàn</b> qua kho GitHub riêng tư và nhóm Zalo, lưu lại mọi câu lệnh đã dùng với AI.</li>
+</ul></div></section><section class="card "><h2><span class="no">4</span>So sánh công cụ miễn phí</h2><div class="body">
+<table class="tools">
+<tr><th>Công cụ</th><th>Điểm mạnh</th><th>Hạn chế</th></tr>
+<tr><td><b>KNIME</b></td><td>Kéo thả trực quan, xuất quy tắc không cần lập trình</td><td>Một số chức năng có sẵn cần kiểm tra lại</td></tr>
+<tr><td><b>Python</b></td><td>Chạy lại cho kết quả y hệt, dùng để kiểm tra</td><td>Cần biết lập trình</td></tr>
+<tr><td><b>Looker Studio</b></td><td>Bảng điều khiển trên web, chia sẻ miễn phí</td><td>Phải đưa dữ liệu lên đám mây</td></tr>
+<tr><td><b>Gemini / Julius AI</b></td><td>Gemini tìm nhanh, Julius AI kiểm định chặt</td><td>Phần diễn giải cần người kiểm tra</td></tr>
+</table></div></section></div>
+  <div class="col"><section class="card "><h2><span class="no">5</span>Kỹ năng 1 · Dự đoán hủy phòng</h2><div class="body">
+<div class="split">
+  <div>
+    <h3>Trên 35.761 lượt</h3>
+    <table class="cm">
+      <tr><th></th><th>Dự đoán<br>không hủy</th><th>Dự đoán<br>hủy</th></tr>
+      <tr><th>Thực tế<br>không hủy</th><td class="ok">20.904</td><td>1.599</td></tr>
+      <tr><th>Thực tế<br>hủy</th><td>5.120</td><td class="ok">8.138</td></tr>
+    </table>
+  </div>
+  <div class="mets">
+    <div><span>81,2%</span>dự đoán đúng<br><small>đoán bừa: 62,9%</small></div>
+    <div><span>83,6%</span>báo hủy là đúng</div>
+    <div><span>61,4%</span>lượt hủy thật<br>được phát hiện</div>
+    <div><span>0,839</span>AUC<br><small>tối đa là 1</small></div>
+  </div>
+</div>
+<h3>Mô hình còn tốt khi đổi cách kiểm tra? (AUC)</h3>
+<svg viewBox="0 0 650 156" width="650" height="156" role="img" aria-label="AUC theo năm cách kiểm tra mô hình"><text x="328" y="17.0" text-anchor="end" class="lbl">Chia ngẫu nhiên 70/30</text><path d="M340,2 h190.4 q4,0 4,4 v14 q0,4 -4,4 h-190.4 z" fill="#1f5fa8"/><text x="542.4" y="17.0" class="val">0,868</text><text x="328" y="47.0" text-anchor="end" class="lbl">Chỉ tính lượt không trùng</text><path d="M340,32 h176.5 q4,0 4,4 v14 q0,4 -4,4 h-176.5 z" fill="#1f5fa8"/><text x="528.5" y="47.0" class="val">0,806</text><text x="328" y="77.0" text-anchor="end" class="lbl">Bỏ hết lượt trùng lặp</text><path d="M340,62 h174.1 q4,0 4,4 v14 q0,4 -4,4 h-174.1 z" fill="#1f5fa8"/><text x="526.1" y="77.0" class="val">0,795</text><text x="328" y="107.0" text-anchor="end" class="lbl">Học 2015–2016, thử 2017</text><path d="M340,92 h179.2 q4,0 4,4 v14 q0,4 -4,4 h-179.2 z" fill="#5b9bd5"/><text x="531.2" y="107.0" class="val">0,818</text><text x="328" y="137.0" text-anchor="end" class="lbl">Học 2015–2016, thử 2017, bỏ trùng</text><path d="M340,122 h166.2 q4,0 4,4 v14 q0,4 -4,4 h-166.2 z" fill="#5b9bd5"/><text x="518.2" y="137.0" class="val">0,760</text></svg>
+<p class="cap">AUC đo khả năng tách lượt hủy và không hủy (0,5 = đoán bừa, 1 = hoàn hảo). Bỏ các lượt trùng
+(đặt phòng theo đoàn) và thử trên năm sau, AUC còn <b>0,760</b>: sát thực tế hơn nhưng vẫn tốt hơn đoán bừa.</p></div></section><section class="card "><h2><span class="no">6</span>Kỹ năng 4 · Quy tắc giải thích hủy</h2><div class="body">
+<h3>Tỷ lệ hủy theo 8 quy tắc NẾU… THÌ… quan trọng nhất</h3>
+<div class="legend"><i style="background:#d9483b"></i>quy tắc dẫn tới <b>hủy</b><i style="background:#257de0"></i>quy tắc dẫn tới <b>không hủy</b></div>
+<svg viewBox="0 0 650 238" width="650" height="238" role="img" aria-label="Tỷ lệ hủy của 8 quy tắc quan trọng nhất"><text x="368" y="16.3" text-anchor="end" class="lbl">Đặt cọc không hoàn tiền</text><path d="M380,2 h178.9 q4,0 4,4 v13 q0,4 -4,4 h-178.9 z" fill="#d9483b"/><text x="570.9" y="16.3" class="val">99,4%</text><text x="368" y="45.3" text-anchor="end" class="lbl">Từng hủy, đặt trước ≥ 14 ngày</text><path d="M380,31 h171.2 q4,0 4,4 v13 q0,4 -4,4 h-171.2 z" fill="#d9483b"/><text x="563.2" y="45.3" class="val">95,2%</text><text x="368" y="74.3" text-anchor="end" class="lbl">Đại lý trực tuyến, đặt trước ≥ 131 ngày</text><path d="M380,60 h132.7 q4,0 4,4 v13 q0,4 -4,4 h-132.7 z" fill="#d9483b"/><text x="524.7" y="74.3" class="val">74,3%</text><text x="368" y="103.3" text-anchor="end" class="lbl">Đại lý trực tuyến, giá &gt; 101,7 €/đêm</text><path d="M380,89 h118.7 q4,0 4,4 v13 q0,4 -4,4 h-118.7 z" fill="#d9483b"/><text x="510.7" y="103.3" class="val">66,7%</text><text x="368" y="132.3" text-anchor="end" class="lbl">Đại lý trực tuyến, có yêu cầu đặc biệt</text><path d="M380,118 h49.4 q4,0 4,4 v13 q0,4 -4,4 h-49.4 z" fill="#257de0"/><text x="441.4" y="132.3" class="val">29,0%</text><text x="368" y="161.3" text-anchor="end" class="lbl">Đặt trực tiếp, công ty, đoàn khách</text><path d="M380,147 h30.0 q4,0 4,4 v13 q0,4 -4,4 h-30.0 z" fill="#257de0"/><text x="422.0" y="161.3" class="val">18,5%</text><text x="368" y="190.3" text-anchor="end" class="lbl">Đặt sát ngày (≤ 13 ngày)</text><path d="M380,176 h18.1 q4,0 4,4 v13 q0,4 -4,4 h-18.1 z" fill="#257de0"/><text x="410.1" y="190.3" class="val">12,0%</text><text x="368" y="219.3" text-anchor="end" class="lbl">Có yêu cầu đặc biệt và chỗ đỗ xe</text><path d="M380,205 h-2.0 q4,0 4,4 v13 q0,4 -4,4 h--2.0 z" fill="#257de0"/><text x="390.0" y="219.3" class="val">0,0%</text></svg>
+<p class="cap">8 quy tắc bao phủ <b>86,8%</b> lượt đặt, kết quả ổn định trên dữ liệu kiểm tra. Yếu tố quan trọng nhất:
+<b>loại đặt cọc, thời gian đặt trước, từng hủy hay chưa, kênh đặt, số yêu cầu đặc biệt</b>. Đặt cọc không hoàn tiền hủy
+99,4% vì phần lớn là phòng đại lý giữ cho đoàn rồi trả lại.</p></div></section><section class="card "><h2><span class="no">7</span>Kỹ năng 2 · Phân nhóm hành vi</h2><div class="body">
+<h3>Tỷ lệ hủy của 6 nhóm hành vi (thuật toán k-Means)</h3>
+<svg viewBox="0 0 650 245" width="650" height="245" role="img" aria-label="Tỷ lệ hủy của sáu nhóm hành vi đặt phòng"><line x1="12" x2="638" y1="181" y2="181" stroke="#9aa5b5" stroke-width="1.5"/><path d="M35.0,181 V143.4 q0,-4 4,-4 h50.4 q4,0 4,4 V181 z" fill="#1f5fa8"/><text x="64.2" y="131.4" text-anchor="middle" class="val">21,2%</text><text x="64.2" y="205" text-anchor="middle" class="lbl b" style="font-size:15px">Nhiều yêu cầu</text><text x="64.2" y="227" text-anchor="middle" class="ax" style="font-size:14px">đặc biệt</text><path d="M139.3,181 V128.7 q0,-4 4,-4 h50.4 q4,0 4,4 V181 z" fill="#1f5fa8"/><text x="168.5" y="116.7" text-anchor="middle" class="val">28,7%</text><text x="168.5" y="205" text-anchor="middle" class="lbl b" style="font-size:15px">Một mình</text><text x="168.5" y="227" text-anchor="middle" class="ax" style="font-size:14px">công tác</text><path d="M243.6,181 V117.4 q0,-4 4,-4 h50.4 q4,0 4,4 V181 z" fill="#1f5fa8"/><text x="272.8" y="105.4" text-anchor="middle" class="val">34,5%</text><text x="272.8" y="205" text-anchor="middle" class="lbl b" style="font-size:15px">Dài ngày</text><text x="272.8" y="227" text-anchor="middle" class="ax" style="font-size:14px">khoảng 9 đêm</text><path d="M348.0,181 V116.2 q0,-4 4,-4 h50.4 q4,0 4,4 V181 z" fill="#1f5fa8"/><text x="377.2" y="104.2" text-anchor="middle" class="val">35,1%</text><text x="377.2" y="205" text-anchor="middle" class="lbl b" style="font-size:15px">Phổ thông</text><text x="377.2" y="227" text-anchor="middle" class="ax" style="font-size:14px">đông nhất</text><path d="M452.3,181 V105.6 q0,-4 4,-4 h50.4 q4,0 4,4 V181 z" fill="#f47230"/><text x="481.5" y="93.6" text-anchor="middle" class="val">40,5%</text><text x="481.5" y="205" text-anchor="middle" class="lbl b" style="font-size:15px">Gia đình</text><text x="481.5" y="227" text-anchor="middle" class="ax" style="font-size:14px">giá cao</text><path d="M556.6,181 V58.4 q0,-4 4,-4 h50.4 q4,0 4,4 V181 z" fill="#d9483b"/><text x="585.8" y="46.4" text-anchor="middle" class="val">64,6%</text><text x="585.8" y="205" text-anchor="middle" class="lbl b" style="font-size:15px">Khách đoàn</text><text x="585.8" y="227" text-anchor="middle" class="ax" style="font-size:14px">đặt rất sớm</text><line x1="12" x2="638" y1="107.5" y2="107.5" stroke="#5a6a80" stroke-width="1.5" stroke-dasharray="6 5"/><text x="16" y="100.5" class="ax">trung bình 37,5%</text></svg>
+<p class="cap">Nhóm <b>khách đoàn đặt rất sớm</b> (đại lý giữ nhiều phòng cùng lúc cho đoàn) đặt trước trung bình 294 ngày. Nhóm <b>gia đình, giá cao</b>
+(trung bình 3 khách/phòng) trả 188 €/đêm. Bỏ các lượt đặt cọc không hoàn tiền, tỷ lệ hủy giữa các nhóm vẫn chênh 21,6 điểm phần trăm.</p></div></section></div>
+  <div class="col"><section class="card "><h2><span class="no">8</span>Kỹ năng 5 · Dự đoán giá phòng</h2><div class="body">
+<h3>Phần trăm biến động giá được giải thích</h3>
+<svg viewBox="0 0 650 158" width="650" height="158" role="img" aria-label="Phần trăm biến động giá phòng được giải thích của bốn mô hình"><text x="328" y="19.7" text-anchor="end" class="lbl">Hồi quy tuyến tính</text><path d="M340,2 h147.5 q4,0 4,4 v18 q0,4 -4,4 h-147.5 z" fill="#5b9bd5"/><text x="499.5" y="19.7" class="val">54,1%</text><text x="328" y="57.7" text-anchor="end" class="lbl">Random Forest (rừng ngẫu nhiên)</text><path d="M340,40 h177.4 q4,0 4,4 v18 q0,4 -4,4 h-177.4 z" fill="#1f5fa8"/><text x="529.4" y="57.7" class="val">64,8%</text><text x="328" y="95.7" text-anchor="end" class="lbl">Tuyến tính, gồm cả lượt hủy</text><path d="M340,78 h142.4 q4,0 4,4 v18 q0,4 -4,4 h-142.4 z" fill="#a9bccf"/><text x="494.4" y="95.7" class="val">52,3%</text><text x="328" y="133.7" text-anchor="end" class="lbl">Tuyến tính, học 2015–16, thử 2017</text><path d="M340,116 h139.9 q4,0 4,4 v18 q0,4 -4,4 h-139.9 z" fill="#a9bccf"/><text x="491.9" y="133.7" class="val">51,4%</text></svg>
+<p class="cap">Hồi quy tuyến tính giải thích 54,1% (sai lệch khoảng 32 €/đêm), Random Forest nâng lên <b>64,8%</b>:
+giá phụ thuộc <b>phi tuyến</b>. Chênh giá lớn nhất: loại phòng (82 €), tháng (66 €), gói bữa ăn (43 €), loại khách sạn
+(23 €), mỗi khách thêm (16 €).</p></div></section><section class="card "><h2><span class="no">9</span>Kỹ năng 3 · Xu hướng theo mùa</h2><div class="body">
+<h3>Giá trung bình mỗi đêm (€), 7/2015 – 8/2017</h3>
+<div class="legend"><i style="background:#257de0"></i>Khách sạn thành phố (City Hotel)<i style="background:#f47230"></i>Khu nghỉ dưỡng (Resort Hotel)</div>
+<svg viewBox="0 0 650 300" width="650" height="300" role="img" aria-label="Giá phòng trung bình mỗi đêm theo tháng của khách sạn thành phố và khu nghỉ dưỡng, 07/2015 đến 08/2017"><rect x="43.0" y="18" width="36.2" height="236" fill="#fff1e6"/><rect x="259.9" y="18" width="36.2" height="236" fill="#fff1e6"/><rect x="476.9" y="18" width="36.2" height="236" fill="#fff1e6"/><line x1="52" x2="504" y1="254.0" y2="254.0" stroke="#e3ecf5" stroke-width="1"/><text x="44" y="259.0" text-anchor="end" class="ax">40</text><line x1="52" x2="504" y1="214.7" y2="214.7" stroke="#e3ecf5" stroke-width="1"/><text x="44" y="219.7" text-anchor="end" class="ax">70</text><line x1="52" x2="504" y1="175.3" y2="175.3" stroke="#e3ecf5" stroke-width="1"/><text x="44" y="180.3" text-anchor="end" class="ax">100</text><line x1="52" x2="504" y1="136.0" y2="136.0" stroke="#e3ecf5" stroke-width="1"/><text x="44" y="141.0" text-anchor="end" class="ax">130</text><line x1="52" x2="504" y1="96.7" y2="96.7" stroke="#e3ecf5" stroke-width="1"/><text x="44" y="101.7" text-anchor="end" class="ax">160</text><line x1="52" x2="504" y1="57.3" y2="57.3" stroke="#e3ecf5" stroke-width="1"/><text x="44" y="62.3" text-anchor="end" class="ax">190</text><line x1="52" x2="504" y1="18.0" y2="18.0" stroke="#e3ecf5" stroke-width="1"/><text x="44" y="23.0" text-anchor="end" class="ax">220</text><text x="52.0" y="276" text-anchor="middle" class="ax">07/15</text><text x="160.5" y="276" text-anchor="middle" class="ax">01/16</text><text x="269.0" y="276" text-anchor="middle" class="ax">07/16</text><text x="377.4" y="276" text-anchor="middle" class="ax">01/17</text><text x="485.9" y="276" text-anchor="middle" class="ax">07/17</text><text x="52" y="296" class="ax">Tháng/năm · dải cam = tháng 7–8</text><polyline points="52.0,214.8 70.1,204.2 88.2,173.7 106.2,189.1 124.3,209.9 142.4,199.8 160.5,206.4 178.6,201.3 196.6,188.1 214.7,175.9 232.8,163.9 250.9,163.6 269.0,159.5 287.0,150.3 305.1,151.4 323.2,164.0 341.3,182.9 359.4,182.6 377.4,193.1 395.5,188.4 413.6,183.5 431.7,146.3 449.8,133.0 467.8,136.9 485.9,141.2 504.0,123.5" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="52.0,214.8 70.1,204.2 88.2,173.7 106.2,189.1 124.3,209.9 142.4,199.8 160.5,206.4 178.6,201.3 196.6,188.1 214.7,175.9 232.8,163.9 250.9,163.6 269.0,159.5 287.0,150.3 305.1,151.4 323.2,164.0 341.3,182.9 359.4,182.6 377.4,193.1 395.5,188.4 413.6,183.5 431.7,146.3 449.8,133.0 467.8,136.9 485.9,141.2 504.0,123.5" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round"/><circle cx="504.0" cy="123.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="514.0" y="129.5" class="lbl">Thành phố 140</text><polyline points="52.0,140.9 70.1,102.5 88.2,200.4 106.2,232.6 124.3,245.9 142.4,221.2 160.5,244.9 178.6,234.7 196.6,231.6 214.7,216.4 232.8,212.8 250.9,173.4 269.0,102.6 287.0,56.1 305.1,167.3 323.2,219.0 341.3,240.7 359.4,211.0 377.4,239.2 395.5,233.5 413.6,230.2 431.7,191.4 449.8,193.3 467.8,152.0 485.9,73.5 504.0,34.6" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="52.0,140.9 70.1,102.5 88.2,200.4 106.2,232.6 124.3,245.9 142.4,221.2 160.5,244.9 178.6,234.7 196.6,231.6 214.7,216.4 232.8,212.8 250.9,173.4 269.0,102.6 287.0,56.1 305.1,167.3 323.2,219.0 341.3,240.7 359.4,211.0 377.4,239.2 395.5,233.5 413.6,230.2 431.7,191.4 449.8,193.3 467.8,152.0 485.9,73.5 504.0,34.6" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round"/><circle cx="504.0" cy="34.6" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/><text x="514.0" y="40.6" class="lbl">Nghỉ dưỡng 207</text><text x="492.0" y="32.6" text-anchor="end" class="note">đỉnh 207,35</text></svg>
+<p class="cap">Bảng điều khiển Looker Studio 2 trang, dựng lại trên Power BI khớp 100%. Khu nghỉ dưỡng đắt hơn khách
+sạn thành phố vào <b>tháng 7–8 cả ba năm</b>, mùa hè đắt hơn mùa đông 71%. <b>Tháng 5</b> nhiều lượt đặt nhất. Khách sạn
+thành phố bị hủy nhiều hơn ở 24/26 tháng.</p></div></section><section class="card "><h2><span class="no">10</span>Kỹ năng 6–7 · Khảo sát và AI</h2><div class="body">
+<div class="split2">
+  <div class="big"><span>84,0%</span>người Việt đặt phòng trước tối đa 7 ngày<br><small>dữ liệu Bồ Đào Nha: 16,5%</small></div>
+  <div class="big"><span>4,54/5</span>điểm quan trọng của<br>chính sách hủy miễn phí</div>
+</div>
+<h3>Mức liên hệ với việc hủy (0 = không, 1 = rất mạnh)</h3>
+<svg viewBox="0 0 650 192" width="650" height="192" role="img" aria-label="Mức liên hệ giữa các yếu tố và việc hủy phòng"><text x="248" y="17.0" text-anchor="end" class="lbl">Loại đặt cọc</text><path d="M260,2 h237.7 q4,0 4,4 v14 q0,4 -4,4 h-237.7 z" fill="#1f5fa8"/><text x="509.7" y="17.0" class="val">0,477</text><text x="248" y="48.0" text-anchor="end" class="lbl">Khách Bồ Đào Nha</text><path d="M260,33 h165.2 q4,0 4,4 v14 q0,4 -4,4 h-165.2 z" fill="#1f5fa8"/><text x="437.2" y="48.0" class="val">0,334</text><text x="248" y="79.0" text-anchor="end" class="lbl">Thời gian đặt trước</text><path d="M260,64 h156.6 q4,0 4,4 v14 q0,4 -4,4 h-156.6 z" fill="#1f5fa8"/><text x="428.6" y="79.0" class="val">0,317</text><text x="248" y="110.0" text-anchor="end" class="lbl">Từng hủy trước đó</text><path d="M260,95 h131.8 q4,0 4,4 v14 q0,4 -4,4 h-131.8 z" fill="#1f5fa8"/><text x="403.8" y="110.0" class="val">0,268</text><text x="248" y="141.0" text-anchor="end" class="lbl">Số yêu cầu đặc biệt</text><path d="M260,126 h131.3 q4,0 4,4 v14 q0,4 -4,4 h-131.3 z" fill="#1f5fa8"/><text x="403.3" y="141.0" class="val">0,267</text><text x="248" y="172.0" text-anchor="end" class="lbl">Phân khúc khách hàng</text><path d="M260,157 h128.2 q4,0 4,4 v14 q0,4 -4,4 h-128.2 z" fill="#1f5fa8"/><text x="400.2" y="172.0" class="val">0,261</text></svg>
+<p class="cap">Trên mẫu 30.000 lượt, <b>Gemini đúng 96/96, Julius AI đúng 57/57</b> con số, không có số bịa. Điểm yếu
+nằm ở diễn giải (Gemini dễ kết luận quá mức, Julius AI bỏ sót 4 mối liên hệ mạnh). Khảo sát lấy mẫu thuận tiện,
+chưa đại diện cả nước.</p></div></section></div>
+</main>
+<div class="band">
+  <section class="card "><h2><span class="no">11</span>Kết quả kiểm định giả thuyết</h2><div class="body"><table class="gt"><tr><td class="hc">1</td><td>Dự đoán hủy tốt hơn đoán bừa</td><td class="ev">đúng 81,2% (đoán bừa 62,9%)</td><td><span class="badge ok">✓ Được xác nhận</span></td></tr><tr><td class="hc">2</td><td>Các nhóm hành vi hủy khác nhau rõ rệt</td><td class="ev">từ 21,2% đến 64,6%</td><td><span class="badge ok">✓ Được xác nhận</span></td></tr><tr><td class="hc">3</td><td>Random Forest dự đoán giá tốt hơn tuyến tính</td><td class="ev">54,1% → 64,8%</td><td><span class="badge ok">✓ Được xác nhận</span></td></tr><tr><td class="hc">4</td><td>Mùa hè, khu nghỉ dưỡng đắt hơn thành phố</td><td class="ev">tháng 7–8, cả 3 năm</td><td><span class="badge ok">✓ Được xác nhận</span></td></tr><tr><td class="hc">5</td><td>Khảo sát Việt cùng xu hướng, số AI đáng tin</td><td class="ev">khác về đặt trước, diễn giải AI cần kiểm tra</td><td><span class="badge part">◐ Xác nhận một phần</span></td></tr></table></div></section>
+  <section class="card "><h2><span class="no">12</span>Khuyến nghị quản trị doanh thu</h2><div class="body">
+<ol class="kn">
+<li><b>Cảnh báo sớm lượt đặt rủi ro cao:</b> nhắc xác nhận, yêu cầu cọc với khách từng hủy.</li>
+<li><b>Tách riêng phòng đặt theo đoàn</b> khỏi khách lẻ, yêu cầu đại lý chốt danh sách khách trước 30–60 ngày.</li>
+<li><b>Khuyến khích đặt trực tiếp</b> với khách sạn (chỉ hủy 15,37%).</li>
+<li><b>Giá theo mùa:</b> khu nghỉ dưỡng siết hủy tháng 7–8, thành phố kiểm soát tháng 4–6, 9–10.</li>
+<li><b>Khách Việt:</b> hủy linh hoạt ngắn hạn, công khai ảnh, phí và tiền cọc.</li>
+</ol></div></section>
+  <section class="card dark"><h2><span class="no">13</span>Kết luận</h2><div class="body">
+<ol class="kl">
+<li><b>Loại đặt cọc, thời gian đặt trước, việc từng hủy</b> là ba dấu hiệu báo hủy mạnh nhất.</li>
+<li><b>Khách đoàn đặt rất sớm và gia đình trả giá cao</b> là hai nhóm cần quản lý rủi ro hủy nhất.</li>
+<li><b>Không công cụ miễn phí nào tốt cho mọi khâu:</b> nên kết hợp KNIME, Python, Looker Studio, Gemini và Julius AI.</li>
+</ol>
+<p class="lim">Hạn chế: chỉ 2 khách sạn Bồ Đào Nha trước COVID-19, mới là mối liên hệ, chưa phải nguyên nhân.</p></div></section>
+</div>
+<footer>
+  <div class="refs"><h4>Tài liệu tham khảo chính</h4><ol>
+<li>Antonio, N., de Almeida, A., &amp; Nunes, L. (2019). Hotel booking demand datasets. <i>Data in Brief, 22</i>, 41–49.</li>
+<li>Silvestre, P., Antonio, N., &amp; Carrasco, P. (2026). Navigating uncertainty: Enhancing hotel cancellation predictions with adaptive machine learning. <i>Information Technology &amp; Tourism, 28</i>, Article 9.</li>
+<li>Yang, D., &amp; Miao, X. (2024). Predicting hotel booking cancellations using tree-based neural network. <i>PeerJ Computer Science, 10</i>, e2473.</li>
+<li>Sop, S. A., &amp; Kurçer, D. (2024). What if ChatGPT generates quantitative research data? A case study in tourism. <i>Journal of Hospitality and Tourism Technology, 15</i>(2), 329–343.</li>
+</ol></div>
+</footer>
+<script>
+const hd=document.querySelector('header'), ht=document.querySelector('.htext').getBoundingClientRect(), hr=hd.getBoundingClientRect();
+const b = document.querySelector('.band').getBoundingClientRect().bottom;
+const f = document.querySelector('footer').getBoundingClientRect().top;
+const rb = document.querySelector('.refs').getBoundingClientRect().bottom;
+const m = [...document.querySelectorAll('.col')].map(c => Math.round(c.lastElementChild.getBoundingClientRect().bottom));
+const ch=[...document.querySelectorAll(".card")].map(c=>c.querySelector("h2").textContent.slice(0,6)+":"+Math.round(c.getBoundingClientRect().height)).join("|");
+document.body.dataset.kiemtra = `header_top=${Math.round(hr.top)} text_top=${Math.round(ht.top)} text_bottom=${Math.round(ht.bottom)} header_bottom=${Math.round(hr.bottom)} ${ch} band_bottom=${Math.round(b)} footer_top=${Math.round(f)} refs_bottom=${Math.round(rb)} cols=${m}`;
+</script>
+</body></html>
