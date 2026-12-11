@@ -94,13 +94,11 @@
     backend=biber,
     style=apa,
     sorting=nyt,
-    sortcites=false,   % Nhiều nguồn trong một ngoặc xếp theo thứ tự thời gian (Phụ lục 9 QĐ 1799); khóa được ghi sẵn theo năm
+    sortcites=true,    % APA 7 (yêu cầu giảng viên): nhiều nguồn trong một ngoặc xếp theo thứ tự chữ cái tên tác giả
 ]{biblatex}
 \DeclareLanguageMapping{vietnamese}{english-apa}
 \DeclareLanguageMapping{english}{english-apa}
-% Trích dẫn trong văn bản theo Phụ lục 9 QĐ 1799: từ 3 tác giả ghi "và ctv.", 2 tác giả nối bằng "&"
-\DefineBibliographyStrings{english}{andothers={và ctv\adddot}, and={\&}}
-\DefineBibliographyStrings{vietnamese}{andothers={và ctv\adddot}, and={\&}}
+% Trích dẫn theo chuẩn APA 7 gốc: từ 3 tác giả ghi "et al." ngay lần đầu; 2 tác giả: "&" trong ngoặc, "and" khi trích dẫn tường thuật
 
 \addbibresource{references.bib}
 
