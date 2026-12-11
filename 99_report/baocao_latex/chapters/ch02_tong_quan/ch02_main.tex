@@ -6,7 +6,7 @@
 
 \startcontents[chapters]
 \printmyminitoc{
-Chương này hệ thống hóa cơ sở lý luận và các kết quả nghiên cứu gần đây (giai đoạn 2021--2026) liên quan đến bài toán hủy phòng và quản trị doanh thu khách sạn, tổng hợp các công trình tiêu biểu triển khai trên bộ dữ liệu \textit{Hotel Booking Demand}, mô tả cấu trúc 32 thuộc tính gốc cùng cơ chế kiểm soát rò rỉ dữ liệu, lược khảo nền tảng toán học của các thuật toán học máy, hệ thống độ đo đánh giá mô hình và phương pháp đo lường mối liên hệ thống kê có diễn giải, đồng thời phân tích cơ hội, rủi ro của trí tuệ nhân tạo sinh tạo cùng nguyên tắc đạo đức dữ liệu nhằm xác lập khoảng trống nghiên cứu của đề tài.
+Chương này hệ thống hóa cơ sở lý luận và các kết quả nghiên cứu gần đây (giai đoạn 2022--2026) liên quan đến bài toán hủy phòng và quản trị doanh thu khách sạn, tổng hợp các công trình tiêu biểu triển khai trên bộ dữ liệu \textit{Hotel Booking Demand}, mô tả cấu trúc 32 thuộc tính gốc cùng cơ chế kiểm soát rò rỉ dữ liệu, lược khảo nền tảng toán học của các thuật toán học máy, hệ thống độ đo đánh giá mô hình và phương pháp đo lường mối liên hệ thống kê có diễn giải, đồng thời phân tích cơ hội, rủi ro của trí tuệ nhân tạo sinh tạo cùng nguyên tắc đạo đức dữ liệu nhằm xác lập khoảng trống nghiên cứu của đề tài.
 }
 
 Tiếp nối bốn câu hỏi nghiên cứu và năm giả thuyết định lượng ($H_1$--$H_5$) đã xác lập ở \chuongref{ch:gioi_thieu}, Chương 2 xây dựng cơ sở học thuật cho toàn bộ thiết kế thực nghiệm bằng cách rà soát các nghiên cứu liên quan, làm rõ đặc điểm cấu trúc dữ liệu nền và trình bày các công thức toán học cùng tiêu chí đánh giá sẽ áp dụng trong \chuongref{ch:phuong_phap}.
@@ -17,17 +17,17 @@ Tiếp nối bốn câu hỏi nghiên cứu và năm giả thuyết định lư�
 
 \subsection{Đặc thù tài sản phòng lưu trú và cơ chế rò rỉ doanh thu}
 
-Quản trị doanh thu (\textit{revenue management}) trong lĩnh vực lưu trú dựa trên nguyên tắc phân bổ loại phòng phù hợp cho từng phân khúc khách hàng, vào đúng thời điểm, với mức giá hợp lý và thông qua kênh phân phối tương ứng nhằm nâng cao doanh thu trên mỗi phòng khả dụng. Đặc điểm cơ bản của ngành khách sạn là tính ``dễ hư hỏng'' (\textit{perishable inventory}) đi kèm công suất cố định trong ngắn hạn và chi phí biến đổi thấp: một đêm phòng trống không thể lưu kho để bán bù vào ngày hôm sau, nên các biến động ở phía cầu ảnh hưởng trực tiếp đến kết quả tài chính của doanh nghiệp (Antonio và cộng sự, 2019; Kozlovskis và cộng sự, 2023).
+Quản trị doanh thu (\textit{revenue management}) trong lĩnh vực lưu trú dựa trên nguyên tắc phân bổ loại phòng phù hợp cho từng phân khúc khách hàng, vào đúng thời điểm, với mức giá hợp lý và thông qua kênh phân phối tương ứng nhằm nâng cao doanh thu trên mỗi phòng khả dụng. Đặc điểm cơ bản của ngành khách sạn là tính ``dễ hư hỏng'' (\textit{perishable inventory}) đi kèm công suất cố định trong ngắn hạn và chi phí biến đổi thấp: một đêm phòng trống không thể lưu kho để bán bù vào ngày hôm sau, nên các biến động ở phía cầu ảnh hưởng trực tiếp đến kết quả tài chính của doanh nghiệp \parencite{antonio2019hotel,kozlovskis2023application}.
 
-Trong thập niên gần đây, sự phổ biến của các đại lý du lịch trực tuyến (OTA) và mô hình định giá linh hoạt đi kèm chính sách ``hủy miễn phí'' đã làm thay đổi đáng kể hành vi đặt phòng. Ramos Mir và cộng sự (2026) chỉ ra rằng quyết định hủy phòng không chỉ phát sinh từ sự cố khách quan mà còn phản ánh lựa chọn chủ động của người tiêu dùng nhằm giảm rủi ro thông tin và tối ưu chi phí chuyến đi. Cụ thể, hành vi ``đặt sớm để giữ chỗ --- theo dõi biến động giá --- hủy và đặt lại'' (\textit{cancel, rebook, save}) dẫn đến tình trạng thất thu doanh thu mỗi khi khách sạn giảm giá kích cầu sát ngày nhận phòng (Kmiecik \& Antonio, 2026). Bên cạnh hủy phòng có thông báo trước, hành vi không đến nhận phòng (\textit{no-show}) và hủy sát ngày (\textit{short-notice cancellation}) thu hẹp thời gian tái phân bổ phòng trống, khiến khách sạn khó cân bằng giữa việc chấp nhận phòng trống và việc giảm giá sát ngày (C-Sánchez \& Sánchez-Medina, 2024; Chalupa và cộng sự, 2026).
+Trong thập niên gần đây, sự phổ biến của các đại lý du lịch trực tuyến (OTA) và mô hình định giá linh hoạt đi kèm chính sách ``hủy miễn phí'' đã làm thay đổi đáng kể hành vi đặt phòng. \textcite{ramosmir2026decoding} chỉ ra rằng quyết định hủy phòng không chỉ phát sinh từ sự cố khách quan mà còn phản ánh lựa chọn chủ động của người tiêu dùng nhằm giảm rủi ro thông tin và tối ưu chi phí chuyến đi. Cụ thể, hành vi ``đặt sớm để giữ chỗ --- theo dõi biến động giá --- hủy và đặt lại'' (\textit{cancel, rebook, save}) dẫn đến tình trạng thất thu doanh thu mỗi khi khách sạn giảm giá kích cầu sát ngày nhận phòng \parencite{kmiecik2026cancel}. Bên cạnh hủy phòng có thông báo trước, hành vi không đến nhận phòng (\textit{no-show}) và hủy sát ngày (\textit{short-notice cancellation}) thu hẹp thời gian tái phân bổ phòng trống, khiến khách sạn khó cân bằng giữa việc chấp nhận phòng trống và việc giảm giá sát ngày \parencite{csanchez2024detecting,chalupa2026will}.
 
-Để bù đắp tỷ lệ hủy thường dao động ở mức 20\%--40\%, nhiều cơ sở lưu trú áp dụng chiến lược bán vượt công suất (\textit{overbooking}). Tuy nhiên, nếu ước lượng xác suất hủy chỉ dựa trên tỷ lệ trung bình chung mà thiếu phân hóa theo đặc điểm từng lượt đặt và từng nhóm khách, chính sách này có thể dẫn đến hai dạng sai lệch: bán vượt quá mức gây thiếu phòng khi khách đến nhận (phát sinh chi phí chuyển khách, bồi thường và ảnh hưởng đến điểm đánh giá trực tuyến), hoặc bán vượt quá thận trọng dẫn đến dư thừa công suất (C-Sánchez \& Sánchez-Medina, 2024; Silvestre và cộng sự, 2026).
+Để bù đắp tỷ lệ hủy thường dao động ở mức 20\%--40\%, nhiều cơ sở lưu trú áp dụng chiến lược bán vượt công suất (\textit{overbooking}). Tuy nhiên, nếu ước lượng xác suất hủy chỉ dựa trên tỷ lệ trung bình chung mà thiếu phân hóa theo đặc điểm từng lượt đặt và từng nhóm khách, chính sách này có thể dẫn đến hai dạng sai lệch: bán vượt quá mức gây thiếu phòng khi khách đến nhận (phát sinh chi phí chuyển khách, bồi thường và ảnh hưởng đến điểm đánh giá trực tuyến), hoặc bán vượt quá thận trọng dẫn đến dư thừa công suất \parencite{csanchez2024detecting,silvestre2026navigating}.
 
 \subsection{Tính mùa vụ, biến động hành vi theo thời gian và yêu cầu phân~tích đa~chiều}
 
-Nhu cầu lưu trú khách sạn chịu ảnh hưởng của tính mùa vụ, loại hình cơ sở (khách sạn đô thị phục vụ công tác -- hội nghị so với khu nghỉ dưỡng phục vụ du lịch theo mùa) và cơ cấu kênh phân phối. Viverit và cộng sự (2023) cho thấy đường cong tích lũy đặt phòng (\textit{booking curve}) khác nhau giữa các giai đoạn trong năm, do đó việc gom nhóm hành vi đặt phòng theo cấu trúc thời gian giúp cải thiện độ chính xác của dự báo cầu. Tương tự, Kozlovskis và cộng sự (2023) ghi nhận công suất phòng và mức giá trung bình mỗi đêm (ADR) biến động theo quy luật phi tuyến gắn với mùa cao điểm, ngày cuối tuần và thời điểm đặt trước.
+Nhu cầu lưu trú khách sạn chịu ảnh hưởng của tính mùa vụ, loại hình cơ sở (khách sạn đô thị phục vụ công tác -- hội nghị so với khu nghỉ dưỡng phục vụ du lịch theo mùa) và cơ cấu kênh phân phối. \textcite{viverit2023application} cho thấy đường cong tích lũy đặt phòng (\textit{booking curve}) khác nhau giữa các giai đoạn trong năm, do đó việc gom nhóm hành vi đặt phòng theo cấu trúc thời gian giúp cải thiện độ chính xác của dự báo cầu. Tương tự, \textcite{kozlovskis2023application} ghi nhận công suất phòng và mức giá trung bình mỗi đêm (ADR) biến động theo quy luật phi tuyến gắn với mùa cao điểm, ngày cuối tuần và thời điểm đặt trước.
 
-Một vấn đề khác được đề cập trong các nghiên cứu gần đây là tính không dừng (\textit{non-stationarity}) của hành vi khách hàng theo thời gian. Silvestre và cộng sự (2026) chỉ ra rằng các biến động lớn như đại dịch COVID-19 và sự chuyển dịch sang đặt phòng linh hoạt sau đại dịch làm thay đổi phân bố đặc trưng cũng như mối quan hệ giữa thời gian đặt trước, kênh đặt và xác suất hủy. Vì vậy, các mô hình huấn luyện trên dữ liệu lịch sử của một giai đoạn cần được đánh giá thận trọng về khả năng khái quát hóa và nên được bổ trợ bằng dữ liệu mới phản ánh hành vi hiện hành của người tiêu dùng.
+Một vấn đề khác được đề cập trong các nghiên cứu gần đây là tính không dừng (\textit{non-stationarity}) của hành vi khách hàng theo thời gian. \textcite{silvestre2026navigating} chỉ ra rằng các biến động lớn như đại dịch COVID-19 và sự chuyển dịch sang đặt phòng linh hoạt sau đại dịch làm thay đổi phân bố đặc trưng cũng như mối quan hệ giữa thời gian đặt trước, kênh đặt và xác suất hủy. Vì vậy, các mô hình huấn luyện trên dữ liệu lịch sử của một giai đoạn cần được đánh giá thận trọng về khả năng khái quát hóa và nên được bổ trợ bằng dữ liệu mới phản ánh hành vi hiện hành của người tiêu dùng.
 
 Từ góc độ quản trị doanh thu, bài toán hủy phòng cần được xem xét trong một khung phân tích gồm bốn nhóm nhiệm vụ: (i) dự báo xác suất hủy và trích xuất luật giải thích cho từng lượt đặt; (ii) phân khúc hành vi khách hàng theo nhiều biến đặc trưng; (iii) mô hình hóa các yếu tố ảnh hưởng đến giá phòng ADR; và (iv) theo dõi nhu cầu theo chu kỳ mùa vụ (\hinhref{fig:ch02_co_che_doanh_thu}).
 
@@ -129,7 +129,7 @@ Từ góc độ quản trị doanh thu, bài toán hủy phòng cần được x
 \caption{Tác động của hành vi hủy phòng đến doanh thu và bốn nhóm nhiệm vụ khai thác dữ liệu hỗ trợ quản trị doanh thu khách sạn}
 \label{fig:ch02_co_che_doanh_thu}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ Antonio và cộng sự (2019), Kozlovskis và cộng sự (2023), C-Sánchez và Sánchez-Medina (2024), Kmiecik và Antonio (2026), Ramos Mir và cộng sự (2026).
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{antonio2019hotel}, \textcite{kozlovskis2023application}, \textcite{csanchez2024detecting}, \textcite{kmiecik2026cancel}, \textcite{ramosmir2026decoding}.
 \end{figure}
 
 % ==============================================================================
@@ -138,12 +138,12 @@ Từ góc độ quản trị doanh thu, bài toán hủy phòng cần được x
 
 \subsection{Đặc điểm và các lưu ý kỹ thuật của bộ dữ liệu}
 
-Bộ dữ liệu \textit{Hotel Booking Demand} do Antonio, de Almeida và Nunes (2019) công bố trên tạp chí \textit{Data in Brief} (giấy phép mở CC BY 4.0) là một trong những tập dữ liệu được sử dụng phổ biến trong nghiên cứu học máy ngành khách sạn. Bộ dữ liệu trích xuất từ hệ thống quản trị khách sạn (PMS) của hai cơ sở tại Bồ Đào Nha --- một khách sạn nghỉ dưỡng tại Algarve (\textit{Resort Hotel}, ký hiệu H1) và một khách sạn đô thị tại Lisbon (\textit{City Hotel}, ký hiệu H2) --- gồm 119.390 lượt đặt phòng có ngày đến từ tháng 7/2015 đến tháng 8/2017 với 32 thuộc tính mô tả thời điểm đặt, cơ cấu lưu trú, phân khúc thị trường, kênh phân phối, chính sách đặt cọc, tiền sử hủy và giá phòng ADR. Các trường định danh khách sạn và khách hàng đều đã được ẩn danh hóa từ nguồn.
+Bộ dữ liệu \textit{Hotel Booking Demand} do \textcite{antonio2019hotel} công bố trên tạp chí \textit{Data in Brief} (giấy phép mở CC BY 4.0) là một trong những tập dữ liệu được sử dụng phổ biến trong nghiên cứu học máy ngành khách sạn. Bộ dữ liệu trích xuất từ hệ thống quản trị khách sạn (PMS) của hai cơ sở tại Bồ Đào Nha --- một khách sạn nghỉ dưỡng tại Algarve (\textit{Resort Hotel}, ký hiệu H1) và một khách sạn đô thị tại Lisbon (\textit{City Hotel}, ký hiệu H2) --- gồm 119.390 lượt đặt phòng có ngày đến từ tháng 7/2015 đến tháng 8/2017 với 32 thuộc tính mô tả thời điểm đặt, cơ cấu lưu trú, phân khúc thị trường, kênh phân phối, chính sách đặt cọc, tiền sử hủy và giá phòng ADR. Các trường định danh khách sạn và khách hàng đều đã được ẩn danh hóa từ nguồn.
 
 Các nghiên cứu gần đây chỉ ra ba vấn đề kỹ thuật cần lưu ý khi khai thác tập dữ liệu này:
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Rò rỉ nhãn và rò rỉ thông tin theo thời điểm (\textit{data leakage}):} Hai thuộc tính \texttt{reservation\_status} và \texttt{reservation\_status\_date} phản ánh trực tiếp trạng thái cuối cùng của lượt đặt nên cần loại bỏ. Hơn nữa, biến loại phòng được giao (\texttt{assigned\_room\_type}) thường chỉ thay đổi khi khách đến nhận phòng (khiến nhóm đổi phòng có tỷ lệ hủy rất thấp), trong khi Yang và Miao (2024) lưu ý thuộc tính \texttt{country} cũng thường chỉ được xác nhận hoặc cập nhật tại thời điểm nhận phòng. Nếu giữ lại các biến mang thông tin sau thời điểm đặt, hiệu năng mô hình sẽ bị ước lượng cao hơn thực tế và không phù hợp để~triển~khai.
-  \item \textbf{Cơ chế phân chia tập huấn luyện -- kiểm tra:} Phân chia ngẫu nhiên phân tầng (\textit{stratified random split}) cho phép đánh giá ổn định trên toàn tập nhưng các lượt đặt trong cùng giai đoạn thời gian có thể xuất hiện ở cả hai tập. Ngược lại, chia theo trình tự thời gian (\textit{temporal split}) như cách làm của Yang và Miao (2024) gần với bối cảnh dự báo tương lai hơn nhưng thường cho kết quả đánh~giá thấp~hơn.
+  \item \textbf{Rò rỉ nhãn và rò rỉ thông tin theo thời điểm (\textit{data leakage}):} Hai thuộc tính \texttt{reservation\_status} và \texttt{reservation\_status\_date} phản ánh trực tiếp trạng thái cuối cùng của lượt đặt nên cần loại bỏ. Hơn nữa, biến loại phòng được giao (\texttt{assigned\_room\_type}) thường chỉ thay đổi khi khách đến nhận phòng (khiến nhóm đổi phòng có tỷ lệ hủy rất thấp), trong khi \textcite{yang2024predicting} lưu ý thuộc tính \texttt{country} cũng thường chỉ được xác nhận hoặc cập nhật tại thời điểm nhận phòng. Nếu giữ lại các biến mang thông tin sau thời điểm đặt, hiệu năng mô hình sẽ bị ước lượng cao hơn thực tế và không phù hợp để~triển~khai.
+  \item \textbf{Cơ chế phân chia tập huấn luyện -- kiểm tra:} Phân chia ngẫu nhiên phân tầng (\textit{stratified random split}) cho phép đánh giá ổn định trên toàn tập nhưng các lượt đặt trong cùng giai đoạn thời gian có thể xuất hiện ở cả hai tập. Ngược lại, chia theo trình tự thời gian (\textit{temporal split}) như cách làm của \textcite{yang2024predicting} gần với bối cảnh dự báo tương lai hơn nhưng thường cho kết quả đánh~giá thấp~hơn.
   \item \textbf{Mất cân bằng lớp và cấu trúc đặt theo đoàn:} Tỷ lệ hủy chung khoảng 37,1\% tạo ra mức lệch lớp vừa phải, làm giảm độ nhạy (Recall) của lớp hủy nếu mô hình chỉ tối ưu độ chính xác tổng thể (Accuracy). Đồng thời, tập dữ liệu không có mã định danh cho từng lượt đặt và có tỷ lệ lớn các bản ghi trùng thuộc tính --- tập trung ở nhóm \texttt{Non Refund} --- nên cần diễn giải cẩn trọng theo bối cảnh đại lý đặt phòng theo đoàn thay vì suy diễn nhân quả trực tiếp.
 \end{enumerate}
 
@@ -209,7 +209,7 @@ Cơ chế phân vùng rủi ro rò rỉ dữ liệu theo dòng thời gian vòng
 \caption{Phân vùng rủi ro rò rỉ dữ liệu theo vòng đời một lượt đặt phòng khách sạn}
 \label{fig:ch2-vong-doi-ro-ri}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp theo mô tả dữ liệu của Antonio và cộng sự (2019) và nhận xét chống rò rỉ của Yang và Miao (2024).
+\textit{Nguồn:} Nhóm tác giả tổng hợp theo mô tả dữ liệu của \textcite{antonio2019hotel} và nhận xét chống rò rỉ của \textcite{yang2024predicting}.
 \end{figure}
 
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.2bp}{11.2bp}\selectfont
@@ -278,18 +278,18 @@ Cơ chế phân vùng rủi ro rò rỉ dữ liệu theo dòng thời gian vòng
 \texttt{revenue\_est} & Số thực & Doanh thu phòng ước tính = \texttt{adr} $\times$ \texttt{total\_nights} & Thước đo doanh thu (KN3) \\
 \end{longtable}
 \par\vspace{-6pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ Antonio và cộng sự (2019), tài liệu tiền xử lý đề tài và thống kê miền giá trị trên \texttt{98\_data/hotel\_bookings\_clean.csv} (32 gốc $- 3$ cột loại $+ 6$ cột tạo thêm $= 35$ cột sạch).
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{antonio2019hotel}, tài liệu tiền xử lý đề tài và thống kê miền giá trị trên \texttt{98\_data/hotel\_bookings\_clean.csv} (32 gốc $- 3$ cột loại $+ 6$ cột tạo thêm $= 35$ cột sạch).
 }
 
 \subsection{Hệ thống hóa các công trình tiêu biểu giai đoạn 2023--2026}
 
 Trong giai đoạn 2023--2026, các nghiên cứu khai thác bộ dữ liệu \textit{Hotel Booking Demand} và các bài toán phân khúc, dự báo nhu cầu khách sạn tập trung vào ba hướng chính: (i) cải thiện độ chính xác dự báo hủy phòng bằng học máy tổ hợp và học sâu; (ii) tăng khả năng giải thích mô hình (\textit{explainable AI} -- XAI) bằng cây quyết định và SHAP; và (iii) ứng dụng gom nhóm cùng dự báo chuỗi thời gian/công suất phục vụ quản trị doanh thu.
 
-Ở hướng dự báo hủy phòng bằng kiến trúc lai và chuỗi thời gian, Yang và Miao (2024) đề xuất mô hình mạng nơ-ron kết hợp cây (\textit{Tree-based Neural Network}) trên dữ liệu tách riêng hai khách sạn H1 và H2 với cơ chế chia 75/25 theo thời gian (huấn luyện đến đầu năm 2017 và kiểm tra trên các tháng kế tiếp). Kết quả cho thấy mô hình lai đạt AUC lần lượt 0,855 (H1) và 0,837 (H2), cao hơn bốn mô hình cây tổ hợp nền (Gradient Boosting, XGBoost, Random Forest, Extra Trees đạt AUC 0,743--0,784), với Recall lớp hủy cao (0,995 và 0,993) nhưng Precision thấp (0,374 và 0,454; $F_1$ tương ứng 0,544 và 0,623). Song song đó, Xiao và cộng sự (2024) kết hợp học tăng cường theo thời gian động với mạng LSTM tăng cường chính sách để mô hình hóa biến động theo thời gian của trạng thái đặt phòng trên cùng bộ dữ liệu.
+Ở hướng dự báo hủy phòng bằng kiến trúc lai và chuỗi thời gian, \textcite{yang2024predicting} đề xuất mô hình mạng nơ-ron kết hợp cây (\textit{Tree-based Neural Network}) trên dữ liệu tách riêng hai khách sạn H1 và H2 với cơ chế chia 75/25 theo thời gian (huấn luyện đến đầu năm 2017 và kiểm tra trên các tháng kế tiếp). Kết quả cho thấy mô hình lai đạt AUC lần lượt 0,855 (H1) và 0,837 (H2), cao hơn bốn mô hình cây tổ hợp nền (Gradient Boosting, XGBoost, Random Forest, Extra Trees đạt AUC 0,743--0,784), với Recall lớp hủy cao (0,995 và 0,993) nhưng Precision thấp (0,374 và 0,454; $F_1$ tương ứng 0,544 và 0,623). Song song đó, \textcite{xiao2024dynamic} kết hợp học tăng cường theo thời gian động với mạng LSTM tăng cường chính sách để mô hình hóa biến động theo thời gian của trạng thái đặt phòng trên cùng bộ dữ liệu.
 
-Ở hướng so sánh các thuật toán học máy truyền thống và giải thích mô hình, Herrera và cộng sự (2024) đối chiếu cây quyết định đơn với các mô hình tổ hợp (Random Forest, AdaBoost, XGBoost) và mạng nơ-ron trên bộ \textit{Hotel Booking Demand}, phân tích sự đánh đổi giữa hiệu năng dự báo và khả năng diễn giải. Tiếp nối hướng này, Eşidir (2025) đánh giá nhiều mô hình học máy trên đủ 119.390 lượt đặt (chia 80/20 phân tầng, kết hợp SMOTE và tinh chỉnh siêu tham số), ghi nhận Random Forest đạt kết quả cao nhất với Accuracy $= 0{,}81$, Precision lớp hủy $= 0{,}84$, Recall lớp hủy $= 0{,}62$, $F_1 = 0{,}71$ và AUC $= 0{,}89$. Ngay cả khi đã áp dụng SMOTE, Recall lớp hủy vẫn duy trì ở mức 0,62 --- thấp hơn đáng kể so với Precision --- cho thấy việc bỏ sót khoảng bốn trên mười lượt hủy là đặc điểm phổ biến của bài toán trên tập dữ liệu này. Khi phân tích bằng SHAP, Eşidir (2025) ghi nhận \texttt{lead\_time}, \texttt{hotel} và \texttt{adr} là các biến có ảnh hưởng lớn nhất trong Random Forest, còn bốn đặc trưng xuất hiện chung ở tất cả các mô hình là \texttt{lead\_time}, \texttt{customer\_type}, \texttt{market\_segment} và \texttt{previous\_cancellations}. Gần đây hơn, Rodrigues và cộng sự (2025) mở rộng so sánh học máy sang dự báo nhiều điểm chạm trong hành trình khách hàng, còn Mohsin và cộng sự (2026) tiếp tục đối chiếu hồi quy logistic, máy vector hỗ trợ (SVM), cây quyết định và Random Forest trong phân loại trạng thái hủy phòng.
+Ở hướng so sánh các thuật toán học máy truyền thống và giải thích mô hình, \textcite{herrera2024forecasting} đối chiếu cây quyết định đơn với các mô hình tổ hợp (Random Forest, AdaBoost, XGBoost) và mạng nơ-ron trên bộ \textit{Hotel Booking Demand}, phân tích sự đánh đổi giữa hiệu năng dự báo và khả năng diễn giải. Tiếp nối hướng này, \textcite{esidir2025veri} đánh giá nhiều mô hình học máy trên đủ 119.390 lượt đặt (chia 80/20 phân tầng, kết hợp SMOTE và tinh chỉnh siêu tham số), ghi nhận Random Forest đạt kết quả cao nhất với Accuracy $= 0{,}81$, Precision lớp hủy $= 0{,}84$, Recall lớp hủy $= 0{,}62$, $F_1 = 0{,}71$ và AUC $= 0{,}89$. Ngay cả khi đã áp dụng SMOTE, Recall lớp hủy vẫn duy trì ở mức 0,62 --- thấp hơn đáng kể so với Precision --- cho thấy việc bỏ sót khoảng bốn trên mười lượt hủy là đặc điểm phổ biến của bài toán trên tập dữ liệu này. Khi phân tích bằng SHAP, \textcite{esidir2025veri} ghi nhận \texttt{lead\_time}, \texttt{hotel} và \texttt{adr} là các biến có ảnh hưởng lớn nhất trong Random Forest, còn bốn đặc trưng xuất hiện chung ở tất cả các mô hình là \texttt{lead\_time}, \texttt{customer\_type}, \texttt{market\_segment} và \texttt{previous\_cancellations}. Gần đây hơn, \textcite{rodrigues2025predicting} mở rộng so sánh học máy sang dự báo nhiều điểm chạm trong hành trình khách hàng, còn \textcite{mohsin2026predicting} tiếp tục đối chiếu hồi quy logistic, máy vector hỗ trợ (SVM), cây quyết định và Random Forest trong phân loại trạng thái hủy phòng.
 
-Ở hướng phân khúc khách hàng và dự báo nhu cầu lưu trú, Chalupa và Petricek (2024) phân tích dữ liệu đặt phòng trực tuyến để gom nhóm hành vi khách hàng theo thời gian đặt trước, độ dài lưu trú, mức giá chi trả và kênh đặt, chỉ ra sự khác biệt giữa các phân khúc về ý định đặt và chính sách giá phù hợp. Viverit và cộng sự (2023) áp dụng gom nhóm học máy lên đường cong đặt phòng để cải thiện dự báo nhu cầu, trong khi Kozlovskis và cộng sự (2023) sử dụng các thuật toán học máy để dự báo công suất phòng khách sạn theo mùa vụ. \bangref{tab:ch02_tong_hop_nghien_cuu} tổng hợp các công trình tiêu biểu liên quan trực tiếp đến đề tài.
+Ở hướng phân khúc khách hàng và dự báo nhu cầu lưu trú, \textcite{chalupa2024understanding} phân tích dữ liệu đặt phòng trực tuyến để gom nhóm hành vi khách hàng theo thời gian đặt trước, độ dài lưu trú, mức giá chi trả và kênh đặt, chỉ ra sự khác biệt giữa các phân khúc về ý định đặt và chính sách giá phù hợp. \textcite{viverit2023application} áp dụng gom nhóm học máy lên đường cong đặt phòng để cải thiện dự báo nhu cầu, trong khi \textcite{kozlovskis2023application} sử dụng các thuật toán học máy để dự báo công suất phòng khách sạn theo mùa vụ. \bangref{tab:ch02_tong_hop_nghien_cuu} tổng hợp các công trình tiêu biểu liên quan trực tiếp đến đề tài.
 
 {\renewcommand{\baselinestretch}{1.0}\fontsize{10.5bp}{12.5bp}\selectfont
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}}
@@ -305,33 +305,33 @@ Trong giai đoạn 2023--2026, các nghiên cứu khai thác bộ dữ liệu \t
 \endhead
 \bottomrule
 \endlastfoot
-Antonio và cộng sự (2019) & 119.390 lượt, 2 KS Bồ Đào Nha (2015--2017) & Công bố bộ dữ liệu PMS chuẩn hóa, ẩn danh & Thiết lập tập chuẩn \textit{Hotel Booking Demand} (CC BY 4.0) cho cộng đồng nghiên cứu \\
+\textcite{antonio2019hotel} & 119.390 lượt, 2 KS Bồ Đào Nha (2015--2017) & Công bố bộ dữ liệu PMS chuẩn hóa, ẩn danh & Thiết lập tập chuẩn \textit{Hotel Booking Demand} (CC BY 4.0) cho cộng đồng nghiên cứu \\
 \addlinespace[3pt]
-Viverit và cộng sự (2023) & Dữ liệu đặt phòng khách sạn theo thời gian & Gom nhóm học máy đường cong đặt phòng & Cải thiện dự báo nhu cầu lưu trú nhờ phân nhóm cấu trúc đường cong tích lũy \\
+\textcite{viverit2023application} & Dữ liệu đặt phòng khách sạn theo thời gian & Gom nhóm học máy đường cong đặt phòng & Cải thiện dự báo nhu cầu lưu trú nhờ phân nhóm cấu trúc đường cong tích lũy \\
 \addlinespace[3pt]
-Kozlovskis và cộng sự (2023) & Dữ liệu công suất và mùa vụ khách sạn & Các thuật toán học máy dự báo công suất & Chứng minh vai trò của biến thời gian và tính phi tuyến trong dự báo công suất \\
+\textcite{kozlovskis2023application} & Dữ liệu công suất và mùa vụ khách sạn & Các thuật toán học máy dự báo công suất & Chứng minh vai trò của biến thời gian và tính phi tuyến trong dự báo công suất \\
 \addlinespace[3pt]
-Chalupa \& Petricek (2024) & Dữ liệu lớn đặt phòng trực tuyến & Phân khúc hành vi theo \textit{lead time}, đêm, giá, kênh & Chỉ ra khác biệt ý định đặt và mức độ nhạy giá giữa các phân khúc khách hàng \\
+\textcite{chalupa2024understanding} & Dữ liệu lớn đặt phòng trực tuyến & Phân khúc hành vi theo \textit{lead time}, đêm, giá, kênh & Chỉ ra khác biệt ý định đặt và mức độ nhạy giá giữa các phân khúc khách hàng \\
 \addlinespace[3pt]
-C-Sánchez \& Sánchez-Medina (2024) & Dữ liệu hủy phòng sát ngày nhận phòng & Học máy phát hiện hủy phòng ngắn hạn & Hỗ trợ giảm rủi ro cho chiến lược \textit{overbooking} trong khung thời gian cận ngày \\
+\textcite{csanchez2024detecting} & Dữ liệu hủy phòng sát ngày nhận phòng & Học máy phát hiện hủy phòng ngắn hạn & Hỗ trợ giảm rủi ro cho chiến lược \textit{overbooking} trong khung thời gian cận ngày \\
 \addlinespace[3pt]
-Herrera và cộng sự (2024) & \textit{Hotel Booking Demand} & So sánh DT, RF, AdaBoost, XGBoost, mạng nơ-ron & Đánh giá hệ thống đánh đổi giữa độ chính xác dự báo và tính minh bạch của cây \\
+\textcite{herrera2024forecasting} & \textit{Hotel Booking Demand} & So sánh DT, RF, AdaBoost, XGBoost, mạng nơ-ron & Đánh giá hệ thống đánh đổi giữa độ chính xác dự báo và tính minh bạch của cây \\
 \addlinespace[3pt]
-Xiao và cộng sự (2024) & \textit{Hotel Booking Demand} & Học tăng cường theo thời gian động + LSTM & Mô hình hóa chuỗi động học quá trình đặt -- hủy bằng học sâu tăng cường chính sách \\
+\textcite{xiao2024dynamic} & \textit{Hotel Booking Demand} & Học tăng cường theo thời gian động + LSTM & Mô hình hóa chuỗi động học quá trình đặt -- hủy bằng học sâu tăng cường chính sách \\
 \addlinespace[3pt]
-Yang \& Miao (2024) & \textit{Hotel Booking Demand} (tách H1/H2; chia 75/25 theo thời gian) & Mạng nơ-ron dựa trên cây so với GB, XGB, RF, ERT & AUC đạt 0,855 (H1) / 0,837 (H2); Recall 0,995 / 0,993; $F_1$ 0,544 / 0,623; loại \texttt{country} và \texttt{assigned\_\allowbreak room\_\allowbreak type} chống rò rỉ \\
+\textcite{yang2024predicting} & \textit{Hotel Booking Demand} (tách H1/H2; chia 75/25 theo thời gian) & Mạng nơ-ron dựa trên cây so với GB, XGB, RF, ERT & AUC đạt 0,855 (H1) / 0,837 (H2); Recall 0,995 / 0,993; $F_1$ 0,544 / 0,623; loại \texttt{country} và \texttt{assigned\_\allowbreak room\_\allowbreak type} chống rò rỉ \\
 \addlinespace[3pt]
-Eşidir (2025) & \textit{Hotel Booking Demand} (80/20 phân tầng, SMOTE) & Random Forest và các mô hình ML + giải thích SHAP & RF tốt nhất: Acc 0,81; Prec 0,84; Rec 0,62; $F_1$ 0,71; AUC 0,89; xác định 4 biến cốt lõi qua SHAP \\
+\textcite{esidir2025veri} & \textit{Hotel Booking Demand} (80/20 phân tầng, SMOTE) & Random Forest và các mô hình ML + giải thích SHAP & RF tốt nhất: Acc 0,81; Prec 0,84; Rec 0,62; $F_1$ 0,71; AUC 0,89; xác định 4 biến cốt lõi qua SHAP \\
 \addlinespace[3pt]
-Rodrigues và cộng sự (2025) & \textit{Hotel Booking Demand} & So sánh nhiều mô hình học máy hành trình khách & Mở rộng dự báo sang các điểm chạm trọng yếu dọc hành trình khách hàng lưu trú \\
+\textcite{rodrigues2025predicting} & \textit{Hotel Booking Demand} & So sánh nhiều mô hình học máy hành trình khách & Mở rộng dự báo sang các điểm chạm trọng yếu dọc hành trình khách hàng lưu trú \\
 \addlinespace[3pt]
-Mohsin và cộng sự (2026) & \textit{Hotel Booking Demand} & So sánh Logistic Regression, SVM, DT, RF & Ghi nhận hiệu quả của các mô hình dựa trên cây trong phân loại trạng thái hủy \\
+\textcite{mohsin2026predicting} & \textit{Hotel Booking Demand} & So sánh Logistic Regression, SVM, DT, RF & Ghi nhận hiệu quả của các mô hình dựa trên cây trong phân loại trạng thái hủy \\
 \addlinespace[3pt]
-Silvestre và cộng sự (2026); Kmiecik \& Antonio (2026) & Dữ liệu hủy phòng đa giai đoạn hậu đại dịch & Học máy thích ứng; phân tích rò rỉ giá hủy -- đặt lại & Cảnh báo giới hạn dữ liệu tiền COVID-19 và lượng hóa tổn thất từ hành vi hủy đặt lại \\
+\textcite{silvestre2026navigating}; \textcite{kmiecik2026cancel} & Dữ liệu hủy phòng đa giai đoạn hậu đại dịch & Học máy thích ứng; phân tích rò rỉ giá hủy -- đặt lại & Cảnh báo giới hạn dữ liệu tiền COVID-19 và lượng hóa tổn thất từ hành vi hủy đặt lại \\
 \end{longtable}
 \vspace{-6pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
 \raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Ghi chú:} Các chỉ số định lượng chi tiết chỉ trích dẫn từ các bài báo nhóm tiếp cận được toàn văn (Eşidir, 2025; Yang \& Miao, 2024); các công trình còn lại trình bày theo phương pháp và đóng góp chính được~công~bố.\\
+\textit{Ghi chú:} Các chỉ số định lượng chi tiết chỉ trích dẫn từ các bài báo nhóm tiếp cận được toàn văn \parencite{yang2024predicting,esidir2025veri}; các công trình còn lại trình bày theo phương pháp và đóng góp chính được~công~bố.\\
 \textit{Nguồn:} Nhóm tác giả tổng hợp từ danh mục tài liệu tham khảo (2019--2026).
 \par}
 
@@ -340,10 +340,10 @@ Silvestre và cộng sự (2026); Kmiecik \& Antonio (2026) & Dữ liệu hủy 
 
 Từ tổng hợp các nghiên cứu ở \bangref{tab:ch02_tong_hop_nghien_cuu}, có thể rút ra bốn định hướng phương pháp làm cơ sở cho thiết kế thực nghiệm ở Chương 3:
 \begin{itemize}[leftmargin=*]
-  \item \textbf{Cân bằng giữa hiệu năng và khả năng diễn giải:} Các mô hình tổ hợp và học sâu giúp cải thiện AUC nhưng khó diễn giải trực tiếp, thường cần công cụ hậu kiểm như SHAP để giải thích (Eşidir, 2025; Yang \& Miao, 2024). Trong khi đó, cây quyết định đơn có cắt tỉa phù hợp vẫn đạt Accuracy và $F_1$ tương đương, đồng thời cho phép trích xuất trực tiếp các luật NẾU\ldots{} THÌ\ldots{} phục vụ quản lý vận hành (Herrera và cộng sự, 2024).
-  \item \textbf{Kiểm soát rò rỉ dữ liệu:} Cần loại bỏ các biến phản ánh thông tin sau thời điểm đặt như trạng thái đặt phòng (\texttt{reservation\_\allowbreak status}) và phòng được giao (\texttt{assigned\_\allowbreak room\_\allowbreak type}), đồng thời thận trọng với các trường có thể được cập nhật lúc nhận phòng như \texttt{country}, \texttt{booking\_\allowbreak changes} hay số chỗ đỗ xe (Yang \& Miao, 2024).
-  \item \textbf{Không đánh giá đơn lẻ bằng Accuracy:} Cần báo cáo đồng thời ma trận nhầm lẫn, Precision, Recall, $F_1$ theo từng lớp, Cohen's $\kappa$ và ROC-AUC để phản ánh đúng mức độ bỏ sót lượt hủy (Eşidir, 2025).
-  \item \textbf{Lưu ý giới hạn thời điểm dữ liệu:} Do bộ dữ liệu 2015--2017 thuộc giai đoạn trước đại dịch (Silvestre và cộng sự, 2026), cần bổ sung khảo sát người tiêu dùng Việt Nam để đối chiếu xu hướng hành vi hiện nay.
+  \item \textbf{Cân bằng giữa hiệu năng và khả năng diễn giải:} Các mô hình tổ hợp và học sâu giúp cải thiện AUC nhưng khó diễn giải trực tiếp, thường cần công cụ hậu kiểm như SHAP để giải thích \parencite{yang2024predicting,esidir2025veri}. Trong khi đó, cây quyết định đơn có cắt tỉa phù hợp vẫn đạt Accuracy và $F_1$ tương đương, đồng thời cho phép trích xuất trực tiếp các luật NẾU\ldots{} THÌ\ldots{} phục vụ quản lý vận hành \parencite{herrera2024forecasting}.
+  \item \textbf{Kiểm soát rò rỉ dữ liệu:} Cần loại bỏ các biến phản ánh thông tin sau thời điểm đặt như trạng thái đặt phòng (\texttt{reservation\_\allowbreak status}) và phòng được giao (\texttt{assigned\_\allowbreak room\_\allowbreak type}), đồng thời thận trọng với các trường có thể được cập nhật lúc nhận phòng như \texttt{country}, \texttt{booking\_\allowbreak changes} hay số chỗ đỗ xe \parencite{yang2024predicting}.
+  \item \textbf{Không đánh giá đơn lẻ bằng Accuracy:} Cần báo cáo đồng thời ma trận nhầm lẫn, Precision, Recall, $F_1$ theo từng lớp, Cohen's $\kappa$ và ROC-AUC để phản ánh đúng mức độ bỏ sót lượt hủy \parencite{esidir2025veri}.
+  \item \textbf{Lưu ý giới hạn thời điểm dữ liệu:} Do bộ dữ liệu 2015--2017 thuộc giai đoạn trước đại dịch \parencite{silvestre2026navigating}, cần bổ sung khảo sát người tiêu dùng Việt Nam để đối chiếu xu hướng hành vi hiện nay.
 \end{itemize}
 
 % ==============================================================================
@@ -352,7 +352,7 @@ Từ tổng hợp các nghiên cứu ở \bangref{tab:ch02_tong_hop_nghien_cuu},
 
 \subsection{Cơ sở toán học các thuật toán học máy cốt lõi}
 
-Các bài toán thực nghiệm trong đề tài được xây dựng dựa trên cơ sở lý thuyết khai thác dữ liệu của Han, Pei và Tong (2022), gồm ba nhánh phương pháp chính: phân loại kèm trích xuất luật, gom nhóm không giám sát và hồi quy dự báo giá trị liên tục. Trước khi trình bày chi tiết từng thuật toán, \bangref{tab:ch2-thong-ke-mo-ta-bien-so} và \hinhref{fig:ch2-phan-bo-thang-do} tóm tắt đặc trưng phân bố của chín biến định lượng chủ chốt trên tệp dữ liệu sạch nhằm làm rõ căn cứ thống kê cho các lựa chọn chuẩn hóa, mô hình phi tuyến và kiểm định phi tham số.
+Các bài toán thực nghiệm trong đề tài được xây dựng dựa trên cơ sở lý thuyết khai thác dữ liệu của \textcite{han2022data}, gồm ba nhánh phương pháp chính: phân loại kèm trích xuất luật, gom nhóm không giám sát và hồi quy dự báo giá trị liên tục. Trước khi trình bày chi tiết từng thuật toán, \bangref{tab:ch2-thong-ke-mo-ta-bien-so} và \hinhref{fig:ch2-phan-bo-thang-do} tóm tắt đặc trưng phân bố của chín biến định lượng chủ chốt trên tệp dữ liệu sạch nhằm làm rõ căn cứ thống kê cho các lựa chọn chuẩn hóa, mô hình phi tuyến và kiểm định phi tham số.
 
 \begin{table}[!htbp]
 \centering
@@ -406,9 +406,9 @@ Thuật toán chọn thuộc tính và điểm chia làm cực đại $\Delta \m
   \mathrm{GainRatio}(D, A) = \frac{\mathrm{Info}(D) - \sum_{v=1}^{V}\frac{|D_v|}{|D|}\mathrm{Info}(D_v)}{-\sum_{v=1}^{V}\frac{|D_v|}{|D|}\log_2\!\left(\frac{|D_v|}{|D|}\right)}, \qquad
   \mathrm{Info}(D) = -\sum_{c=1}^{C} p_c \log_2 p_c
 \end{equation}
-Nhằm tránh quá khớp (\textit{overfitting}) và bảo đảm cây đủ gọn để diễn giải, nghiên cứu kết hợp hai cơ chế kiểm soát độ phức tạp: ràng buộc số bản ghi tối thiểu ở mỗi nút lá (\textit{minimum records per node}) và cắt tỉa theo nguyên lý độ dài mô tả tối thiểu (MDL -- \textit{Minimum Description Length}) cùng cắt tỉa giảm lỗi (\textit{reduced error pruning}) (Han và cộng sự, 2022).
+Nhằm tránh quá khớp (\textit{overfitting}) và bảo đảm cây đủ gọn để diễn giải, nghiên cứu kết hợp hai cơ chế kiểm soát độ phức tạp: ràng buộc số bản ghi tối thiểu ở mỗi nút lá (\textit{minimum records per node}) và cắt tỉa theo nguyên lý độ dài mô tả tối thiểu (MDL -- \textit{Minimum Description Length}) cùng cắt tỉa giảm lỗi (\textit{reduced error pruning}) \parencite{han2022data}.
 
-Một đặc điểm đáng chú ý của cây quyết định là khả năng chuyển đổi trực tiếp thành tập \textbf{luật quyết định dạng NẾU\ldots{} THÌ\ldots{}}: mỗi đường đi từ nút gốc đến một nút lá $L_j$ tạo thành một luật, trong đó vế \textbf{NẾU} là phép hội logic của các điều kiện tách dọc đường đi, vế \textbf{THÌ} là nhãn lớp đa số tại lá $L_j$, đi kèm hai tham số định lượng là số lượt đặt $|L_j|$ và tỷ lệ hủy thực nghiệm $\hat{p}_{\text{hủy}}(L_j)$ tại lá (sau đó kiểm chứng lại độ ổn định trên tập kiểm tra độc lập). Ngoài ra, để đánh giá độ quan trọng của từng thuộc tính khách quan hơn cây đơn, thuật toán \textbf{Rừng ngẫu nhiên} (\textit{Random Forest}) xây dựng tập hợp $B$ cây độc lập thông qua lấy mẫu có hoàn lại (\textit{bootstrap}) trên các dòng dữ liệu và chọn ngẫu nhiên tập con đặc trưng tại mỗi nút tách; các bản ghi không rơi vào mẫu bootstrap tạo thành tập ngoài túi (\textit{Out-of-Bag} -- OOB) cho phép ước lượng sai số nội tại và thống kê tỷ lệ tách đặc trưng (Han và cộng sự, 2022).
+Một đặc điểm đáng chú ý của cây quyết định là khả năng chuyển đổi trực tiếp thành tập \textbf{luật quyết định dạng NẾU\ldots{} THÌ\ldots{}}: mỗi đường đi từ nút gốc đến một nút lá $L_j$ tạo thành một luật, trong đó vế \textbf{NẾU} là phép hội logic của các điều kiện tách dọc đường đi, vế \textbf{THÌ} là nhãn lớp đa số tại lá $L_j$, đi kèm hai tham số định lượng là số lượt đặt $|L_j|$ và tỷ lệ hủy thực nghiệm $\hat{p}_{\text{hủy}}(L_j)$ tại lá (sau đó kiểm chứng lại độ ổn định trên tập kiểm tra độc lập). Ngoài ra, để đánh giá độ quan trọng của từng thuộc tính khách quan hơn cây đơn, thuật toán \textbf{Rừng ngẫu nhiên} (\textit{Random Forest}) xây dựng tập hợp $B$ cây độc lập thông qua lấy mẫu có hoàn lại (\textit{bootstrap}) trên các dòng dữ liệu và chọn ngẫu nhiên tập con đặc trưng tại mỗi nút tách; các bản ghi không rơi vào mẫu bootstrap tạo thành tập ngoài túi (\textit{Out-of-Bag} -- OOB) cho phép ước lượng sai số nội tại và thống kê tỷ lệ tách đặc trưng \parencite{han2022data}.
 
 \subsubsection{Thuật toán gom nhóm $k$-Means và chuẩn hóa dữ liệu}
 
@@ -420,7 +420,7 @@ trong đó $\boldsymbol{\mu}_j = \frac{1}{|C_j|} \sum_{\mathbf{x}_i \in C_j} \ma
 \begin{equation}\label{eq:ch02_zscore}
   z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}
 \end{equation}
-với $\bar{x}_j$ và $s_j$ lần lượt là trung bình và độ lệch chuẩn của thuộc tính thứ $j$ (Han và cộng sự, 2022; Chalupa \& Petricek, 2024). Sau khi tìm được các cụm ổn định, phép giải chuẩn hóa (\textit{denormalization}) đưa tâm cụm và đặc trưng về thang đo gốc để phục vụ diễn giải nghiệp vụ khách sạn.
+với $\bar{x}_j$ và $s_j$ lần lượt là trung bình và độ lệch chuẩn của thuộc tính thứ $j$ \parencite{han2022data,chalupa2024understanding}. Sau khi tìm được các cụm ổn định, phép giải chuẩn hóa (\textit{denormalization}) đưa tâm cụm và đặc trưng về thang đo gốc để phục vụ diễn giải nghiệp vụ khách sạn.
 
 \subsubsection{Mô hình hồi quy giá phòng (Tuyến tính và Tổ hợp cây)}
 
@@ -428,7 +428,7 @@ với $\bar{x}_j$ và $s_j$ lần lượt là trung bình và độ lệch chu�
 \begin{equation}\label{eq:ch02_ols}
   y_i = \beta_0 + \sum_{j=1}^{p} \beta_j x_{ij} + \varepsilon_i, \qquad \min_{\boldsymbol{\beta}} \sum_{i=1}^{N} \left( y_i - \hat{y}_i \right)^2
 \end{equation}
-trong đó $\beta_j$ phản ánh mức thay đổi kỳ vọng của ADR (đơn vị EUR/đêm) khi biến $x_j$ tăng thêm một đơn vị (hoặc chuyển từ nhóm tham chiếu sang nhóm đang xét) trong điều kiện giữ nguyên các biến còn lại, và $\varepsilon_i$ là sai số ngẫu nhiên. Ưu điểm của hồi quy bình phương tối thiểu (OLS) là khả năng diễn giải trực tiếp hệ số và kiểm định ý nghĩa thống kê ($p$-value). Tuy nhiên, khi mối quan hệ giữa giá phòng với mùa vụ, quy mô khách và loại phòng mang tính phi tuyến hoặc có tương tác bậc cao (biểu hiện qua phần dư dạng phễu phương sai không đồng nhất), việc mở rộng sang mô hình hồi quy phi tuyến dựa trên tập hợp cây (\textit{Tree Ensemble / Random Forest Regression}) lấy trung bình dự báo từ nhiều cây hồi quy $\hat{y}_i = \frac{1}{B}\sum_{b=1}^{B} \hat{f}_b(\mathbf{x}_i)$ giúp giảm phương sai ước lượng và cải thiện đáng kể độ khớp dự báo (Han và cộng sự, 2022; Kozlovskis và cộng sự, 2023).
+trong đó $\beta_j$ phản ánh mức thay đổi kỳ vọng của ADR (đơn vị EUR/đêm) khi biến $x_j$ tăng thêm một đơn vị (hoặc chuyển từ nhóm tham chiếu sang nhóm đang xét) trong điều kiện giữ nguyên các biến còn lại, và $\varepsilon_i$ là sai số ngẫu nhiên. Ưu điểm của hồi quy bình phương tối thiểu (OLS) là khả năng diễn giải trực tiếp hệ số và kiểm định ý nghĩa thống kê ($p$-value). Tuy nhiên, khi mối quan hệ giữa giá phòng với mùa vụ, quy mô khách và loại phòng mang tính phi tuyến hoặc có tương tác bậc cao (biểu hiện qua phần dư dạng phễu phương sai không đồng nhất), việc mở rộng sang mô hình hồi quy phi tuyến dựa trên tập hợp cây (\textit{Tree Ensemble / Random Forest Regression}) lấy trung bình dự báo từ nhiều cây hồi quy $\hat{y}_i = \frac{1}{B}\sum_{b=1}^{B} \hat{f}_b(\mathbf{x}_i)$ giúp giảm phương sai ước lượng và cải thiện đáng kể độ khớp dự báo \parencite{han2022data,kozlovskis2023application}.
 
 Mối liên kết giữa loại dữ liệu, nhóm bài toán học máy và hệ thống độ đo kiểm định tương ứng được khái quát hóa trong \hinhref{fig:ch02_khung_phuong_phap}.
 
@@ -523,12 +523,12 @@ Mối liên kết giữa loại dữ liệu, nhóm bài toán học máy và h�
 \caption{Hệ thống hóa bốn nhánh phương pháp học máy -- thống kê và bộ độ đo đánh giá áp dụng trong báo cáo}
 \label{fig:ch02_khung_phuong_phap}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ Han, Pei và Tong (2022), Eşidir (2025) và yêu cầu học~phần~CT999.
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{han2022data}, \textcite{esidir2025veri} và yêu cầu học~phần~CT999.
 \end{figure}
 
 \subsection{Lược khảo hệ thống độ đo đánh giá mô hình}
 
-Việc lựa chọn độ đo đánh giá phù hợp với cấu trúc phân bố dữ liệu và chi phí sai lầm nghiệp vụ là yêu cầu cốt lõi nhằm tránh nhận định sai lệch về chất lượng mô hình (Han và cộng sự, 2022).
+Việc lựa chọn độ đo đánh giá phù hợp với cấu trúc phân bố dữ liệu và chi phí sai lầm nghiệp vụ là yêu cầu cốt lõi nhằm tránh nhận định sai lệch về chất lượng mô hình \parencite{han2022data}.
 
 \textbf{Đối với bài toán phân loại hủy phòng (Kỹ năng 1):} Trong tập dữ liệu khách sạn có tỷ lệ hủy khoảng 37,1\% (lệch lớp vừa phải), một bộ phân loại đơn giản luôn dự đoán ``không hủy'' cũng đạt Accuracy xấp xỉ 62,9\% nhưng không có giá trị ứng dụng vì không phát hiện được lượt hủy nào. Do đó, đánh giá phải xuất phát từ ma trận nhầm lẫn gồm bốn thành phần $\mathrm{TP}$ (hủy thật -- dự đoán hủy), $\mathrm{TN}$ (không hủy thật -- dự đoán không hủy), $\mathrm{FP}$ (báo nhầm hủy) và $\mathrm{FN}$ (bỏ sót hủy), từ đó xây dựng các chỉ số theo lớp dương (lớp~hủy):
 \begin{equation}\label{eq:ch02_f1}
@@ -536,7 +536,7 @@ Việc lựa chọn độ đo đánh giá phù hợp với cấu trúc phân b�
   \mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}, \qquad
   F_1 = \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
 \end{equation}
-Trong bối cảnh khách sạn, $\mathrm{Precision}$ cao giúp hạn chế làm phiền khách hàng thật sự đến ở khi áp dụng biện pháp xác nhận hoặc yêu cầu đặt cọc, trong khi $\mathrm{Recall}$ đo lường tỷ lệ lượt hủy thực tế được phát hiện kịp thời (quan trọng nếu dùng cho bài toán tính toán \textit{overbooking}). Bên cạnh đó, hệ số đồng thuận \textbf{Cohen's $\kappa$} hiệu chỉnh tỷ lệ đoán đúng ngẫu nhiên, còn diện tích dưới đường cong \textbf{ROC-AUC} đánh giá năng lực xếp hạng xác suất hủy trên mọi ngưỡng cắt (Eşidir, 2025; Yang \& Miao, 2024):
+Trong bối cảnh khách sạn, $\mathrm{Precision}$ cao giúp hạn chế làm phiền khách hàng thật sự đến ở khi áp dụng biện pháp xác nhận hoặc yêu cầu đặt cọc, trong khi $\mathrm{Recall}$ đo lường tỷ lệ lượt hủy thực tế được phát hiện kịp thời (quan trọng nếu dùng cho bài toán tính toán \textit{overbooking}). Bên cạnh đó, hệ số đồng thuận \textbf{Cohen's $\kappa$} hiệu chỉnh tỷ lệ đoán đúng ngẫu nhiên, còn diện tích dưới đường cong \textbf{ROC-AUC} đánh giá năng lực xếp hạng xác suất hủy trên mọi ngưỡng cắt \parencite{yang2024predicting,esidir2025veri}:
 \begin{equation}\label{eq:ch2-kappa}
 \begin{aligned}
   \kappa &= \frac{p_o - p_e}{1 - p_e}, \qquad p_o = \frac{\mathrm{TP}+\mathrm{TN}}{N}, \\
@@ -549,10 +549,11 @@ trong đó $p_o$ là độ chính xác quan sát và $p_e$ là xác suất trùn
 \begin{equation}\label{eq:ch02_silhouette}
   s(i) = \frac{b(i) - a(i)}{\max\left\{a(i),\, b(i)\right\}} \in [-1, 1]
 \end{equation}
-trong đó $a(i)$ là khoảng cách trung bình từ điểm $i$ đến các điểm cùng cụm và $b(i)$ là khoảng cách trung bình nhỏ nhất từ $i$ đến các điểm thuộc cụm lân cận gần nhất. Giá trị $s(i)$ càng gần 1 chứng tỏ cấu trúc cụm càng tách biệt rõ; với dữ liệu hành vi khách hàng biến thiên liên tục, mức Silhouette khoảng $0{,}25$--$0{,}50$ thường phản ánh cấu trúc phân khúc có độ chồng lấn tự nhiên ở vùng ranh giới (Han và cộng sự, 2022; Chalupa \& Petricek, 2024). Ngoài ra, chỉ số \textbf{Davies--Bouldin} (DBI) đo tỷ số giữa độ phân tán nội cụm $\sigma_j$ và khoảng cách giữa các tâm cụm $d(\boldsymbol{\mu}_j, \boldsymbol{\mu}_m)$ (giá trị càng nhỏ càng tốt) được dùng như tiêu chí tham khảo bổ trợ:
+trong đó $a(i)$ là khoảng cách trung bình từ điểm $i$ đến các điểm cùng cụm và $b(i)$ là khoảng cách trung bình nhỏ nhất từ $i$ đến các điểm thuộc cụm lân cận gần nhất. Giá trị $s(i)$ càng gần 1 chứng tỏ cấu trúc cụm càng tách biệt rõ; với dữ liệu hành vi khách hàng biến thiên liên tục, mức Silhouette khoảng $0{,}25$--$0{,}50$ thường phản ánh cấu trúc phân khúc có độ chồng lấn tự nhiên ở vùng ranh giới \parencite{han2022data,chalupa2024understanding}. Ngoài ra, chỉ số \textbf{Davies--Bouldin} (DBI) đo tỷ số giữa độ phân tán nội cụm $\sigma_j$ và khoảng cách giữa các tâm cụm $d(\boldsymbol{\mu}_j, \boldsymbol{\mu}_m)$ (giá trị càng nhỏ càng tốt) được dùng như tiêu chí tham khảo bổ trợ:
 \begin{equation}\label{eq:ch2-dbi}
   \mathrm{DBI} = \frac{1}{k}\sum_{j=1}^{k} \max_{m \neq j}\left(\frac{\sigma_j + \sigma_m}{\|\boldsymbol{\mu}_j - \boldsymbol{\mu}_m\|_2}\right)
 \end{equation}
+Trong đề tài, số cụm $k$ được chốt bằng đồ thị SSE và hệ số Silhouette (\mucref{sec:ch04_phan_khuc}); DBI được lược khảo làm cơ sở đối chiếu với các nghiên cứu phân cụm khác, không dùng làm tiêu chí chọn $k$.
 
 \textbf{Đối với bài toán hồi quy giá phòng ADR (Kỹ năng 5):} Chất lượng dự báo giá trị liên tục được đo đồng thời bằng hai thước đo sai số ở đơn vị gốc (EUR/đêm) là sai số tuyệt đối trung bình (MAE) và căn bậc hai sai số bình phương trung bình (RMSE), kết hợp với hệ số xác định $R^2$ và hệ số xác định hiệu chỉnh $R^2_{\text{adj}}$ (có phạt số lượng biến dự đoán $p$):
 \begin{equation}\label{eq:ch02_reg_metrics}
@@ -563,7 +564,7 @@ trong đó $a(i)$ là khoảng cách trung bình từ điểm $i$ đến các đ
 \begin{equation}\label{eq:ch2-radj}
   R^2_{\text{adj}} = 1 - (1 - R^2)\frac{N - 1}{N - p - 1}
 \end{equation}
-So với MAE, RMSE phạt nặng hơn các sai số dự báo lớn ở nhóm phòng giá cao; sự chênh lệch lớn giữa RMSE và MAE cùng biểu đồ phần dư dạng phễu là dấu hiệu trực quan cho thấy sự hiện diện của ngoại lai hoặc cấu trúc phi tuyến (Han và cộng sự, 2022). \bangref{tab:ch02_do_do_danh_gia} tóm tắt vai trò và lý do lựa chọn từng độ đo trong đề tài.
+So với MAE, RMSE phạt nặng hơn các sai số dự báo lớn ở nhóm phòng giá cao; sự chênh lệch lớn giữa RMSE và MAE cùng biểu đồ phần dư dạng phễu là dấu hiệu trực quan cho thấy sự hiện diện của ngoại lai hoặc cấu trúc phi tuyến \parencite{han2022data}. \bangref{tab:ch02_do_do_danh_gia} tóm tắt vai trò và lý do lựa chọn từng độ đo trong đề tài.
 
 \begin{table}[!htbp]
 \centering
@@ -579,7 +580,7 @@ So với MAE, RMSE phạt nặng hơn các sai số dự báo lớn ở nhóm ph
   \addlinespace[2pt]
   & Precision, Recall, $F_1$ (lớp hủy) & Cân bằng giữa tỷ lệ báo nhầm (FP) và tỷ lệ bỏ sót lượt hủy (FN) & Phản ánh đúng dữ liệu lệch lớp 37,1\% và chi phí \textit{overbooking} \\
   \addlinespace[2pt]
-  & ROC-AUC & Khả năng tách biệt hai lớp qua toàn bộ dải ngưỡng xác suất & Đánh giá độc lập ngưỡng cắt; đối chiếu Eşidir (2025), Yang \& Miao (2024) \\
+  & ROC-AUC & Khả năng tách biệt hai lớp qua toàn bộ dải ngưỡng xác suất & Đánh giá độc lập ngưỡng cắt; đối chiếu \textcite{esidir2025veri}, \textcite{yang2024predicting} \\
 \addlinespace[4pt]
 \multirow{3}{=}{\textbf{Gom nhóm} \\ (Kỹ năng 2)}
   & SSE / WCSS (Elbow) & Tổng bình phương khoảng cách nội cụm theo số cụm $k$ & Xác định điểm bão hòa khi tăng số cụm $k$ \\
@@ -597,13 +598,13 @@ So với MAE, RMSE phạt nặng hơn các sai số dự báo lớn ở nhóm ph
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ Han, Pei và Tong (2022), Eşidir (2025) và Yang \& Miao (2024).
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{han2022data}, \textcite{esidir2025veri} và \textcite{yang2024predicting}.
 }
 \end{table}
 
 \subsection{Lược khảo phương pháp đo lường và diễn giải mối liên hệ giữa các biến}
 
-Để đáp ứng yêu cầu khoa học của bài toán tìm kiếm và kiểm chứng mối liên hệ (Kỹ năng 7), việc phân tích không thể dừng ở quan sát định tính hay liệt kê nhận định từ công cụ AI, mà phải lựa chọn đúng thước đo thống kê tương ứng với thang đo của từng cặp biến, đi kèm mức ý nghĩa thống kê ($p$-value), độ lớn hiệu ứng (\textit{effect size}) và câu diễn giải chuẩn xác bằng lời (Han và cộng sự, 2022).
+Để đáp ứng yêu cầu khoa học của bài toán tìm kiếm và kiểm chứng mối liên hệ (Kỹ năng 7), việc phân tích không thể dừng ở quan sát định tính hay liệt kê nhận định từ công cụ AI, mà phải lựa chọn đúng thước đo thống kê tương ứng với thang đo của từng cặp biến, đi kèm mức ý nghĩa thống kê ($p$-value), độ lớn hiệu ứng (\textit{effect size}) và câu diễn giải chuẩn xác bằng lời \parencite{han2022data}.
 
 Với cặp \textbf{biến định lượng -- định lượng}, hệ số tương quan \textbf{Pearson} ($r$) đo mức độ liên hệ tuyến tính, trong khi hệ số tương quan hạng \textbf{Spearman} ($\rho$) đo mức độ liên hệ đơn điệu mà không đòi hỏi giả định phân phối chuẩn và ít chịu ảnh hưởng của giá trị ngoại lai:
 \begin{equation}\label{eq:ch02_pearson}
@@ -626,7 +627,7 @@ Với cặp \textbf{biến định danh -- định lượng}, phương pháp tư
   \mathrm{Lift}(X \Rightarrow Y) &= \frac{P(X \cup Y)}{P(X)\,P(Y)}
 \end{aligned}
 \end{equation}
-trong đó $\mathrm{Lift} > 1$ cho thấy hai hiện tượng đồng xuất hiện với tần suất cao hơn trường hợp độc lập thống kê; và (ii) \textbf{mức độ quan trọng đặc trưng} từ mô hình học máy, gồm tổng mức giảm Gini chuẩn hóa, tỷ lệ tách nút \texttt{\#splits/\#candidates} qua các tầng đầu của Random Forest và giá trị \textbf{SHAP} dựa trên lý thuyết trò chơi hợp tác (Han và cộng sự, 2022; Eşidir, 2025).
+trong đó $\mathrm{Lift} > 1$ cho thấy hai hiện tượng đồng xuất hiện với tần suất cao hơn trường hợp độc lập thống kê; và (ii) \textbf{mức độ quan trọng đặc trưng} từ mô hình học máy, gồm tổng mức giảm Gini chuẩn hóa, tỷ lệ tách nút \texttt{\#splits/\#candidates} qua các tầng đầu của Random Forest và giá trị \textbf{SHAP} dựa trên lý thuyết trò chơi hợp tác \parencite{han2022data,esidir2025veri}. Vì mục tiêu của Kỹ năng~7 là đo cường độ liên hệ của từng cặp biến kèm mức ý nghĩa, đề tài áp dụng nhóm kiểm định song biến ($\chi^2$, Cramér's $V$, Pearson, Spearman, Kruskal--Wallis) và hai thước đo mức độ quan trọng dựa trên cây (Gini, tỷ lệ tách nút Random Forest) ở Kỹ năng~4; luật kết hợp và SHAP được lược khảo để định vị phương pháp và là hướng mở rộng của nghiên cứu.
 
 \begin{table}[!htbp]
 \centering
@@ -643,13 +644,13 @@ trong đó $\mathrm{Lift} > 1$ cho thấy hai hiện tượng đồng xuất hi�
 \addlinespace[3pt]
 Định danh -- Định lượng & Point-biserial, ANOVA, Kruskal--Wallis & \texttt{lead\_time} $\times$ \texttt{is\_canceled}; \texttt{season} $\times$ \texttt{adr} & So sánh trung bình/trung vị nhóm; dùng Kruskal--Wallis khi vi phạm chuẩn/phương sai \\
 \addlinespace[3pt]
-Mẫu đồng xuất hiện & Luật kết hợp (\textit{Support, Confidence, Lift}) & Tổ hợp điều kiện kênh đặt, chính sách hủy và thói quen khảo sát & \textit{Lift} $> 1$ cho thấy hai hiện tượng đi kèm cao hơn mức ngẫu nhiên \\
+Mẫu đồng xuất hiện & Luật kết hợp (\textit{Support, Confidence, Lift}) & Hướng mở rộng: tổ hợp điều kiện kênh đặt, chính sách hủy và thói quen khảo sát & \textit{Lift} $> 1$ cho thấy hai hiện tượng đi kèm cao hơn mức ngẫu nhiên \\
 \addlinespace[3pt]
-Đa biến trong mô hình & Gini importance, RF split ratio, SHAP & Xếp hạng ảnh hưởng 12 thuộc tính lên nguy cơ hủy (Kỹ năng 4) & Đối chiếu nhiều thước đo; phân biệt biến tách ở gốc với biến tách nhiều tầng \\
+Đa biến trong mô hình & Gini importance, RF split ratio (SHAP: hướng mở rộng) & Xếp hạng ảnh hưởng 12 thuộc tính lên nguy cơ hủy (Kỹ năng 4) & Đối chiếu nhiều thước đo; phân biệt biến tách ở gốc với biến tách nhiều tầng \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ Han, Pei và Tong (2022) và Eşidir (2025).
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{han2022data} và \textcite{esidir2025veri}.
 }
 \end{table}
 
@@ -661,13 +662,13 @@ Một nguyên tắc phương pháp luận cần lưu ý khi diễn giải \bangr
 
 \subsection{Cơ hội và rủi ro học thuật của AI sinh tạo trong nghiên cứu định lượng}
 
-Sự phổ cập của các mô hình ngôn ngữ lớn (LLM) và các công cụ trí tuệ nhân tạo sinh tạo như Gemini, Claude hay Julius AI đang thay đổi cách thức hỗ trợ phân tích dữ liệu trong lĩnh vực du lịch và khách sạn. Dwivedi và cộng sự (2024) nhận định rằng AI sinh tạo hỗ trợ hạ thấp rào cản kỹ thuật, rút ngắn thời gian khám phá dữ liệu, phân loại chủ đề cho câu trả lời văn bản mở trong khảo sát du khách, gợi ý giả thuyết phân tích và hỗ trợ viết mã kiểm chứng.
+Sự phổ cập của các mô hình ngôn ngữ lớn (LLM) và các công cụ trí tuệ nhân tạo sinh tạo như Gemini, Claude hay Julius AI đang thay đổi cách thức hỗ trợ phân tích dữ liệu trong lĩnh vực du lịch và khách sạn. \textcite{dwivedi2024leveraging} nhận định rằng AI sinh tạo hỗ trợ hạ thấp rào cản kỹ thuật, rút ngắn thời gian khám phá dữ liệu, phân loại chủ đề cho câu trả lời văn bản mở trong khảo sát du khách, gợi ý giả thuyết phân tích và hỗ trợ viết mã kiểm chứng.
 
-Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượng cũng đi kèm những hạn chế nhất định về độ tin cậy. Thông qua nghiên cứu tình huống thực nghiệm trong lĩnh vực du lịch, Sop và Kurçer (2024) chỉ ra rằng mô hình ngôn ngữ lớn có thể phát sinh hiện tượng ``ảo giác số liệu'' (\textit{numerical hallucination}), ước lượng sai tần suất khi tệp dữ liệu lớn vượt giới hạn xử lý, áp dụng nhầm phép kiểm định thống kê hoặc suy diễn nhân quả thiếu căn cứ. Ngoài ra, tính bất định của quá trình sinh văn bản khiến cùng một yêu cầu có thể cho ra các kết quả khác nhau giữa các phiên làm việc nếu không chuẩn hóa câu lệnh đầu vào và lưu lại nhật ký sử dụng (Dwivedi và cộng sự, 2024).
+Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượng cũng đi kèm những hạn chế nhất định về độ tin cậy. Thông qua nghiên cứu tình huống thực nghiệm trong lĩnh vực du lịch, \textcite{sop2024what} chỉ ra rằng mô hình ngôn ngữ lớn có thể phát sinh hiện tượng ``ảo giác số liệu'' (\textit{numerical hallucination}), ước lượng sai tần suất khi tệp dữ liệu lớn vượt giới hạn xử lý, áp dụng nhầm phép kiểm định thống kê hoặc suy diễn nhân quả thiếu căn cứ. Ngoài ra, tính bất định của quá trình sinh văn bản khiến cùng một yêu cầu có thể cho ra các kết quả khác nhau giữa các phiên làm việc nếu không chuẩn hóa câu lệnh đầu vào và lưu lại nhật ký sử dụng \parencite{dwivedi2024leveraging}.
 
 \subsection{Chuẩn hóa câu lệnh (Prompt Engineering) và cơ chế kiểm~chứng độc~lập}
 
-Để khai thác lợi thế của AI sinh tạo mà vẫn bảo đảm tính minh bạch, tái lập và chính xác ở bậc cao học, các tài liệu phương pháp luận nhấn mạnh hai yêu cầu song hành: (i) \textbf{thiết kế câu lệnh có cấu trúc đầy đủ sáu thành phần} (vai trò chuyên gia, bối cảnh nghiên cứu, mô tả dữ liệu đầu vào, nhiệm vụ cụ thể, định dạng đầu ra kèm ví dụ mẫu, và các ràng buộc chống bịa số liệu cùng yêu cầu phân tách rõ phần tính từ dữ liệu với phần suy luận); và (ii) \textbf{quy trình kiểm chứng độc lập có con người trong vòng lặp} (\textit{human-in-the-loop verification}), trong đó mọi con số thống kê, bảng chéo và mối liên hệ do AI đề xuất đều phải được tính lại bằng công cụ tất định như KNIME, Python hoặc Google Sheets (Dwivedi và cộng sự, 2024; Sop \& Kurçer, 2024). Quy trình này được mô hình hóa ở \hinhref{fig:ch02_quy_trinh_ai}.
+Để khai thác lợi thế của AI sinh tạo mà vẫn bảo đảm tính minh bạch, tái lập và chính xác ở bậc cao học, các tài liệu phương pháp luận nhấn mạnh hai yêu cầu song hành: (i) \textbf{thiết kế câu lệnh có cấu trúc đầy đủ sáu thành phần} (vai trò chuyên gia, bối cảnh nghiên cứu, mô tả dữ liệu đầu vào, nhiệm vụ cụ thể, định dạng đầu ra kèm ví dụ mẫu, và các ràng buộc chống bịa số liệu cùng yêu cầu phân tách rõ phần tính từ dữ liệu với phần suy luận); và (ii) \textbf{quy trình kiểm chứng độc lập có con người trong vòng lặp} (\textit{human-in-the-loop verification}), trong đó mọi con số thống kê, bảng chéo và mối liên hệ do AI đề xuất đều phải được tính lại bằng công cụ tất định như KNIME, Python hoặc Google Sheets \parencite{dwivedi2024leveraging,sop2024what}. Quy trình này được mô hình hóa ở \hinhref{fig:ch02_quy_trinh_ai}.
 
 \begin{figure}[!htbp]
 \centering
@@ -717,7 +718,7 @@ Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượn
 
   % Lớp nền đạo đức & bảo mật
   \node[guardBox] (eth) at (7.40, 0.70)
-    {\textbf{Nguyên tắc đạo đức dữ liệu \& quyền riêng tư (Gadotti và cộng sự, 2024):} Tôn trọng giấy phép CC BY 4.0 \textbullet\ Không tải dữ liệu cá nhân lên đám mây \textbullet\ Không tái định danh \textbullet\ Công bố đầy đủ nguồn, mã và Prompt};
+    {\textbf{Nguyên tắc đạo đức dữ liệu \& quyền riêng tư \parencite{gadotti2024anonymization}:} Tôn trọng giấy phép CC BY 4.0 \textbullet\ Không tải dữ liệu cá nhân lên đám mây \textbullet\ Không tái định danh \textbullet\ Công bố đầy đủ nguồn, mã và Prompt};
 
   % Mũi tên ngang giữa các bước
   \draw[->, thick, linkColor] (p1.east) -- (p2.west);
@@ -733,7 +734,7 @@ Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượn
 \caption{Quy trình ứng dụng AI sinh tạo có kiểm soát, kiểm chứng độc lập và bảo đảm đạo đức dữ liệu}
 \label{fig:ch02_quy_trinh_ai}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả thiết kế dựa trên Dwivedi và cộng sự (2024), Sop và Kurçer (2024) và Gadotti và cộng sự (2024).
+\textit{Nguồn:} Nhóm tác giả thiết kế dựa trên \textcite{dwivedi2024leveraging}, \textcite{sop2024what} và \textcite{gadotti2024anonymization}.
 \end{figure}
 
 Để chuẩn hóa cách thiết kế câu lệnh cho Kỹ năng 6 và Kỹ năng 7 theo yêu cầu của giảng viên học phần CT999, \bangref{tab:ch2-khung-prompt-6-thanh-phan} đặc tả vai trò, rủi ro khi thiếu và cơ chế kiểm chứng tương ứng của từng thành phần trong khung Prompt sáu thành phần.
@@ -761,27 +762,27 @@ Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượn
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ Dwivedi và cộng sự (2024), Sop và Kurçer (2024) và yêu cầu học~phần~CT999.
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{dwivedi2024leveraging}, \textcite{sop2024what} và yêu cầu học~phần~CT999.
 }
 \end{table}
 
 \subsection{Đạo đức dữ liệu và giới hạn của kỹ thuật ẩn danh hóa}
 
-Một khía cạnh ít được chú ý trong các bài toán khai thác dữ liệu ứng dụng là giới hạn thực tế của kỹ thuật ẩn danh hóa. Gadotti và cộng sự (2024) chỉ ra trên tạp chí \textit{Science Advances} rằng việc xóa tên hay địa chỉ email không phải lúc nào cũng bảo đảm hoàn toàn quyền riêng tư, vì tổ hợp nhiều thuộc tính phụ (như dấu thời gian gửi biểu mẫu kết hợp nhóm tuổi, nghề nghiệp và đặc điểm ít gặp) vẫn có thể làm tăng nguy cơ nhận diện lại trong các tập dữ liệu nhỏ.
+Một khía cạnh ít được chú ý trong các bài toán khai thác dữ liệu ứng dụng là giới hạn thực tế của kỹ thuật ẩn danh hóa. \textcite{gadotti2024anonymization} chỉ ra trên tạp chí \textit{Science Advances} rằng việc xóa tên hay địa chỉ email không phải lúc nào cũng bảo đảm hoàn toàn quyền riêng tư, vì tổ hợp nhiều thuộc tính phụ (như dấu thời gian gửi biểu mẫu kết hợp nhóm tuổi, nghề nghiệp và đặc điểm ít gặp) vẫn có thể làm tăng nguy cơ nhận diện lại trong các tập dữ liệu nhỏ.
 
-Từ nhận định trên, nghiên cứu áp dụng bốn nguyên tắc đạo đức: (i) đối với dữ liệu thứ cấp \textit{Hotel Booking Demand}, tuân thủ điều kiện ghi công giấy phép CC BY 4.0 của Antonio và cộng sự (2019), không ghép nối với nguồn thông tin cá nhân bên ngoài và chỉ phân tích ở mức tổng hợp; (ii) đối với khảo sát sơ cấp người Việt, tắt tính năng thu thập email/đăng nhập trên Google Forms, thông báo rõ mục đích học thuật và quyền tự nguyện tham gia, đồng thời xóa cột dấu thời gian trước khi lưu trữ và phân tích; (iii) chia sẻ dữ liệu trong nội bộ nhóm qua kho lưu trữ có phân quyền; và (iv) không tải dữ liệu nhạy cảm lên các dịch vụ AI đám mây.
+Từ nhận định trên, nghiên cứu áp dụng bốn nguyên tắc đạo đức: (i) đối với dữ liệu thứ cấp \textit{Hotel Booking Demand}, tuân thủ điều kiện ghi công giấy phép CC BY 4.0 của \textcite{antonio2019hotel}, không ghép nối với nguồn thông tin cá nhân bên ngoài và chỉ phân tích ở mức tổng hợp; (ii) đối với khảo sát sơ cấp người Việt, tắt tính năng thu thập email/đăng nhập trên Google Forms, thông báo rõ mục đích học thuật và quyền tự nguyện tham gia, đồng thời xóa cột dấu thời gian trước khi lưu trữ và phân tích; (iii) chia sẻ dữ liệu trong nội bộ nhóm qua kho lưu trữ có phân quyền; và (iv) không tải dữ liệu nhạy cảm lên các dịch vụ AI đám mây.
 
 % ==============================================================================
 \section{Khoảng trống nghiên cứu và định vị đóng góp của đề tài}\label{sec:ch02_khoang_trong}
 % ==============================================================================
 
-Tổng hợp từ bốn phần lược khảo trên cho thấy mặc dù bài toán dự đoán hủy phòng và quản trị doanh thu khách sạn đã đạt được nhiều kết quả trong giai đoạn 2021--2026, vẫn còn bốn khoảng trống chính về thực tiễn và phương pháp mà đề tài hướng tới giải quyết (\bangref{tab:ch02_khoang_trong}):
+Tổng hợp từ bốn phần lược khảo trên cho thấy mặc dù bài toán dự đoán hủy phòng và quản trị doanh thu khách sạn đã đạt được nhiều kết quả trong giai đoạn 2022--2026, vẫn còn bốn khoảng trống chính về thực tiễn và phương pháp mà đề tài hướng tới giải quyết (\bangref{tab:ch02_khoang_trong}):
 
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Khoảng trống về đánh giá định lượng công cụ miễn phí không cần lập trình:} Phần lớn các công trình quốc tế triển khai mô hình bằng mã Python hoặc phần mềm thương mại, ít đối chiếu hệ thống các nền tảng trực quan miễn phí như KNIME hay Looker Studio với Python trên cùng bộ dữ liệu và cùng tham số đánh giá --- bao gồm cả việc kiểm tra các khác biệt cấu hình mặc định trong các nút chức năng đóng gói sẵn.
   \item \textbf{Khoảng trống về tích hợp đa kỹ năng thành khuyến nghị hành động hai tầng:} Nhiều nghiên cứu chỉ giải quyết riêng lẻ bài toán phân loại hủy phòng hoặc riêng lẻ bài toán gom nhóm/dự báo giá, ít kết hợp đồng thời cả bốn nhóm bài toán (phân loại, luật giải thích NẾU\ldots{} THÌ\ldots{}, phân khúc $k$-Means, hồi quy ADR \& dashboard mùa vụ) vào một khung khuyến nghị quản trị doanh thu theo từng lượt đặt và từng phân khúc khách hàng.
-  \item \textbf{Khoảng trống về bối cảnh thời gian và hành vi thị trường Việt Nam:} Bộ dữ liệu \textit{Hotel Booking Demand} phản ánh hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 trước đại dịch (Antonio và cộng sự, 2019; Silvestre và cộng sự, 2026). Việc bổ sung khảo sát ẩn danh người tiêu dùng Việt Nam giúp mở rộng góc nhìn đối chiếu xu hướng về kênh đặt, chính sách hủy miễn phí, mùa cao điểm và mức độ chấp nhận AI trong bối cảnh hiện tại.
-  \item \textbf{Khoảng trống về quy trình kiểm chứng định lượng khi dùng AI sinh tạo:} Trước cảnh báo về rủi ro ảo giác số liệu và nhầm lẫn nhân quả của mô hình ngôn ngữ lớn (Dwivedi và cộng sự, 2024; Sop \& Kurçer, 2024), đề tài chuẩn hóa bộ câu lệnh sáu thành phần, so sánh song song các công cụ AI miễn phí và kiểm chứng chéo toàn bộ kết quả bằng phép tính độc lập.
+  \item \textbf{Khoảng trống về bối cảnh thời gian và hành vi thị trường Việt Nam:} Bộ dữ liệu \textit{Hotel Booking Demand} phản ánh hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 trước đại dịch \parencite{antonio2019hotel,silvestre2026navigating}. Việc bổ sung khảo sát ẩn danh người tiêu dùng Việt Nam giúp mở rộng góc nhìn đối chiếu xu hướng về kênh đặt, chính sách hủy miễn phí, mùa cao điểm và mức độ chấp nhận AI trong bối cảnh hiện tại.
+  \item \textbf{Khoảng trống về quy trình kiểm chứng định lượng khi dùng AI sinh tạo:} Trước cảnh báo về rủi ro ảo giác số liệu và nhầm lẫn nhân quả của mô hình ngôn ngữ lớn \parencite{dwivedi2024leveraging,sop2024what}, đề tài chuẩn hóa bộ câu lệnh sáu thành phần, so sánh song song các công cụ AI miễn phí và kiểm chứng chéo toàn bộ kết quả bằng phép tính độc lập.
 \end{enumerate}
 
 \begin{table}[!htbp]
@@ -794,13 +795,13 @@ Tổng hợp từ bốn phần lược khảo trên cho thấy mặc dù bài to
 \toprule
 \textbf{Khía cạnh} & \textbf{Hạn chế / Khoảng trống ở các nghiên cứu trước} & \textbf{Định hướng giải quyết của đề tài} \\
 \midrule
-Công cụ triển khai & Chủ yếu viết mã chuyên sâu hoặc dùng phần mềm trả phí; thiếu đối chiếu định lượng công cụ trực quan miễn phí (Herrera và cộng sự, 2024; Eşidir, 2025) & Xây dựng toàn bộ quy trình bằng công cụ miễn phí (KNIME, Looker Studio, Power BI, AI miễn phí), đối chiếu định lượng song song với Python theo 6 tiêu chí \\
+Công cụ triển khai & Chủ yếu viết mã chuyên sâu hoặc dùng phần mềm trả phí; thiếu đối chiếu định lượng công cụ trực quan miễn phí \parencite{herrera2024forecasting,esidir2025veri} & Xây dựng toàn bộ quy trình bằng công cụ miễn phí (KNIME, Looker Studio, Power BI, AI miễn phí), đối chiếu định lượng song song với Python theo 6 tiêu chí \\
 \addlinespace[1.5pt]
-Tích hợp quản trị doanh thu & Thường xử lý tách rời dự báo hủy, phân khúc hoặc dự báo giá/công suất (Viverit và cộng sự, 2023; Yang \& Miao, 2024) & Kết nối đồng bộ 7 kỹ năng từ phân loại, luật NẾU\ldots{} THÌ\ldots{}, $k$-Means đến hồi quy ADR và dashboard mùa vụ để đề xuất chiến lược 2 tầng \\
+Tích hợp quản trị doanh thu & Thường xử lý tách rời dự báo hủy, phân khúc hoặc dự báo giá/công suất \parencite{viverit2023application,yang2024predicting} & Kết nối đồng bộ 7 kỹ năng từ phân loại, luật NẾU\ldots{} THÌ\ldots{}, $k$-Means đến hồi quy ADR và dashboard mùa vụ để đề xuất chiến lược 2 tầng \\
 \addlinespace[1.5pt]
-Bối cảnh dữ liệu & Dữ liệu \textit{Hotel Booking Demand} cũ (2015--2017, tiền COVID-19) và giới hạn ở Bồ Đào Nha (Silvestre và cộng sự, 2026) & Giữ tính chuẩn mực của dữ liệu gốc, đồng thời thu thập khảo sát ẩn danh người Việt để đối chiếu xu hướng hành vi hiện hành \\
+Bối cảnh dữ liệu & Dữ liệu \textit{Hotel Booking Demand} cũ (2015--2017, tiền COVID-19) và giới hạn ở Bồ Đào Nha \parencite{silvestre2026navigating} & Giữ tính chuẩn mực của dữ liệu gốc, đồng thời thu thập khảo sát ẩn danh người Việt để đối chiếu xu hướng hành vi hiện hành \\
 \addlinespace[1.5pt]
-Ứng dụng AI sinh tạo & Nguy cơ ảo giác số liệu, thiếu tái lập và rủi ro quyền riêng tư nếu dùng AI thiếu kiểm soát (Sop \& Kurçer, 2024; Gadotti và cộng sự, 2024) & Áp dụng khung Prompt 6 thành phần, so sánh đa AI, kiểm chứng độc lập từng con số và loại bỏ dấu thời gian/định danh trước khi tải dữ liệu \\
+Ứng dụng AI sinh tạo & Nguy cơ ảo giác số liệu, thiếu tái lập và rủi ro quyền riêng tư nếu dùng AI thiếu kiểm soát \parencite{gadotti2024anonymization,sop2024what} & Áp dụng khung Prompt 6 thành phần, so sánh đa AI, kiểm chứng độc lập từng con số và loại bỏ dấu thời gian/định danh trước khi tải dữ liệu \\
 \bottomrule
 \end{tabular}
 \par\vspace{2pt}\raggedright\fontsize{9.8bp}{11.5bp}\selectfont
@@ -808,5 +809,5 @@ Bối cảnh dữ liệu & Dữ liệu \textit{Hotel Booking Demand} cũ (2015--
 }
 \end{table}
 
-\enlargethispage{2\baselineskip}
+\FloatBarrier
 Những cơ sở lý thuyết, cấu trúc 32 thuộc tính kèm phân vùng rò rỉ dữ liệu, hệ thống 15 công thức toán học -- độ đo đánh giá và bốn khoảng trống nghiên cứu được xác lập trong Chương 2 là căn cứ trực tiếp cho \chuongref{ch:phuong_phap}. Cụ thể, phân vùng rò rỉ ở \hinhref{fig:ch2-vong-doi-ro-ri} và thống kê phân bố ở \hinhref{fig:ch2-phan-bo-thang-do} định hướng quy trình tiền xử lý 10 bước; các công thức ở \mucref{sec:ch02_co_so_phuong_phap} xác định tham số cấu hình KNIME/Python cho bảy bài toán; còn khung câu lệnh sáu thành phần ở \bangref{tab:ch2-khung-prompt-6-thanh-phan} và nguyên tắc đạo đức ở \mucref{sec:ch02_ai_dao_duc} được cụ thể hóa thành thiết kế khảo sát, bộ prompt và mục Cam kết đạo đức trong chương tiếp theo.

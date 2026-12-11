@@ -4,12 +4,12 @@
 
 \chapter{Danh mục mã nguồn Python đối chiếu và tài nguyên triển khai}\label{app:ma_nguon}
 
-Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME, kiểm định độ nhạy, đối chiếu số liệu Looker Studio và Power BI Desktop, làm sạch dữ liệu khảo sát, xác minh đầu ra AI và tái tạo biểu đồ trong báo cáo (tổng cộng \textbf{25 tệp kịch bản với 3.782 dòng mã}, cố định hạt giống \texttt{RANDOM\_\allowbreak SEED = 42}) được lưu đầy đủ trong kho mã nguồn và gói nén nộp bài (\bangref{tab:app_danh_muc_code}).
+Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME, kiểm định độ nhạy, đối chiếu số liệu Looker Studio và Power BI Desktop, làm sạch dữ liệu khảo sát, xác minh đầu ra AI và tái tạo biểu đồ trong báo cáo (tổng cộng \textbf{26 tệp kịch bản với 3.948 dòng mã}, cố định hạt giống \texttt{RANDOM\_\allowbreak SEED = 42}) được lưu đầy đủ trong kho mã nguồn và gói nén nộp bài (\bangref{tab:app_danh_muc_code}).
 
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.2bp}{11.0bp}\selectfont
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedleft\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
-\caption{Danh mục toàn bộ 25 kịch bản Python kiểm chứng thực nghiệm và tái tạo hình vẽ trong dự án}
+\caption{Danh mục toàn bộ 26 kịch bản Python kiểm chứng thực nghiệm và tái tạo hình vẽ trong dự án}
 \label{tab:app_danh_muc_code} \\
 \toprule
 \textbf{Phạm vi} & \textbf{Đường dẫn tệp mã nguồn} & \textbf{Số dòng} & \textbf{Chức năng chính và đầu ra} \\
@@ -25,6 +25,8 @@ Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME
 \endfoot
 \bottomrule
 \endlastfoot
+Dữ liệu chung & \texttt{98\_\allowbreak data/\allowbreak tien\_\allowbreak xu\_\allowbreak ly.py} & 166 & Tiền xử lý 10 bước (\bangref{tab:ch03_tien_xu_ly}): 119.390 $\rightarrow$ 119.203 dòng, tạo 6 thuộc tính dẫn xuất, xuất tệp sạch dùng chung \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} \\
+\addlinespace[4pt]
 KN 1 & \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak sklearn.py} & 269 & Đối chiếu Decision Tree (\texttt{min\_\allowbreak leaf=500}, 20 lá), xuất ROC và \texttt{so\_\allowbreak sanh\_\allowbreak knime\_\allowbreak python.csv} \\
 KN 1 & \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay\_\allowbreak kn1.py} & 236 & Kiểm định chồng lấn bản ghi trùng (31,08\%), tập bỏ trùng (86.957), chia theo thời gian 2015--2016 $\rightarrow$ 2017 và loại biến chỗ đỗ xe \\
 KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak chon\_\allowbreak k\_\allowbreak sklearn.py} & 113 & Tính SSE và Silhouette cho $k = 2\text{--}8$ (\texttt{k-means++}), vẽ \texttt{03\_\allowbreak chon\_\allowbreak k.png} \\

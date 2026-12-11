@@ -4,7 +4,12 @@
 
 \chapter{Nhật ký các câu lệnh phân tích AI (Prompt)}\label{app:minh_chung}
 
-Theo yêu cầu trình bày lệnh phân tích của giảng viên, phụ lục này tổng hợp toàn bộ nhật ký câu lệnh (\textit{prompt}) đã sử dụng để xây dựng quy trình, viết mã kiểm chứng và đối chiếu kết quả cho Kỹ năng 1--5 (lưu nguyên văn trong thư mục \texttt{prompts/} của từng kỹ năng). Các câu lệnh của Kỹ năng~6 và Kỹ năng~7 (P9--P12) được bổ sung ở cuối bảng; nguyên văn ba câu lệnh chạy trên Gemini và Julius AI trình bày ở Mục~2.2.
+Theo yêu cầu trình bày lệnh phân tích của giảng viên, phụ lục này tổng hợp toàn bộ 12 câu lệnh (\textit{prompt}) của đề tài cho cả bảy kỹ năng (\bangref{tab:app_danh_muc_prompt}); nguyên văn từng câu lệnh được lưu trong thư mục \texttt{prompts/} của kỹ năng tương ứng và đính kèm trong gói tệp nén nộp bài. Các câu lệnh chia thành hai nhóm theo vai trò:
+\begin{itemize}[leftmargin=1.0cm]
+  \item \textbf{P1--P9 --- câu lệnh hỗ trợ kỹ thuật:} gửi trợ lý lập trình (Claude Code, Antigravity AI) để hướng dẫn dựng quy trình KNIME, Looker Studio, viết mã kiểm chứng Python, làm sạch dữ liệu khảo sát và đối chiếu tài liệu. Số liệu kết quả của nhóm này do KNIME, Looker Studio và Python tính ra, không do AI tự sinh. Mục~2.1 trích ba câu lệnh tiêu biểu.
+  \item \textbf{P10--P12 --- câu lệnh trực tiếp phân tích dữ liệu:} gửi Gemini và Julius AI cho Kỹ năng~6 và Kỹ năng~7, tạo ra kết quả chính của \mucref{sec:ch04_khao_sat} và \mucref{sec:ch04_moi_lien_he}; nguyên văn trình bày ở Mục~2.2.
+\end{itemize}
+Trong các câu lệnh, \texttt{tong-\allowbreak quan-\allowbreak de-\allowbreak tai.md}, \texttt{huong-\allowbreak dan-\allowbreak lam-\allowbreak viec.md} và \texttt{yeu-\allowbreak cau-\allowbreak gv.md} là ba tệp mô tả đề tài, quy ước làm việc và yêu cầu của giảng viên do nhóm soạn để cung cấp ngữ cảnh cho công cụ AI (đính kèm trong gói nộp bài); ``mục~4'' là phần quy định đầu vào, đầu ra của từng kỹ năng và ``mục~8'' là danh mục 19 tài liệu tham khảo của tệp tổng quan đề tài.
 
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.6bp}{11.6bp}\selectfont
 \setlength{\tabcolsep}{3pt}
@@ -27,7 +32,7 @@ Theo yêu cầu trình bày lệnh phân tích của giảng viên, phụ lục 
 \endlastfoot
 P1 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & 02/12 & Hướng dẫn 10 bước dựng KNIME DT; kiểm chứng tỷ lệ hủy 37,07\% và mốc cơ sở 62,93\% \\
 P2 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P2\_\allowbreak doi\_\allowbreak chieu\_\allowbreak python.txt} & Claude Code (Opus 5.5) & 02/12 & Viết và chạy \texttt{doi\_\allowbreak chieu\_\allowbreak sklearn.py}; kiểm chứng Acc 0,807--0,809 khớp KNIME 0,812 \\
-P3 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P3\_\allowbreak doi\_\allowbreak chieu\_\allowbreak nghien\_\allowbreak cuu.txt} & Claude Code (Opus 5.5) & 02/12 & Đối chiếu toàn văn Eşidir (2025) và Yang \& Miao (2024); kiểm tra trực tiếp bảng bài gốc \\
+P3 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P3\_\allowbreak doi\_\allowbreak chieu\_\allowbreak nghien\_\allowbreak cuu.txt} & Claude Code (Opus 5.5) & 02/12 & Đối chiếu toàn văn \textcite{esidir2025veri} và \textcite{yang2024predicting}; kiểm tra trực tiếp bảng bài gốc \\
 P4 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & 02/12 & Hướng dẫn 12 bước $k$-Means KNIME; phát hiện thay đổi giao diện KNIME 5.12 và chốt $k=6$ \\
 P5 & \texttt{03\_\allowbreak dashboard/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak va\_\allowbreak phan\_\allowbreak tich\_\allowbreak dashboard.txt} & Antigravity AI & 05/12 & Tính 8 bảng CSV kiểm chứng, hướng dẫn Looker Studio 2 trang và script Python đối chiếu \\
 P6 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & 02/12 & Nhân bản cây sang \texttt{dien\_\allowbreak giai\_\allowbreak luat}, trích 20 luật và kiểm chứng khớp ma trận nhầm lẫn \\

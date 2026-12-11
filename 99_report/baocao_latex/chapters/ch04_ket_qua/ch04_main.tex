@@ -17,19 +17,12 @@ Chương này trình bày chi tiết kết quả thực nghiệm của các bài
 
 \section{Tổng quan dữ liệu và phân tích khám phá}\label{sec:ch04_eda}
 
-Trước khi triển khai từng mô hình học máy và trực quan hóa chuyên sâu, nhóm thực hiện phân tích dữ liệu khám phá (\textit{Exploratory Data Analysis} --- EDA) trên tệp dữ liệu sạch \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} gồm 119.203 bản ghi và 35 thuộc tính (sau khi làm sạch từ 119.390 bản ghi gốc của \textcite{antonio2019hotel}). Mục tiêu của bước này là định lượng bức tranh nền về tỷ lệ hủy phòng, nhận diện các yếu tố phân hóa mạnh nhất theo biến phân loại, đồng thời kiểm chứng trực tiếp bằng số liệu các hiện tượng đặc thù như bản ghi trùng lặp, giá phòng bằng 0 và dấu hiệu rò rỉ nhãn hậu kiểm.
+Trước khi triển khai từng mô hình học máy và trực quan hóa chuyên sâu, nhóm thực hiện phân tích dữ liệu khám phá (\textit{Exploratory Data Analysis} --- EDA) trên tệp dữ liệu sạch \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} gồm 119.203 bản ghi và 35 thuộc tính \parencite[sau khi làm sạch từ 119.390 bản ghi gốc;][]{antonio2019hotel}. Mục tiêu của bước này là định lượng bức tranh nền về tỷ lệ hủy phòng, nhận diện các yếu tố phân hóa mạnh nhất theo biến phân loại, đồng thời kiểm chứng trực tiếp bằng số liệu các hiện tượng đặc thù như bản ghi trùng lặp, giá phòng bằng 0 và dấu hiệu rò rỉ nhãn hậu kiểm.
 
 Về phân bố biến mục tiêu \texttt{is\_\allowbreak canceled}, toàn bộ bộ dữ liệu ghi nhận 44.194 lượt bị hủy (chiếm 37,07\%) và 75.009 lượt thực sự lưu trú (62,93\%). Sự mất cân bằng lớp ở mức vừa phải này quy định ngưỡng cơ sở đoán lớp đa số (\textit{majority-class baseline}) là 62,93\% cho bài toán phân loại ở \mucref{sec:ch04_phan_loai}. Xét theo loại hình cơ sở lưu trú, City Hotel chiếm đúng hai phần ba tổng lượng đặt phòng (79.158 lượt; 66,41\%) và có tỷ lệ hủy cao hơn Resort Hotel (40.045 lượt; 33,59\%) tới 14,01 điểm phần trăm (41,78\% so~với~27,77\%).
 
 \bangref{tab:ch04_eda_phan_loai} tổng hợp tỷ lệ hủy phòng trên các biến phân loại trọng tâm làm nền tảng cho giai đoạn mô hình hóa. Bốn đặc trưng hành vi nổi bật được ghi nhận ngay từ phân tích khám phá đơn biến:
-\begin{itemize}
-  \item \textbf{Loại đặt cọc (\texttt{deposit\_\allowbreak type}) phân hóa rõ rệt:} Nhóm đặt cọc không hoàn tiền (\texttt{Non Refund}, 14.586 lượt; 12,24\% toàn tập) có tỷ lệ hủy lên tới 99,36\% (14.493 lượt hủy), gấp hơn 3,5 lần nhóm không đặt cọc (\texttt{No Deposit}, 28,40\%) và 4,5 lần nhóm cọc có hoàn tiền (\texttt{Refundable}, 22,22\%, chỉ 162 lượt). Đây là hiện tượng nghịch lý đặc thù của bộ dữ liệu và sẽ được phân tích định lượng tại \mucref{sec:ch04_luat}.
-  \item \textbf{Mức độ tương tác trước khi đến gắn liền với cam kết lưu trú:} Lượt đặt không có yêu cầu đặc biệt nào (70.199 lượt; 58,89\% toàn tập) bị hủy tới 47,77\%, trong khi chỉ cần phát sinh 1--2 yêu cầu đặc biệt, tỷ lệ hủy giảm hơn một nửa xuống còn 22,04\%--22,12\%, và tiếp tục giảm xuống 17,84\% (3 yêu cầu) rồi 10,00\% ($\ge 4$ yêu cầu). Tương tự, khách quay lại (\texttt{is\_\allowbreak repeated\_\allowbreak guest = 1}, 3.754 lượt) chỉ hủy 14,65\%, thấp hơn 2,6 lần so với khách mới (37,80\%).
-  \item \textbf{Cấu trúc loại khách hàng (\texttt{customer\_\allowbreak type}) và gói bữa ăn (\texttt{meal}):} Khách lẻ tự do (\texttt{Transient}, 89.474 lượt; 75,06\%) có tỷ lệ hủy cao nhất (40,79\%), tiếp đến là khách hợp đồng (\texttt{Contract}, 30,99\%), khách lẻ đi theo nhóm (\texttt{Transient-\allowbreak Party}, 25,44\%) và khách đoàn (\texttt{Group}, 10,10\%). Về gói ăn, \texttt{BB} chiếm tỷ trọng lớn nhất (92.230 lượt; 77,37\%, ADR trung bình 99,43~EUR), trong khi gói ăn đủ ba bữa (\texttt{FB}, 798 lượt) có tỷ lệ hủy cao nhất (59,90\%) và gói hai bữa (\texttt{HB}, 14.457 lượt) có ADR trung bình cao nhất (120,35~EUR).
-  \item \textbf{Bằng chứng định lượng về các bản ghi đặc thù và rò rỉ hậu kiểm:} Tập dữ liệu sạch có chủ ý giữ lại 32.246 bản ghi trùng hoàn toàn (chiếm 27,05\% số dòng) do dữ liệu không có mã định danh giao dịch, nên nhiều dòng giống hệt phản ánh nhiều phòng đặt cùng lúc cho một đoàn; đồng thời tồn tại 1.810 lượt có \texttt{adr = 0} (1,52\%, chủ yếu phòng tặng/miễn phí) và 645 lượt có \texttt{total\_\allowbreak nights = 0} (0,54\%, thuê trong ngày) --- hai nhóm này sẽ được lọc có kiểm soát khi gom nhóm (\mucref{sec:ch04_phan_khuc}) và hồi quy giá phòng (\mucref{sec:ch04_hoi_quy}). Về rủi ro rò rỉ dữ liệu, các lượt có phòng được giao khác phòng đã đặt (\texttt{assigned\_\allowbreak room\_\allowbreak type} $\neq$ \texttt{reserved\_\allowbreak room\_\allowbreak type}, 14.795 lượt) chỉ hủy 5,41\%, thấp hơn gần 8 lần so với nhóm giữ nguyên loại phòng (41,56\%), khẳng định việc loại bỏ \texttt{assigned\_\allowbreak room\_\allowbreak type} khỏi mô hình dự đoán hủy là bắt buộc \parencite{yang2024predicting}. Đáng chú ý, toàn bộ 7.408 lượt có yêu cầu chỗ đỗ xe (\texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces} $> 0$) đều có tỷ lệ hủy đúng bằng 0,00\% (so với 39,53\% ở nhóm không yêu cầu), gợi ý dấu hiệu cập nhật hậu kiểm cần thận trọng khi diễn giải luật ở \mucref{sec:ch04_luat}.
-\end{itemize}
-
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Tổng hợp phân bố số lượt đặt và tỷ lệ hủy theo các nhóm thuộc tính phân loại chủ chốt ($N = 119.203$)}
 \label{tab:ch04_eda_phan_loai}
@@ -73,9 +66,18 @@ Toàn tập dữ liệu & Tổng cộng & 119.203 & 100,00 & 37,07 \\
 }
 \end{table}
 
+\begin{itemize}
+  \item \textbf{Loại đặt cọc (\texttt{deposit\_\allowbreak type}) phân hóa rõ rệt:} Nhóm đặt cọc không hoàn tiền (\texttt{Non Refund}, 14.586 lượt; 12,24\% toàn tập) có tỷ lệ hủy lên tới 99,36\% (14.493 lượt hủy), gấp hơn 3,5 lần nhóm không đặt cọc (\texttt{No Deposit}, 28,40\%) và 4,5 lần nhóm cọc có hoàn tiền (\texttt{Refundable}, 22,22\%, chỉ 162 lượt). Đây là hiện tượng nghịch lý đặc thù của bộ dữ liệu và sẽ được phân tích định lượng tại \mucref{sec:ch04_luat}.
+  \item \textbf{Mức độ tương tác trước khi đến gắn liền với cam kết lưu trú:} Lượt đặt không có yêu cầu đặc biệt nào (70.199 lượt; 58,89\% toàn tập) bị hủy tới 47,77\%, trong khi chỉ cần phát sinh 1--2 yêu cầu đặc biệt, tỷ lệ hủy giảm hơn một nửa xuống còn 22,04\%--22,12\%, và tiếp tục giảm xuống 17,84\% (3 yêu cầu) rồi 10,00\% ($\ge 4$ yêu cầu). Tương tự, khách quay lại (\texttt{is\_\allowbreak repeated\_\allowbreak guest = 1}, 3.754 lượt) chỉ hủy 14,65\%, thấp hơn 2,6 lần so với khách mới (37,80\%).
+  \item \textbf{Cấu trúc loại khách hàng (\texttt{customer\_\allowbreak type}) và gói bữa ăn (\texttt{meal}):} Khách lẻ tự do (\texttt{Transient}, 89.474 lượt; 75,06\%) có tỷ lệ hủy cao nhất (40,79\%), tiếp đến là khách hợp đồng (\texttt{Contract}, 30,99\%), khách lẻ đi theo nhóm (\texttt{Transient-\allowbreak Party}, 25,44\%) và khách đoàn (\texttt{Group}, 10,10\%). Về gói ăn, \texttt{BB} chiếm tỷ trọng lớn nhất (92.230 lượt; 77,37\%, ADR trung bình 99,43~EUR), trong khi gói ăn đủ ba bữa (\texttt{FB}, 798 lượt) có tỷ lệ hủy cao nhất (59,90\%) và gói hai bữa (\texttt{HB}, 14.457 lượt) có ADR trung bình cao nhất (120,35~EUR).
+  \item \textbf{Bằng chứng định lượng về các bản ghi đặc thù và rò rỉ hậu kiểm:} Tập dữ liệu sạch có chủ ý giữ lại 32.246 bản ghi trùng hoàn toàn (chiếm 27,05\% số dòng) do dữ liệu không có mã định danh giao dịch, nên nhiều dòng giống hệt phản ánh nhiều phòng đặt cùng lúc cho một đoàn; đồng thời tồn tại 1.810 lượt có \texttt{adr = 0} (1,52\%, chủ yếu phòng tặng/miễn phí) và 645 lượt có \texttt{total\_\allowbreak nights = 0} (0,54\%, thuê trong ngày) --- hai nhóm này sẽ được lọc có kiểm soát khi gom nhóm (\mucref{sec:ch04_phan_khuc}) và hồi quy giá phòng (\mucref{sec:ch04_hoi_quy}). Về rủi ro rò rỉ dữ liệu, các lượt có phòng được giao khác phòng đã đặt (\texttt{assigned\_\allowbreak room\_\allowbreak type} $\neq$ \texttt{reserved\_\allowbreak room\_\allowbreak type}, 14.795 lượt) chỉ hủy 5,41\%, thấp hơn gần 8 lần so với nhóm giữ nguyên loại phòng (41,56\%), khẳng định việc loại bỏ \texttt{assigned\_\allowbreak room\_\allowbreak type} khỏi mô hình dự đoán hủy là bắt buộc \parencite{yang2024predicting}. Đáng chú ý, toàn bộ 7.408 lượt có yêu cầu chỗ đỗ xe (\texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces} $> 0$) đều có tỷ lệ hủy đúng bằng 0,00\% (so với 39,53\% ở nhóm không yêu cầu), gợi ý dấu hiệu cập nhật hậu kiểm cần thận trọng khi diễn giải luật ở \mucref{sec:ch04_luat}.
+\end{itemize}
+
+
+
 \hinhref{fig:ch04_eda_tong_quan} trực quan hóa bốn trục phân hóa chính từ bước EDA, làm cơ sở đối chiếu xuyên suốt cho kết quả phân loại, gom nhóm và diễn giải luật ở các mục tiếp theo.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/ch4_eda_tong_quan.pdf}
 \caption{Phân tích khám phá tỷ lệ hủy phòng theo loại đặt cọc, số yêu cầu đặc biệt, loại khách hàng và dấu hiệu rò rỉ hậu kiểm ($N = 119.203$ lượt sạch)}
@@ -437,7 +439,7 @@ Sáu nhóm hồ sơ lượt đặt phòng (C0--C5, phản ánh nhóm lượt đ�
 \begin{itemize}
   \item \textbf{C0 --- Khách chu đáo, nhiều yêu cầu đặc biệt (11,2\%; hủy thấp nhất 21,2\%):} Ghi nhận trung bình 2,23 yêu cầu đặc biệt mỗi lượt (gấp gần 4 lần mức chung), ADR khá cao (113~EUR), 82\% đặt qua Online TA, hầu như không dùng \texttt{Non Refund} (chỉ 1 lượt) và chủ yếu là khách quốc tế (PRT thấp nhất, 23,7\%). Việc chủ động nêu yêu cầu riêng phản ánh mức gắn kết chuyến đi cao, nhất quán với nhánh cây ở \mucref{sec:ch04_phan_loai}.
   \item \textbf{C1 --- Khách phổ thông (38,8\%; hủy 35,1\%):} Nhóm lớn nhất với mọi chỉ số gần trung bình chung (đặt trước 59 ngày, ADR 96~EUR, 2 khách, 2--3 đêm, đa dạng kênh). Vì quy mô lớn và tính đồng nhất thấp, nhóm này cần quản trị rủi ro ở cấp từng lượt đặt thông qua mô hình phân loại của Kỹ năng 1.
-  \item \textbf{C2 --- Gia đình hoặc nhóm đông, giá cao (10,4\%; hủy 40,5\%):} Sở hữu mức ADR cao nhất toàn hệ thống (188~EUR, gần gấp đôi mức chung), bình quân 3,1 khách/phòng, 76\% qua Online TA, 17\% đặt trực tiếp và chủ yếu là khách quốc tế (PRT 27,2\%). Đáng chú ý, C2 gần như không có \texttt{Non Refund} (chỉ 0,5\%), nên sau khi loại \texttt{Non Refund}, C2 vẫn hủy tới \textbf{40,2\%} --- trở thành \textbf{nhóm rủi ro hủy thực chất cao nhất} và gây tổn thất doanh thu trên mỗi lượt hủy lớn nhất (suy luận: có thể do hành vi so sánh giá và đặt lại khi giá giảm, tương đồng hiện tượng rò rỉ doanh thu của \textcite{kmiecik2026cancel}).
+  \item \textbf{C2 --- Gia đình hoặc nhóm đông, giá cao (10,4\%; hủy 40,5\%):} Sở hữu mức ADR cao nhất toàn hệ thống (188~EUR, gần gấp đôi mức chung), bình quân 3,1 khách/phòng, 76\% qua Online TA, 17\% đặt trực tiếp và chủ yếu là khách quốc tế (PRT 27,2\%). Đáng chú ý, C2 gần như không có \texttt{Non Refund} (chỉ 0,5\%), nên sau khi loại \texttt{Non Refund}, C2 vẫn hủy tới \textbf{40,2\%} --- trở thành \textbf{nhóm rủi ro hủy thực chất cao nhất} và gây tổn thất doanh thu trên mỗi lượt hủy lớn nhất (suy luận: có thể do hành vi so sánh giá và đặt lại khi giá giảm, tương đồng hiện tượng rò rỉ doanh thu do hủy và đặt lại phòng đã được chỉ ra trong nghiên cứu gần đây)~\parencite{kmiecik2026cancel}.
   \item \textbf{C3 --- Khách nghỉ dưỡng dài ngày (9,4\%; hủy 34,5\%):} Có thời lượng lưu trú dài nhất (trung bình 8,8 đêm, trung vị 7 đêm), đặt trước khoảng 4 tháng (136 ngày), 73\% chọn Resort Hotel và 37\% đặt qua đại lý lữ hành truyền thống (\texttt{Offline TA/\allowbreak TO}), mang đặc trưng của các kỳ nghỉ trọn gói.
   \item \textbf{C4 --- Khách đặt rất sớm, chủ yếu đặt theo đoàn (15,0\%; hủy cao nhất 64,6\%):} Thời gian đặt trước dài nhất trong sáu cụm (trung bình 294 ngày, trung vị 279 ngày), ADR thấp (85~EUR), 80\% ở City Hotel, 48\% qua kênh \texttt{Groups} và chiếm tới \textbf{49,3\% tổng số lượt \texttt{Non Refund}} của toàn bộ bộ dữ liệu. Trên biểu đồ phân tán \hinhref{fig:ch04_kn2_scatter_kenh}(a), C4 hiện rõ một dải điểm nằm ngang cùng mức giá khoảng 62~EUR trải dài từ 250 đến 630 ngày --- dấu hiệu trực quan của các lô phòng đặt theo đoàn. Khi loại bỏ các lượt \texttt{Non Refund} bằng nhánh lọc riêng trên KNIME (còn 102.807 lượt), tỷ lệ hủy của C4 giảm từ 64,6\% xuống còn \textbf{40,1\%} (ngang C2), cho thấy phần chênh lệch gần 25 điểm phần trăm bắt nguồn từ hiệu ứng đại lý đặt theo đoàn chứ không phải hành vi khách lẻ.
   \item \textbf{C5 --- Khách đi một mình, đặt sát ngày / công tác (15,2\%; hủy 28,7\%):} Chính xác 1,0 khách/phòng, đặt sát ngày nhất (trung vị 18 ngày), ở ngắn nhất (trung vị 2 đêm), tỷ trọng kênh \texttt{Corporate} cao nhất (21\%) và \textbf{tỷ lệ khách quay lại đạt 10,3\%} --- gấp 3,5 đến 15 lần các cụm khác (0,7\%--2,9\%). Dù có tỷ lệ khách nội địa cao (56,9\% PRT) gần tương đương C4, C5 mang hồ sơ hành vi khác biệt rõ rệt so với đặt theo đoàn (1 khách, đặt sát ngày, tỷ lệ quay lại cao), phù hợp với đặc điểm khách công tác nội địa (suy luận). Khi bỏ \texttt{Non Refund}, tỷ lệ hủy của C5 giảm xuống chỉ còn \textbf{18,6\%}, thấp nhất toàn hệ thống.
@@ -490,13 +492,13 @@ Lượt ở / Lượt hủy & 75.009 / 44.194 & 46.084 / 33.074 & 28.925 / 11.12
 Tỷ lệ hủy phòng & \textbf{37,07\%} & \textbf{41,78\%} & \textbf{27,77\%} & \textbf{+14,01 đpt} \\
 ADR trung bình (EUR) & 101,93 & 105,44 & 94,99 & +10,45 \\
 ADR ở / ADR hủy (EUR) & 100,17 / 104,91 & 106,04 / 104,61 & 90,83 / 105,81 & --- \\
-Giá trị DT phòng ước tính (ở) & \textbf{25,99 tr. EUR} & 14,39 tr. (55,36\%) & 11,60 tr. (44,64\%) & +2,78 tr. EUR \\
-Giá trị DT tiềm năng (hủy) & \textbf{16,72 tr. (39,15\%)} & 10,88 tr. (43,06\%) & 5,84 tr. (33,49\%) & +5,04 tr. EUR \\
+Giá trị doanh thu phòng ước tính (ở) & \textbf{25,99 tr. EUR} & 14,39 tr. (55,36\%) & 11,60 tr. (44,64\%) & +2,78 tr. EUR \\
+Giá trị doanh thu tiềm năng (hủy) & \textbf{16,72 tr. (39,15\%)} & 10,88 tr. (43,06\%) & 5,84 tr. (33,49\%) & +5,04 tr. EUR \\
 Số đêm TB / Đặt trước & 3,43 / 104,11 & 2,97 / 109,89 & 4,32 / 92,69 & $-$1,35 / +17,20 \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{9.8bp}{11.6bp}\selectfont
-\textit{Ghi chú:} DT = doanh thu phòng ước tính theo \texttt{adr} $\times$ \texttt{total\_\allowbreak nights} (không phải doanh thu kế toán thực thu); tỷ lệ \% là tỷ trọng trên tổng giá trị đặt phòng ước tính 42,71 triệu EUR. \textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak tong\_\allowbreak quan\_\allowbreak scorecard.csv} và \texttt{mo\_\allowbreak ta\_\allowbreak chi\_\allowbreak so.csv}.
+\textit{Ghi chú:} Doanh thu phòng ước tính theo \texttt{adr} $\times$ \texttt{total\_\allowbreak nights} (không phải doanh thu kế toán thực thu); tỷ lệ \% là tỷ trọng trên tổng giá trị đặt phòng ước tính 42,71 triệu EUR; cột chênh lệch tính từ số chưa làm tròn nên có thể lệch 0,01 so với hiệu của hai số đã làm tròn (ví dụ 14,39 $-$ 11,60). \textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak tong\_\allowbreak quan\_\allowbreak scorecard.csv} và \texttt{mo\_\allowbreak ta\_\allowbreak chi\_\allowbreak so.csv}.
 }
 \end{table}
 
@@ -518,7 +520,7 @@ Chuỗi dữ liệu kéo dài 26 tháng từ 01/07/2015 đến 31/08/2017 (năm 
 \setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedleft\arraybackslash}p{0.10\textwidth}>{\raggedleft\arraybackslash}p{0.11\textwidth}>{\raggedleft\arraybackslash}p{0.10\textwidth}>{\raggedleft\arraybackslash}p{0.10\textwidth}>{\raggedleft\arraybackslash}p{0.10\textwidth}>{\raggedleft\arraybackslash}p{0.10\textwidth}}
 \toprule
-\textbf{Mùa (\texttt{season})} & \textbf{Số tháng} & \textbf{ADR City} & \textbf{ADR Resort} & \textbf{ADR chung} & \textbf{DT City (tr.)} & \textbf{DT Res. (tr.)} & \textbf{Tỷ lệ hủy} \\
+\textbf{Mùa (\texttt{season})} & \textbf{Số tháng} & \textbf{ADR City} & \textbf{ADR Resort} & \textbf{ADR chung} & \textbf{Doanh thu City (tr.)} & \textbf{Doanh thu Res. (tr.)} & \textbf{Tỷ lệ hủy} \\
 \midrule
 Xuân (T3--5) & 6 & 109,65 & 71,72 & 97,44 & 4,03 & 2,11 & 37,83\% \\
 \textbf{Hè (T6--8)} & \textbf{8} & \textbf{114,97} & \textbf{156,67} & \textbf{128,91} & \textbf{5,13} & \textbf{6,47} & \textbf{38,75\%} \\
@@ -527,7 +529,7 @@ Thu (T9--11) & 6 & 101,31 & 69,07 & 90,99 & 3,29 & 1,95 & 36,88\% \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Ghi chú:} Đơn vị ADR là EUR/đêm; DT là doanh thu phòng thực thu ước tính (triệu EUR). \textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak theo\_\allowbreak mua.csv}.
+\textit{Ghi chú:} Đơn vị ADR là EUR/đêm; doanh thu là giá trị doanh thu phòng ước tính của các lượt lưu trú (triệu EUR), cộng dồn theo số tháng thực có của từng mùa. \textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak theo\_\allowbreak mua.csv}.
 }
 \end{table}
 
@@ -763,35 +765,7 @@ Hệ quả trực tiếp của phát hiện này thể hiện rõ ở \hinhref{f
 
 \subsection{Khuyến nghị quản trị theo hai tầng và hạn chế cần thận trọng}
 
-Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, nhóm đề xuất hệ thống hành động hai tầng có số liệu chứng minh (\bangref{tab:ch04_kn4_khuyen_nghi}), lưu ý mọi quan hệ đều là tương quan thống kê nên hiệu quả can thiệp thực tế cần kiểm chứng qua thử nghiệm có đối chứng.
-
-\begin{table}[!htbp]
-\centering
-\caption{Khuyến nghị quản trị rủi ro hủy phòng theo hai tầng (từng lượt đặt và từng nhóm khách) gắn với luật quyết định}
-\label{tab:ch04_kn4_khuyen_nghi}
-{\renewcommand{\baselinestretch}{1.0}\fontsize{9.6bp}{11.6bp}\selectfont
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}}
-\toprule
-\textbf{Đối tượng / Cờ} & \textbf{Luật} & \textbf{Số liệu chứng minh (toàn tập)} & \textbf{Hành động quản trị đề xuất} \\
-\midrule
-\multicolumn{4}{l}{\textbf{Tầng 1 --- Gắn cờ nguy cơ cho từng lượt đặt (liên kết Kỹ năng 1)}} \\
-\addlinespace[4pt]
-Cờ đỏ: Khách từng hủy & L20 & Không NR: từng hủy 1 lần hủy tới \textbf{86,6\%} (2.516 lượt) so với chưa từng hủy 26,9\% & Yêu cầu xác nhận lại hoặc đặt cọc một phần; đưa vào nhóm tính toán \textit{overbooking} có kiểm soát \\
-Cờ đỏ: Online TA, 0 yêu cầu, đặt sớm & L09, L08 & Online TA không NR: 0 yêu cầu hủy \textbf{54,6\%} (20.652 lượt) vs $\ge 1$ yêu cầu 19,9\%--27,6\% & Gửi thư xác nhận tự động, gợi ý chọn trước tiện ích (giờ đến, loại giường) và nhắc hạn hủy miễn phí \\
-Cờ xanh: Đặt sát ngày & L02 & Không NR: đặt trong ngày hủy \textbf{6,4\%}, 1--7 ngày chỉ 10,4\% & Không cần can thiệp; ưu tiên giải phóng quỹ phòng trống phút chót \\
-\addlinespace[4pt]
-\multicolumn{4}{l}{\textbf{Tầng 2 --- Chính sách theo nhóm khách / phân khúc (liên kết Kỹ năng 2)}} \\
-\addlinespace[4pt]
-Đại lý đặt theo đoàn (cụm C4) & L01 & 14.586 lượt NR hủy 99,4\%; 92,3\% thuộc cụm $\ge 10$ dòng; đại lý mã 1 chiếm 27,9\% & Quản lý bằng hợp đồng giữ phòng theo đoàn có ngày chốt danh sách (\textit{release date}); \textbf{tách khỏi dự báo khách lẻ} \\
-Khách Online TA (đặc biệt cụm C2) & L09, L08, L15 & Không NR: Online TA hủy 36,7\% (cao nhất), cụm C2 ADR 188~EUR hủy 40,2\% & Áp dụng gói ưu đãi đặt trực tiếp (bữa sáng, nâng hạng) để chuyển dịch sang kênh Direct (hủy 15,3\%) \\
-Direct, Corporate, Offline (C0, C5) & L03 & 22.920 lượt HL hủy 18,5\%; cụm C5 bỏ NR chỉ hủy 18,6\% (10,3\% quay lại) & Duy trì chính sách khách thân thiết và hợp đồng doanh nghiệp dài hạn \\
-\bottomrule
-\end{tabular}
-\par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Nguồn:} Tổng hợp từ \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak ketqua/\allowbreak ty\_\allowbreak le\_\allowbreak huy\_\allowbreak theo\_\allowbreak nhom.csv} và \texttt{02\_\allowbreak gomnhom/nhan-xet.md}.
-}
-\end{table}
+Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \bangref{tab:ch04_kn4_8luat} là căn cứ cho hệ thống khuyến nghị hai tầng. \textbf{Tầng 1 --- gắn cờ cho từng lượt đặt:} cờ đỏ cho lượt đặt khớp luật L20 (khách từng hủy, đặt trước $\ge 14$ ngày; hủy 95,2\% trên tập huấn luyện) và L09, L08 (Online TA/Aviation, không có yêu cầu đặc biệt; hủy 74,3\% và 66,7\%), kèm hành động nhắc xác nhận hoặc yêu cầu đặt cọc một phần; cờ xanh cho L02 (đặt trước $\le 13$ ngày; hủy 12,0\%), không cần can thiệp. \textbf{Tầng 2 --- chính sách theo nhóm khách:} quản lý riêng các lô phòng đại lý đặt theo đoàn thuộc L01 và cụm C4 bằng hợp đồng có ngày chốt danh sách, chuyển dịch nhóm Online TA giá cao (cụm C2) sang kênh đặt trực tiếp, và duy trì chính sách khách thân thiết cho nhóm L03 (Direct, Corporate, Offline; hủy 18,5\%). Chiến lược và hành động cụ thể của từng trụ cột được tổng hợp một lần tại \bangref{tab:ch05_khuyen_nghi_tong_hop} (\chuongref{ch:ket_luan}). Mọi quan hệ trên đều là tương quan thống kê nên hiệu quả can thiệp thực tế cần được kiểm chứng qua thử nghiệm có đối chứng.
 
 \textbf{Hạn chế kỹ thuật cần lưu ý:} Đối với luật L19 (0/1.283 lượt hủy trên tập huấn luyện và 0/600 trên tập kiểm tra; toàn bộ 7.408 lượt có yêu cầu chỗ đỗ xe đều có tỷ lệ hủy đúng bằng 0,0\%), mức chênh lệch tuyệt đối 0\% này gợi ý khả năng biến \texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces} bị cập nhật tại thời điểm nhận phòng tương tự \texttt{booking\_\allowbreak changes} (suy luận). Vì vậy, nhóm không đưa L19 vào bảng khuyến nghị hành động trước khi xác minh lại cơ chế ghi nhận biến tại hệ thống PMS gốc \parencite{antonio2019hotel}.
 
@@ -1241,7 +1215,7 @@ Hai nguồn khác nhau về đối tượng (người Việt tự khai năm 2026
 Kênh trực tuyến (OTA) & 60,5\% có dùng ứng dụng/trang đặt phòng & 47,3\% lượt thuộc \texttt{Online TA} \\
 Đặt trực tiếp & 35,8\% dùng website/app khách sạn; 53,1\% gọi điện/nhắn tin & 10,6\% lượt thuộc \texttt{Direct} \\
 Hủy phòng & 51,9\% người từng hủy/đổi lịch ít nhất 1 lần & 37,1\% lượt đặt bị hủy \\
-Mùa hè (tháng 6--8) & 44,4\% người thường đi dịp hè & 31,4\% lượt đến vào tháng 6--8 (mốc chia đều là 25\%) \\
+Mùa hè (tháng 6--8) & 44,4\% người thường đi dịp hè & 31,4\% lượt đến vào tháng 6--8, xấp xỉ tỷ trọng số tháng hè trong chuỗi (8/26 tháng = 30,8\%); bình quân 4.679 lượt/tháng, thấp hơn mùa xuân (5.437) và mùa thu (4.736) \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
@@ -1249,6 +1223,6 @@ Mùa hè (tháng 6--8) & 44,4\% người thường đi dịp hè & 31,4\% lượ
 }
 \end{table}
 
-\textbf{Cùng xu hướng:} kênh trực tuyến qua đại lý (OTA) là kênh lớn nhất ở cả hai nguồn; mùa hè là mùa cao điểm ở cả hai (dữ liệu khách sạn 31,4\% so với mốc chia đều 25\%). Hủy hoặc đổi lịch là hành vi phổ biến ở cả hai nguồn, và lý do chính người Việt tự khai là thay đổi kế hoạch (71,4\%). Tỷ lệ ``từng hủy'' tính theo người nên không so trực tiếp được với tỷ lệ hủy tính theo lượt.
+\textbf{Cùng xu hướng:} kênh trực tuyến qua đại lý (OTA) là kênh lớn nhất ở cả hai nguồn. Mùa hè nổi bật ở cả hai nguồn nhưng theo hai nghĩa khác nhau: với người Việt là thời điểm thường đi du lịch (44,4\%), còn với dữ liệu khách sạn là cao điểm về \textbf{giá phòng và doanh thu Resort} (ADR Resort mùa hè 156,67~EUR so với 58,24--71,72~EUR các mùa khác) chứ không phải cao điểm về số lượt đặt. Do chuỗi 26 tháng (07/2015--08/2017) có 8 tháng hè nhưng chỉ 6 tháng cho mỗi mùa còn lại, tỷ trọng 31,4\% lượt đến mùa hè cần được chuẩn hóa theo số tháng: bình quân mùa hè đạt 4.679 lượt/tháng, thấp hơn mùa xuân (5.437) và mùa thu (4.736). Hủy hoặc đổi lịch là hành vi phổ biến ở cả hai nguồn, và lý do chính người Việt tự khai là thay đổi kế hoạch (71,4\%). Tỷ lệ ``từng hủy'' tính theo người nên không so trực tiếp được với tỷ lệ hủy tính theo lượt.
 
-\textbf{Khác xu hướng rõ nhất:} trong phạm vi mẫu khảo sát thuận tiện ($n = 81$, phần lớn trong độ tuổi 18--34), người tham gia tại Việt Nam có xu hướng đặt phòng sát ngày hơn đáng kể (84,0\% đặt trước tối đa 7 ngày, so với 16,5\% lượt đặt ở Bồ Đào Nha). \textbf{(Suy luận)} Khác biệt này có thể gắn với tỷ trọng chuyến đi nội địa ngắn ngày và việc khảo sát hỏi thói quen ``thường đặt'' thay vì ghi nhận từng giao dịch. Hệ quả quản trị: các ngưỡng \texttt{lead\_\allowbreak time} học được từ dữ liệu Bồ Đào Nha (ví dụ 13,5 ngày ở nút gốc cây quyết định) không nên áp dụng trực tiếp cho thị trường Việt Nam. Ngoài ra, việc người tham gia khảo sát đánh giá cao chính sách hủy miễn phí (4,54/5) gợi ý chính sách đặt cọc không hoàn tiền cần được cân nhắc thận trọng với khách lẻ trong nước.
+\textbf{Khác xu hướng rõ nhất:} trong phạm vi mẫu khảo sát thuận tiện ($n = 81$, phần lớn trong độ tuổi 18--34), người tham gia tại Việt Nam có xu hướng đặt phòng sát ngày hơn đáng kể (84,0\% đặt trước tối đa 7 ngày, so với 16,5\% lượt đặt ở Bồ Đào Nha). \textbf{(Suy luận)} Khác biệt này có thể gắn với tỷ trọng chuyến đi nội địa ngắn ngày và việc khảo sát hỏi thói quen ``thường đặt'' thay vì ghi nhận từng giao dịch. Hệ quả quản trị: các ngưỡng \texttt{lead\_\allowbreak time} học được từ dữ liệu Bồ Đào Nha (ví dụ ngưỡng 13,5 ngày ở tầng tách thứ hai của cây quyết định, ngay sau nút gốc \texttt{deposit\_\allowbreak type}) không nên áp dụng trực tiếp cho thị trường Việt Nam. Ngoài ra, việc người tham gia khảo sát đánh giá cao chính sách hủy miễn phí (4,54/5) gợi ý chính sách đặt cọc không hoàn tiền cần được cân nhắc thận trọng với khách lẻ trong nước.

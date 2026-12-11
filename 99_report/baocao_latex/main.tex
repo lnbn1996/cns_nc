@@ -18,6 +18,7 @@
 \usepackage{stmaryrd}
 \usepackage{amsmath}
 \usepackage{newtxmath}
+\usepackage{icomma}   % Dấu phẩy thập phân trong chế độ toán không chèn khoảng trắng (6,38)
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \setsansfont{Arial}
@@ -93,13 +94,18 @@
     backend=biber,
     style=apa,
     sorting=nyt,
+    sortcites=false,   % Nhiều nguồn trong một ngoặc xếp theo thứ tự thời gian (Phụ lục 9 QĐ 1799); khóa được ghi sẵn theo năm
 ]{biblatex}
 \DeclareLanguageMapping{vietnamese}{english-apa}
 \DeclareLanguageMapping{english}{english-apa}
+% Trích dẫn trong văn bản theo Phụ lục 9 QĐ 1799: từ 3 tác giả ghi "và ctv.", 2 tác giả nối bằng "&"
+\DefineBibliographyStrings{english}{andothers={và ctv\adddot}, and={\&}}
+\DefineBibliographyStrings{vietnamese}{andothers={và ctv\adddot}, and={\&}}
 
 \addbibresource{references.bib}
 
-\usepackage{xurl}
+\usepackage{url}   % Chỉ ngắt URL tại dấu / và - (không ngắt giữa chữ như xurl)
+\def\UrlBreaks{\do\/\do-}
 \definecolor{linkColor}{HTML}{1B365D}
 \usepackage[hidelinks,colorlinks=true,citecolor=linkColor,linkcolor=black,urlcolor=blue]{hyperref}
 
@@ -187,6 +193,8 @@
 % BẮT ĐẦU TÀI LIỆU CHÍNH
 % ==============================================================================
 
+\babelhyphenation[vietnamese,english]{KNIME}   % Không ngắt từ KNIME thành KN-IME
+
 \begin{document}
 \selectlanguage{vietnamese}
 
@@ -225,8 +233,6 @@
 % \input{00_frontmatter/front_06_camdoan.tex}          % 5. Lời cam đoan kết quả
 
 \clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{Mục lục}
 \begingroup
 \setlength{\parskip}{0pt}            % Bỏ khoảng 6bp giữa các dòng mục lục cho đều, tránh tràn trang
 \setstretch{1.0}
@@ -261,9 +267,8 @@
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 \nocite{*}
 \begin{singlespace}
-\sloppy
+\raggedright   % Căn trái để URL/DOI xuống dòng gọn, không giãn chữ
 \printbibliography[title={Tài liệu tham khảo}]
-\fussy
 \end{singlespace}
 
 % --- CỤM TIỀN TỐ app_: PHỤ LỤC ---

@@ -18,7 +18,7 @@ Chuẩn QĐ 1799 — Đại học Cần Thơ (XeLaTeX)
   - Phần đầu (`Tóm tắt`, `Abstract`, `Mục lục`, `Danh sách Bảng/Hình`) và nội dung chính (`Chương 1–5`): giãn dòng **`1.2`**, cách đoạn và đề mục **`6bp`**, thụt đầu dòng **`1.0 cm`**.
   - Danh sách liệt kê (`itemize`, `enumerate` với `[leftmargin=*]`): không chèn thêm khoảng cách thừa (`itemsep=0pt`, `parsep=0pt`, `topsep=0pt`).
   - **Giãn dòng `1.0`** tự động áp dụng cho: **Bảng (`table`, `longtable`)**, **Chú thích**, **Tài liệu tham khảo**, và toàn bộ **Phụ lục**.
-- **Số trang:** Căn giữa phía dưới (`13bp`), không đánh số bìa, phần đầu dùng La-mã thường (`i, ii, iii...`), phần chính và Phụ lục đánh số Ả Rập từ `1`.
+- **Số trang:** Căn giữa phía dưới (`13bp`), không đánh số bìa, phần đầu dùng La-mã thường (`i, ii, iii...`), phần chính đánh số Ả Rập từ `1`; Phụ lục đánh số riêng `PL1, PL2...`, Bảng/Hình Phụ lục dạng `PL1.1` (Mục 1.3.3.2 QĐ 1799).
 
 ---
 
