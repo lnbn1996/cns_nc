@@ -176,6 +176,15 @@
 \newif\ifapptoc
 \newcommand{\apptocnumberline}[1]{Phụ lục~#1:\ }
 \pretocmd{\l@chapter}{\ifapptoc\let\numberline\apptocnumberline\fi}{}{}
+% Số trang Phụ lục dạng "PL15" rộng hơn mặc định 1,55em của lớp book -> đè lên tên mục;
+% nới ô số trang và lề phải dòng mục lục (áp dụng cho Mục lục, Danh sách bảng, Danh sách hình)
+\renewcommand{\@pnumwidth}{2.6em}
+\renewcommand{\@tocrmarg}{3.4em plus 6em}   % co giãn hữu hạn: dòng dài căn trái tự nhiên, số trang vẫn sát lề phải
+% Số bảng/hình Phụ lục dạng "PL5.1" rộng hơn ô số mặc định 2,3em -> dính vào tên; nới ô số lên 3,3em
+\renewcommand*{\l@table}{\@dottedtocline{1}{0em}{3.3em}}
+\renewcommand*{\l@figure}{\@dottedtocline{1}{0em}{3.3em}}
+% Không ngắt từ có gạch nối trong Mục lục/Danh sách (tránh "Plat- form"); dòng dài xuống dòng nguyên từ
+\pretocmd{\@starttoc}{\hyphenpenalty=10000\exhyphenpenalty=10000\relax}{}{}
 \makeatother
 
 % Đổi tiêu đề "Danh sách hình vẽ" thành "Danh sách hình" (Mục 1.3.1.9 QĐ 1799)

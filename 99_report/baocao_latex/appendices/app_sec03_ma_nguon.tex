@@ -9,7 +9,7 @@ Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.2bp}{11.0bp}\selectfont
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedleft\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
-\caption{Danh mục toàn bộ 26 kịch bản Python kiểm chứng thực nghiệm và tái tạo hình vẽ trong dự án}
+\caption{Danh mục 26 kịch bản Python kiểm chứng và tái tạo hình vẽ}
 \label{tab:app_danh_muc_code} \\
 \toprule
 \textbf{Phạm vi} & \textbf{Đường dẫn tệp mã nguồn} & \textbf{Số dòng} & \textbf{Chức năng chính và đầu ra} \\
@@ -60,12 +60,11 @@ Báo cáo & \texttt{99\_\allowbreak report/\allowbreak baocao\_\allowbreak latex
 
 {\fontsize{12bp}{14bp}\selectfont\sloppy
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Bảng điều khiển tương tác Looker Studio và bản đối chiếu Power BI Desktop (Kỹ năng~3):}\\
-  Liên kết Looker Studio (chế độ xem công khai Unlisted): \url{https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG}.\\
+  \item \textbf{Dashboard Looker Studio và bản đối chiếu Power BI (Kỹ năng~3):}\\
+  Liên kết Looker Studio (chế độ Unlisted): \url{https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG}.\\
   Bản dựng lại trên Power BI Desktop lưu cục bộ tại \texttt{03\_\allowbreak dashboard/\allowbreak workflow/\allowbreak dashboard\_\allowbreak xu\_\allowbreak huong.pbix} (1,44~MB), kèm bản xuất \texttt{dashboard\_\allowbreak xu\_\allowbreak huong.pdf} và hướng dẫn cấu hình DAX tại \texttt{huong\_\allowbreak dan\_\allowbreak power\_\allowbreak bi.md}.
-  \item \textbf{Dữ liệu nguồn công khai (CC BY 4.0):}\\
-  \url{https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand} (tệp sạch dùng chung lưu tại \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv}, 119.203 dòng $\times$ 35 cột, 17,3~MB).
+  \item \textbf{Dữ liệu nguồn công khai (CC BY 4.0):} \url{https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand} (tệp sạch dùng chung lưu tại \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv}, 119.203 dòng $\times$ 35 cột, 17,3~MB).
   \item \textbf{Gói quy trình KNIME 5.12.0 đã lưu kèm kết quả chạy:} gồm bốn tệp \texttt{01\_\allowbreak phanloai/\allowbreak workflow/\allowbreak phanloai.knwf}, \texttt{02\_\allowbreak gomnhom/\allowbreak workflow/\allowbreak gomnhom.knwf}, \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak workflow/\allowbreak dien\_\allowbreak giai\_\allowbreak luat.knwf} và \texttt{05\_\allowbreak hoiquy/\allowbreak workflow/\allowbreak hoiquy.knwf}.
-  \item \textbf{Kịch bản tiền xử lý và dữ liệu gốc:} \texttt{98\_\allowbreak data/\allowbreak tien\_\allowbreak xu\_\allowbreak ly.py} chạy 10 bước (\bangref{tab:ch03_tien_xu_ly}) trên bản Kaggle nguyên trạng nộp kèm \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings.csv.zip} (119.390 dòng), tái tạo đúng tệp sạch dùng chung \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv}.
+  \item \textbf{Kịch bản tiền xử lý và dữ liệu gốc:} \texttt{98\_\allowbreak data/\allowbreak tien\_\allowbreak xu\_\allowbreak ly.py} chạy 10 bước (\bangref{tab:ch03_tien_xu_ly}) trên bản Kaggle gốc \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings.csv.zip} (119.390 dòng), tạo ra tệp sạch ở mục~2.
 \end{enumerate}
 }
