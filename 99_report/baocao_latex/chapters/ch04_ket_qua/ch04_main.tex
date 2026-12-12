@@ -62,7 +62,7 @@ Toàn tập dữ liệu & Tổng cộng & 119.203 & 100,00 & 37,07 \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tính toán trực tiếp từ tệp \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} ($N = 119.203$).
+\textit{Nguồn:} Nhóm tác giả tính toán trực tiếp từ tệp \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} ($N = 119.203$).\par
 }
 \end{table}
 
@@ -80,7 +80,7 @@ Toàn tập dữ liệu & Tổng cộng & 119.203 & 100,00 & 37,07 \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/ch4_eda_tong_quan.pdf}
-\caption{Phân tích khám phá tỷ lệ hủy phòng theo loại đặt cọc, số yêu cầu đặc biệt, loại khách hàng và dấu hiệu rò rỉ hậu kiểm ($N = 119.203$ lượt sạch)}
+\caption[Phân tích khám phá tỷ lệ hủy phòng theo loại đặt cọc, số yêu cầu đặc biệt, loại khách hàng và dấu hiệu rò rỉ hậu kiểm]{Phân tích khám phá tỷ lệ hủy phòng theo loại đặt cọc, số yêu cầu đặc biệt, loại khách hàng và dấu hiệu rò rỉ hậu kiểm ($N = 119.203$ lượt sạch)}
 \label{fig:ch04_eda_tong_quan}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} qua kịch bản \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch04\_\allowbreak eda.py}.
@@ -96,7 +96,7 @@ Toàn tập dữ liệu & Tổng cộng & 119.203 & 100,00 & 37,07 \\
 
 Mô hình phân loại nguy cơ hủy phòng (\texttt{is\_\allowbreak canceled}) được xây dựng trên nền tảng KNIME Analytics Platform 5.12.0 bằng thuật toán Cây quyết định (\textit{Decision Tree Learner}) với chỉ số Gini, cắt tỉa MDL kết hợp \textit{Reduced error pruning}, ngưỡng tối thiểu 500 bản ghi tại mỗi nút và cơ chế tách nhị phân cho biến định danh (\textit{Binary nominal splits}). Tập dữ liệu sạch 119.203 lượt được chia phân tầng 70/30 theo biến nhãn (cố định \texttt{seed = 42}), thu được 83.442 lượt huấn luyện (52.506 không hủy; 30.936 hủy) và 35.761 lượt kiểm tra độc lập (22.503 không hủy; 13.258 hủy). Bộ 12 biến đầu vào loại trừ hoàn toàn các biến rò rỉ hoặc không khái quát theo thời gian (\texttt{assigned\_\allowbreak room\_\allowbreak type}, \texttt{arrival\_\allowbreak date\_\allowbreak year}, \texttt{booking\_\allowbreak changes}, \texttt{days\_\allowbreak in\_\allowbreak waiting\_\allowbreak list}). Quy trình trực quan 8 nút trên KNIME được minh họa tại \hinhref{fig:ch04_kn1_workflow}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.95\textwidth]{images/opt/01_phanloai/01_workflow.jpg}
 \caption{Quy trình phân loại nguy cơ hủy phòng bằng Cây quyết định trên KNIME Analytics Platform 5.12.0 (\texttt{phanloai.knwf})}
@@ -107,7 +107,7 @@ Mô hình phân loại nguy cơ hủy phòng (\texttt{is\_\allowbreak canceled})
 
 Đánh giá trên tập kiểm tra độc lập 35.761 lượt (\bangref{tab:ch04_kn1_confusion} và \bangref{tab:ch04_kn1_metrics}), cây quyết định 20 lá (độ sâu lớn nhất 12 lần tách) đạt độ chính xác tổng thể (\textbf{Accuracy}) bằng \textbf{0,812 (81,2\%)}, vượt ngưỡng đoán cơ sở ``không hủy'' cho mọi lượt (62,9\%) hơn \textbf{18,3 điểm phần trăm}. Hệ số \textbf{Cohen's $\kappa = 0{,}574$} cho thấy mức đồng thuận khá sau khi loại trừ yếu tố dự đoán đúng do ngẫu nhiên, và diện tích dưới đường cong ROC đạt \textbf{AUC = 0,839} (\hinhref{fig:ch04_kn1_cm_roc}), xác nhận khả năng phân tách tốt giữa hai lớp qua toàn bộ dải ngưỡng xác~suất.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Ma trận nhầm lẫn của mô hình Cây quyết định KNIME trên tập kiểm tra ($n = 35.761$ lượt)}
 \label{tab:ch04_kn1_confusion}
@@ -124,11 +124,11 @@ Mô hình phân loại nguy cơ hủy phòng (\texttt{is\_\allowbreak canceled})
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Xuất từ nút \textit{Scorer} trên KNIME (\texttt{01\_\allowbreak phanloai/\allowbreak ketqua/\allowbreak ma\_\allowbreak tran\_\allowbreak nham\_\allowbreak lan.csv}).
+\textit{Nguồn:} Xuất từ nút \textit{Scorer} trên KNIME (\texttt{01\_\allowbreak phanloai/\allowbreak ketqua/\allowbreak ma\_\allowbreak tran\_\allowbreak nham\_\allowbreak lan.csv}).\par
 }
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Các chỉ số đánh giá chi tiết theo từng lớp của mô hình Cây quyết định KNIME ($n = 35.761$)}
 \label{tab:ch04_kn1_metrics}
@@ -145,11 +145,11 @@ Mô hình phân loại nguy cơ hủy phòng (\texttt{is\_\allowbreak canceled})
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nút \textit{Scorer} và \textit{ROC Curve} trên KNIME (\texttt{01\_\allowbreak phanloai/\allowbreak ketqua/\allowbreak chi\_\allowbreak so.csv}).
+\textit{Nguồn:} Nút \textit{Scorer} và \textit{ROC Curve} trên KNIME (\texttt{01\_\allowbreak phanloai/\allowbreak ketqua/\allowbreak chi\_\allowbreak so.csv}).\par
 }
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.48\textwidth}
   \centering
@@ -181,7 +181,7 @@ Quan sát cây quyết định trên tập huấn luyện 83.442 lượt (\hinhr
 
 Các tầng sâu hơn tiếp tục khai thác sáu biến là loại khách (\texttt{customer\_\allowbreak type}), chỗ đỗ xe (\texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces}), \texttt{lead\_\allowbreak time}, \texttt{adr}, \texttt{hotel} và \texttt{season}; ngược lại, hai thuộc tính \texttt{distribution\_\allowbreak channel} và \texttt{is\_\allowbreak repeated\_\allowbreak guest} không xuất hiện trên cây đơn do thông tin phân tách của chúng đã được bao hàm chủ yếu trong biến \texttt{market\_\allowbreak segment} và \texttt{previous\_\allowbreak cancellations}. Toàn bộ 20 nhánh từ gốc đến lá sẽ được trích xuất thành hệ thống luật NẾU\ldots{} THÌ\ldots{} và kiểm chứng chi tiết tại \mucref{sec:ch04_luat}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.95\textwidth]{images/opt/01_phanloai/03_cay_3_tang.jpg}
 \caption{Cấu trúc ba tầng phân tách đầu tiên của Cây quyết định KNIME trên tập huấn luyện 83.442 lượt}
@@ -194,7 +194,7 @@ Các tầng sâu hơn tiếp tục khai thác sáu biến là loại khách (\te
 
 Để bảo đảm tính tái lập và đánh giá công cụ ở bậc cao học, nhóm triển khai đối chiếu độc lập trên Python 3.13.0 với thư viện \texttt{scikit-\allowbreak learn} (mã nguồn tại \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak sklearn.py}) sử dụng cùng 12 biến đầu vào (mã hóa \textit{one-hot} thành 30 cột do \texttt{scikit-\allowbreak learn} không hỗ trợ tách nhị phân trực tiếp trên biến định danh), chia phân tầng 70/30 (\texttt{random\_\allowbreak state = 42}), tiêu chuẩn Gini và ngưỡng \texttt{min\_\allowbreak samples\_\allowbreak leaf = 500}. Do \texttt{scikit-\allowbreak learn} không tích hợp cắt tỉa MDL, nhóm chạy hai cấu hình đối chiếu: không giới hạn số lá (\texttt{sklearn\_\allowbreak min\_\allowbreak la\_\allowbreak 500}, ra 113 lá) và giới hạn đúng 20 lá tương đương KNIME (\texttt{sklearn\_\allowbreak 20\_\allowbreak la}). Kết quả so sánh tổng hợp tại \bangref{tab:ch04_kn1_so_sanh} và đối chiếu nghiên cứu trước tại \bangref{tab:ch04_kn1_nghien_cuu}.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đối chiếu hiệu năng mô hình Cây quyết định giữa KNIME 5.12 và Python \texttt{scikit-learn} trên tập kiểm tra ($n = 35.761$)}
 \label{tab:ch04_kn1_so_sanh}
@@ -215,13 +215,13 @@ Thời gian huấn luyện & Không đo tự động & 0,24 giây & 0,20 giây \
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Tổng hợp từ \texttt{01\_\allowbreak phanloai/\allowbreak ketqua/\allowbreak so\_\allowbreak sanh\_\allowbreak knime\_\allowbreak python.csv}.
+\textit{Nguồn:} Tổng hợp từ \texttt{01\_\allowbreak phanloai/\allowbreak ketqua/\allowbreak so\_\allowbreak sanh\_\allowbreak knime\_\allowbreak python.csv}.\par
 }
 \end{table}
 
 Hai công cụ cho kết quả tương đồng cao: Accuracy chỉ chênh $\le 0{,}5$ điểm phần trăm, F1-score lớp hủy chênh $\le 0{,}003$, và cả hai cùng tái tạo giống hệt cấu trúc các tầng đầu (\texttt{deposit\_\allowbreak type} $\rightarrow$ \texttt{lead\_\allowbreak time} tại đúng ngưỡng 13,5 ngày $\rightarrow$ \texttt{previous\_\allowbreak cancellations} tại 0,5 $\rightarrow$ \texttt{market\_\allowbreak segment}). Mức AUC của \texttt{scikit-\allowbreak learn} cao hơn nhẹ (0,852--0,865 so với 0,839), nhiều khả năng do cây không chịu ràng buộc cắt tỉa MDL nên tạo ra phổ xác suất lá chi tiết hơn (suy luận).
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đối chiếu kết quả phân loại hủy phòng của nhóm với các nghiên cứu gần đây trên cùng bộ dữ liệu \textit{Hotel Booking Demand}}
 \label{tab:ch04_kn1_nghien_cuu}
@@ -237,7 +237,7 @@ Hai công cụ cho kết quả tương đồng cao: Accuracy chỉ chênh $\le 0
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Ghi chú:} Các cột Prec., Rec., F1 ứng với lớp dương (hủy phòng). Số liệu của \textcite{esidir2025veri} lấy từ Bảng 2 và \textcite{yang2024predicting} lấy từ Bảng 3 của toàn văn bài báo. Các công trình khác như \textcite{herrera2024forecasting} và \textcite{mohsin2026predicting} không mở được toàn văn nên chỉ đối chiếu phương pháp luận.
+\textit{Ghi chú:} Các cột Prec., Rec., F1 ứng với lớp dương (hủy phòng). Số liệu của \textcite{esidir2025veri} lấy từ Bảng 2 và \textcite{yang2024predicting} lấy từ Bảng 3 của toàn văn bài báo. Các công trình khác như \textcite{herrera2024forecasting} và \textcite{mohsin2026predicting} không mở được toàn văn nên chỉ đối chiếu phương pháp luận.\par
 }
 \end{table}
 
@@ -252,7 +252,7 @@ Hai công cụ cho kết quả tương đồng cao: Accuracy chỉ chênh $\le 0
 
 Nhằm đánh giá trực tiếp ba rủi ro phương pháp luận (rò rỉ giữa tập huấn luyện và tập kiểm tra do 32.246 bản ghi trùng lặp, năng lực khái quát hóa theo thời gian và nguy cơ cập nhật hậu kiểm của biến \texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces}), nhóm thực hiện kiểm định độ nhạy độc lập bằng Python trên cùng thuật toán cây quyết định CART (\texttt{min\_\allowbreak samples\_\allowbreak leaf = 500}, \texttt{seed = 42}, kịch bản \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay\_\allowbreak kn1.py}). Kết quả đối chiếu sáu kịch bản được trình bày tại \bangref{tab:ch04_kn1_do_nhay}.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Kiểm định độ nhạy của mô hình Cây quyết định trước bản ghi trùng lặp, chia theo thời gian và loại biến chỗ đỗ xe}
 \label{tab:ch04_kn1_do_nhay}
@@ -277,7 +277,7 @@ Nhằm đánh giá trực tiếp ba rủi ro phương pháp luận (rò rỉ gi�
 \end{tabular}
 \par\vspace{3pt}\raggedright\fontsize{9.6bp}{11.4bp}\selectfont
 \textit{Ghi chú:} Cột ``Trùng 35 cột'' là tỷ lệ bản ghi tập kiểm tra có bản sao giống hệt toàn bộ 35 cột trong tập huấn luyện; cột ``Cơ sở'' là độ chính xác mốc đoán lớp đa số trên tập kiểm tra tương ứng. F1(hủy) lần lượt là 0,712; 0,554; 0,526; 0,633; 0,489 và 0,705.\\
-\textit{Nguồn:} \texttt{01\_\allowbreak phanloai/\allowbreak ketqua/\allowbreak kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay.csv} (chạy từ \texttt{kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay\_\allowbreak kn1.py}).
+\textit{Nguồn:} \texttt{01\_\allowbreak phanloai/\allowbreak ketqua/\allowbreak kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay.csv} (chạy từ \texttt{kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay\_\allowbreak kn1.py}).\par
 }
 \end{table}
 
@@ -298,7 +298,7 @@ Kết quả tại \bangref{tab:ch04_kn1_do_nhay} cung cấp ba bằng chứng th
 
 Theo quy ước đơn vị phân tích ở \mucref{sec:ch03_kn2}, do bộ dữ liệu không có mã định danh khách hàng riêng biệt nên bài toán gom nhóm thực chất phân tách \textbf{117.393 hồ sơ lượt đặt phòng} có \texttt{adr} $> 0$ (tỷ lệ hủy chung 37,5\%; đã loại 1.810 lượt \texttt{adr = 0} bao gồm toàn bộ 645 lượt 0 đêm và ngoại lai 55 khách) trên KNIME 5.12.0 bằng thuật toán $k$-Means với năm biến định lượng chuẩn hóa $z$-score: \texttt{lead\_\allowbreak time}, \texttt{adr}, \texttt{total\_\allowbreak of\_\allowbreak special\_\allowbreak requests}, \texttt{total\_\allowbreak nights} và \texttt{total\_\allowbreak guests}. Năm biến mô tả (\texttt{is\_\allowbreak canceled}, \texttt{hotel}, \texttt{market\_\allowbreak segment}, \texttt{customer\_\allowbreak type}, \texttt{deposit\_\allowbreak type}) và hai biến đối chiếu bổ sung (\texttt{country}, \texttt{is\_\allowbreak repeated\_\allowbreak guest}) không đưa vào hàm khoảng cách nhằm bảo đảm tỷ lệ hủy của mỗi nhóm là đặc trưng quan sát khách quan sau gom nhóm. Quy trình thực nghiệm trên KNIME được trình bày tại \hinhref{fig:ch04_kn2_workflow}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.96\textwidth]{images/opt/02_gomnhom/01_workflow.jpg}
 \caption{Quy trình gom nhóm khách hàng bằng thuật toán $k$-Means ($k = 3\text{--}6$), chuẩn hóa $z$-score và hồ sơ hóa cụm trên KNIME (\texttt{gomnhom.knwf})}
@@ -309,7 +309,7 @@ Theo quy ước đơn vị phân tích ở \mucref{sec:ch03_kn2}, do bộ dữ l
 
 Để xác định số cụm phù hợp, nhóm đánh giá hệ số Silhouette trên mẫu ngẫu nhiên 10.000 lượt (\texttt{seed = 42}) tại KNIME cho $k \in \{3, 4, 5, 6\}$, đồng thời đối chiếu độc lập bằng Python \texttt{scikit-\allowbreak learn} (\texttt{k-means++}, \texttt{n\_\allowbreak init = 10}) mở rộng từ $k = 2$ đến $k = 8$ kèm đồ thị tổng bình phương sai số nội cụm (SSE/WCSS --- phương pháp khuỷu tay). Kết quả được tổng hợp trong \bangref{tab:ch04_kn2_chon_k} và trực quan hóa tại \hinhref{fig:ch04_kn2_chon_k}.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đánh giá chất lượng phân cụm theo số cụm $k$ trên KNIME và Python \texttt{scikit-learn} ($N = 117.393$; mẫu Silhouette = 10.000)}
 \label{tab:ch04_kn2_chon_k}
@@ -328,11 +328,11 @@ Theo quy ước đơn vị phân tích ở \mucref{sec:ch03_kn2}, do bộ dữ l
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Tổng hợp từ \texttt{02\_\allowbreak gomnhom/\allowbreak ketqua/\allowbreak silhouette\_\allowbreak theo\_\allowbreak k.csv}, \texttt{python\_\allowbreak sse\_\allowbreak silhouette.csv} và \texttt{so\_\allowbreak luot\_\allowbreak theo\_\allowbreak k.csv}.
+\textit{Nguồn:} Tổng hợp từ \texttt{02\_\allowbreak gomnhom/\allowbreak ketqua/\allowbreak silhouette\_\allowbreak theo\_\allowbreak k.csv}, \texttt{python\_\allowbreak sse\_\allowbreak silhouette.csv} và \texttt{so\_\allowbreak luot\_\allowbreak theo\_\allowbreak k.csv}.\par
 }
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.95\textwidth]{images/opt/02_gomnhom/03_chon_k.jpg}
 \caption{Đồ thị SSE theo $k$ (phương pháp khuỷu tay) và hệ số Silhouette đối chiếu giữa KNIME và Python cho $k = 2\text{--}8$}
@@ -349,7 +349,7 @@ Nhóm chọn \textbf{$k = 6$} dựa trên bốn căn cứ định lượng: (1) 
 
 Sau khi giải chuẩn hóa (\textit{Denormalizer}) về đơn vị gốc và tổng hợp qua các nút \textit{GroupBy}, \textit{Pivot} và \textit{Joiner} trên KNIME, hồ sơ định lượng của sáu nhóm hồ sơ lượt đặt phòng được trình bày ở \bangref{tab:ch04_kn2_ho_so}, \bangref{tab:ch04_kn2_kenh_coc} cùng biểu đồ chuẩn hóa và tỷ lệ hủy tại \hinhref{fig:ch04_kn2_hoso_huy} và \hinhref{fig:ch04_kn2_scatter_kenh}.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đặc điểm hành vi và tỷ lệ hủy của sáu nhóm hồ sơ lượt đặt phòng ($k = 6$; $N = 117.393$ lượt có \texttt{adr} $> 0$)}
 \label{tab:ch04_kn2_ho_so}
@@ -370,11 +370,11 @@ C5 (Một mình) & 17.887 (15,2\%) & 46 / \textbf{18} & 85 (80) & 0,21 & 2,2 (2)
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Ghi chú:} TB = trung bình; TV = trung vị; đơn vị đặt trước là ngày, ADR là EUR/đêm. \textit{Nguồn:} \texttt{02\_\allowbreak gomnhom/\allowbreak ketqua/\allowbreak knime\_\allowbreak dac\_\allowbreak diem\_\allowbreak nhom.csv}.
+\textit{Ghi chú:} TB = trung bình; TV = trung vị; đơn vị đặt trước là ngày, ADR là EUR/đêm. \textit{Nguồn:} \texttt{02\_\allowbreak gomnhom/\allowbreak ketqua/\allowbreak knime\_\allowbreak dac\_\allowbreak diem\_\allowbreak nhom.csv}.\par
 }
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Cơ cấu kênh đặt phòng, tỷ trọng \texttt{Non Refund}, khách nội địa (PRT), khách quay lại và tỷ lệ hủy sau khi loại \texttt{Non Refund} theo từng cụm}
 \label{tab:ch04_kn2_kenh_coc}
@@ -395,11 +395,11 @@ C5 & Online 26\%, Offline 22\%, \textbf{Corp. 21\%} & 12,7\% & 15,5\% & 56,9\% &
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Ghi chú:} NR = \texttt{Non Refund}; PRT là mã ISO 3166-1 alpha-3 của Bồ Đào Nha (khách nội địa). \textit{Nguồn:} \texttt{pivot\_\allowbreak kenh\_\allowbreak dat\_\allowbreak phong.csv}, \texttt{pivot\_\allowbreak loai\_\allowbreak dat\_\allowbreak coc.csv}, \texttt{knime\_\allowbreak prt\_\allowbreak khach\_\allowbreak quay\_\allowbreak lai.csv} và \texttt{knime\_\allowbreak huy\_\allowbreak bo\_\allowbreak non\_\allowbreak refund.csv}.
+\textit{Ghi chú:} NR = \texttt{Non Refund}; PRT là mã ISO 3166-1 alpha-3 của Bồ Đào Nha (khách nội địa). \textit{Nguồn:} \texttt{pivot\_\allowbreak kenh\_\allowbreak dat\_\allowbreak phong.csv}, \texttt{pivot\_\allowbreak loai\_\allowbreak dat\_\allowbreak coc.csv}, \texttt{knime\_\allowbreak prt\_\allowbreak khach\_\allowbreak quay\_\allowbreak lai.csv} và \texttt{knime\_\allowbreak huy\_\allowbreak bo\_\allowbreak non\_\allowbreak refund.csv}.\par
 }
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.52\textwidth}
   \centering
@@ -417,7 +417,7 @@ C5 & Online 26\%, Offline 22\%, \textbf{Corp. 21\%} & 12,7\% & 15,5\% & 56,9\% &
 \textit{Nguồn:} Biểu đồ tổng hợp từ bảng xuất KNIME (\texttt{02\_\allowbreak gomnhom/\allowbreak hinh/\allowbreak 13\_\allowbreak ho\_\allowbreak so\_\allowbreak nhom.png}, \texttt{14\_\allowbreak ty\_\allowbreak le\_\allowbreak huy\_\allowbreak nhom.png}).
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.49\textwidth}
   \centering
@@ -457,7 +457,7 @@ Tổng kết \mucref{sec:ch04_phan_khuc}, ngay cả sau khi loại bỏ hiệu �
 
 Nhằm giải quyết câu hỏi nghiên cứu thứ tư về biến động lượt đặt, tỷ lệ hủy và giá phòng theo thời gian, nhóm thiết kế bảng điều khiển trực quan tương tác hai trang trên nền tảng miễn phí \textbf{Looker Studio} (\textit{Google Data Studio}), nạp trực tiếp tệp dữ liệu sạch 119.203 dòng qua kết nối \textit{CSV File Upload} và tạo trường thời gian tính toán \texttt{PARSE\_\allowbreak DATE("\%Y-\%m-\%d", arrival\_\allowbreak date)} để khắc phục lỗi nhận diện kiểu văn bản mặc định của công cụ. Bảng điều khiển được chia sẻ công khai ở chế độ chỉ xem (\textit{Unlisted}) tại địa chỉ \url{https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG}, tích hợp ba bộ lọc cấp toàn báo cáo (\texttt{hotel}, \texttt{season}, khoảng ngày \texttt{Ngay den}) cùng năm thẻ chỉ số chính (\textit{Scorecard}) và bảy biểu đồ phân tích chuyên sâu (\hinhref{fig:ch04_kn3_tongquan}). Toàn bộ số liệu hiển thị trên Looker Studio đã được kiểm chứng khớp 100\% bằng kịch bản Python độc lập (\texttt{03\_\allowbreak dashboard/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak xu\_\allowbreak huong.py}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.49\textwidth}
   \centering
@@ -477,7 +477,7 @@ Nhằm giải quyết câu hỏi nghiên cứu thứ tư về biến động lư
 
 \bangref{tab:ch04_kn3_scorecard} đối chiếu bảy chỉ số tổng quan giữa City Hotel và Resort Hotel. Lưu ý về phạm vi đo lường: chỉ tiêu \texttt{revenue\_\allowbreak est = adr} $\times$ \texttt{total\_\allowbreak nights} phản ánh \textbf{giá trị doanh thu phòng ước tính} từ giá phòng thuần và số đêm, không đồng nhất với doanh thu kế toán thực thu (do dữ liệu không ghi nhận thuế, dịch vụ ngoài phòng, số tiền thanh toán thực, hoa hồng đại lý hay khoản phạt hủy/hoàn tiền). Mặc dù City Hotel chiếm đúng hai phần ba tổng lượng đặt (79.158 lượt; 66,41\%), cơ sở này đóng góp 55,36\% tổng \textbf{giá trị doanh thu phòng ước tính từ các lượt lưu trú} (14,39 triệu EUR so với 11,60 triệu EUR của Resort Hotel). Nguyên nhân trực tiếp là Resort Hotel có tỷ lệ hủy thấp hơn 14,01 điểm phần trăm (27,77\% so với 41,78\%) và số đêm lưu trú bình quân dài hơn 45,5\% (4,32 đêm so với 2,97 đêm). Ở chiều ngược lại, \textbf{giá trị doanh thu phòng tiềm năng gắn với các lượt bị hủy} toàn hệ thống đạt \textbf{16,72 triệu EUR} (chiếm \textbf{39,15\%} tổng giá trị đặt phòng ước tính 42,71 triệu EUR; riêng City Hotel chiếm 43,06\%), phản ánh quy mô rò rỉ doanh thu tiềm năng đáng kể tương đồng với các nghiên cứu gần đây \parencite{kmiecik2026cancel, ramosmir2026decoding}. Đáng chú ý, tại Resort Hotel, lượt bị hủy có ADR bình quân đạt 105,81~EUR --- cao hơn lượt lưu trú (90,83~EUR) tới 14,98~EUR/đêm, trong khi ở City Hotel hai mức này gần ngang nhau (104,61 so với 106,04~EUR); điều này gợi ý nhóm đặt Resort vào mùa giá cao có mối liên hệ với xác suất hủy cao hơn (suy luận).
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đối chiếu các chỉ số tổng quan trên Scorecard giữa City Hotel và Resort Hotel ($N = 119.203$)}
 \label{tab:ch04_kn3_scorecard}
@@ -498,7 +498,7 @@ Số đêm TB / Đặt trước & 3,43 / 104,11 & 2,97 / 109,89 & 4,32 / 92,69 &
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{9.8bp}{11.6bp}\selectfont
-\textit{Ghi chú:} Doanh thu phòng ước tính theo \texttt{adr} $\times$ \texttt{total\_\allowbreak nights} (không phải doanh thu kế toán thực thu); tỷ lệ \% là tỷ trọng trên tổng giá trị đặt phòng ước tính 42,71 triệu EUR; cột chênh lệch tính từ số chưa làm tròn nên có thể lệch 0,01 so với hiệu của hai số đã làm tròn (ví dụ 14,39 $-$ 11,60). \textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak tong\_\allowbreak quan\_\allowbreak scorecard.csv} và \texttt{mo\_\allowbreak ta\_\allowbreak chi\_\allowbreak so.csv}.
+\textit{Ghi chú:} Doanh thu phòng ước tính theo \texttt{adr} $\times$ \texttt{total\_\allowbreak nights} (không phải doanh thu kế toán thực thu); tỷ lệ \% là tỷ trọng trên tổng giá trị đặt phòng ước tính 42,71 triệu EUR; cột chênh lệch tính từ số chưa làm tròn nên có thể lệch 0,01 so với hiệu của hai số đã làm tròn (ví dụ 14,39 $-$ 11,60). \textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak tong\_\allowbreak quan\_\allowbreak scorecard.csv} và \texttt{mo\_\allowbreak ta\_\allowbreak chi\_\allowbreak so.csv}.\par
 }
 \end{table}
 
@@ -512,7 +512,7 @@ Chuỗi dữ liệu kéo dài 26 tháng từ 01/07/2015 đến 31/08/2017 (năm 
   \item \textbf{Xu hướng tỷ lệ hủy theo thời gian:} City Hotel duy trì tỷ lệ hủy cao hơn Resort Hotel ở 24/26 tháng (mức cao nhất vào 07/2015 đạt 67,26\%; đáy chung 11/2015 ở mức 20,80\%). Các tháng tỷ lệ hủy của City Hotel tăng cao (08/2015: 49,72\%; 10/2016: 46,23\%; 04/2017: 49,12\%; 05/2017: 48,75\%) có sự đồng biến mức vừa với các đợt đặt cọc \texttt{Non Refund} tăng cao (tỷ trọng 16,9\%--28,0\%, tương quan theo tháng $\approx 0{,}43$). Riêng tại Resort Hotel, tỷ lệ hủy tăng đều qua ba năm (từ 25,73\% lên 26,55\% và 30,78\%) và vượt nhẹ City Hotel vào hai tháng cuối Hè 2017 (tháng 07/2017: 37,63\% so với 37,23\%; tháng 08/2017: 38,50\% so với 35,89\%) khi giá phòng Resort tăng lên vùng giá cao 178--207~EUR/đêm (suy luận: độ nhạy giá gia tăng tại giai đoạn đỉnh giá).
 \end{enumerate}
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Biến động ADR, giá trị doanh thu phòng ước tính và tỷ lệ hủy theo bốn mùa (lưu ý số tháng dữ liệu từng mùa)}
 \label{tab:ch04_kn3_mua}
@@ -529,11 +529,11 @@ Thu (T9--11) & 6 & 101,31 & 69,07 & 90,99 & 3,29 & 1,95 & 36,88\% \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Ghi chú:} Đơn vị ADR là EUR/đêm; doanh thu là giá trị doanh thu phòng ước tính của các lượt lưu trú (triệu EUR), cộng dồn theo số tháng thực có của từng mùa. \textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak theo\_\allowbreak mua.csv}.
+\textit{Ghi chú:} Đơn vị ADR là EUR/đêm; doanh thu là giá trị doanh thu phòng ước tính của các lượt lưu trú (triệu EUR), cộng dồn theo số tháng thực có của từng mùa. \textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak theo\_\allowbreak mua.csv}.\par
 }
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.49\textwidth}
   \centering
@@ -559,7 +559,7 @@ Trên Trang 2 của bảng điều khiển (\hinhref{fig:ch04_kn3_pk_qg}), phân
   \item \textbf{Thị trường quốc gia:} Khách nội địa Bồ Đào Nha (\texttt{PRT}) chiếm 40,67\% tổng lượt đặt (48.477 lượt) nhưng có tỷ lệ hủy cao hơn đáng kể ở mức \textbf{56,73\%} (phù hợp với phát hiện đặt theo đoàn \texttt{Non Refund} tại \mucref{sec:ch04_luat}). Bốn thị trường khách châu Âu trọng điểm là Anh (\texttt{GBR}: 12.119 lượt, hủy 20,23\%), Pháp (\texttt{FRA}: 10.401 lượt, hủy 18,58\%), Tây Ban Nha (\texttt{ESP}: 8.560 lượt, hủy 25,43\%) và Đức (\texttt{DEU}: 7.285 lượt, hủy 16,72\%) có tỷ lệ hủy thấp hơn PRT từ 2,2 đến 3,4 lần và cùng nhau đóng góp 11,52 triệu EUR (44,3\% tổng giá trị doanh thu phòng ước tính từ lượt lưu trú).
 \end{itemize}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.52\textwidth}
   \centering
@@ -577,7 +577,7 @@ Trên Trang 2 của bảng điều khiển (\hinhref{fig:ch04_kn3_pk_qg}), phân
 \textit{Nguồn:} Trích xuất từ Trang 2 Looker Studio (\texttt{03\_\allowbreak dashboard/\allowbreak hinh/\allowbreak 08\_*}, \texttt{09\_*}).
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.48\textwidth}
   \centering
@@ -607,7 +607,7 @@ Về \textbf{đánh giá công cụ trực quan hóa}, nhóm thực nghiệm tr�
 
 Để chuyển hóa mô hình phân loại của \mucref{sec:ch04_phan_loai} thành tri thức hành động dễ hiểu cho nhà quản trị khách sạn, nhóm sử dụng nút \textit{Decision Tree to Ruleset} trên bản sao quy trình KNIME (\texttt{dien\_\allowbreak giai\_\allowbreak luat.knwf}, \hinhref{fig:ch04_kn4_workflow_sodo}) nhằm trích xuất toàn bộ \textbf{20 luật quyết định dạng NẾU\ldots{} THÌ\ldots{} kèm tỷ lệ hủy và số lượt đặt của mỗi luật} (tổng số lượt ở 20 lá khớp đúng 83.442 lượt huấn luyện). Mỗi đường đi từ nút gốc đến một nút lá tương ứng với một luật: phần \textbf{NẾU} là hội của toàn bộ các phép tách dọc nhánh, phần \textbf{THÌ} là lớp chiếm đa số ở lá, và tỷ lệ hủy được tính từ phân bố nhãn tại lá (do cột \textit{Confidence} của KNIME để trống, nhóm tính trực tiếp từ \textit{Record count} và \textit{Number~of~correct}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.52\textwidth}
   \centering
@@ -629,7 +629,7 @@ Bước kiểm chứng độc lập bằng Python (chạy kịch bản \texttt{k
 
 Nhóm lựa chọn \textbf{8 luật quyết định trọng yếu} đáp ứng đồng thời hai tiêu chí (quy mô lớn và tỷ lệ hủy rất cao hoặc rất thấp), bao phủ \textbf{72.460/83.442 lượt (86,8\% tập huấn luyện)} với mức chênh lệch giữa tập huấn luyện và tập kiểm tra \textbf{không vượt quá 0,8 điểm phần trăm} ở mọi luật (\bangref{tab:ch04_kn4_8luat} và \hinhref{fig:ch04_kn4_luat_fi}(a)).
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Tám luật quyết định dạng NẾU\ldots{} THÌ\ldots{} trọng yếu trích từ cây quyết định và kết quả kiểm chứng trên tập kiểm tra}
 \label{tab:ch04_kn4_8luat}
@@ -651,7 +651,7 @@ L19 & Không NR \textsc{và} đặt trước $\ge 14$ ngày \textsc{và} chưa t
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Ghi chú:} Không NR = Không đặt cọc hoặc Có hoàn tiền; HL = tập huấn luyện (83.442 lượt); KT = tập kiểm tra (35.761 lượt). \textit{Nguồn:} \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak ketqua/\allowbreak luat\_\allowbreak chinh.csv}.
+\textit{Ghi chú:} Không NR = Không đặt cọc hoặc Có hoàn tiền; HL = tập huấn luyện (83.442 lượt); KT = tập kiểm tra (35.761 lượt). \textit{Nguồn:} \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak ketqua/\allowbreak luat\_\allowbreak chinh.csv}.\par
 }
 \end{table}
 
@@ -661,7 +661,7 @@ Bên cạnh 8 luật lá, nút trung gian trên nhánh Online TA/Aviation (chưa
 
 Do nút Cây quyết định của KNIME không xuất trực tiếp chỉ số mức độ quan trọng đặc trưng, nhóm đo lường và đối chiếu đồng thời theo \textbf{ba phương pháp} độc lập (\bangref{tab:ch04_kn4_fi} và \hinhref{fig:ch04_kn4_luat_fi}(b)): (1) tổng tỷ lệ số lần tách trên số lần được xét (\texttt{\#splits/\allowbreak \#candidates}) qua ba tầng đầu của mô hình Random Forest 100 cây trên KNIME; (2) tổng mức giảm tạp chất Gini chuẩn hóa từ cây 20 lá trên Python \texttt{scikit-\allowbreak learn}; và (3) tỷ lệ phần trăm lượt đặt đi qua các luật có chứa biến đó trên cây KNIME.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Xếp hạng mức độ quan trọng của 12 biến đầu vào theo ba thước đo độc lập}
 \label{tab:ch04_kn4_fi}
@@ -687,11 +687,11 @@ Do nút Cây quyết định của KNIME không xuất trực tiếp chỉ số 
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Nguồn:} \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak ketqua/\allowbreak muc\_\allowbreak quan\_\allowbreak trong.csv} (tổng hợp từ \texttt{rf\_\allowbreak attribute\_\allowbreak statistics.csv}, \texttt{python\_\allowbreak muc\_\allowbreak quan\_\allowbreak trong.csv} và \texttt{bang\_\allowbreak luat.csv}).
+\textit{Nguồn:} \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak ketqua/\allowbreak muc\_\allowbreak quan\_\allowbreak trong.csv} (tổng hợp từ \texttt{rf\_\allowbreak attribute\_\allowbreak statistics.csv}, \texttt{python\_\allowbreak muc\_\allowbreak quan\_\allowbreak trong.csv} và \texttt{bang\_\allowbreak luat.csv}).\par
 }
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.50\textwidth}
   \centering
@@ -715,7 +715,7 @@ Cả ba thước đo đều thống nhất nhóm \textbf{năm biến dẫn đầ
 
 Kết quả luật L01 (14.586 lượt \texttt{Non Refund} trên toàn tập có tỷ lệ hủy 99,36\% so với 28,40\% ở nhóm còn lại) trái ngược với kỳ vọng kinh tế thông thường rằng khách đặt cọc không hoàn tiền sẽ ít hủy hơn. Phân tích so sánh hồ sơ toàn tập (\bangref{tab:ch04_kn4_non_refund} và \hinhref{fig:ch04_kn4_nr_lt}(a)) giúp làm rõ cơ chế đằng sau hiện tượng này.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đối chiếu hồ sơ giữa nhóm đặt cọc \texttt{Non Refund} ($n = 14.586$) và nhóm còn lại ($n = 104.617$)}
 \label{tab:ch04_kn4_non_refund}
@@ -737,11 +737,11 @@ Số ngày đặt trước (\texttt{lead\_\allowbreak time}, trung vị) & \text
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Nguồn:} Kịch bản \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak chung\_\allowbreak minh.py} (\texttt{non\_\allowbreak refund\_\allowbreak so\_sanh.csv}).
+\textit{Nguồn:} Kịch bản \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak chung\_\allowbreak minh.py} (\texttt{non\_\allowbreak refund\_\allowbreak so\_sanh.csv}).\par
 }
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.49\textwidth}
   \centering
@@ -779,7 +779,7 @@ Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \ba
 
 Để trả lời câu hỏi nghiên cứu thứ ba về các yếu tố quyết định giá phòng trung bình mỗi đêm (\texttt{adr}, đơn vị EUR), nhóm xây dựng quy trình hồi quy trên KNIME 5.12.0 (\texttt{hoiquy.knwf}, \hinhref{fig:ch04_kn5_workflow}) với tám biến đầu vào: bốn biến số (\texttt{lead\_\allowbreak time}, \texttt{total\_\allowbreak nights}, \texttt{adults}, \texttt{children}) và bốn biến định danh (\texttt{hotel}, \texttt{reserved\_\allowbreak room\_\allowbreak type}, \texttt{meal}, \texttt{arrival\_\allowbreak date\_\allowbreak month} dạng chuỗi nhằm cho phép mỗi tháng nhận một hệ số riêng phản ánh tính mùa vụ phi tuyến). Hai quyết định lọc dữ liệu được thiết lập rõ ràng trước khi chia 70/30 (\texttt{seed = 42}): (1) \textbf{mô hình chính} chỉ giữ các lượt thực sự lưu trú (\texttt{is\_\allowbreak canceled = 0}), có \texttt{adr} $> 0$ và \texttt{total\_\allowbreak nights} $> 0$ để phản ánh giá phòng thực thu (nhất quán với \mucref{sec:ch04_dashboard}), đồng thời loại bỏ 6 lượt loại phòng \texttt{L} (chỉ 4 lượt không hủy, giá phân tán 8--200~EUR, tránh lỗi giá trị chưa học trên tập kiểm tra) $\rightarrow$ thu được \textbf{73.383 lượt} (51.368 huấn luyện / 22.015 kiểm tra); và (2) \textbf{mô hình đối chứng} giữ toàn bộ cả lượt hủy lẫn không hủy (\texttt{adr} $> 0$, \texttt{total\_\allowbreak nights} $> 0$, loại phòng $\neq$ \texttt{L}) $\rightarrow$ \textbf{117.387 lượt} (82.170 huấn luyện / 35.217 kiểm tra) để kiểm định độ vững của kết luận trước cách lọc lượt hủy.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.96\textwidth]{images/opt/05_hoiquy/01_workflow.jpg}
 \caption{Quy trình hồi quy giá phòng ADR gồm nhánh tuyến tính chính, nhánh phi tuyến Tree Ensemble (Random Forest) và nhánh đối chứng trên KNIME (\texttt{hoiquy.knwf})}
@@ -790,7 +790,7 @@ Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \ba
 
 \bangref{tab:ch04_kn5_so_sanh_mh} tổng hợp hiệu năng của ba mô hình trên tập kiểm tra độc lập. Hồi quy tuyến tính chính giải thích được \textbf{54,1\%} phương sai của ADR ($R^2 = 0{,}541$; $R^2_{\text{adj}} = 0{,}541$ với 26 biến dự đoán; $\text{RMSE} = 31{,}834$~EUR; $\text{MAE} = 23{,}354$~EUR; $\text{MSD} = -0{,}357$~EUR; $\text{MAPE} = 0{,}296$). Khi chuyển sang mô hình phi tuyến \textbf{Random Forest} (cấu hình thủ công qua nút \textit{Tree Ensemble Learner (Regression)}: 100 cây, lấy mẫu có hoàn lại \textit{bootstrap}, chọn căn bậc hai số biến khác nhau tại mỗi nút, \texttt{seed = 42}), chất lượng dự báo cải thiện rõ rệt: \textbf{$R^2$ tăng lên 0,648 (+0,107)}, \textbf{RMSE giảm 12,4\%} xuống còn 27,875~EUR (giảm 3,96~EUR) và \textbf{MAE giảm còn 20,769~EUR} (giảm 2,58~EUR). Trong khi đó, mô hình tuyến tính đối chứng trên toàn bộ 117.387 lượt đạt $R^2 = 0{,}523$ và RMSE = 32,039~EUR --- gần tương đương mô hình chính.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{So sánh hiệu năng ba mô hình hồi quy giá phòng ADR trên tập kiểm tra độc lập (KNIME 5.12.0)}
 \label{tab:ch04_kn5_so_sanh_mh}
@@ -806,7 +806,7 @@ Hồi quy tuyến tính (đối chứng) & Tất cả lượt (35.217) & 0,523 &
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Nguồn:} \texttt{05\_\allowbreak hoiquy/\allowbreak ketqua/\allowbreak chi\_\allowbreak so.csv}, \texttt{chi\_\allowbreak so\_\allowbreak random\_\allowbreak forest.csv} và \texttt{chi\_\allowbreak so\_\allowbreak doi\_chung.csv}.
+\textit{Nguồn:} \texttt{05\_\allowbreak hoiquy/\allowbreak ketqua/\allowbreak chi\_\allowbreak so.csv}, \texttt{chi\_\allowbreak so\_\allowbreak random\_\allowbreak forest.csv} và \texttt{chi\_\allowbreak so\_\allowbreak doi\_chung.csv}.\par
 }
 \end{table}
 
@@ -814,7 +814,7 @@ Hồi quy tuyến tính (đối chứng) & Tất cả lượt (35.217) & 0,523 &
 
 Phân tích phần dư (\texttt{phan\_\allowbreak du} = giá thật $-$ giá dự đoán) của mô hình tuyến tính chính trên 22.015 lượt kiểm tra cho thấy giá trị trung bình đạt 0,357~EUR, độ lệch chuẩn 31,83~EUR, trung vị $-$2,4~EUR (Q1 = $-$19,0; Q3 = +16,9), trải rộng từ $-$184,3 đến +396,9~EUR. Biểu đồ trên mẫu 10.000 lượt kiểm tra (\hinhref{fig:ch04_kn5_phandu}) cho thấy hai đặc điểm đáng chú ý: (1) giá dự đoán tuyến tính tập trung trong khoảng 14--270~EUR trong khi giá thật lên tới $\sim 400$~EUR, khiến mô hình ước lượng thấp nhóm phòng giá cao; và (2) đồ thị phần dư có \textbf{hình dạng phễu} (phương sai sai số tăng theo giá dự đoán --- hiện tượng phương sai sai số thay đổi) kèm các vệt chéo song song do nhiều lượt có cùng mức giá thật. Hai dấu hiệu này cho thấy quan hệ giữa đặc trưng đặt phòng và ADR mang tính phi tuyến cùng tương tác giữa các biến (điển hình là tương tác \texttt{hotel} $\times$ \texttt{tháng} đã trình bày ở \hinhref{fig:ch04_kn3_lines}(b)), qua đó lý giải mức cải thiện hiệu năng của mô hình Random Forest.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.49\textwidth}
   \centering
@@ -838,7 +838,7 @@ Phân tích phần dư (\texttt{phan\_\allowbreak du} = giá thật $-$ giá d�
 
 \bangref{tab:ch04_kn5_he_so} trình bày toàn bộ hệ số hồi quy của mô hình chính (\texttt{he\_\allowbreak so.csv}) đối chiếu trực tiếp với mô hình đối chứng (\texttt{he\_\allowbreak so\_\allowbreak doi\_\allowbreak chung.csv}). Nhóm tham chiếu mặc định của KNIME gồm: \textbf{City Hotel}, \textbf{tháng 4 (April)}, \textbf{gói ăn BB} và \textbf{loại phòng A} (hệ số chặn = 74,31~EUR/đêm). Trong OLS cổ điển trên KNIME, mọi hệ số đều có $p < 0{,}001$ (kiểm định $t$ hai phía, $df = 51.341$). Tuy nhiên, do đồ thị phần dư (\hinhref{fig:ch04_kn5_phandu}) cho thấy phương sai sai số thay đổi (\textit{heteroscedasticity}), sai số chuẩn OLS thông thường có thể bị ước lượng thấp. Nhóm đã kiểm chứng độc lập bằng \textbf{sai số chuẩn vững HC3} trong Python (\texttt{05\_\allowbreak hoiquy/\allowbreak ketqua/\allowbreak kiem\_\allowbreak dinh\_\allowbreak bo\_\allowbreak sung.csv}): dù sai số chuẩn HC3 tăng lên tối đa \textbf{1,73 lần} so với OLS cổ điển ở một số biến, \textbf{cả 26/26 biến vẫn duy trì ý nghĩa thống kê ở mức $p_{\text{HC3}} < 0{,}001$} (lớn nhất là \texttt{meal=SC} với $p_{\text{HC3}} = 1{,}57 \times 10^{-4}$). Dù vậy, với cỡ mẫu lớn ($n = 51.368$), cần diễn giải chủ yếu dựa trên \textbf{độ lớn kinh tế (EUR/đêm)} và mức giải thích tổng thể $R^2 = 0{,}541$ thay vì chỉ dựa vào $p$-value \parencite{han2022data}.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Bảng hệ số hồi quy tuyến tính dự báo giá phòng ADR (mô hình chính so với mô hình đối chứng)}
 \label{tab:ch04_kn5_he_so}
@@ -871,7 +871,7 @@ Bữa ăn SC (không ăn) & +2,51 & 0,50 & +1,52 & Dương do thiếu biến nă
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Ghi chú:} Mọi hệ số mô hình chính có $p < 0{,}001$; dấu $^*$ ứng với \texttt{total\_\allowbreak nights} ở mô hình đối chứng có $p = 0{,}004$. Cả 26/26 hệ số giữ nguyên dấu giữa hai mô hình. \textit{Nguồn:} \texttt{05\_\allowbreak hoiquy/\allowbreak ketqua/\allowbreak he\_\allowbreak so.csv} và \texttt{he\_\allowbreak so\_\allowbreak doi\_\allowbreak chung.csv}.
+\textit{Ghi chú:} Mọi hệ số mô hình chính có $p < 0{,}001$; dấu $^*$ ứng với \texttt{total\_\allowbreak nights} ở mô hình đối chứng có $p = 0{,}004$. Cả 26/26 hệ số giữ nguyên dấu giữa hai mô hình. \textit{Nguồn:} \texttt{05\_\allowbreak hoiquy/\allowbreak ketqua/\allowbreak he\_\allowbreak so.csv} và \texttt{he\_\allowbreak so\_\allowbreak doi\_\allowbreak chung.csv}.\par
 }
 \end{table}
 
@@ -891,7 +891,7 @@ Khảo sát thu được \textbf{113 phản hồi}; \textbf{81 người} đã đ
 
 Mẫu tập trung ở người trẻ: 18--24 tuổi chiếm 48,7\% (55 người), 25--34 tuổi 38,9\% (44); sinh viên/học viên 45,1\% và nhân viên 39,8\%. Có 28,3\% (32 người) chưa đặt phòng lần nào trong 12 tháng; 42,5\% đặt 1--2 lần, 19,5\% đặt 3--5 lần và 9,7\% từ 6 lần trở lên. \bangref{tab:ch04_kn6_hanh_vi} tóm tắt hành vi của 81 người đã đặt phòng.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Hành vi đặt phòng, hủy phòng và thái độ với AI của người tham gia khảo~sát~($n = 81$)}
 \label{tab:ch04_kn6_hanh_vi}
@@ -913,13 +913,13 @@ Câu 13 -- Chấp nhận AI phân tích dữ liệu ẩn danh & Trung bình 3,94
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Nguồn:} Nhóm tính từ \texttt{06\_\allowbreak khaosat/\allowbreak ketqua/\allowbreak kiem\_\allowbreak chung\_\allowbreak tan\_\allowbreak suat.csv} và \texttt{kiem\_\allowbreak chung\_\allowbreak likert.csv}. ĐLC = độ lệch chuẩn.
+\textit{Nguồn:} Nhóm tính từ \texttt{06\_\allowbreak khaosat/\allowbreak ketqua/\allowbreak kiem\_\allowbreak chung\_\allowbreak tan\_\allowbreak suat.csv} và \texttt{kiem\_\allowbreak chung\_\allowbreak likert.csv}. ĐLC = độ lệch chuẩn.\par
 }
 \end{table}
 
 Trong phạm vi mẫu khảo sát thuận tiện ($n = 81$, trong đó 87,6\% thuộc nhóm 18--34 tuổi), phần lớn người tham gia có xu hướng đặt phòng \textbf{sát ngày} (84,0\% đặt trước tối đa 7 ngày) và dùng song song nhiều kênh; kênh trực tuyến qua ứng dụng đặt phòng phổ biến nhất nhưng gọi điện/nhắn tin vẫn được hơn một nửa sử dụng (\hinhref{fig:ch04_kn6_kenh}). Hủy hoặc đổi lịch là hành vi phổ biến trong nhóm khảo sát (51,9\%), và lý do phổ biến nhất là \textbf{thay đổi kế hoạch}. Hai câu về AI có độ lệch chuẩn cao nhất trong 9 câu Likert, nghĩa là ý kiến phân tán hơn; đây là thái độ tự khai, không đo hành vi sử dụng thật và không đại diện thống kê cho toàn bộ người tiêu dùng Việt Nam.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.62\textwidth]{images/opt/06_khaosat/02_gemini_02.jpg}
 \caption{Kênh đặt phòng, lý do hủy và thời điểm đi du lịch của người tham gia khảo sát (biểu đồ do~Gemini~vẽ)}
@@ -932,7 +932,7 @@ Trong phạm vi mẫu khảo sát thuận tiện ($n = 81$, trong đó 87,6\% th
 
 Cả sáu yếu tố ở câu 10 đều có điểm trung bình trên 4 (\hinhref{fig:ch04_kn6_c10}): \textbf{hình ảnh thực tế} 4,62 (96,3\% chọn mức 4--5), tiện nghi 4,52, giá 4,51, vị trí 4,37, điểm đánh giá 4,21 và chính sách hủy 4,10. Ba yếu tố đầu chỉ chênh nhau 0,11 điểm, nên thứ hạng giữa chúng không cho thấy khác biệt rõ. Chính sách hủy đứng cuối ở câu 10, trong khi câu 9 (hủy miễn phí giúp dễ quyết định) đạt 4,54. \textbf{(Suy luận)} Chính sách hủy ít khi là tiêu chí lọc đầu tiên, nhưng có vai trò trấn an khi chốt đặt phòng.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.85\textwidth]{images/opt/06_khaosat/02_gemini_01.jpg}
 \caption{Phân bố mức độ quan trọng của sáu yếu tố khi chọn khách sạn ($n = 81$, biểu đồ do~Gemini~vẽ)}
@@ -959,7 +959,7 @@ Mỗi công cụ được chạy hai lần (Prompt~11 trên mẫu 30.000 lượt
 
 \subsection{Các mối liên hệ trong dữ liệu khách sạn}
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Mười bốn mối liên hệ do Gemini (G) và Julius AI (J) phát hiện trên mẫu 30.000 lượt đặt, đã kiểm chứng}
 \label{tab:ch04_kn7_khach_san}
@@ -987,13 +987,13 @@ Mỗi công cụ được chạy hai lần (Prompt~11 trên mẫu 30.000 lượt
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
 \textit{Ghi chú:} Mọi p-value $< 10^{-20}$; vì $n = 30.000$ nên cần đọc độ mạnh ($V$, $r$, $\varepsilon^2$) thay vì p-value. \checkmark{} = công cụ có nêu.\\
-\textit{Nguồn:} \texttt{07\_\allowbreak moilienhe/\allowbreak ketqua/\allowbreak bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv}, \texttt{so\_\allowbreak tu\_\allowbreak tinh\_\allowbreak khach\_\allowbreak san.csv}.
+\textit{Nguồn:} \texttt{07\_\allowbreak moilienhe/\allowbreak ketqua/\allowbreak bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv}, \texttt{so\_\allowbreak tu\_\allowbreak tinh\_\allowbreak khach\_\allowbreak san.csv}.\par
 }
 \end{table}
 
 Ba mối liên hệ mạnh nhất với việc hủy phòng là loại đặt cọc, quốc gia (PRT) và thời gian đặt trước, nhất quán với thứ tự quan trọng của cây quyết định ở \mucref{sec:ch04_luat}. Biểu đồ bản đồ nhiệt và tỷ lệ hủy theo nhóm do hai công cụ vẽ được trình bày ở \hinhref{fig:ch04_kn7_heatmap} và \hinhref{fig:ch04_kn7_huy}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.49\textwidth}
   \centering
@@ -1011,7 +1011,7 @@ Ba mối liên hệ mạnh nhất với việc hủy phòng là loại đặt c�
 \textit{Nguồn:} \texttt{07\_\allowbreak moilienhe/\allowbreak hinh/\allowbreak 02\_\allowbreak gemini\_\allowbreak 04.png}, \texttt{03\_\allowbreak julius\_\allowbreak 01.png}.
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=\textwidth]{images/opt/07_moilienhe/02_gemini_03.jpg}\\[4pt]
 \includegraphics[width=\textwidth]{images/opt/07_moilienhe/02_gemini_01.jpg}
@@ -1029,7 +1029,7 @@ Ba mối liên hệ mạnh nhất với việc hủy phòng là loại đặt c�
 
 Với $n = 81$, cả hai công cụ cùng kết luận \textbf{không cặp nào trong năm cặp đặt trước có đủ bằng chứng về mối liên hệ} ở mức ý nghĩa 0,05 (\bangref{tab:ch04_kn7_khao_sat} và \hinhref{fig:ch04_kn7_khao_sat}). Kết quả này hợp lý vì mẫu nhỏ chỉ phát hiện được liên hệ mạnh. Ở phần khám phá, hai cặp vững nhất là mức sẵn sàng dùng gợi ý AI với mức chấp nhận AI phân tích dữ liệu ($\rho = 0{,}683$) và mức đồng ý ``hủy miễn phí giúp dễ đặt'' với mức coi trọng chính sách hủy ($\rho = 0{,}367$). \textbf{(Suy luận)} Đây là các câu cùng chủ đề đặt cạnh nhau trong Form, nên tương quan một phần có thể do thói quen trả lời.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Kiểm định các cặp mối liên hệ trong dữ liệu khảo sát ($n = 81$), đã kiểm chứng}
 \label{tab:ch04_kn7_khao_sat}
@@ -1053,11 +1053,11 @@ Số lần đặt $\times$ sẵn sàng dùng AI & Spearman, $p = 0{,}755$ & $\rh
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
 \textit{Ghi chú:} Holm tính trên họ 13 phép thử của mỗi công cụ. $OR$ = tỷ số chênh; $r_{rb}$ = hệ số tương quan hạng~hai~chuỗi.\\
-\textit{Nguồn:} \texttt{07\_\allowbreak moilienhe/\allowbreak ketqua/\allowbreak bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv}, \texttt{so\_\allowbreak tu\_\allowbreak tinh\_\allowbreak khao\_\allowbreak sat.csv}.
+\textit{Nguồn:} \texttt{07\_\allowbreak moilienhe/\allowbreak ketqua/\allowbreak bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv}, \texttt{so\_\allowbreak tu\_\allowbreak tinh\_\allowbreak khao\_\allowbreak sat.csv}.\par
 }
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[t]{0.49\textwidth}
   \centering
@@ -1079,7 +1079,7 @@ Số lần đặt $\times$ sẵn sàng dùng AI & Spearman, $p = 0{,}755$ & $\rh
 
 Nhóm đối chiếu từng con số hai công cụ đưa ra với số tự tính: \textbf{Gemini đúng 96/96 số, Julius AI đúng 57/57 số}; không phát hiện số bịa. Ba khác biệt nhỏ ban đầu đều do cách tính khác nhau chứ không do AI sai: (1) p-value $\chi^2$ cho bảng 2$\times$2 có hoặc không hiệu chỉnh Yates; (2) Gemini dùng công thức $\varepsilon^2 = (H - k + 1)/(n - k)$; (3) p-value kiểm định chính xác cho bảng lớn hơn 2$\times$2 phải xếp hạng theo xác suất của bảng (Fisher--Freeman--Halton). \bangref{tab:ch04_kn7_do_tin_cay} tóm tắt độ tin cậy theo các loại lỗi thường gặp.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đánh giá độ tin cậy của Gemini và Julius AI khi tìm mối liên hệ}
 \label{tab:ch04_kn7_do_tin_cay}
@@ -1097,7 +1097,7 @@ Kiểm định bội & \textbf{Không hiệu chỉnh}; xếp cặp số lần đ
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Nguồn:} Nhóm tổng hợp từ \texttt{07\_\allowbreak moilienhe/\allowbreak nhan-xet.md}.
+\textit{Nguồn:} Nhóm tổng hợp từ \texttt{07\_\allowbreak moilienhe/\allowbreak nhan-xet.md}.\par
 }
 \end{table}
 
@@ -1111,7 +1111,7 @@ Tóm lại, với dữ liệu đã làm sạch và prompt ghi rõ cột, cách c
 
 Đáp ứng yêu cầu bậc cao học về đánh giá điểm mạnh, điểm yếu và lựa chọn giải pháp công cụ tối ưu trên khung sáu tiêu chí chuẩn (\bangref{tab:ch1-tieu-chi-so-sanh-cong-cu}), \bangref{tab:ch04_so_sanh_cong_cu_tong_hop} tổng hợp kết quả đối chiếu thực nghiệm của nhóm công cụ phân tích (Kỹ năng 1--5); \bangref{tab:ch04_so_sanh_gemini_julius} so sánh cặp công cụ AI sinh tạo (Kỹ năng 6--7) trên cùng sáu tiêu chí.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Bảng tổng hợp so sánh các công cụ phân tích miễn phí theo sáu tiêu chí bậc cao học}
 \label{tab:ch04_so_sanh_cong_cu_tong_hop}
@@ -1135,11 +1135,11 @@ Tóm lại, với dữ liệu đã làm sạch và prompt ghi rõ cột, cách c
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Ghi chú:} Power BI Desktop được dựng lại cùng dashboard của Kỹ năng 3 để đối chiếu (\hinhref{fig:ch04_kn3_powerbi}); Looker Studio vẫn là công cụ chính vì chia sẻ được liên kết web công khai miễn phí. So sánh Gemini và Julius AI ở \bangref{tab:ch04_so_sanh_gemini_julius}.
+\textit{Ghi chú:} Power BI Desktop được dựng lại cùng dashboard của Kỹ năng 3 để đối chiếu (\hinhref{fig:ch04_kn3_powerbi}); Looker Studio vẫn là công cụ chính vì chia sẻ được liên kết web công khai miễn phí. So sánh Gemini và Julius AI ở \bangref{tab:ch04_so_sanh_gemini_julius}.\par
 }
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{So sánh Gemini và Julius AI theo sáu tiêu chí qua Kỹ năng 6 và Kỹ năng 7}
 \label{tab:ch04_so_sanh_gemini_julius}
@@ -1163,7 +1163,7 @@ Tóm lại, với dữ liệu đã làm sạch và prompt ghi rõ cột, cách c
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Nguồn:} Nhóm tổng hợp từ \texttt{06\_\allowbreak khaosat/\allowbreak nhan-xet.md} và \texttt{07\_\allowbreak moilienhe/\allowbreak nhan-xet.md}.
+\textit{Nguồn:} Nhóm tổng hợp từ \texttt{06\_\allowbreak khaosat/\allowbreak nhan-xet.md} và \texttt{07\_\allowbreak moilienhe/\allowbreak nhan-xet.md}.\par
 }
 \end{table}
 
@@ -1201,7 +1201,7 @@ Tổng hợp kết quả bảy kỹ năng đã triển khai cho thấy mức đ�
 
 Hai nguồn khác nhau về đối tượng (người Việt tự khai năm 2026 so với 119.203 lượt đặt tại hai khách sạn Bồ Đào Nha giai đoạn 2015--2017) và về đơn vị (người so với lượt đặt), nên nhóm \textbf{chỉ so sánh xu hướng} (\bangref{tab:ch04_doi_chieu_vn_pt}).
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đối chiếu xu hướng giữa khảo sát người Việt và dữ liệu \textit{Hotel Booking Demand}}
 \label{tab:ch04_doi_chieu_vn_pt}
@@ -1219,7 +1219,7 @@ Mùa hè (tháng 6--8) & 44,4\% người thường đi dịp hè & 31,4\% lượ
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Nguồn:} \texttt{06\_\allowbreak khaosat/\allowbreak ketqua/\allowbreak doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.csv}.
+\textit{Nguồn:} \texttt{06\_\allowbreak khaosat/\allowbreak ketqua/\allowbreak doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.csv}.\par
 }
 \end{table}
 

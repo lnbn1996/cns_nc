@@ -52,6 +52,12 @@
 }
 
 \usepackage{float}
+% \giucho{độ cao}: sang trang mới chỉ khi phần còn lại của trang thấp hơn độ cao cần giữ.
+% Không dùng gói needspace vì gói này chèn \penalty-100, khiến trang bị ngắt sớm khi căn chân trang tự do.
+\makeatletter
+\newcommand{\giucho}[1]{\par\begingroup\setlength\dimen@{#1}\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
+  \ifdim\dimen@>\dimen@ii\ifdim\pagetotal>\z@\newpage\fi\fi\endgroup}
+\makeatother
 \usepackage[section]{placeins}   % Bảng/hình không trôi sang mục khác
 % Nới tham số đặt bảng/hình để hạn chế trang trống (bảng được trôi thay vì để khoảng trắng)
 \renewcommand{\topfraction}{0.9}
@@ -100,6 +106,9 @@
 \DeclareLanguageMapping{english}{english-apa}
 % Trích dẫn theo chuẩn APA 7 gốc: từ 3 tác giả ghi "et al." ngay lần đầu; 2 tác giả: "&" trong ngoặc, "and" khi trích dẫn tường thuật
 
+% APA 7 (mục 8.17): trong bảng, trích dẫn tường thuật cũng dùng "&". biblatex-apa chỉ tự nhận
+% môi trường table/figure, nên bổ sung longtable để Bảng 2.2, PL2.1, ... nhất quán với các bảng khác.
+\AddToHook{env/longtable/begin}{\intabletrue}
 \addbibresource{references.bib}
 
 \usepackage{url}   % Chỉ ngắt URL tại dấu / và - (không ngắt giữa chữ như xurl)
@@ -282,6 +291,8 @@
 \input{appendices/app_main.tex}
 
 % --- TRANG CUỐI CÙNG: ĐÓNG GÓP & GIỚI THIỆU THÀNH VIÊN ---
+% Giữ hệ đánh số PL của Phụ lục (trang cuối là PL31, không mang số 31 trùng Chương 2)
+\renewcommand{\thepage}{PL\arabic{page}}
 \input{appendices/app_sec05_dong_gop.tex}
 
 \end{document}

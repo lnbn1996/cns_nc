@@ -25,11 +25,11 @@
 \caption{Cách Phụ lục~5 đáp ứng yêu cầu ``Nội dung CHUNG'' của đề bài}
 \label{tab:pl5_dap_ung} \\
 \toprule
-\textbf{Ý của yêu cầu} & \textbf{Nội dung trình bày} & \textbf{Vị trí} \\
+\textbf{Ý của yêu cầu} & \textbf{Nội dung trình bày} & \textbf{Vị trí trong Phụ lục~5} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Ý của yêu cầu} & \textbf{Nội dung trình bày} & \textbf{Vị trí} \\
+\textbf{Ý của yêu cầu} & \textbf{Nội dung trình bày} & \textbf{Vị trí trong Phụ lục~5} \\
 \midrule
 \endhead
 \bottomrule
@@ -194,7 +194,7 @@ Một số quyết định được điều chỉnh sau buổi báo cáo tiến 
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.6bp}{11.6bp}\selectfont
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}>{\centering\arraybackslash}p{0.12\textwidth}}
-\caption{Phân công công việc tại cuộc họp nhóm ngày 20/11/2026 (BTH3, câu~3)}
+\caption[Phân công tại cuộc họp nhóm ngày 20/11/2026 (BTH3, câu~3)]{Phân công công việc tại cuộc họp nhóm ngày 20/11/2026 (BTH3, câu~3)}
 \label{tab:pl5_phan_cong} \\
 \toprule
 \textbf{Thành viên} & \textbf{Nhiệm vụ chuẩn bị báo cáo tiến độ đợt 1} & \textbf{Slide phụ trách} \\
@@ -206,7 +206,7 @@ Một số quyết định được điều chỉnh sau buổi báo cáo tiến 
 \endhead
 \bottomrule
 \endlastfoot
-Lê Nguyễn Bảo Ngọc (chủ trì) & Chuẩn bị dữ liệu: kiểm tra số dòng, số cột, lập bảng mô tả cột, xác nhận giấy phép; lên kế hoạch loại hai cột lộ nhãn (\texttt{reservation\_\allowbreak status}, \texttt{reservation\_\allowbreak status\_\allowbreak date}) và cột \texttt{company} thiếu gần 95\%. Dựng khung báo cáo LaTeX theo mẫu của trường; tổng hợp slide & 1--4, 9--10 \\
+Lê Nguyễn Bảo Ngọc (chủ trì) & Chuẩn bị dữ liệu: kiểm tra số dòng, số cột, lập bảng mô tả cột, xác nhận giấy phép; lên kế hoạch loại hai cột lộ nhãn (\texttt{reservation\_\allowbreak status}, \texttt{reservation\_\allowbreak status\_\allowbreak date}) và cột \texttt{company} thiếu 94\%. Dựng khung báo cáo LaTeX theo mẫu của trường; tổng hợp slide & 1--4, 9--10 \\
 Trần Thị Thanh Hằng & Lập kế hoạch cho 7 kỹ năng (công cụ, biến, sản phẩm) và quy trình 5 bước; chạy thử nạp dữ liệu vào KNIME và Looker Studio, kiểm tra giới hạn gói miễn phí; so sánh KNIME với Python, Looker Studio với Python/Excel & 5, 7 \\
 Nguyễn Thành An & Hoàn thiện bảng hỏi 14 câu và tạo Google Form ẩn danh (không thu email, nêu mục đích và quyền tự nguyện), lên kế hoạch thu 50--150 phản hồi; chuẩn bị prompt mẫu cho công cụ AI; viết bản nháp cam kết đạo đức và hạn chế & 6, 8 \\
 \end{longtable}
@@ -310,7 +310,7 @@ BTH2 & Làm sạch dữ liệu và pipeline ETL bằng Python/Pandas & Tiền x�
 BTH2 & Tìm, đánh giá nguồn học thuật; dùng LLM tóm tắt và so sánh với bản tự viết & Tổng quan tài liệu ở Chương~2; luôn đối chiếu kết quả AI với số liệu tự tính trước khi đưa vào báo cáo \\
 BTH3 & ORCID, Google Scholar & Mã ORCID ở trang giới thiệu thành viên \\
 BTH3, BTH4 & Đạo đức AI; giấy phép nội dung số (GPL, MIT, Apache~2.0, CC) & Mục Cam kết đạo đức: nêu giấy phép CC BY 4.0 của dữ liệu, không dùng dữ liệu cá nhân nhạy cảm, công khai prompt đã dùng (Phụ lục~2) \\
-BTH3--BTH5 & Overleaf, LaTeX, BibTeX, mẫu của nhà xuất bản & Soạn toàn bộ báo cáo bằng LaTeX theo mẫu luận văn QĐ~1799, trích dẫn APA~7 bằng BibTeX \\
+BTH3, BTH4, BTH5 & Overleaf, LaTeX, BibTeX, mẫu của nhà xuất bản & Soạn toàn bộ báo cáo bằng LaTeX theo mẫu luận văn QĐ~1799, trích dẫn APA~7 bằng biblatex (Biber) \\
 BTH4 & Poster A0, video, kho GitHub & Poster tóm tắt đề tài; kho GitHub riêng tư lưu mã nguồn, dữ liệu và báo cáo của nhóm \\
 \end{longtable}
 }

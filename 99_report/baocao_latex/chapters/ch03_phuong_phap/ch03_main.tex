@@ -18,7 +18,7 @@ Chương này cụ thể hóa nền tảng lý thuyết ở Chương~2 thành th
 
 Quy trình nghiên cứu được thiết kế theo cấu trúc khép kín gồm năm giai đoạn liên hoàn, kết hợp song song nguồn dữ liệu giao dịch thứ cấp quy mô lớn và nguồn dữ liệu khảo sát sơ cấp ẩn danh, đồng thời áp dụng cơ chế kiểm chứng chéo độc lập ở mọi bước phân tích (\hinhref{fig:ch03_quy_trinh}). Điểm cốt lõi của thiết kế là tách bạch rõ ràng giữa nhánh \textbf{mô hình hóa định lượng trên công cụ trực quan miễn phí} (KNIME Analytics Platform và Looker Studio cho Kỹ năng 1--5) với nhánh \textbf{khai phá và đối chiếu xu hướng có sự hỗ trợ của AI sinh tạo} (Gemini và Julius AI cho Kỹ năng 6--7), bảo đảm mọi kết quả trước khi đưa vào báo cáo đều được kiểm định tái lập bằng Python hoặc phép tính thống kê độc lập.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{tikzpicture}[
   font=\fontsize{9.5bp}{11.5bp}\selectfont,
@@ -86,7 +86,7 @@ Sau bước làm sạch thống nhất (\mucref{sec:ch03_tien_xu_ly}), toàn b�
 
 Nhằm bảo đảm mọi thành viên cùng thao tác trên một phiên bản dữ liệu sạch thống nhất và loại trừ ngay từ gốc các thuộc tính gây rò rỉ nhãn, dữ liệu gốc được tiền xử lý qua \textbf{mười bước chuẩn hóa} bằng kịch bản Python \texttt{tien\_\allowbreak xu\_\allowbreak ly.py} (\bangref{tab:ch03_tien_xu_ly}). Nhóm quy ước nghiêm ngặt \textbf{không chỉnh sửa trực tiếp tệp sạch dùng chung}; mọi phép lọc riêng theo từng bài toán (như lọc \texttt{adr} $> 0$ cho gom nhóm hay \texttt{is\_\allowbreak canceled = 0} cho hồi quy) đều được thực hiện minh bạch bằng nút \textit{Row Filter} trong từng quy~trình~KNIME.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Mười bước tiền xử lý tạo tệp dữ liệu sạch dùng chung \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} (từ 119.390 $\rightarrow$ 119.203 dòng)}
 \label{tab:ch03_tien_xu_ly}
@@ -109,13 +109,13 @@ Nhằm bảo đảm mọi thành viên cùng thao tác trên một phiên bản 
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10bp}{12bp}\selectfont
-\textit{Nguồn:} Tổng hợp từ quy trình tiền xử lý của nhóm (mã nguồn \texttt{tien\_\allowbreak xu\_\allowbreak ly.py} được liệt kê tại Phụ lục~3 và đính kèm trong gói tệp nén nộp bài).
+\textit{Nguồn:} Tổng hợp từ quy trình tiền xử lý của nhóm (mã nguồn \texttt{tien\_\allowbreak xu\_\allowbreak ly.py} được liệt kê tại Phụ lục~3 và đính kèm trong gói tệp nén nộp bài).\par
 }
 \end{table}
 
 Ba nhóm bản ghi đặc thù được \textbf{giữ lại có chủ ý} trong tệp sạch thay vì xóa tùy tiện: (1) \textbf{32.246 dòng trùng lặp hoàn toàn} (27,05\%), vì tập dữ liệu không có mã đặt phòng duy nhất nên các dòng giống nhau có thể là nhiều phòng thật của cùng một lượt đặt theo đoàn --- quyết định này giúp nhóm phát hiện cấu trúc đặt theo đoàn của nhóm \texttt{Non Refund} trong thống kê mô tả ở Chương~4 (đồng thời khi huấn luyện mô hình phân loại ở \mucref{sec:ch04_phan_loai}, nhóm bổ sung kiểm định độ nhạy trên tập đã khử trùng lặp 86.957 dòng để kiểm soát nguy cơ rò rỉ giữa hai tập); (2) \textbf{1.810 dòng có \texttt{adr = 0}} (phòng tặng, khuyến mãi --- đã bao gồm toàn bộ 645 dòng có \texttt{total\_\allowbreak nights = 0} do mọi lượt thuê 0 đêm đều ghi nhận \texttt{adr = 0}), chỉ lọc bỏ khi gom nhóm theo giá và hồi quy ADR; và (3) \textbf{6 dòng có \texttt{reserved\_\allowbreak room\_\allowbreak type = L}}, chỉ lọc loại trừ trong hồi quy giá phòng do quá ít quan sát để ước lượng biến giả ổn định. \bangref{tab:ch03_luong_loc_co_mau} tổng hợp nhất quán toàn bộ các cỡ mẫu sử dụng xuyên suốt báo cáo.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đối chiếu luồng lọc và cỡ mẫu sử dụng thống nhất cho các bài toán trong báo cáo}
 \label{tab:ch03_luong_loc_co_mau}
@@ -147,7 +147,7 @@ Khảo sát từng hủy/đổi lịch & 42 & Lọc người chọn ``1 lần'' 
 \bottomrule
 \end{tabular}
 \par\vspace{3pt}\raggedright\fontsize{9.8bp}{11.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả đối chiếu trực tiếp trên \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} và \texttt{06\_\allowbreak khaosat/\allowbreak ketqua/\allowbreak phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv}.
+\textit{Nguồn:} Nhóm tác giả đối chiếu trực tiếp trên \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} và \texttt{06\_\allowbreak khaosat/\allowbreak ketqua/\allowbreak phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv}.\par
 }
 \end{table}
 
@@ -159,7 +159,7 @@ Khảo sát từng hủy/đổi lịch & 42 & Lọc người chọn ``1 lần'' 
 
 Đáp ứng định hướng của học phần CT999 (ưu tiên phần mềm miễn phí, dễ tiếp cận và so sánh định lượng công cụ ở bậc cao học), nhóm bố trí cặp \textbf{công cụ chính --- công cụ đối chiếu} cho cả ba nhóm nhiệm vụ (\bangref{tab:ch03_cong_cu}). Các công cụ được đánh giá nhất quán trên khung sáu tiêu chí đã thiết lập tại \bangref{tab:ch1-tieu-chi-so-sanh-cong-cu} (Chương~1): độ chính xác/tái lập, thời gian và công sức, khả năng giải thích, giới hạn dung lượng, chi phí và bảo mật dữ liệu. Trợ lý AI lập trình (\textit{Claude} / \textit{Antigravity}) chỉ đóng vai trò hỗ trợ soạn hướng dẫn từng bước và sinh mã kiểm chứng Python; mọi con số trong báo cáo đều xuất trực tiếp từ KNIME, Looker Studio hoặc chạy thực tế trên tệp CSV sạch.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Phân bổ công cụ chính và công cụ đối chiếu miễn phí cho bảy kỹ năng của đề tài}
 \label{tab:ch03_cong_cu}
@@ -191,7 +191,7 @@ Nhóm chọn \textbf{12 biến đầu vào} cho mô hình dự báo tại thời
 
 Do phương pháp chia phân tầng ngẫu nhiên 70/30 là \textbf{đánh giá nội bộ trên dữ liệu lịch sử} và có nguy cơ giao trùng bản ghi khi giữ 32.246 dòng trùng lặp, nhóm bổ sung kịch bản kiểm định độ nhạy độc lập (\texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay\_\allowbreak kn1.py}) đánh giá năm kịch bản bổ sung: (i) đo tỷ lệ chồng lấn 35 cột giữa tập kiểm tra và tập huấn luyện; (ii) đánh giá riêng phần tập kiểm tra không trùng tập huấn luyện; (iii) huấn luyện và kiểm tra trên tập đã khử trùng lặp hoàn toàn (86.957 dòng); (iv) chia theo trình tự thời gian (huấn luyện 2015--2016, kiểm tra 2017) trên cả tập đầy đủ và tập khử trùng lặp; và (v) loại bỏ biến \texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces} để kiểm tra ảnh hưởng của biến nghi ngờ cập nhật hậu kiểm.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Kiểm tra thời điểm khả dụng và mức độ rủi ro hậu kiểm của 12 biến đầu vào Kỹ năng~1}
 \label{tab:ch03_thoi_diem_bien}
@@ -213,7 +213,7 @@ Do phương pháp chia phân tầng ngẫu nhiên 70/30 là \textbf{đánh giá 
 \bottomrule
 \end{tabular}
 \par\vspace{3pt}\raggedright\fontsize{9.8bp}{11.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả đánh giá dựa trên đặc tả dữ liệu của \textcite{antonio2019hotel} và phân tích vòng đời dữ liệu của \textcite{yang2024predicting}.
+\textit{Nguồn:} Nhóm tác giả đánh giá dựa trên đặc tả dữ liệu của \textcite{antonio2019hotel} và phân tích vòng đời dữ liệu của \textcite{yang2024predicting}.\par
 }
 \end{table}
 
@@ -229,7 +229,7 @@ Quy trình gom nhóm \texttt{02\_\allowbreak gomnhom/\allowbreak workflow/\allow
 
 Bảng điều khiển trên \textbf{Looker Studio} nạp trực tiếp \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} (17,3~MB) qua \textit{CSV File Upload} và khởi tạo trường ngày tính toán \texttt{Ngay den = PARSE\_\allowbreak DATE("\%Y-\%m-\%d", arrival\_\allowbreak date)} hiển thị ở mức \textit{Year Month} (07/2015--08/2017). Thiết kế gồm hai trang đồng bộ qua ba bộ lọc cấp toàn báo cáo (\texttt{hotel}, \texttt{season}, khoảng ngày \texttt{Ngay den}): Trang~1 tập trung vào 5 thẻ \textit{Scorecard} và 3 \textit{Line chart} theo tháng tách theo \texttt{hotel} (lượt đặt, tỷ lệ hủy kèm đường tham chiếu 37,1\%, ADR trung bình); Trang~2 mở rộng sang 2 biểu đồ cột đôi theo mùa, 1 \textit{Combo chart} theo phân khúc và 1 bảng nhiệt Top 10 quốc gia. Hệ thống 7 chỉ số và công thức tính toán được chuẩn hóa tại \bangref{tab:ch03_mo_ta_chi_so} và kiểm chứng 100\% qua \texttt{03\_\allowbreak dashboard/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak xu\_\allowbreak huong.py}. Để so sánh công cụ, nhóm dựng lại cùng dashboard hai trang trên \textbf{Power BI Desktop} (bản miễn phí) từ cùng tệp dữ liệu: 5 chỉ số được viết bằng thước đo DAX, thêm cột \texttt{ThuTuMua} để sắp đúng thứ tự bốn mùa, ba bộ cắt được đồng bộ giữa hai trang; tệp kết quả lưu tại \texttt{03\_\allowbreak dashboard/\allowbreak workflow/\allowbreak dashboard\_\allowbreak xu\_\allowbreak huong.pbix}.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đặc tả hệ thống chỉ số và công thức Calculated Field xây dựng trên Looker Studio}
 \label{tab:ch03_mo_ta_chi_so}
@@ -242,15 +242,15 @@ Bảng điều khiển trên \textbf{Looker Studio} nạp trực tiếp \texttt{
 Tổng lượt đặt & \texttt{Record Count} & Số nguyên & Quy mô nhu cầu đặt phòng \\
 Tỷ lệ hủy phòng & \texttt{AVG(is\_\allowbreak canceled)} & Phần trăm & Thước đo rủi ro hủy chính \\
 ADR trung bình & \texttt{AVG(adr)} & Tiền EUR & Giá bình quân mỗi đêm \\
-DT ước tính (ở) & \texttt{SUM(CASE WHEN is\_\allowbreak canceled=0 THEN revenue\_\allowbreak est ELSE 0 END)} & Tiền EUR & Giá trị doanh thu phòng ước tính từ các lượt lưu trú \\
-DT tiềm năng (hủy) & \texttt{SUM(CASE WHEN is\_\allowbreak canceled=1 THEN revenue\_\allowbreak est ELSE 0 END)} & Tiền EUR & Giá trị doanh thu phòng tiềm năng gắn với lượt bị hủy \\
+Doanh thu ước tính (ở) & \texttt{SUM(CASE WHEN is\_\allowbreak canceled=0 THEN revenue\_\allowbreak est ELSE 0 END)} & Tiền EUR & Giá trị doanh thu phòng ước tính từ các lượt lưu trú \\
+Doanh thu tiềm năng (hủy) & \texttt{SUM(CASE WHEN is\_\allowbreak canceled=1 THEN revenue\_\allowbreak est ELSE 0 END)} & Tiền EUR & Giá trị doanh thu phòng tiềm năng gắn với lượt bị hủy \\
 Số đêm TB & \texttt{AVG(total\_\allowbreak nights)} & Thập phân & Thời lượng lưu trú bình quân \\
 Đặt trước TB & \texttt{AVG(lead\_\allowbreak time)} & Thập phân & Khoảng cách từ lúc đặt đến ngày đến \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{9.8bp}{11.6bp}\selectfont
 \textit{Ghi chú:} \texttt{revenue\_\allowbreak est = adr} $\times$ \texttt{total\_\allowbreak nights} là chỉ tiêu ước lượng giá trị tiền phòng thuần, không phản ánh doanh thu kế toán thực tế (chưa bao gồm thuế, dịch vụ bổ sung, hoa hồng đại lý hoặc khoản phạt hủy/hoàn tiền thực thu).\\
-\textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak mo\_\allowbreak ta\_\allowbreak chi\_\allowbreak so.csv}.
+\textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/\allowbreak mo\_\allowbreak ta\_\allowbreak chi\_\allowbreak so.csv}.\par
 }
 \end{table}
 
@@ -285,7 +285,7 @@ Kỹ năng~7 dùng \textbf{Gemini} (mô hình ``Neon'', gói Education cấp qua
 
 Nhằm bổ sung dữ liệu đương đại thu thập trực tiếp từ người dùng Việt Nam theo góp ý của giảng viên, nhóm xây dựng bảng hỏi ẩn danh gồm \textbf{14 câu hỏi chia thành bảy phần A--G} trên Google Forms (\bangref{tab:ch03_cau_truc_khao_sat}; toàn văn câu hỏi trình bày tại \phulucref{app:bieu_mau}). Bảng hỏi áp dụng phương pháp \textbf{lấy mẫu thuận tiện phi xác suất}, phân phối trực tuyến qua nhóm lớp học viên cao học, đồng nghiệp và bạn bè trên Zalo và mạng xã hội, với tiêu chí lựa chọn là người trưởng thành từ 18 tuổi trở lên sinh sống tại Việt Nam (thời gian trả lời khoảng 5 phút). Form có logic rẽ nhánh: người chọn ``Chưa lần nào'' ở câu 3 được chuyển thẳng đến cuối Form. Do đặc thù lấy mẫu thuận tiện (tập trung ở nhóm 18--34 tuổi), kết quả khảo sát chỉ phản ánh hành vi tự khai trong phạm vi mẫu thu thập, không đại diện thống kê cho toàn bộ người tiêu dùng Việt Nam. Dữ liệu dùng để phân tích gồm \textbf{113 phản hồi} thu thập trong tháng 12/2026, trong đó \textbf{81 người} đã đặt phòng trong 12 tháng và trả lời đủ (\hinhref{fig:ch03_form}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.48\textwidth]{images/opt/06_khaosat/01_form.jpg}
 \caption{Giao diện Google Forms ``Khảo sát thói quen đặt phòng khách sạn'' (phần đầu biểu mẫu)}
@@ -294,7 +294,7 @@ Nhằm bổ sung dữ liệu đương đại thu thập trực tiếp từ ngư�
 \textit{Nguồn:} Ảnh chụp của nhóm (\texttt{06\_\allowbreak khaosat/\allowbreak hinh/\allowbreak 01\_\allowbreak form.png}).
 \end{figure}
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Cấu trúc 14 câu hỏi khảo sát ẩn danh người Việt và trục đối chiếu với dữ liệu \textit{Hotel Booking Demand}}
 \label{tab:ch03_cau_truc_khao_sat}
@@ -368,7 +368,7 @@ Nhóm gồm ba học viên phối hợp triển khai bảy kỹ năng và soạn
 
 Về nguyên tắc \textbf{chia sẻ dữ liệu an toàn}: nhóm chỉ lưu hành và tải lên công cụ phân tích các tệp đã ẩn danh; không đưa thông tin định danh cá nhân (họ tên, email, số điện thoại, dấu thời gian khảo sát) lên kho GitHub hay các dịch vụ AI đám mây.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{subfigure}[b]{0.70\textwidth}
 \centering
@@ -397,12 +397,12 @@ Toàn bộ quá trình thu thập, xử lý, phân tích dữ liệu và ứng d
   \item \textbf{Nguồn gốc và giấy phép dữ liệu minh bạch:} Bộ dữ liệu thứ cấp \textit{Hotel Booking Demand} \parencite{antonio2019hotel} được tải công khai từ Kaggle theo giấy phép mở CC BY 4.0; nhóm trích dẫn đầy đủ tác giả gốc và mô tả minh bạch toàn bộ 10 bước chỉnh sửa tại \mucref{sec:ch03_tien_xu_ly}.
   \item \textbf{Không sử dụng dữ liệu cá nhân nhạy cảm và không tái định danh:} Mọi thông tin định danh khách sạn và khách hàng đều đã được xóa/mã hóa từ nguồn. Ý thức rõ rủi ro tái định danh khi kết hợp nhiều trường phụ trong dữ liệu ẩn danh \parencite{gadotti2024anonymization}, nhóm cam kết không ghép nối thêm nguồn dữ liệu cá nhân bên ngoài và chỉ khai thác các thuộc tính như quốc gia, ngày đến, số khách ở mức tổng hợp thống kê.
   \item \textbf{Kiểm soát rò rỉ nhãn và trung thực học thuật:} Các trường rò rỉ trực tiếp (\texttt{reservation\_\allowbreak status}, \texttt{assigned\_\allowbreak room\_\allowbreak type}) được loại trừ có hệ thống; mọi giới hạn, sự cố kỹ thuật (như lỗi bảng OOB của KNIME 5.12 ở Kỹ năng~5) và dấu hiệu nghi ngờ rò rỉ (\texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces}) đều được trình bày minh bạch.
-  \item \textbf{Đạo đức khảo sát người tham gia:} Khảo sát Google Forms dành cho người từ 18 tuổi trở lên trên tinh thần hoàn toàn tự nguyện, có tuyên bố mục đích học tập ngay đầu biểu mẫu, không thu thập email hay yêu cầu đăng nhập và xóa bỏ dấu thời gian trước khi phân tích.
-  \item \textbf{An toàn chia sẻ dữ liệu:} Kho GitHub và thư mục Google Drive chỉ phân quyền nội bộ cho các thành viên nhóm; dữ liệu khảo sát thô chưa ẩn danh không được công khai.
+  \item \textbf{Đạo đức khảo sát người tham gia:} Khảo sát Google Forms dành cho người từ 18 tuổi trở lên trên tinh thần tự nguyện, nêu mục đích học tập ngay đầu biểu mẫu, không thu email, không yêu cầu đăng nhập và xóa dấu thời gian trước khi phân tích.
+  \item \textbf{An toàn chia sẻ dữ liệu:} Kho GitHub và thư mục Google Drive chỉ phân quyền cho các thành viên nhóm; dữ liệu khảo sát thô chưa ẩn danh không công khai.
   \item \textbf{Sử dụng AI sinh tạo có trách nhiệm và kiểm chứng:} Mọi đầu ra định lượng từ công cụ AI đều được nhóm kiểm chứng bằng tính toán độc lập, phân tách rõ phần suy luận với số đếm thực tế và công bố đầy đủ nhật ký câu lệnh tại \phulucref{app:minh_chung}.
   \item \textbf{Minh bạch phạm vi khái quát:} Kết quả định lượng phản ánh hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 (trước đại dịch COVID-19) nên không suy diễn máy móc sang toàn bộ thị trường lưu trú Việt Nam hiện tại; đồng thời kết quả khảo sát mẫu thuận tiện chỉ phản ánh hành vi tự khai trong phạm vi mẫu thu thập.
   \item \textbf{Tránh chọn lọc kết quả (\textit{cherry-picking}) và công bố đầy đủ kiểm định độ nhạy:} Nhóm công bố đồng thời cả kết quả chính thức trên công cụ trực quan lẫn các kịch bản kiểm định khắt khe hơn (loại bỏ bản ghi trùng lặp, chia tập theo trình tự thời gian 2015--2016 $\rightarrow$ 2017, sai số chuẩn vững HC3) cũng như các phép kiểm định khảo sát không đạt ý nghĩa thống kê ($p \ge 0{,}05$), bảo đảm cái nhìn khách quan về giới hạn hiệu năng mô hình.
-  \item \textbf{Quản lý vòng đời dữ liệu và lưu trữ hậu học phần:} Nhóm áp dụng nguyên tắc tối thiểu hóa dữ liệu (\textit{data minimization}), chỉ trích xuất các phản hồi của đợt thu thập dùng cho phân tích và chỉ lưu trữ tệp CSV đã xóa dấu thời gian cùng mã ẩn danh R001--R113 nhằm phục vụ đối chiếu và thẩm định học thuật của giảng viên hướng dẫn.
+  \item \textbf{Quản lý vòng đời dữ liệu và lưu trữ hậu học phần:} Nhóm áp dụng nguyên tắc tối thiểu hóa dữ liệu (\textit{data minimization}), chỉ trích xuất các phản hồi của đợt thu thập dùng cho phân tích và chỉ lưu trữ tệp CSV đã xóa dấu thời gian cùng mã ẩn danh R001--R113 để giảng viên đối chiếu và thẩm định.
 \end{enumerate}
 
-Tổng kết Chương~3, hệ thống dữ liệu sạch dùng chung, luồng lọc cỡ mẫu thống nhất (\bangref{tab:ch03_luong_loc_co_mau}), đánh giá thời điểm khả dụng của các biến đầu vào (\bangref{tab:ch03_thoi_diem_bien}), quy ước đơn vị phân tích, bộ công cụ miễn phí kèm kịch bản kiểm chứng Python, quy trình khảo sát ẩn danh và chín nguyên tắc đạo đức nghiên cứu tạo thành khung thực nghiệm khép kín và có khả năng tái lập. Trên nền tảng phương pháp này, \chuongref{ch:ket_qua} trình bày chi tiết kết quả thực nghiệm của cả bảy kỹ năng, các kiểm định độ nhạy bổ sung, bảng so sánh công cụ và thảo luận đối chiếu với các nghiên cứu trước đây.
+Tổng kết Chương~3, dữ liệu sạch dùng chung, luồng lọc cỡ mẫu thống nhất (\bangref{tab:ch03_luong_loc_co_mau}), đánh giá thời điểm khả dụng của biến đầu vào (\bangref{tab:ch03_thoi_diem_bien}), bộ công cụ miễn phí kèm kiểm chứng Python, quy trình khảo sát ẩn danh và chín nguyên tắc đạo đức tạo thành khung thực nghiệm khép kín, có khả năng tái lập. Trên nền tảng này, \chuongref{ch:ket_qua} trình bày kết quả của bảy kỹ năng, các kiểm định độ nhạy, so sánh công cụ và đối chiếu với các nghiên cứu trước.

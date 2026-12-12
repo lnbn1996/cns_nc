@@ -31,7 +31,7 @@ Một vấn đề khác được đề cập trong các nghiên cứu gần đâ
 
 Từ góc độ quản trị doanh thu, bài toán hủy phòng cần được xem xét trong một khung phân tích gồm bốn nhóm nhiệm vụ: (i) dự báo xác suất hủy và trích xuất luật giải thích cho từng lượt đặt; (ii) phân khúc hành vi khách hàng theo nhiều biến đặc trưng; (iii) mô hình hóa các yếu tố ảnh hưởng đến giá phòng ADR; và (iv) theo dõi nhu cầu theo chu kỳ mùa vụ (\hinhref{fig:ch02_co_che_doanh_thu}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -149,7 +149,7 @@ Các nghiên cứu gần đây chỉ ra ba vấn đề kỹ thuật cần lưu �
 
 Cơ chế phân vùng rủi ro rò rỉ dữ liệu theo dòng thời gian vòng đời một lượt đặt phòng được minh họa tại \hinhref{fig:ch2-vong-doi-ro-ri}, và cấu trúc đầy đủ 32 thuộc tính gốc cùng 6 thuộc tính dẫn xuất của tập dữ liệu sạch được hệ thống hóa trong \bangref{tab:ch2-cau-truc-32-thuoc-tinh}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -354,7 +354,7 @@ Từ tổng hợp các nghiên cứu ở \bangref{tab:ch02_tong_hop_nghien_cuu},
 
 Các bài toán thực nghiệm trong đề tài được xây dựng dựa trên cơ sở lý thuyết khai thác dữ liệu của \textcite{han2022data}, gồm ba nhánh phương pháp chính: phân loại kèm trích xuất luật, gom nhóm không giám sát và hồi quy dự báo giá trị liên tục. Trước khi trình bày chi tiết từng thuật toán, \bangref{tab:ch2-thong-ke-mo-ta-bien-so} và \hinhref{fig:ch2-phan-bo-thang-do} tóm tắt đặc trưng phân bố của chín biến định lượng chủ chốt trên tệp dữ liệu sạch nhằm làm rõ căn cứ thống kê cho các lựa chọn chuẩn hóa, mô hình phi tuyến và kiểm định phi tham số.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Thống kê mô tả các biến định lượng chủ chốt trong tệp dữ liệu sạch ($N = 119.203$)}
 \label{tab:ch2-thong-ke-mo-ta-bien-so}
@@ -376,14 +376,14 @@ Các bài toán thực nghiệm trong đề tài được xây dựng dựa trê
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Ghi chú:} TB = trung bình; ĐLC = độ lệch chuẩn; Q1, Q3 = tứ phân vị thứ nhất và thứ ba; TV = trung vị; Độ lệch = hệ số bất đối xứng (\textit{skewness}).\\
-\textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch02.py}.
+\textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch02.py}.\par
 }
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.98\textwidth]{figures/ch2_phan_bo_thang_do.pdf}
-\caption{Đặc trưng phân bố lệch phải, chênh lệch thang đo giữa năm biến gom nhóm và quan hệ phi tuyến của ADR theo 12 tháng lịch ($N = 119.203$)}
+\caption[Phân bố lệch phải, chênh lệch thang đo của năm biến gom nhóm và quan hệ phi tuyến của ADR theo tháng]{Đặc trưng phân bố lệch phải, chênh lệch thang đo giữa năm biến gom nhóm và quan hệ phi tuyến của ADR theo 12 tháng lịch ($N = 119.203$)}
 \label{fig:ch2-phan-bo-thang-do}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch02.py}.
@@ -403,8 +403,10 @@ trong đó $p_c$ là tỷ lệ bản ghi thuộc lớp $c$ tại nút $D$. Khi m
 \end{equation}
 Thuật toán chọn thuộc tính và điểm chia làm cực đại $\Delta \mathrm{Gini}(D, A)$ ở mỗi nút. Bên cạnh chỉ số Gini dùng cho cây quyết định đơn ở Kỹ năng 1, mô hình Rừng ngẫu nhiên trên KNIME (Kỹ năng 4) sử dụng tiêu chí \textbf{tỷ số lợi ích thông tin} (\textit{Information Gain Ratio}) nhằm hạn chế thiên vị đối với các thuộc tính định danh có nhiều giá trị phân biệt:
 \begin{equation}\label{eq:ch2-gain-ratio}
-  \mathrm{GainRatio}(D, A) = \frac{\mathrm{Info}(D) - \sum_{v=1}^{V}\frac{|D_v|}{|D|}\mathrm{Info}(D_v)}{-\sum_{v=1}^{V}\frac{|D_v|}{|D|}\log_2\!\left(\frac{|D_v|}{|D|}\right)}, \qquad
-  \mathrm{Info}(D) = -\sum_{c=1}^{C} p_c \log_2 p_c
+\begin{aligned}
+  \mathrm{GainRatio}(D, A) &= \frac{\mathrm{Info}(D) - \sum_{v=1}^{V}\frac{|D_v|}{|D|}\mathrm{Info}(D_v)}{-\sum_{v=1}^{V}\frac{|D_v|}{|D|}\log_2\!\left(\frac{|D_v|}{|D|}\right)}, \\
+  \mathrm{Info}(D) &= -\sum_{c=1}^{C} p_c \log_2 p_c
+\end{aligned}
 \end{equation}
 Nhằm tránh quá khớp (\textit{overfitting}) và bảo đảm cây đủ gọn để diễn giải, nghiên cứu kết hợp hai cơ chế kiểm soát độ phức tạp: ràng buộc số bản ghi tối thiểu ở mỗi nút lá (\textit{minimum records per node}) và cắt tỉa theo nguyên lý độ dài mô tả tối thiểu (MDL -- \textit{Minimum Description Length}) cùng cắt tỉa giảm lỗi (\textit{reduced error pruning}) \parencite{han2022data}.
 
@@ -432,7 +434,7 @@ trong đó $\beta_j$ phản ánh mức thay đổi kỳ vọng của ADR (đơn 
 
 Mối liên kết giữa loại dữ liệu, nhóm bài toán học máy và hệ thống độ đo kiểm định tương ứng được khái quát hóa trong \hinhref{fig:ch02_khung_phuong_phap}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -523,7 +525,7 @@ Mối liên kết giữa loại dữ liệu, nhóm bài toán học máy và h�
 \caption{Hệ thống hóa bốn nhánh phương pháp học máy -- thống kê và bộ độ đo đánh giá áp dụng trong báo cáo}
 \label{fig:ch02_khung_phuong_phap}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{han2022data}, \textcite{esidir2025veri} và yêu cầu học~phần~CT999.
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{han2022data} và \textcite{esidir2025veri}.
 \end{figure}
 
 \subsection{Lược khảo hệ thống độ đo đánh giá mô hình}
@@ -532,9 +534,11 @@ Việc lựa chọn độ đo đánh giá phù hợp với cấu trúc phân b�
 
 \textbf{Đối với bài toán phân loại hủy phòng (Kỹ năng 1):} Trong tập dữ liệu khách sạn có tỷ lệ hủy khoảng 37,1\% (lệch lớp vừa phải), một bộ phân loại đơn giản luôn dự đoán ``không hủy'' cũng đạt Accuracy xấp xỉ 62,9\% nhưng không có giá trị ứng dụng vì không phát hiện được lượt hủy nào. Do đó, đánh giá phải xuất phát từ ma trận nhầm lẫn gồm bốn thành phần $\mathrm{TP}$ (hủy thật -- dự đoán hủy), $\mathrm{TN}$ (không hủy thật -- dự đoán không hủy), $\mathrm{FP}$ (báo nhầm hủy) và $\mathrm{FN}$ (bỏ sót hủy), từ đó xây dựng các chỉ số theo lớp dương (lớp~hủy):
 \begin{equation}\label{eq:ch02_f1}
-  \mathrm{Precision} = \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}, \qquad
-  \mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}, \qquad
-  F_1 = \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
+\begin{aligned}
+  \mathrm{Precision} &= \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}, \qquad
+  \mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}, \\
+  F_1 &= \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
+\end{aligned}
 \end{equation}
 Trong bối cảnh khách sạn, $\mathrm{Precision}$ cao giúp hạn chế làm phiền khách hàng thật sự đến ở khi áp dụng biện pháp xác nhận hoặc yêu cầu đặt cọc, trong khi $\mathrm{Recall}$ đo lường tỷ lệ lượt hủy thực tế được phát hiện kịp thời (quan trọng nếu dùng cho bài toán tính toán \textit{overbooking}). Bên cạnh đó, hệ số đồng thuận \textbf{Cohen's $\kappa$} hiệu chỉnh tỷ lệ đoán đúng ngẫu nhiên, còn diện tích dưới đường cong \textbf{ROC-AUC} đánh giá năng lực xếp hạng xác suất hủy trên mọi ngưỡng cắt \parencite{yang2024predicting,esidir2025veri}:
 \begin{equation}\label{eq:ch2-kappa}
@@ -557,16 +561,18 @@ Trong đề tài, số cụm $k$ được chốt bằng đồ thị SSE và hệ
 
 \textbf{Đối với bài toán hồi quy giá phòng ADR (Kỹ năng 5):} Chất lượng dự báo giá trị liên tục được đo đồng thời bằng hai thước đo sai số ở đơn vị gốc (EUR/đêm) là sai số tuyệt đối trung bình (MAE) và căn bậc hai sai số bình phương trung bình (RMSE), kết hợp với hệ số xác định $R^2$ và hệ số xác định hiệu chỉnh $R^2_{\text{adj}}$ (có phạt số lượng biến dự đoán $p$):
 \begin{equation}\label{eq:ch02_reg_metrics}
-  \mathrm{MAE} = \frac{1}{N}\sum_{i=1}^{N}|y_i - \hat{y}_i|, \qquad
-  \mathrm{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}, \qquad
-  R^2 = 1 - \frac{\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{N}(y_i - \bar{y})^2}
+\begin{aligned}
+  \mathrm{MAE} &= \frac{1}{N}\sum_{i=1}^{N}|y_i - \hat{y}_i|, \qquad
+  \mathrm{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}, \\
+  R^2 &= 1 - \frac{\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{N}(y_i - \bar{y})^2}
+\end{aligned}
 \end{equation}
 \begin{equation}\label{eq:ch2-radj}
   R^2_{\text{adj}} = 1 - (1 - R^2)\frac{N - 1}{N - p - 1}
 \end{equation}
 So với MAE, RMSE phạt nặng hơn các sai số dự báo lớn ở nhóm phòng giá cao; sự chênh lệch lớn giữa RMSE và MAE cùng biểu đồ phần dư dạng phễu là dấu hiệu trực quan cho thấy sự hiện diện của ngoại lai hoặc cấu trúc phi tuyến \parencite{han2022data}. \bangref{tab:ch02_do_do_danh_gia} tóm tắt vai trò và lý do lựa chọn từng độ đo trong đề tài.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Hệ thống các độ đo đánh giá mô hình và lý do lựa chọn cho từng bài toán trong nghiên cứu}
 \label{tab:ch02_do_do_danh_gia}
@@ -598,7 +604,7 @@ So với MAE, RMSE phạt nặng hơn các sai số dự báo lớn ở nhóm ph
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{han2022data}, \textcite{esidir2025veri} và \textcite{yang2024predicting}.
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{han2022data}, \textcite{esidir2025veri} và \textcite{yang2024predicting}.\par
 }
 \end{table}
 
@@ -629,7 +635,7 @@ Với cặp \textbf{biến định danh -- định lượng}, phương pháp tư
 \end{equation}
 trong đó $\mathrm{Lift} > 1$ cho thấy hai hiện tượng đồng xuất hiện với tần suất cao hơn trường hợp độc lập thống kê; và (ii) \textbf{mức độ quan trọng đặc trưng} từ mô hình học máy, gồm tổng mức giảm Gini chuẩn hóa, tỷ lệ tách nút \texttt{\#splits/\#candidates} qua các tầng đầu của Random Forest và giá trị \textbf{SHAP} dựa trên lý thuyết trò chơi hợp tác \parencite{han2022data,esidir2025veri}. Vì mục tiêu của Kỹ năng~7 là đo cường độ liên hệ của từng cặp biến kèm mức ý nghĩa, đề tài áp dụng nhóm kiểm định song biến ($\chi^2$, Cramér's $V$, Pearson, Spearman, Kruskal--Wallis) và hai thước đo mức độ quan trọng dựa trên cây (Gini, tỷ lệ tách nút Random Forest) ở Kỹ năng~4; luật kết hợp và SHAP được lược khảo để định vị phương pháp và là hướng mở rộng của nghiên cứu.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Khung lựa chọn phương pháp đo lường và diễn giải mối liên hệ thống kê theo loại~biến}
 \label{tab:ch02_do_do_moi_lien_he}
@@ -650,7 +656,7 @@ Mẫu đồng xuất hiện & Luật kết hợp (\textit{Support, Confidence, L
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{han2022data} và \textcite{esidir2025veri}.
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{han2022data} và \textcite{esidir2025veri}.\par
 }
 \end{table}
 
@@ -670,7 +676,7 @@ Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượn
 
 Để khai thác lợi thế của AI sinh tạo mà vẫn bảo đảm tính minh bạch, tái lập và chính xác ở bậc cao học, các tài liệu phương pháp luận nhấn mạnh hai yêu cầu song hành: (i) \textbf{thiết kế câu lệnh có cấu trúc đầy đủ sáu thành phần} (vai trò chuyên gia, bối cảnh nghiên cứu, mô tả dữ liệu đầu vào, nhiệm vụ cụ thể, định dạng đầu ra kèm ví dụ mẫu, và các ràng buộc chống bịa số liệu cùng yêu cầu phân tách rõ phần tính từ dữ liệu với phần suy luận); và (ii) \textbf{quy trình kiểm chứng độc lập có con người trong vòng lặp} (\textit{human-in-the-loop verification}), trong đó mọi con số thống kê, bảng chéo và mối liên hệ do AI đề xuất đều phải được tính lại bằng công cụ tất định như KNIME, Python hoặc Google Sheets \parencite{dwivedi2024leveraging,sop2024what}. Quy trình này được mô hình hóa ở \hinhref{fig:ch02_quy_trinh_ai}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
@@ -739,7 +745,7 @@ Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượn
 
 Để chuẩn hóa cách thiết kế câu lệnh cho Kỹ năng 6 và Kỹ năng 7 theo yêu cầu của giảng viên học phần CT999, \bangref{tab:ch2-khung-prompt-6-thanh-phan} đặc tả vai trò, rủi ro khi thiếu và cơ chế kiểm chứng tương ứng của từng thành phần trong khung Prompt sáu thành phần.
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Đặc tả khung câu lệnh (Prompt) sáu thành phần cho phân tích dữ liệu định lượng có kiểm chứng}
 \label{tab:ch2-khung-prompt-6-thanh-phan}
@@ -762,7 +768,7 @@ Tuy nhiên, việc ứng dụng AI sinh tạo vào nghiên cứu định lượn
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{dwivedi2024leveraging}, \textcite{sop2024what} và yêu cầu học~phần~CT999.
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{dwivedi2024leveraging}, \textcite{sop2024what} và yêu cầu học~phần~CT999.\par
 }
 \end{table}
 
@@ -785,7 +791,7 @@ Tổng hợp từ bốn phần lược khảo trên cho thấy mặc dù bài to
   \item \textbf{Khoảng trống về quy trình kiểm chứng định lượng khi dùng AI sinh tạo:} Trước cảnh báo về rủi ro ảo giác số liệu và nhầm lẫn nhân quả của mô hình ngôn ngữ lớn \parencite{dwivedi2024leveraging,sop2024what}, đề tài chuẩn hóa bộ câu lệnh sáu thành phần, so sánh song song các công cụ AI miễn phí và kiểm chứng chéo toàn bộ kết quả bằng phép tính độc lập.
 \end{enumerate}
 
-\begin{table}[!htbp]
+\begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \caption{Tổng hợp khoảng trống nghiên cứu từ các công trình trước và định hướng giải quyết của đề tài}
 \label{tab:ch02_khoang_trong}
@@ -805,7 +811,7 @@ Bối cảnh dữ liệu & Dữ liệu \textit{Hotel Booking Demand} cũ (2015--
 \bottomrule
 \end{tabular}
 \par\vspace{2pt}\raggedright\fontsize{9.8bp}{11.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ kết quả lược khảo tài liệu Chương 2.
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ kết quả lược khảo tài liệu Chương 2.\par
 }
 \end{table}
 
