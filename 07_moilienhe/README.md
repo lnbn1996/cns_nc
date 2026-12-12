@@ -23,4 +23,3 @@ Prompt, ảnh chụp kết quả AI, bảng mối liên hệ đã kiểm chứng
 └── nhan-xet.md   # diễn giải kết quả để đưa vào báo cáo
 ```
 
-Khi làm xong một phần, ghi một dòng vào `../AI-LOG.md` (ngày, người làm, việc đã làm).

@@ -28,4 +28,3 @@ Xem checklist đầy đủ ở `../tong-quan-de-tai.md`, mục 4. Yêu cầu c�
 └── nhan-xet.md   # diễn giải kết quả để đưa vào báo cáo
 ```
 
-Khi làm xong một phần, ghi một dòng vào `../AI-LOG.md` (ngày, người làm, việc đã làm).

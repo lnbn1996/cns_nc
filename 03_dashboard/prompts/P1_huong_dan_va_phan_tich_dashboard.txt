@@ -23,4 +23,3 @@ Hãy đọc yêu cầu và tạo Dashboard xu hướng (Looker Studio)
 # ĐỊNH DẠNG ĐẦU RA
 - [Ví dụ: các bước đánh số, mỗi bước có tên node KNIME và cấu hình / file nhan-xet.md / đoạn mã LaTeX]
 - Ghi rõ file nào đã tạo hoặc sửa, nằm ở thư mục nào.
-- Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tong-quan-de-tai.md

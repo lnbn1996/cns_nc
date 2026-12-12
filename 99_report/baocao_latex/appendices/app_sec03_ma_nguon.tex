@@ -4,13 +4,13 @@
 
 \chapter{Danh mục mã nguồn Python đối chiếu và tài nguyên triển khai}\label{app:ma_nguon}
 
-Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME, kiểm định độ nhạy, đối chiếu số liệu Looker Studio và Power BI Desktop, làm sạch dữ liệu khảo sát, xác minh đầu ra AI và tái tạo biểu đồ trong báo cáo (tổng cộng \textbf{27 tệp kịch bản}, cố định hạt giống \texttt{RANDOM\_\allowbreak SEED = 42}) được lưu đầy đủ trong kho mã nguồn và gói nén nộp bài (\bangref{tab:app_danh_muc_code}).
+Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME, kiểm định độ nhạy, đối chiếu số liệu Looker Studio và Power BI Desktop, làm sạch dữ liệu khảo sát, xác minh đầu ra AI và tái tạo biểu đồ trong báo cáo (tổng cộng \textbf{28 tệp kịch bản}, cố định hạt giống \texttt{RANDOM\_\allowbreak SEED = 42}) được lưu đầy đủ trong kho mã nguồn và gói nén nộp bài (\bangref{tab:app_danh_muc_code}).
 
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.2bp}{11.0bp}\selectfont
 \setlength{\tabcolsep}{3pt}
 \setlength{\LTpre}{2pt}\setlength{\LTpost}{2pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}}
-\caption{Danh mục 27 kịch bản Python kiểm chứng và tái tạo hình vẽ}
+\caption{Danh mục 28 kịch bản Python kiểm chứng và tái tạo hình vẽ}
 \label{tab:app_danh_muc_code} \\
 \toprule
 \textbf{Phạm vi} & \textbf{Đường dẫn tệp mã nguồn} & \textbf{Chức năng chính và đầu ra} \\
@@ -41,6 +41,7 @@ KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbr
 KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak so\_\allowbreak do\_\allowbreak doc\_\allowbreak luat.py} & Vẽ sơ đồ minh họa quy trình đọc nhánh thành luật NẾU\ldots{} THÌ\ldots{} (ví dụ L20) \\
 KN 5 & \texttt{05\_\allowbreak hoiquy/\allowbreak python/\allowbreak kiem\_\allowbreak tra\_\allowbreak meal\_\allowbreak sc.py} & Kiểm chứng nguyên nhân hệ số dương của \texttt{meal=SC} do thiếu biến năm đến và phân khúc (\texttt{kiem\_\allowbreak tra\_\allowbreak meal\_\allowbreak sc.csv}) \\
 KN 5 & \texttt{05\_\allowbreak hoiquy/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak bo\_\allowbreak sung\_\allowbreak kn5.py} & Kiểm chứng sai số chuẩn vững HC3 (26/26 biến $p_{\text{HC3}} < 0{,}001$) và chia theo thời gian 2015--2016 $\rightarrow$ 2017 cho OLS \\
+KN 5 & \texttt{05\_\allowbreak hoiquy/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak linreg\_\allowbreak sklearn.py} & Đối chiếu hồi quy tuyến tính KNIME bằng \texttt{LinearRegression} (cùng 26 biến, 5 hạt giống): $R^2$ 0,533--0,541, 27/27 hệ số cùng dấu; xuất \texttt{python\_\allowbreak linreg\_\allowbreak chi\_\allowbreak so.csv}, \texttt{python\_\allowbreak linreg\_\allowbreak he\_\allowbreak so.csv} \\
 KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.py} & Xóa dấu thời gian, ẩn danh 113 phản hồi, chuẩn hóa câu chọn nhiều và xuất bảng tần suất/Likert kiểm chứng \\
 KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.py} & Đối chiếu 192 chỉ số của Gemini và Julius AI với số tự tính (\texttt{bang\_\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.csv}) \\
 KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.py} & Tính bảng đối chiếu xu hướng giữa khảo sát người Việt ($n=81$) và dữ liệu khách sạn (\texttt{doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.csv}) \\

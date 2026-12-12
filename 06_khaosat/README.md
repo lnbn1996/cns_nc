@@ -23,4 +23,3 @@ Link Form, CSV phản hồi đã ẩn danh, prompt đã dùng, biểu đồ, nh�
 └── nhan-xet.md   # diễn giải kết quả để đưa vào báo cáo
 ```
 
-Khi làm xong một phần, ghi một dòng vào `../AI-LOG.md` (ngày, người làm, việc đã làm).

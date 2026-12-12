@@ -9,4 +9,3 @@ Yêu cầu:
 - Viết tiếng Việt, tên file không dấu, lưu đúng thư mục theo mục 3 của file tổng quan.
 - Mọi số liệu phải lấy từ kết quả thật (file trong ketqua/ hoặc ảnh chụp), không bịa số.
 - Chỉ trích dẫn tài liệu có trong mục 8 của file tổng quan (APA 7). Cần nguồn mới thì phải từ 2021 trở đi và ghi rõ link để tôi kiểm tra.
-- Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tổng quan.

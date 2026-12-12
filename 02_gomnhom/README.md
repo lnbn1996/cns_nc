@@ -1,7 +1,7 @@
 # Kỹ năng 2 – Gom nhóm
 
 - **Công cụ:** KNIME (k-Means)
-- **Trạng thái:** **Xong** – k = 6; workflow KNIME (bước 1–12), đặc điểm nhóm, biểu đồ, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu; còn soạn lại prompt P2 (xem `../AI-LOG.md` mục Việc còn mở) – 03/12/2026
+- **Trạng thái:** **Xong** – k = 6; workflow KNIME (bước 1–12), đặc điểm nhóm, biểu đồ, `nhan-xet.md`; mọi số mô tả nhóm lấy từ KNIME, Python chỉ để đối chiếu – 03/12/2026
 - **Mục tiêu:** Phân khúc khách theo hành vi đặt phòng.
 - **Dữ liệu:** `../98_data/hotel_bookings_clean.csv`
 - **Chi tiết cách làm:** xem `../tong-quan-de-tai.md`, mục 4 (Kỹ năng 2).
@@ -22,4 +22,3 @@ Workflow, bảng đặc điểm từng nhóm, biểu đồ so sánh nhóm, cách
 └── nhan-xet.md   # diễn giải kết quả để đưa vào báo cáo
 ```
 
-Khi làm xong một phần, ghi một dòng vào `../AI-LOG.md` (ngày, người làm, việc đã làm).

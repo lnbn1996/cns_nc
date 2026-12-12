@@ -21,4 +21,3 @@ hướng dẫn tôi từng bước dựng workflow KNIME cho Kỹ năng 5: Hồi
 
 # ĐỊNH DẠNG ĐẦU RA
 - Ghi rõ file nào đã tạo hoặc sửa, nằm ở thư mục nào.
-- Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tổng quan.
