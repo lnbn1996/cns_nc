@@ -1,0 +1,23 @@
+Tiếp tục Kỹ năng 2: Gom nhóm, k-Means (KNIME). Bạn vẫn là trợ lý phân tích dữ liệu của nhóm như ở P1
+(đề tài, dữ liệu và mô tả cột ở tong-quan-de-tai.md mục 2; quy tắc làm việc ở huong-dan-lam-viec.md mục 3).
+Hiện trạng: workflow KNIME đã chạy k = 3, 4, 5, 6; Silhouette trên mẫu 10.000 lượt (seed 42) ở ketqua/silhouette_theo_k.csv.
+Nhiệm vụ:
+1. Chốt số nhóm k: so Silhouette KNIME với Silhouette và đồ thị SSE theo k (elbow method) tính bằng Python k = 2–8;
+   xét thêm kích thước nhóm nhỏ nhất và khả năng diễn giải. Nêu rõ tiêu chí chính.
+2. Hướng dẫn tôi từng bước trên KNIME để mô tả các nhóm: đưa số về đơn vị gốc (Denormalizer), GroupBy theo Cluster
+   (trung bình, trung vị, số lượt, tỷ lệ hủy, tỷ lệ City Hotel), Pivot theo market_segment và deposit_type,
+   biểu đồ so sánh nhóm (Scatter Plot lead_time × adr tô màu theo nhóm, Bar Chart, Box Plot), CSV Writer, export .knwf.
+   Tôi sẽ gửi ảnh từng bước; bạn kiểm tra cấu hình node và kết quả trước khi sang bước sau.
+3. Tính trước đặc điểm nhóm bằng Python (chỉ để đối chiếu) và so từng bảng KNIME với số Python.
+4. Vẽ biểu đồ tổng hợp từ CSV do KNIME xuất (không chạy lại k-Means): hồ sơ nhóm, tỷ lệ hủy theo nhóm có đường
+   tỷ lệ chung, cơ cấu kênh đặt phòng. Tự xem lại ảnh, sửa nhãn chồng hoặc bị cắt.
+5. Đặt tên và diễn giải từng nhóm; nối với phát hiện Kỹ năng 4 (Non Refund là dấu hiệu đặt phòng theo đoàn):
+   tính lại tỷ lệ hủy khi bỏ lượt Non Refund, làm trên KNIME.
+6. Viết nhan-xet.md: thiết lập, chọn k, đặc điểm nhóm, khuyến nghị theo từng nhóm có số liệu chứng minh,
+   so sánh KNIME với Python, hạn chế.
+Ràng buộc:
+- Đầu ra bắt buộc theo mục 4 của file tổng quan: bảng đặc điểm nhóm, ít nhất 2 biểu đồ so sánh, tên và diễn giải từng nhóm.
+- Số mô tả nhóm trong nhan-xet.md lấy từ KNIME; Python chỉ để đối chiếu. Không bịa số; diễn giải chưa kiểm chứng ghi "(suy luận)".
+- Khuyến nghị theo nhóm khách phải có số liệu chứng minh (yeu-cau-gv.md).
+- Viết tiếng Việt, tên file không dấu, lưu đúng thư mục 02_gomnhom/.
+- Gặp node khác tên hoặc không có trong KNIME 5.12 thì đề xuất node thay thế.

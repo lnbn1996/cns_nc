@@ -22,7 +22,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 
 - [x] Kỹ năng 2 – (a) tỷ lệ hủy khi bỏ Non Refund đã làm trên KNIME (nhánh Row Filter → GroupBy → CSV Writer, 03/12/2026).
 - [x] Kỹ năng 2 – (b) tỷ lệ PRT và khách quay lại đã làm trên KNIME (bước 12, 03/12/2026).
-- [ ] Kỹ năng 2 – soạn lại prompt `prompts/P2_*.txt` (bản cũ đã xoá theo yêu cầu, còn trong commit `98526ce`).
+- [x] (12/12/2026, Ngọc rút gọn chỉ giữ phần prompt) Kỹ năng 2 – soạn lại prompt `prompts/P2_*.txt` (bản cũ đã xoá theo yêu cầu, còn trong commit `98526ce`).
 - [x] Kỹ năng 5 – Random Forest: Tree Ensemble Predictor (Regression) → Numeric Scorer → `ketqua/chi_so_random_forest.csv` (04/12/2026).
 - [x] Kỹ năng 5 – canvas đã sạch node Random Forest Learner cũ (04/12/2026).
 - [x] Kỹ năng 5 – mô hình đối chứng (tất cả lượt): R² 0,523, RMSE 32,04; `he_so_doi_chung.csv`, `chi_so_doi_chung.csv`; so sánh ở mục 4 `nhan-xet.md` (04/12/2026).
@@ -57,7 +57,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - KN6: viết lại câu kiểm tra chất lượng ở `nhan-xet.md` mục 1.1 (nêu đúng sự việc 06–07/12); điền thời gian chạy Gemini/Julius ở bảng so sánh công cụ, ghi rõ là ước lượng.
 - Commit thư mục `96_video/` (video NotebookLM `hanh_vi_dat_phong.mp4`, kịch bản).
 - KN3: viết lại 2 câu trong `03_dashboard/nhan-xet.md` (mục 2.4: Non Refund góp phần tạo đỉnh hủy City, tương quan theo tháng mức vừa r = 0,43, bỏ Non Refund 4 tháng đỉnh còn 34,3–37,1%; mục 2.5: Direct "ổn định nhất trong bốn phân khúc lớn", hoa hồng đại lý ghi là suy luận).
-- Soạn lại `02_gomnhom/prompts/P2_dac_diem_nhom_va_nhan_xet.txt` (chờ Ngọc duyệt).
+- Soạn lại `02_gomnhom/prompts/P2_dac_diem_nhom_va_nhan_xet.txt` (Ngọc rút gọn, chỉ giữ phần prompt; đã commit).
 - Còn mở: phụ đề `.pbix` (ảnh 10/11 render từ PDF 200 dpi, chỉ cần xuất lại PDF).
 
 ### 08/12/2026 (chiều) – Ngọc (cùng Claude) – Đưa script tiền xử lý vào repo, đổi tên môn còn sót
