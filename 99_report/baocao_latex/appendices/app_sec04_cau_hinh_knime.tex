@@ -41,7 +41,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth]{images/opt/01_phanloai/pl_02_number_to_string.jpg}
   \caption{Number to String (đổi \texttt{is\_canceled} sang chuỗi)}
 \end{subfigure}
-\caption{Cấu hình các nút nạp dữ liệu, chuyển kiểu nhãn và lọc thuộc tính của Kỹ năng~1}
+\caption{Cấu hình nạp dữ liệu và lọc thuộc tính (Kỹ năng 1)}
 \label{fig:app_kn1_cfg1}
 \end{figure}
 
@@ -73,7 +73,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth]{images/opt/01_phanloai/pl_05_predictor.jpg}
   \caption{Decision Tree Predictor (xuất xác suất lớp)}
 \end{subfigure}
-\caption{Cấu hình chia dữ liệu, huấn luyện Cây quyết định và dự đoán của Kỹ năng~1}
+\caption{Cấu hình chia dữ liệu, huấn luyện và dự đoán (Kỹ năng 1)}
 \label{fig:app_kn1_cfg2}
 \end{figure}
 
@@ -109,7 +109,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth]{images/opt/02_gomnhom/pl_03_row_filter.jpg}
   \caption{Row Filter (\texttt{adr} $> 0$, còn 117.393 lượt)}
 \end{subfigure}
-\caption{Cấu hình tiền xử lý, lọc ngoại lai và chuẩn hóa $z$-score của~Kỹ~năng~2}
+\caption{Cấu hình tiền xử lý và chuẩn hóa $z$-score (Kỹ năng 2)}
 \label{fig:app_kn2_cfg1}
 \end{figure}
 
@@ -141,7 +141,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth]{images/opt/02_gomnhom/pl_07_row_sampler.jpg}
   \caption{Row Sampler (10.000 lượt, \texttt{seed = 42})}
 \end{subfigure}
-\caption{Cấu hình thuật toán $k$-Means, lấy mẫu Silhouette, giải chuẩn hóa và tổng hợp cụm của~Kỹ~năng~2}
+\caption{Cấu hình $k$-Means và tổng hợp cụm (Kỹ năng 2)}
 \label{fig:app_kn2_cfg2}
 \end{figure}
 
@@ -173,7 +173,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth]{images/opt/02_gomnhom/pl_09_pivot_coc_pivots.jpg}
   \caption{Pivoting theo loại đặt cọc (\texttt{deposit\_type})}
 \end{subfigure}
-\caption{Cấu hình các nhánh phân tích đối chiếu kênh, đặt cọc và khách nội địa PRT của~Kỹ~năng~2}
+\caption{Cấu hình các nhánh phân tích đối chiếu (Kỹ năng 2)}
 \label{fig:app_kn2_cfg3}
 \end{figure}
 
@@ -209,7 +209,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth]{images/opt/04_dien_giai_luat/pl_01_kiem_tra_cay.jpg}
   \caption{Xác nhận cấu trúc cây trùng khớp Kỹ năng~1}
 \end{subfigure}
-\caption{Cấu hình nhân bản cây, trích xuất tập luật và xuất bảng luật của Kỹ năng~4}
+\caption{Cấu hình trích xuất và xuất bảng luật (Kỹ năng 4)}
 \label{fig:app_kn4_cfg1}
 \end{figure}
 
@@ -241,7 +241,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth]{images/opt/04_dien_giai_luat/pl_06_csv_writer_rf.jpg}
   \caption{CSV Writer xuất bảng \texttt{rf\_attribute\_statistics.csv}}
 \end{subfigure}
-\caption{Cấu hình xuất dữ liệu kiểm chứng và huấn luyện Random Forest đo độ quan trọng biến của Kỹ năng~4}
+\caption{Cấu hình Random Forest đo độ quan trọng biến (Kỹ năng 4)}
 \label{fig:app_kn4_cfg2}
 \end{figure}
 
@@ -277,7 +277,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth]{images/opt/05_hoiquy/pl_03_column_filter_cau_hinh.jpg}
   \caption{Column Filter (8 biến đầu vào + biến mục tiêu \texttt{adr})}
 \end{subfigure}
-\caption{Cấu hình lọc dữ liệu, chọn biến, phân chia và hồi quy tuyến tính của Kỹ năng~5}
+\caption{Cấu hình lọc, chia dữ liệu và hồi quy tuyến tính (Kỹ năng 5)}
 \label{fig:app_kn5_cfg1}
 \end{figure}
 
@@ -309,7 +309,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth,height=0.33\textheight,keepaspectratio]{images/opt/05_hoiquy/pl_08_numeric_scorer_cau_hinh.jpg}
   \caption{Numeric Scorer (26 biến dự đoán, $R^2$, RMSE, MAE)}
 \end{subfigure}
-\caption{Cấu hình dự báo, chấm điểm, tính phần dư và nhánh đối chứng của Kỹ năng~5}
+\caption{Cấu hình dự báo, chấm điểm và nhánh đối chứng (Kỹ năng 5)}
 \label{fig:app_kn5_cfg2}
 \end{figure}
 
@@ -341,7 +341,7 @@ KN5 --- Hồi quy ADR & \texttt{hoiquy.knwf} (21~MB) & 51 & \texttt{05\_\allowbr
   \includegraphics[width=\textwidth,height=0.33\textheight,keepaspectratio]{images/opt/05_hoiquy/pl_10_random_forest_learner_oob_trong.jpg}
   \caption{Minh chứng bảng OOB trống hoàn toàn (51.368 dòng)}
 \end{subfigure}
-\caption{Minh chứng sự cố bảng OOB trống của nút Random Forest Learner trên KNIME 5.12 và cấu hình khắc phục bằng Tree Ensemble Learner}
+\caption{Sự cố bảng OOB trống và cách khắc phục trên KNIME}
 \label{fig:app_kn5_cfg3}
 \end{figure}
 

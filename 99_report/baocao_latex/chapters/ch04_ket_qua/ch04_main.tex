@@ -80,7 +80,7 @@ Toàn tập dữ liệu & Tổng cộng & 119.203 & 100,00 & 37,07 \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/ch4_eda_tong_quan.pdf}
-\caption[Phân tích khám phá tỷ lệ hủy phòng theo loại đặt cọc, số yêu cầu đặc biệt, loại khách hàng và dấu hiệu rò rỉ hậu kiểm]{Phân tích khám phá tỷ lệ hủy phòng theo loại đặt cọc, số yêu cầu đặc biệt, loại khách hàng và dấu hiệu rò rỉ hậu kiểm ($N = 119.203$ lượt sạch)}
+\caption{Tỷ lệ hủy theo đặt cọc, yêu cầu đặc biệt và loại khách}
 \label{fig:ch04_eda_tong_quan}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} qua kịch bản \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch04\_\allowbreak eda.py}.
@@ -99,7 +99,7 @@ Mô hình phân loại nguy cơ hủy phòng (\texttt{is\_\allowbreak canceled})
 \begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.95\textwidth]{images/opt/01_phanloai/01_workflow.jpg}
-\caption{Quy trình phân loại nguy cơ hủy phòng bằng Cây quyết định trên KNIME Analytics Platform 5.12.0 (\texttt{phanloai.knwf})}
+\caption{Quy trình phân loại hủy phòng bằng Cây quyết định trên KNIME}
 \label{fig:ch04_kn1_workflow}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Ảnh chụp trực tiếp quy trình thực nghiệm của nhóm (\texttt{01\_\allowbreak phanloai/\allowbreak hinh/\allowbreak 01\_\allowbreak workflow.png}).
@@ -161,7 +161,7 @@ Mô hình phân loại nguy cơ hủy phòng (\texttt{is\_\allowbreak canceled})
   \includegraphics[width=\textwidth]{images/opt/01_phanloai/06_roc.jpg}
   \caption{Đường cong ROC (AUC = 0,839)}
 \end{subfigure}
-\caption{Kết quả đánh giá mô hình Cây quyết định trên tập kiểm tra 35.761 lượt bằng KNIME}
+\caption{Đánh giá Cây quyết định trên tập kiểm tra (KNIME)}
 \label{fig:ch04_kn1_cm_roc}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Xuất trực tiếp từ KNIME Analytics Platform 5.12.0 (\texttt{01\_\allowbreak phanloai/\allowbreak hinh/\allowbreak 04\_\allowbreak ma\_\allowbreak tran\_\allowbreak nham\_\allowbreak lan.png}, \texttt{06\_\allowbreak roc.png}).
@@ -184,7 +184,7 @@ Các tầng sâu hơn tiếp tục khai thác sáu biến là loại khách (\te
 \begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.95\textwidth]{images/opt/01_phanloai/03_cay_3_tang.jpg}
-\caption{Cấu trúc ba tầng phân tách đầu tiên của Cây quyết định KNIME trên tập huấn luyện 83.442 lượt}
+\caption{Ba tầng phân tách đầu tiên của Cây quyết định}
 \label{fig:ch04_kn1_cay_3tang}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Chụp từ \textit{Decision Tree View} trên KNIME (\texttt{01\_\allowbreak phanloai/\allowbreak hinh/\allowbreak 03\_\allowbreak cay\_\allowbreak 3\_\allowbreak tang.png}).
@@ -301,7 +301,7 @@ Theo quy ước đơn vị phân tích ở \mucref{sec:ch03_kn2}, do bộ dữ l
 \begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.96\textwidth]{images/opt/02_gomnhom/01_workflow.jpg}
-\caption{Quy trình gom nhóm khách hàng bằng thuật toán $k$-Means ($k = 3\text{--}6$), chuẩn hóa $z$-score và hồ sơ hóa cụm trên KNIME (\texttt{gomnhom.knwf})}
+\caption{Quy trình gom nhóm $k$-Means trên KNIME}
 \label{fig:ch04_kn2_workflow}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Ảnh chụp trực tiếp quy trình KNIME của nhóm (\texttt{02\_\allowbreak gomnhom/\allowbreak hinh/\allowbreak 01\_\allowbreak workflow.png}).
@@ -335,7 +335,7 @@ Theo quy ước đơn vị phân tích ở \mucref{sec:ch03_kn2}, do bộ dữ l
 \begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.95\textwidth]{images/opt/02_gomnhom/03_chon_k.jpg}
-\caption{Đồ thị SSE theo $k$ (phương pháp khuỷu tay) và hệ số Silhouette đối chiếu giữa KNIME và Python cho $k = 2\text{--}8$}
+\caption{Chọn số cụm: đồ thị SSE và hệ số Silhouette}
 \label{fig:ch04_kn2_chon_k}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Script kiểm chứng \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak chon\_\allowbreak k\_\allowbreak sklearn.py} (\texttt{02\_\allowbreak gomnhom/\allowbreak hinh/\allowbreak 03\_\allowbreak chon\_\allowbreak k.png}).
@@ -411,7 +411,7 @@ C5 & Online 26\%, Offline 22\%, \textbf{Corp. 21\%} & 12,7\% & 15,5\% & 56,9\% &
   \includegraphics[width=\textwidth]{images/opt/02_gomnhom/14_ty_le_huy_nhom.jpg}
   \caption{Tỷ lệ hủy phòng của sáu cụm so với mốc 37,5\%}
 \end{subfigure}
-\caption{Hồ sơ đặc trưng chuẩn hóa và mức độ rủi ro hủy phòng của sáu nhóm hành vi đặt~phòng}
+\caption{Hồ sơ đặc trưng và rủi ro hủy của sáu nhóm}
 \label{fig:ch04_kn2_hoso_huy}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Biểu đồ tổng hợp từ bảng xuất KNIME (\texttt{02\_\allowbreak gomnhom/\allowbreak hinh/\allowbreak 13\_\allowbreak ho\_\allowbreak so\_\allowbreak nhom.png}, \texttt{14\_\allowbreak ty\_\allowbreak le\_\allowbreak huy\_\allowbreak nhom.png}).
@@ -429,7 +429,7 @@ C5 & Online 26\%, Offline 22\%, \textbf{Corp. 21\%} & 12,7\% & 15,5\% & 56,9\% &
   \includegraphics[width=\textwidth]{images/opt/02_gomnhom/15_kenh_dat_phong_nhom.jpg}
   \caption{Cơ cấu kênh đặt phòng theo từng nhóm hồ sơ}
 \end{subfigure}
-\caption{Phân bố không gian hành vi (dấu hiệu đặt theo đoàn giá 62~EUR ở cụm C4) và cơ cấu kênh đặt phòng của sáu nhóm lượt đặt}
+\caption{Phân bố hành vi và kênh đặt phòng của sáu nhóm}
 \label{fig:ch04_kn2_scatter_kenh}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} KNIME Scatter Plot và kịch bản \texttt{ve\_\allowbreak bieu\_\allowbreak do\_\allowbreak nhom.py} (\texttt{02\_\allowbreak gomnhom/\allowbreak hinh/\allowbreak 07\_*}, \texttt{15\_*}).
@@ -469,7 +469,7 @@ Nhằm giải quyết câu hỏi nghiên cứu thứ tư về biến động lư
   \includegraphics[width=\textwidth]{images/opt/03_dashboard/06_toan_trang_2_phan_tich_sau.jpg}
   \caption{Trang 2: Phân tích theo mùa, phân khúc và quốc gia}
 \end{subfigure}
-\caption{Giao diện toàn cảnh hai trang bảng điều khiển tương tác trên Looker Studio (chế~độ~View)}
+\caption{Toàn cảnh hai trang dashboard trên Looker Studio}
 \label{fig:ch04_kn3_tongquan}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Ảnh chụp trực tiếp Dashboard Looker Studio của nhóm (\texttt{03\_\allowbreak dashboard/\allowbreak hinh/\allowbreak 01\_*}, \texttt{06\_*}).
@@ -545,7 +545,7 @@ Thu (T9--11) & 6 & 101,31 & 69,07 & 90,99 & 3,29 & 1,95 & 36,88\% \\
   \includegraphics[width=\textwidth]{images/opt/03_dashboard/05_line_adr_theo_thang.jpg}
   \caption{ADR trung bình theo tháng (giao cắt tháng 7--8)}
 \end{subfigure}
-\caption{Diễn biến tỷ lệ hủy phòng và hiện tượng đảo chiều giá phòng ADR giữa hai khách sạn qua 26 tháng trên Looker Studio}
+\caption{Tỷ lệ hủy và ADR theo tháng của hai khách sạn}
 \label{fig:ch04_kn3_lines}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Trích xuất trực tiếp từ Trang 1 Looker Studio (\texttt{03\_\allowbreak dashboard/\allowbreak hinh/\allowbreak 04\_*}, \texttt{05\_*}).
@@ -571,7 +571,7 @@ Trên Trang 2 của bảng điều khiển (\hinhref{fig:ch04_kn3_pk_qg}), phân
   \includegraphics[width=\textwidth]{images/opt/03_dashboard/09_top_10_quoc_gia.jpg}
   \caption{Bảng nhiệt Top 10 quốc gia theo lượt đặt}
 \end{subfigure}
-\caption{Phân hóa tỷ lệ hủy theo phân khúc thị trường và Top 10 quốc gia nguồn khách trên Trang 2 Looker Studio}
+\caption{Tỷ lệ hủy theo phân khúc và Top 10 quốc gia}
 \label{fig:ch04_kn3_pk_qg}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Trích xuất từ Trang 2 Looker Studio (\texttt{03\_\allowbreak dashboard/\allowbreak hinh/\allowbreak 08\_*}, \texttt{09\_*}).
@@ -589,7 +589,7 @@ Trên Trang 2 của bảng điều khiển (\hinhref{fig:ch04_kn3_pk_qg}), phân
   \includegraphics[width=\textwidth]{images/opt/03_dashboard/11_powerbi_trang_2.jpg}
   \caption{Trang 2: theo mùa, phân khúc và Top 10 quốc gia}
 \end{subfigure}
-\caption{Dashboard xu hướng dựng lại trên Power BI Desktop để đối chiếu với Looker~Studio}
+\caption{Dashboard dựng lại trên Power BI Desktop}
 \label{fig:ch04_kn3_powerbi}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} \texttt{03\_\allowbreak dashboard/\allowbreak workflow/\allowbreak dashboard\_\allowbreak xu\_\allowbreak huong.pbix}. Power BI hiển thị số theo định dạng Hoa Kỳ (dấu phẩy ngăn cách hàng nghìn, dấu chấm thập phân).
@@ -619,7 +619,7 @@ Về \textbf{đánh giá công cụ trực quan hóa}, nhóm thực nghiệm tr�
   \includegraphics[width=\textwidth]{images/opt/04_dien_giai_luat/00_so_do_doc_luat.jpg}
   \caption{Sơ đồ đọc một nhánh cây thành luật NẾU\ldots{} THÌ\ldots{}}
 \end{subfigure}
-\caption{Quy trình trích xuất luật quyết định trên KNIME và minh họa phương pháp đọc nhánh thành luật (ví dụ luật L20)}
+\caption{Quy trình trích xuất luật và cách đọc nhánh thành luật}
 \label{fig:ch04_kn4_workflow_sodo}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak hinh/\allowbreak 01\_\allowbreak workflow.png} và \texttt{00\_\allowbreak so\_\allowbreak do\_\allowbreak doc\_\allowbreak luat.png}.
@@ -703,7 +703,7 @@ Do nút Cây quyết định của KNIME không xuất trực tiếp chỉ số 
   \includegraphics[width=\textwidth]{images/opt/04_dien_giai_luat/05_muc_quan_trong.jpg}
   \caption{So sánh mức quan trọng theo 3 thước đo}
 \end{subfigure}
-\caption{Tổng hợp 8 luật quyết định trọng yếu và xếp hạng mức độ quan trọng đặc trưng trên ba phương pháp đo}
+\caption{Tám luật trọng yếu và mức độ quan trọng đặc trưng}
 \label{fig:ch04_kn4_luat_fi}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak hinh/\allowbreak 06\_\allowbreak luat\_\allowbreak chinh.png} và \texttt{05\_\allowbreak muc\_\allowbreak quan\_\allowbreak trong.png}.
@@ -753,7 +753,7 @@ Số ngày đặt trước (\texttt{lead\_\allowbreak time}, trung vị) & \text
   \includegraphics[width=\textwidth]{images/opt/04_dien_giai_luat/08_huy_theo_lead_time.jpg}
   \caption{Tỷ lệ hủy theo \texttt{lead\_\allowbreak time} trước và sau bỏ NR}
 \end{subfigure}
-\caption{Phân tích cơ chế đặt theo đoàn của nhóm \texttt{Non Refund} và tác động hiệu chỉnh đối với quan hệ giữa thời gian đặt trước và tỷ lệ hủy}
+\caption{Cơ chế đặt theo đoàn của nhóm \texttt{Non Refund}}
 \label{fig:ch04_kn4_nr_lt}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak hinh/\allowbreak 07\_\allowbreak non\_\allowbreak refund.png} và \texttt{08\_\allowbreak huy\_\allowbreak theo\_\allowbreak lead\_time.png}.
@@ -818,7 +818,7 @@ Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \ba
   \draw[arr] (g2) -- (b2);
   \draw[arr] (g3) -- (b3);
 \end{tikzpicture}
-\caption{Hệ thống khuyến nghị hai tầng: gắn cờ từng lượt đặt và chính sách theo nhóm khách, kèm tỷ lệ hủy trên tập huấn luyện}
+\caption{Hệ thống khuyến nghị hai tầng}
 \label{fig:ch04_hai_tang}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả thiết kế từ \bangref{tab:ch04_kn4_8luat} và hồ sơ cụm ở \mucref{sec:ch04_phan_khuc}.
@@ -839,7 +839,7 @@ Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \ba
 \begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.96\textwidth]{images/opt/05_hoiquy/01_workflow.jpg}
-\caption{Quy trình hồi quy giá phòng ADR gồm nhánh tuyến tính chính, nhánh phi tuyến Tree Ensemble (Random Forest) và nhánh đối chứng trên KNIME (\texttt{hoiquy.knwf})}
+\caption{Quy trình hồi quy giá phòng ADR trên KNIME}
 \label{fig:ch04_kn5_workflow}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Ảnh chụp trực tiếp quy trình KNIME của nhóm (\texttt{05\_\allowbreak hoiquy/\allowbreak hinh/\allowbreak 01\_\allowbreak workflow.png}).
@@ -883,7 +883,7 @@ Phân tích phần dư (\texttt{phan\_\allowbreak du} = giá thật $-$ giá d�
   \includegraphics[width=\textwidth]{images/opt/05_hoiquy/05_phan_du.jpg}
   \caption{Phân bố phần dư dạng phễu theo giá dự đoán}
 \end{subfigure}
-\caption{Chẩn đoán sai số của mô hình hồi quy tuyến tính trên tập kiểm tra (KNIME Scatter Plot, \texttt{seed = 42})}
+\caption{Chẩn đoán sai số của hồi quy tuyến tính}
 \label{fig:ch04_kn5_phandu}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} \texttt{05\_\allowbreak hoiquy/\allowbreak hinh/\allowbreak 04\_\allowbreak thuc\_\allowbreak te\_\allowbreak theo\_\allowbreak du\_\allowbreak doan.png} và \texttt{05\_\allowbreak phan\_\allowbreak du.png}.
@@ -979,7 +979,7 @@ Trong phạm vi mẫu khảo sát thuận tiện ($n = 81$, trong đó 87,6\% th
 \begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.62\textwidth]{images/opt/06_khaosat/02_gemini_02.jpg}
-\caption{Kênh đặt phòng, lý do hủy và thời điểm đi du lịch của người tham gia khảo sát (biểu đồ do~Gemini~vẽ)}
+\caption{Kênh đặt, lý do hủy và thời điểm du lịch (Gemini vẽ)}
 \label{fig:ch04_kn6_kenh}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Gemini (``Neon'') chạy Prompt~10 trên \texttt{phan\_\allowbreak hoi\_\allowbreak an\_\allowbreak danh.csv}; số liệu đã được nhóm kiểm~chứng.
@@ -992,7 +992,7 @@ Cả sáu yếu tố ở câu 10 đều có điểm trung bình trên 4 (\hinhre
 \begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
 \includegraphics[width=0.85\textwidth]{images/opt/06_khaosat/02_gemini_01.jpg}
-\caption{Phân bố mức độ quan trọng của sáu yếu tố khi chọn khách sạn ($n = 81$, biểu đồ do~Gemini~vẽ)}
+\caption{Mức độ quan trọng của sáu yếu tố chọn khách sạn (Gemini vẽ)}
 \label{fig:ch04_kn6_c10}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Gemini (``Neon'') chạy Prompt~10; số liệu đã được nhóm kiểm~chứng.
@@ -1062,7 +1062,7 @@ Ba mối liên hệ mạnh nhất với việc hủy phòng là loại đặt c�
   \includegraphics[width=\textwidth]{images/opt/07_moilienhe/03_julius_01.jpg}
   \caption{Julius AI: tương quan Spearman 9 biến}
 \end{subfigure}
-\caption{Bản đồ nhiệt tương quan giữa các biến số do hai công cụ AI vẽ trên mẫu 30.000~lượt~đặt}
+\caption{Bản đồ nhiệt tương quan do hai công cụ AI vẽ}
 \label{fig:ch04_kn7_heatmap}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} \texttt{07\_\allowbreak moilienhe/\allowbreak hinh/\allowbreak 02\_\allowbreak gemini\_\allowbreak 04.png}, \texttt{03\_\allowbreak julius\_\allowbreak 01.png}.
@@ -1072,7 +1072,7 @@ Ba mối liên hệ mạnh nhất với việc hủy phòng là loại đặt c�
 \centering
 \includegraphics[width=\textwidth]{images/opt/07_moilienhe/02_gemini_03.jpg}\\[4pt]
 \includegraphics[width=\textwidth]{images/opt/07_moilienhe/02_gemini_01.jpg}
-\caption{Tỷ lệ hủy theo thời gian đặt trước và phân khúc thị trường (trên); ADR theo tháng tách theo khách sạn và theo số khách (dưới), do Gemini vẽ}
+\caption{Tỷ lệ hủy theo nhóm và ADR theo tháng (Gemini vẽ)}
 \label{fig:ch04_kn7_huy}
 \par\vspace{2pt}\centering\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} \texttt{07\_\allowbreak moilienhe/\allowbreak hinh/\allowbreak 02\_\allowbreak gemini\_\allowbreak 03.png}, \texttt{02\_\allowbreak gemini\_\allowbreak 01.png}.
@@ -1298,7 +1298,7 @@ Tổng hợp kết quả bảy kỹ năng đã triển khai cho thấy mức đ�
   \node[font=\fontsize{8bp}{9.5bp}\selectfont, text=gray!40!black, anchor=north west, text width=14.5cm]
     at (0.4, 1.6) {Ô viền đứt: bằng chứng định lượng cho từng mối liên kết; mũi tên đọc là ``giải thích cho''.};
 \end{tikzpicture}
-\caption{Liên kết giải thích chéo giữa bảy kỹ năng và bằng chứng định lượng của từng liên kết}
+\caption{Liên kết giải thích chéo giữa bảy kỹ năng}
 \label{fig:ch04_lien_ket}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả thiết kế.
@@ -1335,7 +1335,7 @@ Mùa hè (tháng 6--8) & 44,4\% người thường đi dịp hè & 31,4\% lượ
 \begin{figure}[H]   % Cố định ngay sau bảng, không chen giữa câu
 \centering
 \includegraphics[width=0.86\textwidth]{figures/ch4_doi_chieu_vn_pt.pdf}
-\caption{Đối chiếu xu hướng giữa khảo sát người Việt và dữ liệu khách sạn}
+\caption{Đối chiếu xu hướng khảo sát và dữ liệu khách sạn}
 \label{fig:ch04_doi_chieu_vn_pt}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả vẽ từ \texttt{06\_\allowbreak khaosat/\allowbreak ketqua/\allowbreak doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.csv}. Hai nguồn khác đơn vị nên chỉ so sánh chiều xu hướng, không so độ lớn.

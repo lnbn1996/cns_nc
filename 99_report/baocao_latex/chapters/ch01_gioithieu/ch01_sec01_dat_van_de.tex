@@ -46,7 +46,7 @@ Giá phòng mỗi đêm (ADR, toàn tập) & TB 101,93~EUR (TV 95,0; ĐLC 48,0) 
 \begin{figure}[H]   % Cố định ngay sau đoạn nhắc đến hình, không chen giữa câu
 \centering
 \includegraphics[width=0.98\textwidth]{figures/ch1_thuc_trang_huy_doanh_thu.pdf}
-\caption{Quy mô doanh thu ước tính bị mất do hủy theo loại khách sạn và tỷ lệ hủy theo năm phân khúc thị trường chính ($N = 119.203$ lượt sạch)}
+\caption{Doanh thu ước tính bị mất do hủy và tỷ lệ hủy theo phân khúc}
 \label{fig:ch1-thuc-trang-huy-doanh-thu}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ tệp \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch01.py} (khớp với bảng kiểm chứng của Kỹ năng 3).
@@ -68,7 +68,7 @@ Bên cạnh sự chênh lệch theo loại khách sạn và phân khúc thị tr
 \begin{figure}[H]   % Cố định ngay sau đoạn nhắc đến hình, không chen giữa câu
 \centering
 \includegraphics[width=0.98\textwidth]{figures/ch1_leadtime_mua_vu.pdf}
-\caption{Tỷ lệ hủy phòng theo khoảng thời gian đặt trước (toàn tập và khi loại \texttt{Non Refund}) và biến động ADR theo mùa giữa hai khách sạn}
+\caption{Tỷ lệ hủy theo thời gian đặt trước và ADR theo mùa}
 \label{fig:ch1-leadtime-mua-vu}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch01\_mo\_rong.py}.
@@ -286,7 +286,7 @@ Kiến trúc tổng thể kết nối hai nguồn dữ liệu, bốn trục câu
 
   \draw[->, very thick, linkColor] (verify.south) -- (out.north);
 \end{tikzpicture}
-\caption{Khung tổng quan mối liên hệ giữa dữ liệu, bốn câu hỏi nghiên cứu, bảy kỹ năng và mục tiêu quản trị doanh thu}
+\caption{Khung tổng quan dữ liệu, câu hỏi nghiên cứu và bảy kỹ năng}
 \label{fig:ch01_khung_nghien_cuu}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả tổng hợp và thiết kế trên cơ sở dữ liệu của \textcite{antonio2019hotel}.
@@ -390,7 +390,7 @@ Bổ sung 2 & Phát hiện và kiểm định thống kê các mối liên hệ 
     \draw[->, thick, teal!75!black] (m\i.east) -- (r\i.west);
   }
 \end{tikzpicture}
-\caption{Bản đồ chuyển hóa từ bốn câu hỏi nghiên cứu sang đầu ra định lượng và quyết định vận hành khách sạn}
+\caption{Từ câu hỏi nghiên cứu đến quyết định vận hành khách sạn}
 \label{fig:ch1-ban-do-quyet-dinh}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả thiết kế theo góp ý của giảng viên trong buổi báo cáo tiến độ và khung quản trị doanh thu hai tầng của đề tài.
@@ -628,7 +628,7 @@ Báo cáo được tổ chức thành năm chương nội dung chính kèm hệ 
   \draw[->, thick, gray!75!black] (c4.south) -- (c4.south |- app.north);
   \draw[->, thick, gray!75!black] (c5.south) -- (c5.south |- app.north);
 \end{tikzpicture}
-\caption{Sơ đồ bố cục tổng thể năm chương nội dung và hệ thống phụ lục của báo cáo}
+\caption{Bố cục tổng thể của báo cáo}
 \label{fig:ch01_bo_cuc_bao_cao}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Nguồn:} Nhóm tác giả thiết kế theo hướng dẫn trình bày ban hành kèm theo Quyết định số~1799 ngày 18/6/2021 của Hiệu trưởng Trường Đại học Cần~Thơ.
