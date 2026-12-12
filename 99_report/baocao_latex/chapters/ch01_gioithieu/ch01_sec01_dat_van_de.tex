@@ -37,7 +37,7 @@ Giá phòng mỗi đêm (ADR, toàn tập) & TB 101,93~EUR (TV 95,0; ĐLC 48,0) 
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Ghi chú:} TB = trung bình; TV = trung vị; ĐLC = độ lệch chuẩn; đpt = điểm phần trăm; ``---'' = không áp dụng.\\
-\textit{Nguồn:} Nhóm tác giả thống kê từ tệp dữ liệu sạch \texttt{98\_data/hotel\_bookings\_clean.csv} \parencite[xử lý từ][]{antonio2019hotel}.\par
+\textit{Nguồn:} Nhóm tác giả thống kê từ tệp dữ liệu sạch \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} \parencite[xử lý từ][]{antonio2019hotel}.\par
 }
 \end{table}
 
@@ -49,7 +49,7 @@ Giá phòng mỗi đêm (ADR, toàn tập) & TB 101,93~EUR (TV 95,0; ĐLC 48,0) 
 \caption{Doanh thu ước tính bị mất do hủy và tỷ lệ hủy theo phân khúc}
 \label{fig:ch1-thuc-trang-huy-doanh-thu}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ tệp \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch01.py} (khớp với bảng kiểm chứng của Kỹ năng 3).
+\textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ tệp \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} bằng mã nguồn \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01.py} (khớp với bảng kiểm chứng của Kỹ năng 3).
 \end{figure}
 
 Từ số liệu ở \bangref{tab:ch01_thong_ke_nhanh}, có thể thấy hiện tượng hủy phòng gây ra một số tác động trực tiếp đến hoạt động vận hành và tài chính của khách sạn:
@@ -71,7 +71,7 @@ Bên cạnh sự chênh lệch theo loại khách sạn và phân khúc thị tr
 \caption{Tỷ lệ hủy theo thời gian đặt trước và ADR theo mùa}
 \label{fig:ch1-leadtime-mua-vu}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch01\_mo\_rong.py}.
+\textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} bằng mã nguồn \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01\_\allowbreak mo\_\allowbreak rong.py}.
 \end{figure}
 
 Số liệu ở \hinhref{fig:ch1-leadtime-mua-vu}(a) và \bangref{tab:ch1-thong-ke-leadtime-mua} cho thấy nếu xét toàn tập, tỷ lệ hủy tăng liên tục từ 6,66\% (đặt trong ngày) lên 67,65\% (đặt trước trên 365 ngày). Tuy nhiên, khi loại bỏ 14.586 lượt \texttt{Non Refund} (còn 104.617 lượt), tỷ lệ hủy ở nhóm đặt trước trên 365 ngày giảm từ 67,65\% xuống còn 20,59\% ($n = 1.282$), trong khi vẫn giữ xu hướng tăng đơn điệu trong phạm vi một năm (từ 6,39\% ở 0 ngày lên 39,80\% ở 181--365 ngày). Kết quả sơ bộ này gợi ý sự hiện diện của biến nhiễu gắn với hành vi đặt phòng theo đoàn từ sớm và củng cố lý do cần phân tích luật quyết định kết hợp phân tầng dữ liệu. Ở chiều mùa vụ (\hinhref{fig:ch1-leadtime-mua-vu}(b)), City Hotel duy trì ADR cao hơn Resort Hotel trong ba mùa Xuân, Thu, Đông (chênh từ 27,59 đến 37,93~EUR/đêm), nhưng vào mùa Hè (tháng 6--8), ADR của Resort Hotel tăng lên 156,67~EUR/đêm (gấp 2,69 lần mùa Đông 58,24~EUR/đêm), vượt City Hotel (114,97~EUR/đêm) 41,70~EUR/đêm.
@@ -104,7 +104,7 @@ Thu (Tháng 9--11) & 28.418 & 36,88\% & 101,31 & 69,07 \\
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Ghi chú:} Mùa Hè gồm 8 tháng dữ liệu trong chuỗi 26 tháng (tháng 7--8 xuất hiện 3 năm), ba mùa còn lại mỗi mùa gồm 6 tháng dữ liệu.\\
-\textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch01\_mo\_rong.py}.\par
+\textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} bằng mã nguồn \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01\_\allowbreak mo\_\allowbreak rong.py}.\par
 }
 \end{table}
 
@@ -178,7 +178,7 @@ $H_5$ & Trong phạm vi mẫu khảo sát thuận tiện tại Việt Nam, hành
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Ghi chú:} đpt = điểm phần trăm. \textsuperscript{*}Kết quả kiểm chứng của Kỹ năng 6 và Kỹ năng 7 trình bày ở \mucref{sec:ch04_khao_sat} và~\mucref{sec:ch04_moi_lien_he}.\\
-\textit{Nguồn:} Các mốc cơ sở tính từ \texttt{98\_data/hotel\_bookings\_clean.csv}.\par
+\textit{Nguồn:} Các mốc cơ sở tính từ \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv}.\par
 }
 \end{table}
 

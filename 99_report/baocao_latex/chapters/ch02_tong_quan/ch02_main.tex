@@ -278,7 +278,7 @@ Cơ chế phân vùng rủi ro rò rỉ dữ liệu theo dòng thời gian vòng
 \texttt{revenue\_est} & Số thực & Doanh thu phòng ước tính = \texttt{adr} $\times$ \texttt{total\_nights} & Thước đo doanh thu (KN3) \\
 \end{longtable}
 \par\vspace{-6pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{antonio2019hotel} và thống kê miền giá trị trên \texttt{98\_data/hotel\_bookings\_clean.csv} (32 gốc $- 3$ cột loại $+ 6$ cột tạo thêm $= 35$ cột sạch).
+\textit{Nguồn:} Nhóm tác giả tổng hợp từ \textcite{antonio2019hotel} và thống kê miền giá trị trên \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} (32 gốc $- 3$ cột loại $+ 6$ cột tạo thêm $= 35$ cột sạch).
 }
 
 \subsection{Hệ thống hóa các công trình tiêu biểu giai đoạn 2023--2026}
@@ -292,7 +292,7 @@ Trong giai đoạn 2023--2026, các nghiên cứu khai thác bộ dữ liệu \t
 Ở hướng phân khúc khách hàng và dự báo nhu cầu lưu trú, \textcite{chalupa2024understanding} phân tích dữ liệu đặt phòng trực tuyến để gom nhóm hành vi khách hàng theo thời gian đặt trước, độ dài lưu trú, mức giá chi trả và kênh đặt, chỉ ra sự khác biệt giữa các phân khúc về ý định đặt và chính sách giá phù hợp. \textcite{viverit2023application} áp dụng gom nhóm học máy lên đường cong đặt phòng để cải thiện dự báo nhu cầu, trong khi \textcite{kozlovskis2023application} sử dụng các thuật toán học máy để dự báo công suất phòng khách sạn theo mùa vụ. \bangref{tab:ch02_tong_hop_nghien_cuu} tổng hợp các công trình tiêu biểu liên quan trực tiếp đến đề tài.
 
 {\renewcommand{\baselinestretch}{1.0}\fontsize{10.5bp}{12.5bp}\selectfont
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}}
 \caption{Tổng hợp các công trình nghiên cứu tiêu biểu liên quan đến hủy phòng, phân khúc và dự báo nhu cầu khách sạn (2019--2026)\label{tab:ch02_tong_hop_nghien_cuu}} \\
 \toprule
 \textbf{Tác giả (Năm)} & \textbf{Dữ liệu / Phạm vi} & \textbf{Phương pháp chính} & \textbf{Kết quả / Nội dung chính} \\
@@ -376,7 +376,7 @@ Các bài toán thực nghiệm trong đề tài được xây dựng dựa trê
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
 \textit{Ghi chú:} TB = trung bình; ĐLC = độ lệch chuẩn; Q1, Q3 = tứ phân vị thứ nhất và thứ ba; TV = trung vị; Độ lệch = hệ số bất đối xứng (\textit{skewness}).\\
-\textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch02.py}.\par
+\textit{Nguồn:} Nhóm tác giả tính toán từ \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} bằng mã nguồn \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch02.py}.\par
 }
 \end{table}
 
@@ -386,7 +386,7 @@ Các bài toán thực nghiệm trong đề tài được xây dựng dựa trê
 \caption{Phân bố các biến gom nhóm và ADR theo tháng}
 \label{fig:ch2-phan-bo-thang-do}
 \par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
-\textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ \texttt{98\_data/hotel\_bookings\_clean.csv} bằng mã nguồn \texttt{figures/tao\_hinh\_ch02.py}.
+\textit{Nguồn:} Nhóm tác giả tính toán và vẽ từ \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} bằng mã nguồn \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch02.py}.
 \end{figure}
 
 Ba nhận định phương pháp luận rút ra trực tiếp từ \bangref{tab:ch2-thong-ke-mo-ta-bien-so} và \hinhref{fig:ch2-phan-bo-thang-do} gồm: (i) toàn bộ chín biến định lượng đều có hệ số lệch dương (từ 1,03 ở \texttt{adr} đến 24,44 ở \texttt{previous\_cancellations}), trong đó trung vị \texttt{lead\_time} của lượt bị hủy là 113 ngày so với 45 ngày ở lượt không hủy, cho thấy cần kết hợp trung vị và kiểm định phi tham số (Spearman, Kruskal--Wallis) song song với trung bình; (ii) năm biến gom nhóm chênh lệch biên độ tới hơn 140 lần (từ 0--5 ở số yêu cầu đặc biệt đến 0--737 ở \texttt{lead\_time}, \hinhref{fig:ch2-phan-bo-thang-do}(c)), đòi hỏi chuẩn hóa $z$-score trước khi chạy $k$-Means; và (iii) đường ADR theo 12 tháng lịch (\hinhref{fig:ch2-phan-bo-thang-do}(d)) thể hiện rõ tính phi tuyến cùng điểm giao cắt vào tháng 7--8 khi Resort Hotel đạt đỉnh 186,79~EUR/đêm (cao hơn City Hotel 71,90~EUR/đêm), giải thích lý do cần so sánh hồi quy tuyến tính với mô hình tổ hợp cây phi tuyến.
