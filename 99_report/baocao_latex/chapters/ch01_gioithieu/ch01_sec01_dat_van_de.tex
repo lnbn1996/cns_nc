@@ -129,7 +129,7 @@ Thứ hai, việc sử dụng AI sinh tạo trong phân tích dữ liệu địn
 
 Thứ ba, bộ dữ liệu \textit{Hotel Booking Demand} \parencite{antonio2019hotel} tuy có quy mô lớn nhưng phản ánh bối cảnh của hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 (trước đại dịch COVID-19). Theo \textcite{silvestre2026navigating}, hành vi đặt và hủy phòng sau đại dịch cũng như đặc thù theo từng thị trường có nhiều thay đổi. Do vậy, chỉ phân tích một bộ dữ liệu lịch sử nước ngoài chưa phản ánh được thói quen đặt phòng, thái độ đối với chính sách hủy miễn phí, mùa cao điểm đặc trưng (như Lễ, Tết, nghỉ hè) hay mức độ sẵn sàng sử dụng gợi ý giá bằng AI của người tiêu dùng Việt Nam hiện nay.
 
-Từ các vấn đề nêu trên, nhóm thực hiện đề tài \textit{``Khai thác dữ liệu đặt phòng khách sạn để hiểu hành vi khách hàng''}, tập trung vào bốn bài toán dự đoán hủy phòng, phân khúc khách hàng, mô hình hóa giá phòng và nhu cầu theo mùa, trong khuôn khổ học phần Công nghệ số nâng cao (CT999), kết hợp bảy kỹ năng khai thác dữ liệu bằng công cụ miễn phí, bổ sung khảo sát ẩn danh người Việt và thực hiện kiểm chứng chéo trong toàn bộ quy trình.
+Từ các vấn đề nêu trên, nhóm thực hiện đề tài \textit{``Khai thác dữ liệu đặt phòng khách sạn để hiểu hành vi khách hàng''}, tập trung vào bốn bài toán dự đoán hủy phòng, phân khúc khách hàng, mô hình hóa giá phòng và nhu cầu theo mùa, kết hợp bảy kỹ năng khai thác dữ liệu bằng công cụ miễn phí, bổ sung khảo sát ẩn danh người Việt và thực hiện kiểm chứng chéo trong toàn bộ quy trình.
 
 % ==============================================================================
 \section{Mục tiêu nghiên cứu}\label{sec:ch01_muc_tieu}
@@ -418,7 +418,7 @@ Bổ sung 2 & Phát hiện và kiểm định thống kê các mối liên hệ 
 
 \subsection{Phạm vi công cụ, phương pháp và cam kết đạo đức dữ liệu}
 
-Quy trình nghiên cứu tuân thủ yêu cầu của học phần CT999 về việc ưu tiên công cụ miễn phí, bảo đảm khả năng tái lập và tuân thủ các chuẩn mực đạo đức dữ liệu \parencite{gadotti2024anonymization}:
+Quy trình nghiên cứu ưu tiên công cụ miễn phí, bảo đảm khả năng tái lập và tuân thủ các chuẩn mực đạo đức dữ liệu \parencite{gadotti2024anonymization}:
 
 \begin{itemize}[leftmargin=*]
   \item \textbf{Công cụ miễn phí và kiểm chứng chéo:} Nhóm triển khai các bài toán học máy cốt lõi (Kỹ năng 1, 2, 4, 5) trên KNIME Analytics Platform 5.12 (bản mã nguồn mở miễn phí) với hạt giống ngẫu nhiên cố định (\texttt{seed = 42}) để mọi thành viên có thể tái lập đúng từng con số, đồng thời đối chiếu độc lập bằng thư viện \texttt{scikit-learn} của Python. Kỹ năng 3 sử dụng Looker Studio (miễn phí trên nền tảng Google) để xây dựng dashboard tương tác, đối chiếu số liệu bằng Python và dựng lại cùng dashboard trên Power BI Desktop (bản miễn phí) để so sánh. Kỹ năng 6 và Kỹ năng 7 sử dụng phiên bản miễn phí của hai công cụ AI sinh tạo là Gemini (chính) và Julius AI (đối chiếu) trên cùng bộ câu lệnh chuẩn hóa, kèm bước tính toán kiểm chứng lại bằng KNIME, Python hoặc Google Sheets.
@@ -442,7 +442,7 @@ Dữ liệu khảo sát sơ cấp & Google Forms ẩn danh 14 câu hỏi (A--G),
 \addlinespace[4pt]
 Hệ sinh thái công cụ & KNIME 5.12, Looker Studio, Power BI Desktop, Google Forms, Gemini, Julius AI (đều miễn phí), Python đối chiếu & Cố định \texttt{seed = 42}; mỗi nhóm bài toán so sánh ít nhất 2 công cụ theo 6 tiêu chí thống nhất \\
 \addlinespace[4pt]
-Kiểm chứng AI \& Trích dẫn & Công bố nguyên văn mọi prompt theo cấu trúc 6 thành phần; kiểm chứng độc lập mọi số AI đưa & Chuẩn trích dẫn APA 7 với 18/19 nguồn (94,7\%) từ năm 2022 trở đi, đáp ứng yêu cầu $>90\%$ của giảng viên \\
+Kiểm chứng AI \& Trích dẫn & Công bố nguyên văn mọi prompt theo cấu trúc 6 thành phần; kiểm chứng độc lập mọi số AI đưa & Chuẩn trích dẫn APA 7 với 18/19 nguồn (94,7\%) từ năm 2022 trở đi \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}\raggedright\fontsize{10.5bp}{12.5bp}\selectfont
@@ -476,18 +476,18 @@ Nhằm bảo đảm tính khách quan khi diễn giải kết quả ở các ch�
   \item \textbf{Khả năng chuyển giao cho khách sạn vừa và nhỏ trong bối cảnh Việt Nam:} Phần lớn khách sạn vừa và nhỏ không có đội ngũ phân tích dữ liệu chuyên trách và hạn chế ngân sách cho phần mềm bản quyền. Một quy trình xây dựng hoàn toàn bằng công cụ miễn phí (KNIME, Looker Studio, Python), có bước kiểm chứng kết quả do AI sinh tạo cung cấp \parencite{dwivedi2024leveraging,sop2024what}, cùng với khảo sát bổ sung về thói quen đặt và hủy phòng của người Việt \parencite{silvestre2026navigating}, giúp kết quả của đề tài gần hơn với điều kiện áp dụng thực tế tại các cơ sở lưu trú trong nước.
 \end{enumerate}
 
-\subsection{Bảng đối chiếu mức độ đáp ứng bảy yêu cầu kỹ năng của học phần}
+\subsection{Bảy bài toán khai thác dữ liệu của đề tài}
 
-\bangref{tab:ch01_doi_chieu_7_kynang} trình bày chi tiết sự tương ứng giữa yêu cầu đề bài CT999, thiết kế bài toán cụ thể của đề tài, cơ chế đối chiếu kiểm chứng và vị trí trình bày trong báo cáo. Bảy kỹ năng này thuộc phần ``Nội dung tự chọn'' của đề bài. Phần còn lại của đề, ``Nội dung CHUNG'' (nhóm đưa các nội dung công việc nhóm đã thực hiện tại lớp vào báo cáo), được trình bày ở \phulucref{app:tai_lop}.
+Để trả lời bốn câu hỏi nghiên cứu, đề tài triển khai bảy bài toán khai thác dữ liệu trên cùng một bộ dữ liệu. \bangref{tab:ch01_doi_chieu_7_kynang} tóm tắt bài toán cụ thể, công cụ chính, cơ chế kiểm chứng và vị trí trình bày của từng bài toán trong báo cáo.
 
 \begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
-\caption{Bảng đối chiếu yêu cầu học phần CT999 với thiết kế bảy kỹ năng của đề tài}
+\caption{Bảy bài toán khai thác dữ liệu của đề tài: công cụ, kiểm chứng và vị trí trình bày}
 \label{tab:ch01_doi_chieu_7_kynang}
 {\renewcommand{\baselinestretch}{1.0}\fontsize{10.5bp}{12.5bp}\selectfont
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.04\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}}
 \toprule
-\textbf{\#} & \textbf{Kỹ năng yêu cầu} & \textbf{Bài toán triển khai trong đề tài} & \textbf{Công cụ chính \& Kiểm chứng} & \textbf{Mục báo cáo} \\
+\textbf{\#} & \textbf{Kỹ năng} & \textbf{Bài toán triển khai trong đề tài} & \textbf{Công cụ chính \& Kiểm chứng} & \textbf{Mục báo cáo} \\
 \midrule
 1 & Phân loại dữ liệu & Dự đoán nguy cơ hủy phòng (\texttt{is\_canceled}) bằng cây quyết định với 12 biến đầu vào, chia phân tầng 70/30 & KNIME (Decision Tree Learner/Scorer/ROC) đối chiếu Python \texttt{sklearn} & 3.5.1, 4.2 \\
 \addlinespace[4pt]
@@ -507,9 +507,9 @@ Nhằm bảo đảm tính khách quan khi diễn giải kết quả ở các ch�
 }
 \end{table}
 
-\subsection{Khung sáu tiêu chí đánh giá và so sánh công cụ bậc cao học}\label{sec:ch1-tieu-chi-cong-cu}
+\subsection{Khung sáu tiêu chí đánh giá và so sánh công cụ}\label{sec:ch1-tieu-chi-cong-cu}
 
-Theo yêu cầu học phần CT999, tên công cụ nêu trong đề bài chỉ mang tính gợi ý và sinh viên cao học cần đánh giá định lượng ưu, nhược điểm giữa ít nhất hai công cụ trên cùng tập dữ liệu cho mỗi nhóm kỹ năng. Nhằm bảo đảm tính nhất quán khi tổng hợp so sánh ở Chương 3 và Chương 4, nhóm chuẩn hóa bộ sáu tiêu chí đánh giá trong \bangref{tab:ch1-tieu-chi-so-sanh-cong-cu}.
+Mỗi nhóm bài toán được thực hiện bằng ít nhất hai công cụ miễn phí trên cùng tập dữ liệu nhằm đánh giá định lượng ưu, nhược điểm của từng công cụ. Để việc so sánh ở Chương 3 và Chương 4 nhất quán, nhóm chuẩn hóa bộ sáu tiêu chí đánh giá trong \bangref{tab:ch1-tieu-chi-so-sanh-cong-cu}.
 
 \begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
@@ -634,7 +634,7 @@ Báo cáo được tổ chức thành năm chương nội dung chính kèm hệ 
   \item \textbf{Chương 3 --- Dữ liệu và phương pháp:} Mô tả quy trình nghiên cứu tổng thể, nguồn gốc, giấy phép và 10 bước tiền xử lý dữ liệu; trình bày thiết kế chi tiết cho bảy bài toán kỹ năng cùng tiêu chí so sánh công cụ; mô tả cấu trúc khảo sát 14 câu hỏi trên Google Forms, nguyên tắc thiết kế câu lệnh (prompt) sáu thành phần, quy trình làm việc nhóm --- chia sẻ dữ liệu an toàn và mục Cam kết đạo đức nghiên cứu.
   \item \textbf{Chương 4 --- Kết quả và thảo luận:} Trình bày đầy đủ kết quả phân tích khám phá (EDA) và kết quả thực nghiệm của cả bảy kỹ năng kèm hệ thống bảng số liệu, ảnh quy trình và biểu đồ trực quan; tổng hợp bảng so sánh hiệu năng --- độ tin cậy giữa các công cụ (KNIME/Python, Looker Studio/Power BI/Python, Gemini/Julius AI); đồng thời thảo luận đối chiếu với các công trình quốc tế trước đây và so sánh xu hướng giữa khảo sát người Việt với dữ liệu Bồ Đào Nha.
   \item \textbf{Chương 5 --- Kết luận và đề xuất:} Tổng kết câu trả lời định lượng cho bốn câu hỏi nghiên cứu, đề xuất hệ thống khuyến nghị hành động hai tầng (theo từng lượt đặt và theo từng nhóm hồ sơ hành vi đặt phòng) có số liệu chứng minh, chỉ rõ các hạn chế khách quan của dữ liệu và phương pháp, và gợi mở các hướng nghiên cứu phát triển trong tương lai.
-  \item \textbf{Tài liệu tham khảo, Phụ lục và Đóng góp thành viên:} Bao gồm danh mục 19 tài liệu tham khảo định dạng chuẩn APA 7 (18/19 nguồn, tương đương 94,7\% xuất bản từ năm 2022 trở đi); năm phụ lục trình bày bộ câu hỏi cùng ảnh chụp biểu mẫu khảo sát (Phụ lục~1), nhật ký câu lệnh AI đã sử dụng (Phụ lục~2), danh mục mã nguồn Python đối chiếu và tài nguyên triển khai (Phụ lục~3), ảnh chụp cấu hình các nút KNIME (Phụ lục~4), nội dung công việc nhóm thực hiện tại lớp theo phần ``Nội dung CHUNG'' của đề bài (Phụ lục~5); và trang cuối ghi rõ tỷ lệ đóng góp cùng thông tin giới thiệu của từng thành viên trong nhóm.
+  \item \textbf{Tài liệu tham khảo, Phụ lục và Đóng góp thành viên:} Bao gồm danh mục 19 tài liệu tham khảo định dạng chuẩn APA 7 (18/19 nguồn, tương đương 94,7\% xuất bản từ năm 2022 trở đi); năm phụ lục trình bày bộ câu hỏi cùng ảnh chụp biểu mẫu khảo sát (Phụ lục~1), nhật ký câu lệnh AI đã sử dụng (Phụ lục~2), danh mục mã nguồn Python đối chiếu và tài nguyên triển khai (Phụ lục~3), ảnh chụp cấu hình các nút KNIME (Phụ lục~4), nội dung công việc nhóm thực hiện tại lớp (Phụ lục~5); và trang cuối ghi rõ tỷ lệ đóng góp cùng thông tin giới thiệu của từng thành viên trong nhóm.
 \end{itemize}
 
 Trên cơ sở bài toán, bốn câu hỏi nghiên cứu, năm giả thuyết kiểm định và phạm vi giới hạn đã xác lập ở Chương 1, \chuongref{ch:tong_quan} tiếp tục lược khảo các công trình nghiên cứu liên quan giai đoạn 2019--2026, trình bày cơ sở toán học của các thuật toán học máy, hệ thống độ đo đánh giá mô hình và các phương pháp đo lường mối liên hệ thống kê nhằm định vị khoảng trống nghiên cứu của đề tài.

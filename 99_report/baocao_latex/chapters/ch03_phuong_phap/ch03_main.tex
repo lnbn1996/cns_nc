@@ -210,7 +210,7 @@ Khảo sát từng hủy/đổi lịch & 42 & Lọc người chọn ``1 lần'' 
 
 \section{Công cụ sử dụng và cơ sở lựa chọn công cụ miễn phí}\label{sec:ch03_cong_cu}
 
-Đáp ứng định hướng của học phần CT999 (ưu tiên phần mềm miễn phí, dễ tiếp cận và so sánh định lượng công cụ ở bậc cao học), nhóm bố trí cặp \textbf{công cụ chính --- công cụ đối chiếu} cho cả ba nhóm nhiệm vụ (\bangref{tab:ch03_cong_cu}). Các công cụ được đánh giá nhất quán trên khung sáu tiêu chí đã thiết lập tại \bangref{tab:ch1-tieu-chi-so-sanh-cong-cu} (Chương~1): độ chính xác/tái lập, thời gian và công sức, khả năng giải thích, giới hạn dung lượng, chi phí và bảo mật dữ liệu. Trợ lý AI lập trình (\textit{Claude} / \textit{Antigravity}) chỉ đóng vai trò hỗ trợ soạn hướng dẫn từng bước và sinh mã kiểm chứng Python; mọi con số trong báo cáo đều xuất trực tiếp từ KNIME, Looker Studio hoặc chạy thực tế trên tệp CSV sạch.
+Nhằm ưu tiên phần mềm miễn phí, dễ tiếp cận và so sánh định lượng giữa các công cụ, nhóm bố trí cặp \textbf{công cụ chính --- công cụ đối chiếu} cho cả ba nhóm nhiệm vụ (\bangref{tab:ch03_cong_cu}). Các công cụ được đánh giá nhất quán trên khung sáu tiêu chí đã thiết lập tại \bangref{tab:ch1-tieu-chi-so-sanh-cong-cu} (Chương~1): độ chính xác/tái lập, thời gian và công sức, khả năng giải thích, giới hạn dung lượng, chi phí và bảo mật dữ liệu. Trợ lý AI lập trình (\textit{Claude} / \textit{Antigravity}) chỉ đóng vai trò hỗ trợ soạn hướng dẫn từng bước và sinh mã kiểm chứng Python; mọi con số trong báo cáo đều xuất trực tiếp từ KNIME, Looker Studio hoặc chạy thực tế trên tệp CSV sạch.
 
 \begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
@@ -224,7 +224,7 @@ Khảo sát từng hủy/đổi lịch & 42 & Lọc người chọn ``1 lần'' 
 \midrule
 KN 1, 2, 4, 5 (Học máy \& luật) & KNIME Analytics Platform 5.12.0 & Python 3.13 (\texttt{scikit-learn}, \texttt{pandas}) & Kéo-thả trực quan không cần code, chạy cục bộ bảo đảm quyền riêng tư, xuất gói \texttt{.knwf} tái lập được \\
 KN 3 (Dashboard xu hướng) & Looker Studio (miễn phí) & Power BI Desktop (miễn phí) + Python (\texttt{matplotlib}) & Chia sẻ link web tương tác miễn phí, nạp tệp tới 100~MB; Power BI dựng lại cùng dashboard, Python kiểm chứng 100\% số liệu \\
-KN 6, 7 (Khảo sát \& mối liên hệ) & Gemini (``Neon'', gói Education) & Julius AI (1.5 Lite, gói Free) + Python & Đúng gợi ý đề bài, so sánh độ tin cậy giữa hai nền tảng AI miễn phí và kiểm chứng thống kê độc lập \\
+KN 6, 7 (Khảo sát \& mối liên hệ) & Gemini (``Neon'', gói Education) & Julius AI (1.5 Lite, gói Free) + Python & So sánh độ tin cậy giữa hai nền tảng AI miễn phí và kiểm chứng thống kê độc lập \\
 \bottomrule
 \end{tabular}
 }
@@ -490,7 +490,7 @@ Nội dung từng nguyên tắc:
   \item \textbf{Dùng AI có trách nhiệm và kiểm chứng:} mọi số liệu do AI đưa ra đều được tính lại độc lập, tách rõ phần suy luận với số đếm; nhật ký câu lệnh ở \phulucref{app:minh_chung}.
   \item \textbf{Minh bạch phạm vi khái quát:} kết quả phản ánh hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 (trước đại dịch COVID-19) và hành vi tự khai của một mẫu thuận tiện, nên không suy diễn máy móc sang toàn bộ thị trường lưu trú Việt Nam.
   \item \textbf{Không chọn lọc kết quả (\textit{cherry-picking}):} công bố cả các kịch bản kiểm định khắt khe hơn (bỏ bản ghi trùng, chia theo thời gian 2015--2016 $\rightarrow$ 2017, sai số chuẩn vững HC3) và các kiểm định khảo sát không có ý nghĩa thống kê ($p \ge 0{,}05$).
-  \item \textbf{Tối thiểu hóa dữ liệu:} chỉ lưu tệp CSV đã xóa dấu thời gian, gán mã ẩn danh R001--R113, để giảng viên đối chiếu và thẩm định.
+  \item \textbf{Tối thiểu hóa dữ liệu:} chỉ lưu tệp CSV đã xóa dấu thời gian, gán mã ẩn danh R001--R113, đủ để đối chiếu và tái lập kết quả mà không làm lộ danh tính người trả lời.
 \end{enumerate}
 
 Tổng kết Chương~3, dữ liệu sạch dùng chung, luồng lọc cỡ mẫu thống nhất (\bangref{tab:ch03_luong_loc_co_mau}), đánh giá thời điểm khả dụng của biến đầu vào (\bangref{tab:ch03_thoi_diem_bien}), bộ công cụ miễn phí kèm kiểm chứng Python, quy trình khảo sát ẩn danh và chín nguyên tắc đạo đức tạo thành khung thực nghiệm khép kín, có khả năng tái lập. Trên nền tảng này, \chuongref{ch:ket_qua} trình bày kết quả của bảy kỹ năng, các kiểm định độ nhạy, so sánh công cụ và đối chiếu với các nghiên cứu trước.
