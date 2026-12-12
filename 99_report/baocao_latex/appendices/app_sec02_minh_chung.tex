@@ -4,10 +4,10 @@
 
 \chapter{Nhật ký các câu lệnh phân tích AI (Prompt)}\label{app:minh_chung}
 
-Phụ lục này tổng hợp toàn bộ 13 câu lệnh (\textit{prompt}) của đề tài cho cả bảy kỹ năng (\bangref{tab:app_danh_muc_prompt}); nguyên văn từng câu lệnh được lưu trong thư mục \texttt{prompts/} của kỹ năng tương ứng và đính kèm trong gói tệp nén nộp bài. Các câu lệnh chia thành hai nhóm theo vai trò:
+Phụ lục này tổng hợp toàn bộ 11 câu lệnh (\textit{prompt}) của đề tài cho cả bảy kỹ năng (\bangref{tab:app_danh_muc_prompt}); nguyên văn từng câu lệnh được lưu trong thư mục \texttt{prompts/} của kỹ năng tương ứng và đính kèm trong gói tệp nén nộp bài. Các câu lệnh chia thành hai nhóm theo vai trò:
 \begin{itemize}[leftmargin=1.0cm]
-  \item \textbf{P1--P10 --- câu lệnh hỗ trợ kỹ thuật:} gửi trợ lý lập trình (Claude Code, Antigravity AI) để hướng dẫn dựng quy trình KNIME, Looker Studio, viết mã kiểm chứng Python, làm sạch dữ liệu khảo sát và đối chiếu tài liệu. Số liệu kết quả của nhóm này do KNIME, Looker Studio và Python tính ra, không do AI tự sinh. Mục~2.1 trích ba câu lệnh tiêu biểu.
-  \item \textbf{P11--P13 --- câu lệnh trực tiếp phân tích dữ liệu:} gửi Gemini và Julius AI cho Kỹ năng~6 và Kỹ năng~7, tạo ra kết quả chính của \mucref{sec:ch04_khao_sat} và \mucref{sec:ch04_moi_lien_he}; nguyên văn trình bày ở Mục~2.2.
+  \item \textbf{P1--P8 --- câu lệnh hỗ trợ kỹ thuật:} gửi trợ lý lập trình (Claude Code, Antigravity AI) để hướng dẫn dựng quy trình KNIME, Looker Studio, viết mã kiểm chứng Python và làm sạch dữ liệu khảo sát. Số liệu kết quả của nhóm này do KNIME, Looker Studio và Python tính ra, không do AI tự sinh. Mục~2.1 trích ba câu lệnh tiêu biểu.
+  \item \textbf{P9--P11 --- câu lệnh trực tiếp phân tích dữ liệu:} gửi Gemini và Julius AI cho Kỹ năng~6 và Kỹ năng~7, tạo ra kết quả chính của \mucref{sec:ch04_khao_sat} và \mucref{sec:ch04_moi_lien_he}; nguyên văn trình bày ở Mục~2.2.
 \end{itemize}
 Trong các câu lệnh, \texttt{tong-\allowbreak quan-\allowbreak de-\allowbreak tai.md}, \texttt{huong-\allowbreak dan-\allowbreak lam-\allowbreak viec.md} và \texttt{yeu-\allowbreak cau-\allowbreak gv.md} là ba tệp ghi chú nội bộ của nhóm dùng làm ngữ cảnh cho công cụ AI và không nộp kèm.
 
@@ -32,17 +32,15 @@ Trong các câu lệnh, \texttt{tong-\allowbreak quan-\allowbreak de-\allowbreak
 \endlastfoot
 P1 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Hướng dẫn 10 bước dựng KNIME DT; kiểm chứng tỷ lệ hủy 37,07\% và mốc cơ sở 62,93\% \\
 P2 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P2\_\allowbreak doi\_\allowbreak chieu\_\allowbreak python.txt} & Viết và chạy \texttt{doi\_\allowbreak chieu\_\allowbreak sklearn.py}; kiểm chứng Acc 0,807--0,809 khớp KNIME 0,812 \\
-P3 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P3\_\allowbreak doi\_\allowbreak chieu\_\allowbreak nghien\_\allowbreak cuu.txt} & Đối chiếu toàn văn \textcite{esidir2025veri} và \textcite{yang2024predicting}; kiểm tra trực tiếp bảng bài gốc \\
-P4 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Hướng dẫn 12 bước $k$-Means KNIME; phát hiện thay đổi giao diện KNIME 5.12 và chốt $k=6$ \\
-P5 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P2\_\allowbreak dac\_\allowbreak diem\_\allowbreak nhom\_\allowbreak va\_\allowbreak nhan\_\allowbreak xet.txt} & Mô tả và đặt tên 6 nhóm trên KNIME; khớp Python (lệch $\le 17$ lượt mỗi nhóm) \\
-P6 & \texttt{03\_\allowbreak dashboard/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak va\_\allowbreak phan\_\allowbreak tich\_\allowbreak dashboard.txt} & Tính 8 bảng CSV kiểm chứng, hướng dẫn Looker Studio 2 trang và script Python đối chiếu \\
-P7 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Nhân bản cây sang \texttt{dien\_\allowbreak giai\_\allowbreak luat}, trích 20 luật và kiểm chứng khớp ma trận nhầm lẫn \\
-P8 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P2\_\allowbreak muc\_\allowbreak quan\_\allowbreak trong\_\allowbreak va\_\allowbreak nhan\_\allowbreak xet.txt} & Tính 3 thước đo quan trọng, phân tích cơ chế \texttt{Non Refund} (92,3\% đặt theo đoàn) và hiệu chỉnh lỗi làm tròn L08 \\
-P9 & \texttt{05\_\allowbreak hoiquy/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Hướng dẫn 10 bước hồi quy ADR trên KNIME, lọc phòng L (73.383 lượt) và nhánh đối chứng \\
-P10 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P1\_\allowbreak kiem\_\allowbreak tra\_\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.txt} & Kiểm tra CSV phản hồi Form, viết script làm sạch và ẩn danh (113 phản hồi, 81 trả lời đủ), tính số kiểm chứng \\
-P11 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P2\_\allowbreak phan\_\allowbreak tich\_\allowbreak khao\_\allowbreak sat\_\allowbreak gemini\_\allowbreak julius.txt} & Phân tích khảo sát Kỹ năng 6 (tần suất, Likert, biểu đồ, chủ đề ý kiến mở); Gemini và Julius cùng đúng 192/192 chỉ số \\
-P12 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P1\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khach\_\allowbreak san.txt} & Tìm mối liên hệ trên mẫu 30.000 lượt đặt (Kỹ năng 7); Gemini đúng 67/67 số, Julius đúng 36/36 số \\
-P13 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P2\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khao\_\allowbreak sat.txt} & Kiểm định mối liên hệ trong dữ liệu khảo sát $n = 81$ (Kỹ năng 7); Gemini đúng 29/29 số, Julius đúng 21/21 số \\
+P3 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Hướng dẫn 12 bước $k$-Means KNIME; phát hiện thay đổi giao diện KNIME 5.12 và chốt $k=6$ \\
+P4 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P2\_\allowbreak dac\_\allowbreak diem\_\allowbreak nhom\_\allowbreak va\_\allowbreak nhan\_\allowbreak xet.txt} & Mô tả và đặt tên 6 nhóm trên KNIME; khớp Python (lệch $\le 17$ lượt mỗi nhóm) \\
+P5 & \texttt{03\_\allowbreak dashboard/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak va\_\allowbreak phan\_\allowbreak tich\_\allowbreak dashboard.txt} & Tính 8 bảng CSV kiểm chứng, hướng dẫn Looker Studio 2 trang và script Python đối chiếu \\
+P6 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Nhân bản cây sang \texttt{dien\_\allowbreak giai\_\allowbreak luat}, trích 20 luật và kiểm chứng khớp ma trận nhầm lẫn \\
+P7 & \texttt{05\_\allowbreak hoiquy/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Hướng dẫn 10 bước hồi quy ADR trên KNIME, lọc phòng L (73.383 lượt) và nhánh đối chứng \\
+P8 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P1\_\allowbreak kiem\_\allowbreak tra\_\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.txt} & Kiểm tra CSV phản hồi Form, viết script làm sạch và ẩn danh (113 phản hồi, 81 trả lời đủ), tính số kiểm chứng \\
+P9 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P2\_\allowbreak phan\_\allowbreak tich\_\allowbreak khao\_\allowbreak sat\_\allowbreak gemini\_\allowbreak julius.txt} & Phân tích khảo sát Kỹ năng 6 (tần suất, Likert, biểu đồ, chủ đề ý kiến mở); Gemini và Julius cùng đúng 192/192 chỉ số \\
+P10 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P1\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khach\_\allowbreak san.txt} & Tìm mối liên hệ trên mẫu 30.000 lượt đặt (Kỹ năng 7); Gemini đúng 67/67 số, Julius đúng 36/36 số \\
+P11 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P2\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khao\_\allowbreak sat.txt} & Kiểm định mối liên hệ trong dữ liệu khảo sát $n = 81$ (Kỹ năng 7); Gemini đúng 29/29 số, Julius đúng 21/21 số \\
 \end{longtable}
 }
 
@@ -58,14 +56,14 @@ P13 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P2\_\all
 \vspace{6pt}
 \giucho{10\baselineskip}% Không tách tiêu đề và thông tin đầu của Prompt qua hai trang
 \noindent\rule{\linewidth}{0.5pt}\\
-\noindent\textbf{Prompt 6 (Kỹ năng 3 --- Thiết kế Dashboard Looker Studio và kiểm chứng số liệu)}\\
+\noindent\textbf{Prompt 5 (Kỹ năng 3 --- Thiết kế Dashboard Looker Studio và kiểm chứng số liệu)}\\
 \textbf{Nội dung câu lệnh (đủ 6 thành phần):} \textit{Vai trò: trợ lý phân tích dữ liệu CT999. Ngữ cảnh: phụ trách Kỹ năng 3 -- Dashboard xu hướng trên Looker Studio cho đề tài khai thác dữ liệu đặt phòng khách sạn. Đầu vào: \texttt{tong-\allowbreak quan-\allowbreak de-\allowbreak tai.md}, \texttt{huong-\allowbreak dan-\allowbreak lam-\allowbreak viec.md}, \texttt{yeu-\allowbreak cau-\allowbreak gv.md}, \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv}. Nhiệm vụ: hướng dẫn dựng Dashboard Looker Studio và tạo bộ số liệu kiểm chứng. Ràng buộc: không bịa số, chỉ trích dẫn mục 8, tách bạch nhận định suy luận.}\\
 \rule{\linewidth}{0.5pt}
 
 \vspace{6pt}
 \giucho{10\baselineskip}% Không tách tiêu đề và thông tin đầu của Prompt qua hai trang
 \noindent\rule{\linewidth}{0.5pt}\\
-\noindent\textbf{Prompt 9 (Kỹ năng 5 --- Xây dựng workflow hồi quy giá phòng ADR)}\\
+\noindent\textbf{Prompt 7 (Kỹ năng 5 --- Xây dựng workflow hồi quy giá phòng ADR)}\\
 \textbf{Nội dung câu lệnh (đủ 6 thành phần):} \textit{Vai trò: trợ lý phân tích dữ liệu CT999 (cao học). Ngữ cảnh: phụ trách Kỹ năng 5 -- Hồi quy giá phòng (KNIME). Đầu vào: \texttt{tong-quan-de-tai.md}, \texttt{huong-dan-lam-viec.md}. Nhiệm vụ: hướng dẫn từng bước dựng workflow KNIME cho Kỹ năng 5. Yêu cầu: đúng phạm vi mục 4, số liệu thật, chuẩn APA 7 mục 8, ghi rõ tệp tạo/sửa [\ldots]}\\
 \rule{\linewidth}{0.5pt}
 
@@ -76,7 +74,7 @@ Ba câu lệnh dưới đây tạo ra kết quả chính của \mucref{sec:ch04_
 \vspace{6pt}
 \giucho{10\baselineskip}% Không tách tiêu đề và thông tin đầu của Prompt qua hai trang
 \noindent\rule{\linewidth}{0.5pt}\\
-\noindent\textbf{Prompt 11 (Kỹ năng 6 --- Phân tích khảo sát hành vi đặt phòng)}\\
+\noindent\textbf{Prompt 9 (Kỹ năng 6 --- Phân tích khảo sát hành vi đặt phòng)}\\
 \textbf{Nội dung câu lệnh (nguyên văn):}
 \par\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}
 \input{appendices/prompts/p10_kn6_khao_sat.tex}
@@ -85,7 +83,7 @@ Ba câu lệnh dưới đây tạo ra kết quả chính của \mucref{sec:ch04_
 \vspace{6pt}
 \giucho{10\baselineskip}% Không tách tiêu đề và thông tin đầu của Prompt qua hai trang
 \noindent\rule{\linewidth}{0.5pt}\\
-\noindent\textbf{Prompt 12 (Kỹ năng 7 --- Mối liên hệ trong dữ liệu khách sạn)}\\
+\noindent\textbf{Prompt 10 (Kỹ năng 7 --- Mối liên hệ trong dữ liệu khách sạn)}\\
 \textbf{Nội dung câu lệnh (nguyên văn):}
 \par\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}
 \input{appendices/prompts/p11_kn7_khach_san.tex}
@@ -94,7 +92,7 @@ Ba câu lệnh dưới đây tạo ra kết quả chính của \mucref{sec:ch04_
 \vspace{6pt}
 \giucho{10\baselineskip}% Không tách tiêu đề và thông tin đầu của Prompt qua hai trang
 \noindent\rule{\linewidth}{0.5pt}\\
-\noindent\textbf{Prompt 13 (Kỹ năng 7 --- Mối liên hệ trong dữ liệu khảo sát)}\\
+\noindent\textbf{Prompt 11 (Kỹ năng 7 --- Mối liên hệ trong dữ liệu khảo sát)}\\
 \textbf{Nội dung câu lệnh (nguyên văn):}
 \par\vspace{2pt}\noindent\rule{\linewidth}{0.3pt}
 \input{appendices/prompts/p12_kn7_khao_sat.tex}
