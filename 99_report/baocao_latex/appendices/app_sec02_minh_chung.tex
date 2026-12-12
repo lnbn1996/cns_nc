@@ -13,39 +13,40 @@ Trong các câu lệnh, \texttt{tong-\allowbreak quan-\allowbreak de-\allowbreak
 
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.6bp}{11.6bp}\selectfont
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\centering\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}}
+\begin{longtable}{>{\centering\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}}
 \caption{Danh mục các câu lệnh phân tích AI (Prompt)}
 \label{tab:app_danh_muc_prompt} \\
 \toprule
-\textbf{Mã} & \textbf{Tệp lưu trữ} & \textbf{Công cụ AI} & \textbf{Mục đích và kết quả kiểm chứng} \\
+\textbf{Mã} & \textbf{Tệp lưu trữ} & \textbf{Mục đích và kết quả kiểm chứng} \\
 \midrule
 \endfirsthead
-\multicolumn{4}{l}{\textit{Tiếp theo \bangref{tab:app_danh_muc_prompt}}} \\
+\multicolumn{3}{l}{\textit{Tiếp theo \bangref{tab:app_danh_muc_prompt}}} \\
 \toprule
-\textbf{Mã} & \textbf{Tệp lưu trữ} & \textbf{Công cụ AI} & \textbf{Mục đích và kết quả kiểm chứng} \\
+\textbf{Mã} & \textbf{Tệp lưu trữ} & \textbf{Mục đích và kết quả kiểm chứng} \\
 \midrule
 \endhead
 \midrule
-\multicolumn{4}{r}{\textit{Xem tiếp trang sau}} \\
+\multicolumn{3}{r}{\textit{Xem tiếp trang sau}} \\
 \endfoot
 \bottomrule
 \endlastfoot
-P1 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & Hướng dẫn 10 bước dựng KNIME DT; kiểm chứng tỷ lệ hủy 37,07\% và mốc cơ sở 62,93\% \\
-P2 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P2\_\allowbreak doi\_\allowbreak chieu\_\allowbreak python.txt} & Claude Code (Opus 5.5) & Viết và chạy \texttt{doi\_\allowbreak chieu\_\allowbreak sklearn.py}; kiểm chứng Acc 0,807--0,809 khớp KNIME 0,812 \\
-P3 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P3\_\allowbreak doi\_\allowbreak chieu\_\allowbreak nghien\_\allowbreak cuu.txt} & Claude Code (Opus 5.5) & Đối chiếu toàn văn \textcite{esidir2025veri} và \textcite{yang2024predicting}; kiểm tra trực tiếp bảng bài gốc \\
-P4 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & Hướng dẫn 12 bước $k$-Means KNIME; phát hiện thay đổi giao diện KNIME 5.12 và chốt $k=6$ \\
-P5 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P2\_\allowbreak dac\_\allowbreak diem\_\allowbreak nhom\_\allowbreak va\_\allowbreak nhan\_\allowbreak xet.txt} & Claude Code (Opus 5.5) & Mô tả và đặt tên 6 nhóm trên KNIME; khớp Python (lệch $\le 17$ lượt mỗi nhóm) \\
-P6 & \texttt{03\_\allowbreak dashboard/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak va\_\allowbreak phan\_\allowbreak tich\_\allowbreak dashboard.txt} & Antigravity AI & Tính 8 bảng CSV kiểm chứng, hướng dẫn Looker Studio 2 trang và script Python đối chiếu \\
-P7 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & Nhân bản cây sang \texttt{dien\_\allowbreak giai\_\allowbreak luat}, trích 20 luật và kiểm chứng khớp ma trận nhầm lẫn \\
-P8 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P2\_\allowbreak muc\_\allowbreak quan\_\allowbreak trong\_\allowbreak va\_\allowbreak nhan\_\allowbreak xet.txt} & Claude Code (Opus 5.5) & Tính 3 thước đo quan trọng, phân tích cơ chế \texttt{Non Refund} (92,3\% đặt theo đoàn) và hiệu chỉnh lỗi làm tròn L08 \\
-P9 & \texttt{05\_\allowbreak hoiquy/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Claude Code (Opus 5.5) & Hướng dẫn 10 bước hồi quy ADR trên KNIME, lọc phòng L (73.383 lượt) và nhánh đối chứng \\
-P10 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P1\_\allowbreak kiem\_\allowbreak tra\_\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.txt} & Claude Code (Opus 5.5) & Kiểm tra CSV phản hồi Form, viết script làm sạch và ẩn danh (113 phản hồi, 81 trả lời đủ), tính số kiểm chứng \\
-P11 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P2\_\allowbreak phan\_\allowbreak tich\_\allowbreak khao\_\allowbreak sat\_\allowbreak gemini\_\allowbreak julius.txt} & Gemini (``Neon'') và Julius AI (1.5 Lite) & Phân tích khảo sát Kỹ năng 6 (tần suất, Likert, biểu đồ, chủ đề ý kiến mở); Gemini và Julius cùng đúng 192/192 chỉ số \\
-P12 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P1\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khach\_\allowbreak san.txt} & Gemini (``Neon'') và Julius AI (1.5 Lite) & Tìm mối liên hệ trên mẫu 30.000 lượt đặt (Kỹ năng 7); Gemini đúng 67/67 số, Julius đúng 36/36 số \\
-P13 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P2\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khao\_\allowbreak sat.txt} & Gemini (``Neon'') và Julius AI (1.5 Lite) & Kiểm định mối liên hệ trong dữ liệu khảo sát $n = 81$ (Kỹ năng 7); Gemini đúng 29/29 số, Julius đúng 21/21 số \\
+P1 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Hướng dẫn 10 bước dựng KNIME DT; kiểm chứng tỷ lệ hủy 37,07\% và mốc cơ sở 62,93\% \\
+P2 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P2\_\allowbreak doi\_\allowbreak chieu\_\allowbreak python.txt} & Viết và chạy \texttt{doi\_\allowbreak chieu\_\allowbreak sklearn.py}; kiểm chứng Acc 0,807--0,809 khớp KNIME 0,812 \\
+P3 & \texttt{01\_\allowbreak phanloai/\allowbreak prompts/\allowbreak P3\_\allowbreak doi\_\allowbreak chieu\_\allowbreak nghien\_\allowbreak cuu.txt} & Đối chiếu toàn văn \textcite{esidir2025veri} và \textcite{yang2024predicting}; kiểm tra trực tiếp bảng bài gốc \\
+P4 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Hướng dẫn 12 bước $k$-Means KNIME; phát hiện thay đổi giao diện KNIME 5.12 và chốt $k=6$ \\
+P5 & \texttt{02\_\allowbreak gomnhom/\allowbreak prompts/\allowbreak P2\_\allowbreak dac\_\allowbreak diem\_\allowbreak nhom\_\allowbreak va\_\allowbreak nhan\_\allowbreak xet.txt} & Mô tả và đặt tên 6 nhóm trên KNIME; khớp Python (lệch $\le 17$ lượt mỗi nhóm) \\
+P6 & \texttt{03\_\allowbreak dashboard/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak va\_\allowbreak phan\_\allowbreak tich\_\allowbreak dashboard.txt} & Tính 8 bảng CSV kiểm chứng, hướng dẫn Looker Studio 2 trang và script Python đối chiếu \\
+P7 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Nhân bản cây sang \texttt{dien\_\allowbreak giai\_\allowbreak luat}, trích 20 luật và kiểm chứng khớp ma trận nhầm lẫn \\
+P8 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak prompts/\allowbreak P2\_\allowbreak muc\_\allowbreak quan\_\allowbreak trong\_\allowbreak va\_\allowbreak nhan\_\allowbreak xet.txt} & Tính 3 thước đo quan trọng, phân tích cơ chế \texttt{Non Refund} (92,3\% đặt theo đoàn) và hiệu chỉnh lỗi làm tròn L08 \\
+P9 & \texttt{05\_\allowbreak hoiquy/\allowbreak prompts/\allowbreak P1\_\allowbreak huong\_\allowbreak dan\_\allowbreak workflow\_\allowbreak knime.txt} & Hướng dẫn 10 bước hồi quy ADR trên KNIME, lọc phòng L (73.383 lượt) và nhánh đối chứng \\
+P10 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P1\_\allowbreak kiem\_\allowbreak tra\_\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.txt} & Kiểm tra CSV phản hồi Form, viết script làm sạch và ẩn danh (113 phản hồi, 81 trả lời đủ), tính số kiểm chứng \\
+P11 & \texttt{06\_\allowbreak khaosat/\allowbreak prompts/\allowbreak P2\_\allowbreak phan\_\allowbreak tich\_\allowbreak khao\_\allowbreak sat\_\allowbreak gemini\_\allowbreak julius.txt} & Phân tích khảo sát Kỹ năng 6 (tần suất, Likert, biểu đồ, chủ đề ý kiến mở); Gemini và Julius cùng đúng 192/192 chỉ số \\
+P12 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P1\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khach\_\allowbreak san.txt} & Tìm mối liên hệ trên mẫu 30.000 lượt đặt (Kỹ năng 7); Gemini đúng 67/67 số, Julius đúng 36/36 số \\
+P13 & \texttt{07\_\allowbreak moilienhe/\allowbreak prompts/\allowbreak P2\_\allowbreak moi\_\allowbreak lien\_\allowbreak he\_\allowbreak khao\_\allowbreak sat.txt} & Kiểm định mối liên hệ trong dữ liệu khảo sát $n = 81$ (Kỹ năng 7); Gemini đúng 29/29 số, Julius đúng 21/21 số \\
 \end{longtable}
 }
 
+\clearpage
 \section*{2.1. Minh họa định dạng chuẩn một số câu lệnh tiêu biểu}
 
 \giucho{10\baselineskip}% Không tách tiêu đề và thông tin đầu của Prompt qua hai trang
