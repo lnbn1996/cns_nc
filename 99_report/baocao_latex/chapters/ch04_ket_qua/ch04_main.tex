@@ -507,9 +507,9 @@ Số đêm TB / Đặt trước & 3,43 / 104,11 & 2,97 / 109,89 & 4,32 / 92,69 &
 Chuỗi dữ liệu kéo dài 26 tháng từ 01/07/2015 đến 31/08/2017 (năm 2015 có 6 tháng, năm 2016 đủ 12 tháng, năm 2017 có 8 tháng). Khi phân tích theo đúng chuỗi thời gian \texttt{Year-\allowbreak Month} trên Looker Studio (\hinhref{fig:ch04_kn3_lines}), nhóm ghi nhận bốn quy luật mùa vụ quan trọng:
 \begin{enumerate}
   \item \textbf{Lưu ý phương pháp về tháng cao điểm lượt đặt (tránh sai lệch cộng dồn 3 năm):} Nếu cộng dồn đơn thuần theo tháng lịch, tháng 8 (13.857 lượt) và tháng 7 (12.643 lượt) đứng đầu chỉ vì xuất hiện 3 lần trong chuỗi 26 tháng. Khi chuẩn hóa về bình quân lượt/năm, \textbf{tháng 5 mới là tháng cao điểm nhất (5.890,0 lượt/năm)}, tiếp đến là tháng 10 (5.573,5), tháng 4 (5.539,0) và tháng 6 (5.464,5); thấp nhất là tháng 1 (2.960,5 lượt/năm). Trên từng tháng cụ thể, đỉnh lượt đặt rơi vào \texttt{2017-\allowbreak 05} (6.305 lượt) và \texttt{2016-\allowbreak 10} (6.196 lượt). City Hotel mang nhịp cầu \textbf{hai đỉnh Xuân--Thu} (tháng 4--6 và tháng 9--10, đặc trưng du lịch đô thị kết hợp hội nghị --- suy luận), trong khi lượng đặt theo tháng của Resort Hotel ổn định hơn (884--1.984~lượt/tháng).
-  \item \textbf{Hiện tượng đảo chiều (giao cắt) giá phòng ADR vào tháng 7--8:} \bangref{tab:ch04_kn3_mua} và \hinhref{fig:ch04_kn3_lines}(b) cho thấy \textbf{mùa Hè} có ADR cao nhất (128,91~EUR, cao hơn mùa Đông 75,26~EUR tới 71,3\%). Trong 10 tháng mỗi năm (từ tháng 9 đến tháng 6), ADR của City Hotel luôn nằm trên Resort Hotel từ 20--45~EUR/đêm; riêng \textbf{tháng 7 và tháng 8 ở cả ba năm}, đường ADR của Resort Hotel vượt lên trên City Hotel: tháng 08/2015 (155,55 so với 78,00~EUR), tháng 08/2016 (190,96 so với 119,13~EUR) và đạt mức cao nhất toàn chuỗi vào tháng 08/2017 (\textbf{207,35~EUR} so với 139,51~EUR). Biên độ mùa vụ của Resort Hotel lên tới 4,49 lần (đỉnh 207,35 so với đáy tháng 11/2015 là 46,14~EUR), giúp Resort đạt \textbf{6,47 triệu EUR giá trị doanh thu phòng ước tính mùa Hè} --- cao hơn City Hotel (5,13 triệu EUR) dù lượng đặt chỉ bằng một nửa. Hiện tượng đảo chiều này cũng giải thích trực tiếp vì sao mô hình hồi quy tuyến tính không có biến tương tác ở \mucref{sec:ch04_hoi_quy} bị giới hạn $R^2$ ở mức 0,541.
+  \item \textbf{Hiện tượng đảo chiều (giao cắt) giá phòng ADR vào tháng 7--8:} \bangref{tab:ch04_kn3_mua} và \hinhref{fig:ch04_kn3_lines}(b) cho thấy \textbf{mùa Hè} có ADR cao nhất (128,91~EUR, cao hơn mùa Đông 75,26~EUR tới 71,3\%). Trong 10 tháng mỗi năm (từ tháng 9 đến tháng 6), ADR của City Hotel luôn nằm trên Resort Hotel từ 20--45~EUR/đêm; riêng \textbf{tháng 7 và tháng 8 ở cả ba năm}, đường ADR của Resort Hotel vượt lên trên City Hotel, cao nhất vào tháng 08/2017 (\textbf{207,35~EUR} so với 139,51~EUR), gấp 4,49 lần đáy tháng 11/2015. Nhờ vậy, doanh thu phòng ước tính mùa Hè của Resort cao hơn City Hotel (\bangref{tab:ch04_kn3_mua}) dù lượng đặt chỉ bằng một nửa. Hiện tượng đảo chiều này cũng giải thích trực tiếp vì sao mô hình hồi quy tuyến tính không có biến tương tác ở \mucref{sec:ch04_hoi_quy} bị giới hạn $R^2$ ở mức 0,541.
   \item \textbf{Xu hướng tăng giá theo cùng kỳ năm:} So sánh cùng kỳ tháng 8 qua ba năm, ADR chung tăng liên tục từ 106,17~EUR (2015) lên 143,07~EUR (2016) và đạt 164,32~EUR vào năm 2017 (tăng 54,8\% sau hai năm); tháng 7 tăng tương tự từ 97,90 lên 125,80 và 143,10~EUR (+46,2\%).
-  \item \textbf{Xu hướng tỷ lệ hủy theo thời gian:} City Hotel duy trì tỷ lệ hủy cao hơn Resort Hotel ở 24/26 tháng (mức cao nhất vào 07/2015 đạt 67,26\%; đáy chung 11/2015 ở mức 20,80\%). Các tháng tỷ lệ hủy của City Hotel tăng cao (08/2015: 49,72\%; 10/2016: 46,23\%; 04/2017: 49,12\%; 05/2017: 48,75\%) có sự đồng biến mức vừa với các đợt đặt cọc \texttt{Non Refund} tăng cao (tỷ trọng 16,9\%--28,0\%, tương quan theo tháng $\approx 0{,}43$). Riêng tại Resort Hotel, tỷ lệ hủy tăng đều qua ba năm (từ 25,73\% lên 26,55\% và 30,78\%) và vượt nhẹ City Hotel vào hai tháng cuối Hè 2017 (tháng 07/2017: 37,63\% so với 37,23\%; tháng 08/2017: 38,50\% so với 35,89\%) khi giá phòng Resort tăng lên vùng giá cao 178--207~EUR/đêm (suy luận: độ nhạy giá gia tăng tại giai đoạn đỉnh giá).
+  \item \textbf{Xu hướng tỷ lệ hủy theo thời gian:} City Hotel có tỷ lệ hủy cao hơn Resort Hotel ở 24/26 tháng (\hinhref{fig:ch04_kn3_lines}(a)). Các tháng tỷ lệ hủy của City Hotel tăng cao đồng biến mức vừa với các đợt đặt cọc \texttt{Non Refund} tăng cao (tương quan theo tháng $\approx 0{,}43$). Tỷ lệ hủy của Resort Hotel tăng đều qua ba năm (25,73\% lên 30,78\%) và vượt nhẹ City Hotel vào tháng 7--8/2017, khi giá phòng Resort lên vùng 178--207~EUR/đêm (suy luận: độ nhạy giá gia tăng tại giai đoạn đỉnh giá).
 \end{enumerate}
 
 \begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
@@ -765,7 +765,64 @@ Hệ quả trực tiếp của phát hiện này thể hiện rõ ở \hinhref{f
 
 \subsection{Khuyến nghị quản trị theo hai tầng và hạn chế cần thận trọng}
 
-Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \bangref{tab:ch04_kn4_8luat} là căn cứ cho hệ thống khuyến nghị hai tầng. \textbf{Tầng 1 --- gắn cờ cho từng lượt đặt:} cờ đỏ cho lượt đặt khớp luật L20 (khách từng hủy, đặt trước $\ge 14$ ngày; hủy 95,2\% trên tập huấn luyện) và L09, L08 (Online TA/Aviation, không có yêu cầu đặc biệt; hủy 74,3\% và 66,7\%), kèm hành động nhắc xác nhận hoặc yêu cầu đặt cọc một phần; cờ xanh cho L02 (đặt trước $\le 13$ ngày; hủy 12,0\%), không cần can thiệp. \textbf{Tầng 2 --- chính sách theo nhóm khách:} quản lý riêng các lô phòng đại lý đặt theo đoàn thuộc L01 và cụm C4 bằng hợp đồng có ngày chốt danh sách, chuyển dịch nhóm Online TA giá cao (cụm C2) sang kênh đặt trực tiếp, và duy trì chính sách khách thân thiết cho nhóm L03 (Direct, Corporate, Offline; hủy 18,5\%). Chiến lược và hành động cụ thể của từng trụ cột được tổng hợp một lần tại \bangref{tab:ch05_khuyen_nghi_tong_hop} (\chuongref{ch:ket_luan}). Mọi quan hệ trên đều là tương quan thống kê nên hiệu quả can thiệp thực tế cần được kiểm chứng qua thử nghiệm có đối chứng.
+Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \bangref{tab:ch04_kn4_8luat} là căn cứ cho hệ thống khuyến nghị hai tầng (\hinhref{fig:ch04_hai_tang}): \textbf{tầng 1} gắn cờ cho từng lượt đặt ngay khi phát sinh, \textbf{tầng 2} đặt chính sách riêng cho từng nhóm khách. Chiến lược và hành động cụ thể của từng trụ cột được tổng hợp một lần tại \bangref{tab:ch05_khuyen_nghi_tong_hop} (\chuongref{ch:ket_luan}). Mọi quan hệ trên đều là tương quan thống kê nên hiệu quả can thiệp thực tế cần được kiểm chứng qua thử nghiệm có đối chứng.
+
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
+\centering
+\renewcommand{\baselinestretch}{1.0}\selectfont
+\begin{tikzpicture}[
+  x=1cm, y=1cm, >=stealth,
+  font=\fontsize{9bp}{11bp}\selectfont,
+  src/.style={thick, rounded corners=4pt, minimum width=2.8cm, minimum height=1.2cm,
+              text width=2.6cm, align=center, inner sep=3pt, draw=linkColor, fill=gray!7},
+  cond/.style={thick, rounded corners=4pt, minimum width=5.8cm, minimum height=1.0cm,
+               text width=5.6cm, align=left, inner sep=4pt},
+  act/.style={thick, rounded corners=4pt, minimum width=4.4cm, minimum height=1.0cm,
+              text width=4.2cm, align=left, inner sep=4pt, draw=linkColor, fill=white},
+  red/.style={cond, draw=red!70!black, fill=red!8},
+  green/.style={cond, draw=green!50!black, fill=green!8},
+  grp/.style={cond, draw=linkColor, fill=blue!5},
+  lane/.style={rounded corners=6pt, fill=gray!4, draw=gray!40},
+  lanetitle/.style={anchor=north west, font=\fontsize{9bp}{11bp}\selectfont\bfseries, text=linkColor},
+  arr/.style={->, thick, linkColor}
+]
+  % Hai làn
+  \draw[lane] (0.0, 5.0) rectangle (15.4, 10.1);
+  \draw[lane] (0.0, 0.0) rectangle (15.4, 4.7);
+  \node[lanetitle] at (0.15, 10.05) {Tầng 1 --- Gắn cờ cho từng lượt đặt (Kỹ năng 1 + Kỹ năng 4)};
+  \node[lanetitle] at (0.15, 4.65) {Tầng 2 --- Chính sách theo nhóm khách (Kỹ năng 2 + Kỹ năng 4)};
+
+  % Tầng 1
+  \node[src] (bk) at (1.7, 7.2) {\textbf{Lượt đặt mới}\\đối chiếu luật và xác suất hủy};
+  \node[red] (rd) at (6.7, 8.15)
+    {\textbf{Cờ đỏ}\\L20: từng hủy, đặt trước $\ge$14 ngày (hủy 95,2\%)\\
+     L09, L08: Online TA/Aviation, không yêu cầu đặc biệt (74,3\%; 66,7\%)};
+  \node[green] (gr) at (6.7, 5.95) {\textbf{Cờ xanh}\\L02: đặt trước $\le$13 ngày (hủy 12,0\%)};
+  \node[act] (a1) at (12.9, 8.15) {Nhắc xác nhận trước ngày đến hoặc yêu cầu đặt cọc một phần};
+  \node[act] (a2) at (12.9, 5.95)  {Không cần can thiệp};
+  \draw[arr] (bk.east) -- (rd.west);
+  \draw[arr] (bk.east) -- (gr.west);
+  \draw[arr] (rd) -- (a1);
+  \draw[arr] (gr) -- (a2);
+
+  % Tầng 2
+  \node[src] (nh) at (1.7, 2.0) {\textbf{Nhóm khách}\\theo hồ sơ cụm và luật};
+  \node[grp] (g1) at (6.7, 3.4) {\textbf{L01 + cụm C4:} lô phòng đại lý đặt theo đoàn, \texttt{Non Refund} (hủy 99,4\%; C4 hủy 64,6\%)};
+  \node[grp] (g2) at (6.7, 2.0) {\textbf{Cụm C2:} Online TA giá cao (ADR 188~EUR, hủy 40,2\%)};
+  \node[grp] (g3) at (6.7, 0.75) {\textbf{L03:} Direct, Corporate, Offline (hủy 18,5\%)};
+  \node[act] (b1) at (12.9, 3.4)  {Hợp đồng giữ phòng theo đoàn, có ngày chốt danh sách};
+  \node[act] (b2) at (12.9, 2.0)  {Chuyển dịch sang kênh đặt trực tiếp};
+  \node[act] (b3) at (12.9, 0.75) {Duy trì chính sách khách thân thiết};
+  \foreach \g in {g1,g2,g3} \draw[arr] (nh.east) -- (\g.west);
+  \draw[arr] (g1) -- (b1);
+  \draw[arr] (g2) -- (b2);
+  \draw[arr] (g3) -- (b3);
+\end{tikzpicture}
+\caption{Hệ thống khuyến nghị hai tầng: gắn cờ từng lượt đặt và chính sách theo nhóm khách, kèm tỷ lệ hủy trên tập huấn luyện}
+\label{fig:ch04_hai_tang}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả thiết kế từ \bangref{tab:ch04_kn4_8luat} và hồ sơ cụm ở \mucref{sec:ch04_phan_khuc}.
+\end{figure}
 
 \textbf{Hạn chế kỹ thuật cần lưu ý:} Đối với luật L19 (0/1.283 lượt hủy trên tập huấn luyện và 0/600 trên tập kiểm tra; toàn bộ 7.408 lượt có yêu cầu chỗ đỗ xe đều có tỷ lệ hủy đúng bằng 0,0\%), mức chênh lệch tuyệt đối 0\% này gợi ý khả năng biến \texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces} bị cập nhật tại thời điểm nhận phòng tương tự \texttt{booking\_\allowbreak changes} (suy luận). Vì vậy, nhóm không đưa L19 vào bảng khuyến nghị hành động trước khi xác minh lại cơ chế ghi nhận biến tại hệ thống PMS gốc \parencite{antonio2019hotel}.
 
@@ -1189,13 +1246,65 @@ Tổng hợp kết quả bảy kỹ năng đã triển khai cho thấy mức đ�
 
 \subsection{Sự liên kết xuyên suốt giữa bảy kỹ năng và ý nghĩa quản trị}
 
-Ưu điểm chính của thiết kế đa kỹ năng là khả năng \textbf{bổ trợ giải thích chéo} giữa các mô hình độc lập --- điều mà một mô hình đơn lẻ không thể cung cấp:
-\begin{enumerate}
-  \item \textbf{Kỹ năng 4 làm rõ cơ chế cho Kỹ năng 1, 2 và 3:} Phát hiện 92,3\% lượt \texttt{Non Refund} là các cụm $\ge 10$ dòng giống hệt không chỉ giải thích nút gốc của Cây quyết định (Kỹ năng~1), mà còn lý giải vì sao cụm C4 có tỷ lệ hủy giảm từ 64,6\% xuống 40,1\% khi loại \texttt{Non Refund} (Kỹ năng~2) và vì sao các tháng có tỷ lệ hủy cao của City Hotel đồng biến ở mức vừa với tỷ trọng \texttt{Non Refund} trên Looker Studio (Kỹ năng~3).
-  \item \textbf{Kỹ năng 3 giải thích giới hạn tuyến tính của Kỹ năng 5:} Hiện tượng đảo chiều giá phòng ADR vào tháng 7--8 trên Looker Studio (Resort tăng lên 207,35~EUR, cao hơn City Hotel gần 68~EUR dù thấp hơn 20--45~EUR suốt 10 tháng còn lại) lý giải trực quan vì sao mô hình OLS không có tương tác chỉ đạt $R^2 = 0{,}541$ với phần dư dạng phễu, trong khi Random Forest nắm bắt tương tác \texttt{hotel} $\times$ \texttt{tháng} đã nâng $R^2$ lên 0,648 (giảm RMSE 12,4\%).
-  \item \textbf{Kỹ năng 6 và Kỹ năng 7 kiểm định ranh giới áp dụng và kiểm soát nhiễu:} Phân tích mối liên hệ ở Kỹ năng~7 xác nhận độc lập ba biến rò rỉ và tác động gây nhiễu của \texttt{Non Refund} lên \texttt{PRT} và \texttt{Groups}; đồng thời khảo sát người Việt ở Kỹ năng~6 cho thấy hành vi đặt sát ngày (84,0\% $\le 7$ ngày) và mức coi trọng hủy miễn phí (4,54/5), giúp hiệu chỉnh ranh giới khi chuyển giao khuyến nghị sang thị trường nội địa.
-  \item \textbf{Kết hợp hai tầng quyết định vận hành:} Tầng vi mô sử dụng xác suất dự báo (Kỹ năng~1) và cờ luật (Kỹ năng~4) để can thiệp ngay khi phát sinh lượt đặt rủi ro; tầng vĩ mô sử dụng sáu nhóm hồ sơ hành vi lượt đặt phòng (Kỹ năng~2), nhịp cầu mùa vụ (Kỹ năng~3), độ nhạy giá theo hạng phòng/mùa (Kỹ năng~5) và đặc thù hành vi tự khai trong mẫu khảo sát (Kỹ năng~6) để đề xuất hợp đồng giữ phòng theo đoàn, chính sách giữ chỗ cho nhóm giá cao và biểu giá linh hoạt.
-\end{enumerate}
+Ưu điểm chính của thiết kế đa kỹ năng là các mô hình độc lập \textbf{giải thích chéo} cho nhau, điều mà một mô hình đơn lẻ không làm được (\hinhref{fig:ch04_lien_ket}).
+
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
+\centering
+\renewcommand{\baselinestretch}{1.0}\selectfont
+\begin{tikzpicture}[
+  x=1cm, y=1cm, >=stealth,
+  font=\fontsize{9bp}{11bp}\selectfont,
+  kn/.style={thick, rounded corners=4pt, minimum width=3.0cm, minimum height=1.2cm,
+             text width=2.8cm, align=center, inner sep=3pt, draw=linkColor, fill=gray!7},
+  hub/.style={kn, fill=orange!12, draw=orange!70!black, very thick},
+  ev/.style={draw=gray!55, dashed, rounded corners=3pt, fill=white, minimum height=1.0cm,
+             text width=3.2cm, align=center, inner sep=3pt,
+             font=\fontsize{8bp}{9.5bp}\selectfont},
+  arr/.style={->, thick, linkColor}
+]
+  % Nguồn giải thích (trái)
+  \node[kn]  (k7) at (1.9, 10.0) {\textbf{Kỹ năng 7}\\Mối liên hệ (AI)};
+  \node[hub] (k4) at (1.9, 6.4)  {\textbf{Kỹ năng 4}\\Luật NẾU\ldots{} THÌ\ldots{} và \texttt{Non Refund}};
+  \node[kn, draw=teal!75!black, fill=teal!7] (k6) at (1.9, 2.5) {\textbf{Kỹ năng 6}\\Khảo sát người Việt};
+  % Bằng chứng (giữa)
+  \node[ev] (e7) at (5.9, 10.0) {Xác nhận 3 biến rò rỉ và nhiễu của \texttt{Non Refund} lên PRT, Groups};
+  \node[ev] (e1) at (5.9, 8.4)  {92,3\% lượt \texttt{Non Refund} là cụm $\ge$10 dòng giống hệt};
+  \node[ev] (e2) at (5.9, 6.4)  {Cụm C4: hủy 64,6\% $\rightarrow$ 40,1\% khi bỏ \texttt{Non Refund}};
+  \node[ev] (e3) at (5.9, 4.4)  {Tỷ lệ hủy theo tháng tương quan $\approx$0,43 với \texttt{Non Refund}};
+  \node[ev] (e6) at (5.9, 2.5)  {84,0\% đặt trước $\le$7 ngày; coi trọng hủy miễn phí 4,54/5};
+  % Kỹ năng được giải thích (phải)
+  \node[kn] (k1) at (9.6, 8.4) {\textbf{Kỹ năng 1}\\Nút gốc cây quyết định};
+  \node[kn] (k2) at (9.6, 6.4) {\textbf{Kỹ năng 2}\\Sáu nhóm $k$-Means};
+  \node[kn] (k3) at (9.6, 4.4) {\textbf{Kỹ năng 3}\\Dashboard xu hướng};
+  \node[ev] (e5) at (13.3, 4.4) {ADR đảo chiều tháng 7--8 $\Rightarrow$ OLS $R^2$ 0,541; RF 0,648};
+  \node[kn] (k5) at (13.3, 6.4) {\textbf{Kỹ năng 5}\\Hồi quy giá ADR};
+  \node[kn, draw=gray!60!black, fill=yellow!10, minimum width=6.8cm, text width=6.6cm] (vn) at (11.45, 2.5)
+    {Hiệu chỉnh ngưỡng khuyến nghị khi áp dụng cho khách sạn Việt Nam (ví dụ ngưỡng đặt trước 13,5 ngày của cây)};
+
+  % Mũi tên
+  \draw[arr] (k7) -- (e7);
+  \draw[arr] (e7.east) -| (k1.north);
+  \draw[arr] (k4.east) -- (e1.west);
+  \draw[arr] (k4.east) -- (e2.west);
+  \draw[arr] (k4.east) -- (e3.west);
+  \draw[arr] (e1) -- (k1);
+  \draw[arr] (e2) -- (k2);
+  \draw[arr] (e3) -- (k3);
+  \draw[arr] (k3) -- (e5);
+  \draw[arr] (e5) -- (k5);
+  \draw[arr] (k6) -- (e6);
+  \draw[arr] (e6) -- (vn);
+  % Chú thích
+  \node[font=\fontsize{8bp}{9.5bp}\selectfont, text=gray!40!black, anchor=north west, text width=14.5cm]
+    at (0.4, 1.6) {Ô viền đứt: bằng chứng định lượng cho từng mối liên kết; mũi tên đọc là ``giải thích cho''.};
+\end{tikzpicture}
+\caption{Liên kết giải thích chéo giữa bảy kỹ năng và bằng chứng định lượng của từng liên kết}
+\label{fig:ch04_lien_ket}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả thiết kế.
+\end{figure}
+
+Kỹ năng~4 giữ vai trò trung tâm: phát hiện về \texttt{Non Refund} cùng lúc giải thích nút gốc của cây quyết định (Kỹ năng~1), tỷ lệ hủy cao của cụm C4 (Kỹ năng~2) và các tháng hủy cao của City Hotel (Kỹ năng~3). Hiện tượng đảo chiều ADR tháng 7--8 ở Kỹ năng~3 giải thích vì sao OLS không có biến tương tác chỉ đạt $R^2 = 0{,}541$ với phần dư dạng phễu, còn Random Forest nắm được tương tác \texttt{hotel} $\times$ \texttt{tháng} nên đạt 0,648 (giảm RMSE 12,4\%). Kỹ năng~7 xác nhận độc lập các biến rò rỉ, còn Kỹ năng~6 cho thấy người Việt đặt phòng sát ngày hơn hẳn, nên các ngưỡng học từ dữ liệu Bồ Đào Nha cần hiệu chỉnh khi áp dụng trong nước (mục tiếp theo). Cuối cùng, kết quả các kỹ năng ghép thành hệ thống quyết định hai tầng (\hinhref{fig:ch04_hai_tang}): tầng từng lượt đặt dùng Kỹ năng~1 và~4; tầng nhóm khách dùng Kỹ năng~2, 3, 5 và~6.
 
 \subsection{Đối chiếu xu hướng giữa khảo sát người Việt và dữ liệu Bồ Đào Nha}
 

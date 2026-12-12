@@ -70,11 +70,64 @@ Quy trình nghiên cứu được thiết kế theo cấu trúc khép kín gồm
 
 \section{Nguồn dữ liệu và đặc trưng của tệp dữ liệu dùng chung}\label{sec:ch03_du_lieu}
 
-Nghiên cứu sử dụng hai nguồn dữ liệu bổ trợ nhau về không gian và thời gian:
+Nghiên cứu sử dụng hai nguồn dữ liệu bổ trợ nhau về không gian và thời gian (\hinhref{fig:ch03_nguon_du_lieu}):
 \begin{enumerate}
-  \item \textbf{Nguồn thứ cấp chính (\textit{Hotel Booking Demand}):} Công bố khoa học gốc của \textcite{antonio2019hotel} trên tạp chí \textit{Data in Brief}, tải từ nền tảng Kaggle (\url{https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand}) theo giấy phép mở \textbf{Creative Commons Attribution 4.0 (CC BY 4.0)}. Tập dữ liệu gốc gồm \textbf{119.390 lượt đặt phòng} với \textbf{32 thuộc tính} (16,9~MB) trích từ hệ thống quản lý khách sạn (PMS) của hai cơ sở lưu trú tại Bồ Đào Nha --- \textit{City Hotel} (khu vực đô thị Lisbon) và \textit{Resort Hotel} (khu nghỉ dưỡng ven biển Algarve) --- cho các ngày nhận phòng từ \textbf{01/07/2015 đến 31/08/2017} (26 tháng). Theo mô tả của nhóm tác giả gốc, mọi trường định danh cơ sở và khách hàng đều đã bị xóa; mã đại lý, mã công ty và mã loại phòng được mã hóa nhằm bảo vệ quyền riêng tư.
-  \item \textbf{Nguồn sơ cấp bổ sung (Khảo sát người Việt):} Nhằm khắc phục hạn chế dữ liệu lịch sử trước đại dịch ở thị trường châu Âu \parencite{silvestre2026navigating}, nhóm thiết kế bảng khảo sát ẩn danh 14 câu hỏi trên Google Forms (chi tiết ở \mucref{sec:ch03_khao_sat}). Hai nguồn dữ liệu \textbf{chỉ đối chiếu ở cấp độ xu hướng hành vi}, không ghép chung thành một bảng huấn luyện do khác biệt về phương pháp thu thập (dữ liệu giao dịch hệ thống so với hành vi tự khai).
+  \item \textbf{Nguồn thứ cấp chính (\textit{Hotel Booking Demand}):} công bố gốc của \textcite{antonio2019hotel} trên tạp chí \textit{Data in Brief}, tải từ Kaggle (\url{https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand}) theo giấy phép \textbf{Creative Commons Attribution 4.0 (CC BY 4.0)}. Dữ liệu (16,9~MB) trích từ hệ thống quản lý khách sạn (PMS) của hai cơ sở tại Bồ Đào Nha. Theo nhóm tác giả gốc, mọi trường định danh cơ sở và khách hàng đã bị xóa; mã đại lý, mã công ty và mã loại phòng được mã hóa.
+  \item \textbf{Nguồn sơ cấp bổ sung (khảo sát người Việt):} nhằm khắc phục hạn chế của dữ liệu lịch sử trước đại dịch ở thị trường châu Âu \parencite{silvestre2026navigating}, nhóm thiết kế bảng khảo sát ẩn danh trên Google Forms (\mucref{sec:ch03_khao_sat}). Hai nguồn \textbf{chỉ đối chiếu ở cấp độ xu hướng hành vi}, không ghép chung thành một bảng huấn luyện do khác phương pháp thu thập (dữ liệu giao dịch hệ thống so với hành vi tự khai).
 \end{enumerate}
+
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
+\centering
+\renewcommand{\baselinestretch}{1.0}\selectfont
+\begin{tikzpicture}[
+  x=1cm, y=1cm, >=stealth,
+  font=\fontsize{8.5bp}{10.5bp}\selectfont,
+  lbl/.style={thick, rounded corners=4pt, align=left, inner sep=4pt},
+  arr/.style={->, thick, linkColor}
+]
+  % x = 0.5 + (năm - 2015) * 1.15
+  % Trục thời gian
+  \draw[->, thick, gray!60!black] (0.3,0) -- (14.9,0);
+  \foreach \y in {2015,...,2027} {
+    \draw[gray!60!black] ({0.5+(\y-2015)*1.15},0.08) -- ({0.5+(\y-2015)*1.15},-0.08);
+    \node[below, font=\fontsize{8bp}{9bp}\selectfont, text=gray!40!black] at ({0.5+(\y-2015)*1.15},-0.08) {\y};
+  }
+  % COVID
+  \fill[red!10] ({0.5+5*1.15},0.12) rectangle ({0.5+7*1.15},0.95);
+  \node[font=\fontsize{8bp}{9.5bp}\selectfont, text=red!50!black, align=center] at ({0.5+6*1.15},0.53) {Đại dịch\\COVID-19};
+  % Dữ liệu thứ cấp
+  \fill[linkColor] ({0.5+0.5*1.15},0.12) rectangle ({0.5+2.67*1.15},0.42);
+  \node[lbl, draw=linkColor, fill=blue!6, anchor=south west, text width=5.0cm] (hb) at (0.3,1.25)
+    {\textbf{Dữ liệu thứ cấp:}\\\textbf{\textit{Hotel Booking Demand}}\\
+     Nhận phòng 07/2015--08/2017 (26 tháng)\\
+     119.390 lượt, 32 thuộc tính; City Hotel (Lisbon), Resort Hotel (Algarve)};
+  \draw[linkColor, thick] ({0.5+1.6*1.15},0.42) -- ({0.5+1.6*1.15},1.25);
+  % Công bố 2019
+  \fill[orange!80!black] ({0.5+4*1.15},0.27) circle (0.09);
+  \node[lbl, draw=orange!70!black, fill=orange!8, anchor=south, text width=2.7cm, align=center] (cb) at (7.25, 1.25)
+    {Công bố dữ liệu (\textit{Data in Brief}, 2019), giấy phép CC BY 4.0};
+  \draw[orange!70!black, thick] ({0.5+4*1.15},0.36) -- ({0.5+4*1.15},0.95) -- (cb.south west |- 0,0.95) -- (cb.south west);
+  % Khảo sát 2026
+  \fill[teal!70!black] ({0.5+11.92*1.15},0.27) circle (0.11);
+  \node[lbl, draw=teal!75!black, fill=teal!7, anchor=south east, text width=4.9cm] (ks) at (14.9,1.25)
+    {\textbf{Dữ liệu sơ cấp: khảo sát người Việt}\\
+     Google Forms ẩn danh 14 câu, tháng 12/2026\\
+     113 phản hồi; 81 người đủ điều kiện phân tích};
+  \draw[teal!75!black, thick] ({0.5+11.92*1.15},0.38) -- ({0.5+11.92*1.15},1.25);
+  % Hai tệp phân tích
+  \node[lbl, draw=linkColor, fill=gray!6, anchor=north west, text width=6.2cm] (cl) at (0.3,-0.75)
+    {\texttt{hotel\_bookings\_clean.csv}: 119.203 dòng, 35 cột (17,3~MB)\\ $\rightarrow$ dùng chung cho Kỹ năng 1--5 và 7};
+  \node[lbl, draw=teal!75!black, fill=white, anchor=north east, text width=4.9cm] (an) at (14.9,-0.75)
+    {\texttt{phan\_hoi\_an\_danh.csv}: mã R001--R113\\ $\rightarrow$ dùng cho Kỹ năng 6 và 7};
+  \draw[<->, dashed, thick, gray!60!black] (cl.east) -- node[above, font=\fontsize{8bp}{9.5bp}\selectfont, text=gray!30!black, align=center]
+     {chỉ đối chiếu xu hướng,\\không ghép thành một bảng} (an.west);
+\end{tikzpicture}
+\caption{Dòng thời gian và đặc trưng của hai nguồn dữ liệu sử dụng trong đề tài}
+\label{fig:ch03_nguon_du_lieu}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả thiết kế trên cơ sở dữ liệu của \textcite{antonio2019hotel} và khảo sát của nhóm.
+\end{figure}
+
 
 Sau bước làm sạch thống nhất (\mucref{sec:ch03_tien_xu_ly}), toàn bộ năm kỹ năng đầu tiên sử dụng chung một tệp chuẩn duy nhất là \texttt{98\_\allowbreak data/\allowbreak hotel\_\allowbreak bookings\_\allowbreak clean.csv} gồm \textbf{119.203 dòng, 35 cột} (17,3~MB, mã hóa UTF-8, phân cách dấu phẩy, ngày theo chuẩn \texttt{YYYY-MM-DD}). Sáu cột dẫn xuất tạo thêm gồm: \texttt{arrival\_\allowbreak month\_\allowbreak num} (tháng 1--12), \texttt{arrival\_\allowbreak date} (ngày đến hợp nhất cho Looker Studio), \texttt{season} (bốn mùa \texttt{Xuan}: 3--5, \texttt{He}: 6--8, \texttt{Thu}: 9--11, \texttt{Dong}: 12--2), \texttt{total\_\allowbreak nights} (tổng số đêm cuối tuần và ngày thường), \texttt{total\_\allowbreak guests} (tổng người lớn, trẻ em, em bé) và \texttt{revenue\_\allowbreak est} (doanh thu phòng ước tính $= \texttt{adr} \times \texttt{total\_\allowbreak nights}$). Toàn bộ cấu trúc 32 thuộc tính gốc cùng 6 thuộc tính dẫn xuất và thống kê mô tả phân bố chín biến định lượng đã được đặc tả tại \bangref{tab:ch2-cau-truc-32-thuoc-tinh} và \bangref{tab:ch2-thong-ke-mo-ta-bien-so} (Chương~2).
 
@@ -221,9 +274,9 @@ Do phương pháp chia phân tầng ngẫu nhiên 70/30 là \textbf{đánh giá 
 
 \textbf{Quy ước đơn vị phân tích:} Do bộ dữ liệu PMS không chứa mã định danh khách hàng riêng biệt nên không thể gộp nhiều lượt đặt của cùng một cá nhân. Vì vậy, thuật toán $k$-Means thực chất \textbf{phân nhóm ở đơn vị lượt đặt phòng theo đặc trưng hành vi} (tạo thành các nhóm hồ sơ lượt đặt phòng); cách gọi ``phân khúc khách hàng'' theo tên đề tài được hiểu thống nhất là các nhóm hồ sơ hành vi lượt đặt phòng này.
 
-Quy trình gom nhóm \texttt{02\_\allowbreak gomnhom/\allowbreak workflow/\allowbreak gomnhom.knwf} sử dụng thuật toán $k$-Means trên \textbf{5 biến định lượng hành vi}: \texttt{lead\_\allowbreak time}, \texttt{adr}, \texttt{total\_\allowbreak of\_\allowbreak special\_\allowbreak requests}, \texttt{total\_\allowbreak nights} và \texttt{total\_\allowbreak guests}. Luồng xử lý gồm: \textit{CSV Reader} $\rightarrow$ \textit{Column Filter} (giữ 5 biến gom nhóm và 5 biến mô tả) $\rightarrow$ \textit{Row Filter} lọc \texttt{adr} $> 0$ (còn \textbf{117.393 lượt}, đồng thời loại ngoại lai 55 khách và toàn bộ 645 lượt 0 đêm) $\rightarrow$ \textit{Rule Engine} + \textit{Column Renamer} tạo chỉ báo nhị phân \texttt{la\_\allowbreak city} $\rightarrow$ \textit{Normalizer} chuẩn hóa \textbf{$z$-score} cho 5 biến số (bắt buộc do thang đo \texttt{lead\_\allowbreak time} 0--709 ngày (sau khi lọc \texttt{adr} $> 0$) chênh lệch lớn so với số yêu cầu đặc biệt 0--5) $\rightarrow$ bốn nhánh \textit{k-Means} với $k \in \{3, 4, 5, 6\}$ (\textit{Random initialization}, \texttt{seed = 42}, tối đa 99 vòng).
+Quy trình gom nhóm \texttt{02\_\allowbreak gomnhom/\allowbreak workflow/\allowbreak gomnhom.knwf} sử dụng thuật toán $k$-Means trên \textbf{5 biến định lượng hành vi}: \texttt{lead\_\allowbreak time}, \texttt{adr}, \texttt{total\_\allowbreak of\_\allowbreak special\_\allowbreak requests}, \texttt{total\_\allowbreak nights} và \texttt{total\_\allowbreak guests} (sơ đồ các nút ở \hinhref{fig:ch04_kn2_workflow}, cấu hình từng nút ở \phulucref{app:cau_hinh_knime}). Dữ liệu được lọc \texttt{adr} $> 0$ (còn \textbf{117.393 lượt}, đồng thời loại ngoại lai 55 khách và toàn bộ 645 lượt 0 đêm), chuẩn hóa \textbf{$z$-score} cho 5 biến (bắt buộc vì \texttt{lead\_\allowbreak time} 0--709 ngày chênh lệch lớn so với số yêu cầu đặc biệt 0--5), rồi chạy bốn nhánh \textit{k-Means} với $k \in \{3, 4, 5, 6\}$ (\textit{Random initialization}, \texttt{seed = 42}, tối đa 99 vòng).
 
-Để chọn $k$, mỗi nhánh nối qua \textit{Row Sampler} (10.000 lượt ngẫu nhiên, \texttt{seed = 42}) $\rightarrow$ \textit{Silhouette Coefficient}, đồng thời đối chiếu bằng kịch bản \texttt{chon\_\allowbreak k\_\allowbreak sklearn.py} (\texttt{k-means++}, \texttt{n\_\allowbreak init = 10}, $k = 2\text{--}8$) tính cả SSE và Silhouette. Bên cạnh đó, nhóm bổ sung kịch bản \texttt{kiem\_\allowbreak dinh\_\allowbreak on\_\allowbreak dinh\_\allowbreak cum.py} kiểm tra độ ổn định nghiệm cụm $k = 6$ qua năm hạt giống ngẫu nhiên khác nhau (\texttt{seed} $\in \{42, 7, 123, 2024, 999\}$) bằng chỉ số Adjusted Rand Index (ARI) và đo tỷ lệ quan sát có hệ số Silhouette âm theo từng nhóm để lượng hóa mức độ chồng lấn ranh giới cụm. Sau khi chốt $k = 6$, hai nút \textit{Denormalizer} đưa tâm cụm và bảng dữ liệu về đơn vị gốc; nút \textit{GroupBy} (nâng \textit{Maximum unique values per group} từ 10.000 lên 100.000 để không bị trống trung vị) và hai nút \textit{Pivoting} lập hồ sơ cụm theo \texttt{market\_\allowbreak segment} và \texttt{deposit\_\allowbreak type}. Hai nhánh kiểm chứng bổ sung trên KNIME tách riêng tỷ lệ hủy khi bỏ \texttt{Non Refund} (102.807 lượt) và ghép \texttt{country}, \texttt{is\_\allowbreak repeated\_\allowbreak guest} qua \textit{Joiner} theo RowID.
+Để chọn $k$, mỗi nhánh tính hệ số Silhouette trên mẫu 10.000 lượt ngẫu nhiên (\texttt{seed = 42}), đồng thời đối chiếu bằng kịch bản \texttt{chon\_\allowbreak k\_\allowbreak sklearn.py} (\texttt{k-means++}, \texttt{n\_\allowbreak init = 10}, $k = 2\text{--}8$) tính cả SSE và Silhouette. Bên cạnh đó, nhóm bổ sung kịch bản \texttt{kiem\_\allowbreak dinh\_\allowbreak on\_\allowbreak dinh\_\allowbreak cum.py} kiểm tra độ ổn định nghiệm cụm $k = 6$ qua năm hạt giống ngẫu nhiên khác nhau (\texttt{seed} $\in \{42, 7, 123, 2024, 999\}$) bằng chỉ số Adjusted Rand Index (ARI) và đo tỷ lệ quan sát có hệ số Silhouette âm theo từng nhóm để lượng hóa mức độ chồng lấn ranh giới cụm. Sau khi chốt $k = 6$, tâm cụm được đưa về đơn vị gốc và hồ sơ cụm được lập theo \texttt{market\_\allowbreak segment} và \texttt{deposit\_\allowbreak type}. Hai nhánh kiểm chứng bổ sung tách riêng tỷ lệ hủy khi bỏ \texttt{Non Refund} (102.807 lượt) và ghép thêm \texttt{country}, \texttt{is\_\allowbreak repeated\_\allowbreak guest} vào hồ sơ cụm.
 
 \subsection{Thiết kế bảng điều khiển xu hướng (Kỹ năng 3)}\label{sec:ch03_kn3}
 
@@ -260,11 +313,11 @@ Quy trình \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\all
 
 \subsection{Thiết kế bài toán hồi quy giá phòng ADR (Kỹ năng 5)}\label{sec:ch03_kn5}
 
-Quy trình \texttt{05\_\allowbreak hoiquy/\allowbreak workflow/\allowbreak hoiquy.knwf} dự đoán biến mục tiêu \texttt{adr} từ \textbf{8 biến đầu vào}: bốn biến định lượng (\texttt{lead\_\allowbreak time}, \texttt{total\_\allowbreak nights}, \texttt{adults}, \texttt{children}) và bốn biến định danh (\texttt{hotel}, \texttt{reserved\_\allowbreak room\_\allowbreak type}, \texttt{meal}, \texttt{arrival\_\allowbreak date\_\allowbreak month} dạng chuỗi để ước lượng riêng hệ số mùa vụ từng tháng). Thiết kế gồm ba nhánh chạy song song (chia 70/30 ngẫu nhiên, \texttt{seed = 42}):
+Quy trình \texttt{05\_\allowbreak hoiquy/\allowbreak workflow/\allowbreak hoiquy.knwf} dự đoán biến mục tiêu \texttt{adr} từ \textbf{8 biến đầu vào}: bốn biến định lượng (\texttt{lead\_\allowbreak time}, \texttt{total\_\allowbreak nights}, \texttt{adults}, \texttt{children}) và bốn biến định danh (\texttt{hotel}, \texttt{reserved\_\allowbreak room\_\allowbreak type}, \texttt{meal}, \texttt{arrival\_\allowbreak date\_\allowbreak month} dạng chuỗi để ước lượng riêng hệ số mùa vụ từng tháng). Thiết kế gồm ba nhánh chạy song song (chia 70/30 ngẫu nhiên, \texttt{seed = 42}; sơ đồ các nút ở \hinhref{fig:ch04_kn5_workflow}, cấu hình từng nút ở \phulucref{app:cau_hinh_knime}):
 \begin{enumerate}
-  \item \textbf{Nhánh tuyến tính chính:} Lọc \texttt{adr} $> 0$, \texttt{total\_\allowbreak nights} $> 0$, \texttt{is\_\allowbreak canceled = 0} và loại phòng $\neq$ \texttt{L} (73.383 dòng $\rightarrow$ 51.368 huấn luyện / 22.015 kiểm tra) $\rightarrow$ \textit{Linear Regression Learner} $\rightarrow$ \textit{Regression Predictor} $\rightarrow$ \textit{Numeric Scorer} ($R^2$, $R^2_{\text{adj}}$, RMSE, MAE, MSD, MAPE) $\rightarrow$ \textit{Math Formula} tính phần dư và vẽ \textit{Scatter Plot} trên mẫu 10.000 lượt kiểm tra.
-  \item \textbf{Nhánh phi tuyến mở rộng:} Thay thế nút \textit{Random Forest Learner (Regression)} (phát hiện sự cố trống bảng OOB ở KNIME 5.12) bằng nút \textit{Tree Ensemble Learner (Regression)} cấu hình thủ công chuẩn Random Forest (100 cây, \textit{bootstrap} có hoàn lại tỷ lệ 1,0, chọn $\sqrt{p}$ biến khác nhau mỗi nút, \texttt{seed = 42}) trên đúng tập chia 51.368 / 22.015.
-  \item \textbf{Nhánh đối chứng:} Bỏ điều kiện \texttt{is\_\allowbreak canceled = 0} (giữ tất cả 117.387 lượt $\rightarrow$ 82.170 / 35.217) chạy lại \textit{Linear Regression Learner} nhằm kiểm định độ bền vững dấu và độ lớn hệ số trước quyết định lọc lượt hủy.
+  \item \textbf{Nhánh tuyến tính chính:} Lọc \texttt{adr} $> 0$, \texttt{total\_\allowbreak nights} $> 0$, \texttt{is\_\allowbreak canceled = 0} và loại phòng $\neq$ \texttt{L} (73.383 dòng $\rightarrow$ 51.368 huấn luyện / 22.015 kiểm tra), huấn luyện hồi quy tuyến tính, đánh giá bằng $R^2$, $R^2_{\text{adj}}$, RMSE, MAE, MSD, MAPE và vẽ phần dư trên mẫu 10.000 lượt kiểm tra.
+  \item \textbf{Nhánh phi tuyến mở rộng:} Random Forest (100 cây, \textit{bootstrap} có hoàn lại tỷ lệ 1,0, chọn $\sqrt{p}$ biến mỗi nút, \texttt{seed = 42}) trên đúng tập chia 51.368 / 22.015, dựng bằng nút \textit{Tree Ensemble Learner (Regression)} vì nút \textit{Random Forest Learner (Regression)} bị trống bảng OOB ở KNIME 5.12.
+  \item \textbf{Nhánh đối chứng:} Bỏ điều kiện \texttt{is\_\allowbreak canceled = 0} (giữ tất cả 117.387 lượt $\rightarrow$ 82.170 / 35.217) chạy lại hồi quy tuyến tính nhằm kiểm định độ bền vững dấu và độ lớn hệ số trước quyết định lọc lượt hủy.
   \item \textbf{Kiểm định bổ sung bằng Python (\texttt{kiem\_\allowbreak dinh\_\allowbreak bo\_\allowbreak sung\_\allowbreak kn5.py}):} Vì phần dư tuyến tính có hiện tượng phương sai sai số thay đổi (\textit{heteroscedasticity}) và cách chia ngẫu nhiên 70/30 mang tính đánh giá nội bộ, nhóm tính thêm sai số chuẩn vững HC3 cho toàn bộ 26 biến dự đoán OLS và thực hiện kiểm định chia theo trình tự thời gian (huấn luyện 2015--2016, kiểm tra 2017).
 \end{enumerate}
 
@@ -335,7 +388,7 @@ Mẫu số được quy ước thống nhất: câu 1--3 tính trên 113 ngườ
 
 \section{Phương pháp thiết kế và kiểm chứng câu lệnh AI}\label{sec:ch03_prompt}
 
-Để bảo đảm tính nhất quán, hạn chế hiện tượng ảo giác số liệu của mô hình ngôn ngữ lớn \parencite{dwivedi2024leveraging, sop2024what} và đáp ứng yêu cầu chuẩn hóa lệnh phân tích của giảng viên, toàn bộ các câu lệnh (\textit{prompt}) dùng trong đề tài được thiết kế theo \textbf{khung sáu thành phần chuẩn} đã hệ thống hóa tại \bangref{tab:ch2-khung-prompt-6-thanh-phan} (Chương~2): (1) \textbf{Vai trò} chuyên môn; (2) \textbf{Ngữ cảnh} đề tài; (3) \textbf{Tài liệu / Dữ liệu đầu vào} mô tả rõ cột và kiểu dữ liệu; (4) \textbf{Nhiệm vụ cụ thể}; (5) \textbf{Định dạng đầu ra} kèm ví dụ mẫu (\textit{few-shot}); và (6) \textbf{Ràng buộc kiểm chứng} (cấm bịa số liệu, yêu cầu nêu chuỗi suy luận ngắn, đánh dấu tách biệt phần suy luận với số đếm trực tiếp và nhắc phân biệt tương quan với nhân~quả).
+Để bảo đảm tính nhất quán, hạn chế hiện tượng ảo giác số liệu của mô hình ngôn ngữ lớn \parencite{dwivedi2024leveraging, sop2024what} và đáp ứng yêu cầu chuẩn hóa lệnh phân tích của giảng viên, toàn bộ các câu lệnh (\textit{prompt}) dùng trong đề tài được thiết kế theo \textbf{khung sáu thành phần chuẩn} đã hệ thống hóa tại \bangref{tab:ch2-khung-prompt-6-thanh-phan} (Chương~2), minh họa bằng khung mẫu ở cuối mục này.
 
 Mỗi phiên tương tác tạo ra kết quả hoặc mã nguồn chính đều được lưu nguyên văn kèm công cụ, phiên bản, ngày thực hiện và ghi chú kiểm chứng độc lập trong thư mục \texttt{prompts/} của từng kỹ năng, và tập hợp đầy đủ tại \phulucref{app:minh_chung}. Hình thức chuẩn hóa của một câu lệnh điển hình (trích từ nhóm lệnh hướng dẫn và kiểm chứng KNIME của đề tài) được minh họa trong khung dưới đây:
 
@@ -392,17 +445,52 @@ Về nguyên tắc \textbf{chia sẻ dữ liệu an toàn}: nhóm chỉ lưu hà
 
 \section{Cam kết đạo đức nghiên cứu}\label{sec:ch03_dao_duc}
 
-Toàn bộ quá trình thu thập, xử lý, phân tích dữ liệu và ứng dụng trí tuệ nhân tạo trong đề tài tuân thủ nghiêm ngặt chín nguyên tắc đạo đức khoa học:
-\begin{enumerate}
-  \item \textbf{Nguồn gốc và giấy phép dữ liệu minh bạch:} Bộ dữ liệu thứ cấp \textit{Hotel Booking Demand} \parencite{antonio2019hotel} được tải công khai từ Kaggle theo giấy phép mở CC BY 4.0; nhóm trích dẫn đầy đủ tác giả gốc và mô tả minh bạch toàn bộ 10 bước chỉnh sửa tại \mucref{sec:ch03_tien_xu_ly}.
-  \item \textbf{Không sử dụng dữ liệu cá nhân nhạy cảm và không tái định danh:} Mọi thông tin định danh khách sạn và khách hàng đều đã được xóa/mã hóa từ nguồn. Ý thức rõ rủi ro tái định danh khi kết hợp nhiều trường phụ trong dữ liệu ẩn danh \parencite{gadotti2024anonymization}, nhóm cam kết không ghép nối thêm nguồn dữ liệu cá nhân bên ngoài và chỉ khai thác các thuộc tính như quốc gia, ngày đến, số khách ở mức tổng hợp thống kê.
-  \item \textbf{Kiểm soát rò rỉ nhãn và trung thực học thuật:} Các trường rò rỉ trực tiếp (\texttt{reservation\_\allowbreak status}, \texttt{assigned\_\allowbreak room\_\allowbreak type}) được loại trừ có hệ thống; mọi giới hạn, sự cố kỹ thuật (như lỗi bảng OOB của KNIME 5.12 ở Kỹ năng~5) và dấu hiệu nghi ngờ rò rỉ (\texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces}) đều được trình bày minh bạch.
-  \item \textbf{Đạo đức khảo sát người tham gia:} Khảo sát Google Forms dành cho người từ 18 tuổi trở lên trên tinh thần tự nguyện, nêu mục đích học tập ngay đầu biểu mẫu, không thu email, không yêu cầu đăng nhập và xóa dấu thời gian trước khi phân tích.
-  \item \textbf{An toàn chia sẻ dữ liệu:} Kho GitHub và thư mục Google Drive chỉ phân quyền cho các thành viên nhóm; dữ liệu khảo sát thô chưa ẩn danh không công khai.
-  \item \textbf{Sử dụng AI sinh tạo có trách nhiệm và kiểm chứng:} Mọi đầu ra định lượng từ công cụ AI đều được nhóm kiểm chứng bằng tính toán độc lập, phân tách rõ phần suy luận với số đếm thực tế và công bố đầy đủ nhật ký câu lệnh tại \phulucref{app:minh_chung}.
-  \item \textbf{Minh bạch phạm vi khái quát:} Kết quả định lượng phản ánh hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 (trước đại dịch COVID-19) nên không suy diễn máy móc sang toàn bộ thị trường lưu trú Việt Nam hiện tại; đồng thời kết quả khảo sát mẫu thuận tiện chỉ phản ánh hành vi tự khai trong phạm vi mẫu thu thập.
-  \item \textbf{Tránh chọn lọc kết quả (\textit{cherry-picking}) và công bố đầy đủ kiểm định độ nhạy:} Nhóm công bố đồng thời cả kết quả chính thức trên công cụ trực quan lẫn các kịch bản kiểm định khắt khe hơn (loại bỏ bản ghi trùng lặp, chia tập theo trình tự thời gian 2015--2016 $\rightarrow$ 2017, sai số chuẩn vững HC3) cũng như các phép kiểm định khảo sát không đạt ý nghĩa thống kê ($p \ge 0{,}05$), bảo đảm cái nhìn khách quan về giới hạn hiệu năng mô hình.
-  \item \textbf{Quản lý vòng đời dữ liệu và lưu trữ hậu học phần:} Nhóm áp dụng nguyên tắc tối thiểu hóa dữ liệu (\textit{data minimization}), chỉ trích xuất các phản hồi của đợt thu thập dùng cho phân tích và chỉ lưu trữ tệp CSV đã xóa dấu thời gian cùng mã ẩn danh R001--R113 để giảng viên đối chiếu và thẩm định.
+Toàn bộ quá trình thu thập, xử lý, phân tích dữ liệu và ứng dụng trí tuệ nhân tạo trong đề tài tuân thủ chín nguyên tắc đạo đức khoa học (NT1--NT9). \hinhref{fig:ch03_dao_duc} cho thấy mỗi nguyên tắc được áp dụng ở bước nào của luồng dữ liệu.
+
+\begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
+\centering
+\renewcommand{\baselinestretch}{1.0}\selectfont
+\begin{tikzpicture}[
+  x=1cm, y=1cm, >=stealth,
+  font=\fontsize{8.5bp}{10.5bp}\selectfont,
+  st/.style={thick, rounded corners=4pt, inner sep=4pt,
+             draw=linkColor, fill=gray!6, anchor=north},
+  nt/.style={rounded corners=2pt, fill=linkColor, text=white, inner sep=2pt,
+             font=\fontsize{8bp}{9bp}\selectfont\bfseries},
+  arr/.style={->, very thick, linkColor}
+]
+  \foreach \i/\x/\t/\b/\n in {
+    1/1.5/{Thu thập}/{Kaggle CC BY 4.0, đã ẩn danh từ nguồn\\[2pt] Google Forms: $\ge$18 tuổi, tự nguyện, không thu email}/{NT1 \quad NT4},
+    2/4.6/{Ẩn danh hóa}/{Xóa dấu thời gian, gán mã R001--R113\\[2pt] Loại biến rò rỉ; không ghép dữ liệu ngoài}/{NT2 \quad NT3},
+    3/7.7/{Lưu trữ, chia sẻ}/{GitHub, Drive chỉ phân quyền cho nhóm\\[2pt] Dữ liệu thô không công khai}/{NT5 \quad NT9},
+    4/10.8/{Phân tích bằng AI}/{Gemini, Julius chỉ nhận tệp đã ẩn danh\\[2pt] Prompt sáu thành phần}/{NT6},
+    5/13.9/{Kiểm chứng}/{Python tính lại mọi số AI đưa ra\\[2pt] Công bố prompt và kiểm định độ nhạy}/{NT6 \quad NT8}}
+  {
+    \node[st] (s\i) at (\x, 4.0) {\parbox[t][3.05cm][t]{2.55cm}{\centering\textbf{\t}\\[4pt]\b}};
+    \node[nt] at (\x, 0.98) {\n};
+  }
+  \foreach \a/\b in {1/2,2/3,3/4,4/5} \draw[arr] (s\a.east |- 2.3,2.3) -- (s\b.west |- 2.3,2.3);
+  \node[draw=gray!60, dashed, rounded corners=3pt, fill=yellow!8, minimum width=15.15cm, text width=14.9cm,
+        align=center, inner sep=4pt] at (7.7, 0.05)
+    {\textbf{NT7 áp dụng cho mọi kết quả:} chỉ khái quát trong phạm vi hai khách sạn Bồ Đào Nha 2015--2017 và mẫu khảo sát thuận tiện};
+\end{tikzpicture}
+\caption{Chín nguyên tắc đạo đức (NT1--NT9) gắn với từng bước của luồng dữ liệu}
+\label{fig:ch03_dao_duc}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả thiết kế.
+\end{figure}
+
+Nội dung từng nguyên tắc:
+\begin{enumerate}[label=\textbf{NT\arabic*.}, leftmargin=*]
+  \item \textbf{Nguồn gốc và giấy phép minh bạch:} \textit{Hotel Booking Demand} \parencite{antonio2019hotel} tải từ Kaggle theo giấy phép CC BY 4.0; 10 bước chỉnh sửa dữ liệu được mô tả tại \mucref{sec:ch03_tien_xu_ly}.
+  \item \textbf{Không dùng dữ liệu cá nhân nhạy cảm, không tái định danh:} thông tin định danh đã được xóa hoặc mã hóa từ nguồn. Do rủi ro tái định danh khi kết hợp nhiều trường phụ \parencite{gadotti2024anonymization}, nhóm không ghép thêm nguồn dữ liệu cá nhân bên ngoài và chỉ dùng quốc gia, ngày đến, số khách ở mức tổng hợp.
+  \item \textbf{Kiểm soát rò rỉ nhãn và trung thực học thuật:} loại các trường rò rỉ (\texttt{reservation\_\allowbreak status}, \texttt{assigned\_\allowbreak room\_\allowbreak type}); trình bày công khai các sự cố kỹ thuật (lỗi bảng OOB của KNIME 5.12 ở Kỹ năng~5) và biến nghi rò rỉ (\texttt{required\_\allowbreak car\_\allowbreak parking\_\allowbreak spaces}).
+  \item \textbf{Đạo đức khảo sát:} chỉ dành cho người từ 18 tuổi, tự nguyện, nêu mục đích học tập ở đầu biểu mẫu, không thu email, không yêu cầu đăng nhập, xóa dấu thời gian trước khi phân tích.
+  \item \textbf{An toàn chia sẻ dữ liệu:} kho GitHub và thư mục Google Drive chỉ phân quyền cho thành viên nhóm; dữ liệu khảo sát thô không công khai.
+  \item \textbf{Dùng AI có trách nhiệm và kiểm chứng:} mọi số liệu do AI đưa ra đều được tính lại độc lập, tách rõ phần suy luận với số đếm; nhật ký câu lệnh ở \phulucref{app:minh_chung}.
+  \item \textbf{Minh bạch phạm vi khái quát:} kết quả phản ánh hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 (trước đại dịch COVID-19) và hành vi tự khai của một mẫu thuận tiện, nên không suy diễn máy móc sang toàn bộ thị trường lưu trú Việt Nam.
+  \item \textbf{Không chọn lọc kết quả (\textit{cherry-picking}):} công bố cả các kịch bản kiểm định khắt khe hơn (bỏ bản ghi trùng, chia theo thời gian 2015--2016 $\rightarrow$ 2017, sai số chuẩn vững HC3) và các kiểm định khảo sát không có ý nghĩa thống kê ($p \ge 0{,}05$).
+  \item \textbf{Tối thiểu hóa dữ liệu:} chỉ lưu tệp CSV đã xóa dấu thời gian, gán mã ẩn danh R001--R113, để giảng viên đối chiếu và thẩm định.
 \end{enumerate}
 
 Tổng kết Chương~3, dữ liệu sạch dùng chung, luồng lọc cỡ mẫu thống nhất (\bangref{tab:ch03_luong_loc_co_mau}), đánh giá thời điểm khả dụng của biến đầu vào (\bangref{tab:ch03_thoi_diem_bien}), bộ công cụ miễn phí kèm kiểm chứng Python, quy trình khảo sát ẩn danh và chín nguyên tắc đạo đức tạo thành khung thực nghiệm khép kín, có khả năng tái lập. Trên nền tảng này, \chuongref{ch:ket_qua} trình bày kết quả của bảy kỹ năng, các kiểm định độ nhạy, so sánh công cụ và đối chiếu với các nghiên cứu trước.
