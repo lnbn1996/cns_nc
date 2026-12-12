@@ -60,6 +60,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - Soạn lại `02_gomnhom/prompts/P2_dac_diem_nhom_va_nhan_xet.txt` (Ngọc rút gọn, chỉ giữ phần prompt; đã commit).
 - Còn mở: phụ đề `.pbix` (ảnh 10/11 render từ PDF 200 dpi, chỉ cần xuất lại PDF). Đã thử sửa trên máy Ngọc nhưng Power BI Desktop giao diện tiếng Anh làm nhãn đổi sang All/M€/K/Total (bản cũ: Tất cả/triệu€/nghìn/Tổng) nên đã revert `.pbix` và `.pdf`; muốn sửa cần đặt Application language và Model language = Tiếng Việt, hoặc nhờ Hằng sửa trên máy cũ.
 - Cập nhật 12/12 23:14: commit `1e37333` (tài khoản ttthang) đã sửa phụ đề trong `.pbix` thành "Công nghệ số nâng cao". **Còn lại:** `dashboard_xu_huong.pdf` và ảnh `10_powerbi_trang_1` trong báo cáo vẫn là bản cũ; cần xuất lại PDF từ máy có giao diện tiếng Việt rồi render lại ảnh.
+- **Xong (12/12 23:20):** commit `707b3cf` (ttthang) xuất lại `dashboard_xu_huong.pdf` (nhãn tiếng Việt, chỉ đổi dòng phụ đề). Lần pull bị gộp vào merge commit `ef138aa` và giữ nhầm PDF cũ; đã lấy lại PDF của `707b3cf`, render lại `hinh/10_powerbi_trang_1.png` (200 dpi) và ảnh tương ứng trong báo cáo (Hình Power BI trang 1, Chương 4); biên dịch lại, vẫn 150 trang.
 
 ### 08/12/2026 (chiều) – Ngọc (cùng Claude) – Đưa script tiền xử lý vào repo, đổi tên môn còn sót
 
