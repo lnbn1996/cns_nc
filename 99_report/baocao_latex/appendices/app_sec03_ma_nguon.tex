@@ -4,57 +4,57 @@
 
 \chapter{Danh mục mã nguồn Python đối chiếu và tài nguyên triển khai}\label{app:ma_nguon}
 
-Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME, kiểm định độ nhạy, đối chiếu số liệu Looker Studio và Power BI Desktop, làm sạch dữ liệu khảo sát, xác minh đầu ra AI và tái tạo biểu đồ trong báo cáo (tổng cộng \textbf{27 tệp kịch bản với 4.006 dòng mã}, cố định hạt giống \texttt{RANDOM\_\allowbreak SEED = 42}) được lưu đầy đủ trong kho mã nguồn và gói nén nộp bài (\bangref{tab:app_danh_muc_code}).
+Toàn bộ mã nguồn Python dùng để kiểm chứng chéo kết quả KNIME, kiểm định độ nhạy, đối chiếu số liệu Looker Studio và Power BI Desktop, làm sạch dữ liệu khảo sát, xác minh đầu ra AI và tái tạo biểu đồ trong báo cáo (tổng cộng \textbf{27 tệp kịch bản}, cố định hạt giống \texttt{RANDOM\_\allowbreak SEED = 42}) được lưu đầy đủ trong kho mã nguồn và gói nén nộp bài (\bangref{tab:app_danh_muc_code}).
 
 {\renewcommand{\baselinestretch}{1.0}\fontsize{9.2bp}{11.0bp}\selectfont
 \setlength{\tabcolsep}{3pt}
 \setlength{\LTpre}{2pt}\setlength{\LTpost}{2pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedleft\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}}
 \caption{Danh mục 27 kịch bản Python kiểm chứng và tái tạo hình vẽ}
 \label{tab:app_danh_muc_code} \\
 \toprule
-\textbf{Phạm vi} & \textbf{Đường dẫn tệp mã nguồn} & \textbf{Số dòng} & \textbf{Chức năng chính và đầu ra} \\
+\textbf{Phạm vi} & \textbf{Đường dẫn tệp mã nguồn} & \textbf{Chức năng chính và đầu ra} \\
 \midrule
 \endfirsthead
-\multicolumn{4}{l}{\textit{Tiếp theo \bangref{tab:app_danh_muc_code}}} \\
+\multicolumn{3}{l}{\textit{Tiếp theo \bangref{tab:app_danh_muc_code}}} \\
 \toprule
-\textbf{Phạm vi} & \textbf{Đường dẫn tệp mã nguồn} & \textbf{Số dòng} & \textbf{Chức năng chính và đầu ra} \\
+\textbf{Phạm vi} & \textbf{Đường dẫn tệp mã nguồn} & \textbf{Chức năng chính và đầu ra} \\
 \midrule
 \endhead
 \midrule
-\multicolumn{4}{r}{\textit{Xem tiếp trang sau}} \\
+\multicolumn{3}{r}{\textit{Xem tiếp trang sau}} \\
 \endfoot
 \bottomrule
 \endlastfoot
-Dữ liệu chung & \texttt{98\_\allowbreak data/\allowbreak tien\_\allowbreak xu\_\allowbreak ly.py} & 166 & Tiền xử lý 10 bước (\bangref{tab:ch03_tien_xu_ly}): 119.390 $\rightarrow$ 119.203 dòng, tạo 6 thuộc tính dẫn xuất, xuất tệp sạch dùng chung \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} \\
+Dữ liệu chung & \texttt{98\_\allowbreak data/\allowbreak tien\_\allowbreak xu\_\allowbreak ly.py} & Tiền xử lý 10 bước (\bangref{tab:ch03_tien_xu_ly}): 119.390 $\rightarrow$ 119.203 dòng, tạo 6 thuộc tính dẫn xuất, xuất tệp sạch dùng chung \texttt{hotel\_\allowbreak bookings\_\allowbreak clean.csv} \\
 \addlinespace[4pt]
-KN 1 & \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak sklearn.py} & 269 & Đối chiếu Decision Tree (\texttt{min\_\allowbreak leaf=500}, 20 lá), xuất ROC và \texttt{so\_\allowbreak sanh\_\allowbreak knime\_\allowbreak python.csv} \\
-KN 1 & \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay\_\allowbreak kn1.py} & 236 & Kiểm định chồng lấn bản ghi trùng (31,08\%), tập bỏ trùng (86.957), chia theo thời gian 2015--2016 $\rightarrow$ 2017 và loại biến chỗ đỗ xe \\
-KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak chon\_\allowbreak k\_\allowbreak sklearn.py} & 113 & Tính SSE và Silhouette cho $k = 2\text{--}8$ (\texttt{k-means++}), vẽ \texttt{03\_\allowbreak chon\_\allowbreak k.png} \\
-KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak ve\_\allowbreak bieu\_\allowbreak do\_\allowbreak nhom.py} & 139 & Vẽ heatmap hồ sơ cụm, tỷ lệ hủy kèm mốc 37,5\% và cơ cấu kênh từ CSV KNIME \\
-KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak on\_\allowbreak dinh\_\allowbreak cum.py} & 172 & Kiểm định độ ổn định $k = 6$ qua 5 hạt giống (ARI = 0,9997) và tỷ lệ Silhouette âm theo từng cụm \\
-KN 3 & \texttt{03\_\allowbreak dashboard/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak xu\_\allowbreak huong.py} & 177 & Kiểm chứng độc lập 100\% số liệu Looker Studio và Power BI; xuất 8 tệp CSV tại \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/} \\
-KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak kiem\_\allowbreak tra\_\allowbreak luat.py} & 173 & Dịch 20 luật sang tiếng Việt, áp lên 35.761 lượt kiểm tra tái tạo khớp ma trận nhầm lẫn KNIME \\
-KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak muc\_\allowbreak quan\_\allowbreak trong.py} & 109 & Tổng hợp và vẽ biểu đồ 3 thước đo mức độ quan trọng đặc trưng (\texttt{muc\_\allowbreak quan\_\allowbreak trong.csv}) \\
-KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak chung\_\allowbreak minh.py} & 205 & Phân tích hồ sơ \texttt{Non Refund} (92,3\% đặt theo đoàn), tỷ lệ hủy theo \texttt{lead\_\allowbreak time} khi bỏ NR và chọn 8 luật \\
-KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak danh\_\allowbreak dau\_\allowbreak cay.py} & 62 & Đánh dấu các nhánh trọng yếu trên ảnh cây quyết định \\
-KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak so\_\allowbreak do\_\allowbreak doc\_\allowbreak luat.py} & 116 & Vẽ sơ đồ minh họa quy trình đọc nhánh thành luật NẾU\ldots{} THÌ\ldots{} (ví dụ L20) \\
-KN 5 & \texttt{05\_\allowbreak hoiquy/\allowbreak python/\allowbreak kiem\_\allowbreak tra\_\allowbreak meal\_\allowbreak sc.py} & 75 & Kiểm chứng nguyên nhân hệ số dương của \texttt{meal=SC} do thiếu biến năm đến và phân khúc (\texttt{kiem\_\allowbreak tra\_\allowbreak meal\_\allowbreak sc.csv}) \\
-KN 5 & \texttt{05\_\allowbreak hoiquy/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak bo\_\allowbreak sung\_\allowbreak kn5.py} & 140 & Kiểm chứng sai số chuẩn vững HC3 (26/26 biến $p_{\text{HC3}} < 0{,}001$) và chia theo thời gian 2015--2016 $\rightarrow$ 2017 cho OLS \\
-KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.py} & 174 & Xóa dấu thời gian, ẩn danh 113 phản hồi, chuẩn hóa câu chọn nhiều và xuất bảng tần suất/Likert kiểm chứng \\
-KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.py} & 115 & Đối chiếu 192 chỉ số của Gemini và Julius AI với số tự tính (\texttt{bang\_\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.csv}) \\
-KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.py} & 76 & Tính bảng đối chiếu xu hướng giữa khảo sát người Việt ($n=81$) và dữ liệu khách sạn (\texttt{doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.csv}) \\
-KN 7 & \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak tao\_\allowbreak mau.py} & 33 & Lấy mẫu ngẫu nhiên không lặp 30.000 dòng (\texttt{seed=42}, 4,4~MB) phục vụ tải lên AI miễn phí \\
-KN 7 & \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak tinh\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.py} & 218 & Tính độc lập $\chi^2$, Cramér's $V$, $r$, $\rho$, Kruskal--Wallis, $\varepsilon^2$ và Fisher cho cả hai tập dữ liệu \\
-KN 7 & \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.py} & 378 & Kiểm chứng từng con số của Gemini (96/96) và Julius AI (57/57), xuất \texttt{bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv} \\
+KN 1 & \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak sklearn.py} & Đối chiếu Decision Tree (\texttt{min\_\allowbreak leaf=500}, 20 lá), xuất ROC và \texttt{so\_\allowbreak sanh\_\allowbreak knime\_\allowbreak python.csv} \\
+KN 1 & \texttt{01\_\allowbreak phanloai/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay\_\allowbreak kn1.py} & Kiểm định chồng lấn bản ghi trùng (31,08\%), tập bỏ trùng (86.957), chia theo thời gian 2015--2016 $\rightarrow$ 2017 và loại biến chỗ đỗ xe \\
+KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak chon\_\allowbreak k\_\allowbreak sklearn.py} & Tính SSE và Silhouette cho $k = 2\text{--}8$ (\texttt{k-means++}), vẽ \texttt{03\_\allowbreak chon\_\allowbreak k.png} \\
+KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak ve\_\allowbreak bieu\_\allowbreak do\_\allowbreak nhom.py} & Vẽ heatmap hồ sơ cụm, tỷ lệ hủy kèm mốc 37,5\% và cơ cấu kênh từ CSV KNIME \\
+KN 2 & \texttt{02\_\allowbreak gomnhom/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak on\_\allowbreak dinh\_\allowbreak cum.py} & Kiểm định độ ổn định $k = 6$ qua 5 hạt giống (ARI = 0,9997) và tỷ lệ Silhouette âm theo từng cụm \\
+KN 3 & \texttt{03\_\allowbreak dashboard/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak xu\_\allowbreak huong.py} & Kiểm chứng độc lập 100\% số liệu Looker Studio và Power BI; xuất 8 tệp CSV tại \texttt{03\_\allowbreak dashboard/\allowbreak ketqua/} \\
+KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak kiem\_\allowbreak tra\_\allowbreak luat.py} & Dịch 20 luật sang tiếng Việt, áp lên 35.761 lượt kiểm tra tái tạo khớp ma trận nhầm lẫn KNIME \\
+KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak muc\_\allowbreak quan\_\allowbreak trong.py} & Tổng hợp và vẽ biểu đồ 3 thước đo mức độ quan trọng đặc trưng (\texttt{muc\_\allowbreak quan\_\allowbreak trong.csv}) \\
+KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak phan\_\allowbreak tich\_\allowbreak chung\_\allowbreak minh.py} & Phân tích hồ sơ \texttt{Non Refund} (92,3\% đặt theo đoàn), tỷ lệ hủy theo \texttt{lead\_\allowbreak time} khi bỏ NR và chọn 8 luật \\
+KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak danh\_\allowbreak dau\_\allowbreak cay.py} & Đánh dấu các nhánh trọng yếu trên ảnh cây quyết định \\
+KN 4 & \texttt{04\_\allowbreak dien\_\allowbreak giai\_\allowbreak luat/\allowbreak python/\allowbreak so\_\allowbreak do\_\allowbreak doc\_\allowbreak luat.py} & Vẽ sơ đồ minh họa quy trình đọc nhánh thành luật NẾU\ldots{} THÌ\ldots{} (ví dụ L20) \\
+KN 5 & \texttt{05\_\allowbreak hoiquy/\allowbreak python/\allowbreak kiem\_\allowbreak tra\_\allowbreak meal\_\allowbreak sc.py} & Kiểm chứng nguyên nhân hệ số dương của \texttt{meal=SC} do thiếu biến năm đến và phân khúc (\texttt{kiem\_\allowbreak tra\_\allowbreak meal\_\allowbreak sc.csv}) \\
+KN 5 & \texttt{05\_\allowbreak hoiquy/\allowbreak python/\allowbreak kiem\_\allowbreak dinh\_\allowbreak bo\_\allowbreak sung\_\allowbreak kn5.py} & Kiểm chứng sai số chuẩn vững HC3 (26/26 biến $p_{\text{HC3}} < 0{,}001$) và chia theo thời gian 2015--2016 $\rightarrow$ 2017 cho OLS \\
+KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak lam\_\allowbreak sach\_\allowbreak khao\_\allowbreak sat.py} & Xóa dấu thời gian, ẩn danh 113 phản hồi, chuẩn hóa câu chọn nhiều và xuất bảng tần suất/Likert kiểm chứng \\
+KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.py} & Đối chiếu 192 chỉ số của Gemini và Julius AI với số tự tính (\texttt{bang\_\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.csv}) \\
+KN 6 & \texttt{06\_\allowbreak khaosat/\allowbreak python/\allowbreak doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.py} & Tính bảng đối chiếu xu hướng giữa khảo sát người Việt ($n=81$) và dữ liệu khách sạn (\texttt{doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.csv}) \\
+KN 7 & \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak tao\_\allowbreak mau.py} & Lấy mẫu ngẫu nhiên không lặp 30.000 dòng (\texttt{seed=42}, 4,4~MB) phục vụ tải lên AI miễn phí \\
+KN 7 & \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak tinh\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.py} & Tính độc lập $\chi^2$, Cramér's $V$, $r$, $\rho$, Kruskal--Wallis, $\varepsilon^2$ và Fisher cho cả hai tập dữ liệu \\
+KN 7 & \texttt{07\_\allowbreak moilienhe/\allowbreak python/\allowbreak kiem\_\allowbreak chung\_\allowbreak ai.py} & Kiểm chứng từng con số của Gemini (96/96) và Julius AI (57/57), xuất \texttt{bang\_\allowbreak moi\_\allowbreak lien\_\allowbreak he.csv} \\
 \addlinespace[4pt]
-Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01.py} & 180 & Xuất \hinhref{fig:ch1-thuc-trang-huy-doanh-thu} (giá trị doanh thu phòng ước tính/tiềm năng và tỷ lệ hủy theo phân khúc, Okabe--Ito 300~dpi) \\
-Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01\_\allowbreak mo\_\allowbreak rong.py} & 145 & Xuất \hinhref{fig:ch1-leadtime-mua-vu} (tỷ lệ hủy theo 8 khoảng \texttt{lead\_\allowbreak time} và ADR 4 mùa) \\
-Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch02.py} & 164 & Tính thống kê 9 biến định lượng và xuất \hinhref{fig:ch2-phan-bo-thang-do} (phân bố lệch phải và đường cong ADR 12 tháng) \\
-Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch04\_\allowbreak eda.py} & 174 & Xuất \hinhref{fig:ch04_eda_tong_quan} (EDA 4 khung về đặt cọc, yêu cầu đặc biệt, loại khách và rò rỉ hậu kiểm) \\
-Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch04\_\allowbreak doi\_\allowbreak chieu.py} & 58 & Xuất \hinhref{fig:ch04_doi_chieu_vn_pt} (đối chiếu năm xu hướng giữa khảo sát người Việt và dữ liệu khách sạn) \\
-Báo cáo & \texttt{figures/\allowbreak toi\_\allowbreak uu\_\allowbreak anh\_\allowbreak latex.py} & 89 & Tạo bản sao JPEG 4:4:4 tối ưu cho biên dịch XeLaTeX nhanh, giữ nguyên 100\% PNG gốc \\
-Báo cáo & \texttt{appendices/\allowbreak prompts/\allowbreak tao\_\allowbreak prompt\_\allowbreak tex.py} & 50 & Chuyển nguyên văn câu lệnh P11--P13 từ tệp văn bản sang mã nguồn LaTeX cho Phụ lục~2 \\
+Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01.py} & Xuất \hinhref{fig:ch1-thuc-trang-huy-doanh-thu} (giá trị doanh thu phòng ước tính/tiềm năng và tỷ lệ hủy theo phân khúc, Okabe--Ito 300~dpi) \\
+Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch01\_\allowbreak mo\_\allowbreak rong.py} & Xuất \hinhref{fig:ch1-leadtime-mua-vu} (tỷ lệ hủy theo 8 khoảng \texttt{lead\_\allowbreak time} và ADR 4 mùa) \\
+Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch02.py} & Tính thống kê 9 biến định lượng và xuất \hinhref{fig:ch2-phan-bo-thang-do} (phân bố lệch phải và đường cong ADR 12 tháng) \\
+Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch04\_\allowbreak eda.py} & Xuất \hinhref{fig:ch04_eda_tong_quan} (EDA 4 khung về đặt cọc, yêu cầu đặc biệt, loại khách và rò rỉ hậu kiểm) \\
+Báo cáo & \texttt{figures/\allowbreak tao\_\allowbreak hinh\_\allowbreak ch04\_\allowbreak doi\_\allowbreak chieu.py} & Xuất \hinhref{fig:ch04_doi_chieu_vn_pt} (đối chiếu năm xu hướng giữa khảo sát người Việt và dữ liệu khách sạn) \\
+Báo cáo & \texttt{figures/\allowbreak toi\_\allowbreak uu\_\allowbreak anh\_\allowbreak latex.py} & Tạo bản sao JPEG 4:4:4 tối ưu cho biên dịch XeLaTeX nhanh, giữ nguyên 100\% PNG gốc \\
+Báo cáo & \texttt{appendices/\allowbreak prompts/\allowbreak tao\_\allowbreak prompt\_\allowbreak tex.py} & Chuyển nguyên văn câu lệnh P11--P13 từ tệp văn bản sang mã nguồn LaTeX cho Phụ lục~2 \\
 \end{longtable}
 \vspace{-4pt}{\raggedright\fontsize{10.5bp}{12.5bp}\selectfont \textit{Ghi chú:} đường dẫn của nhóm ``Báo cáo'' tính từ thư mục \texttt{99\_\allowbreak report/\allowbreak baocao\_\allowbreak latex/}.\par}
 }
