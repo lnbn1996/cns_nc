@@ -13,7 +13,7 @@ Chuẩn QĐ 1799 — Đại học Cần Thơ (XeLaTeX)
   - Văn bản thường & đề mục (`section`, `subsection`, `subsubsection`): **`13bp`** (các đề mục in đậm, thụt lề `1.0 cm`).
   - Tiêu đề chương (`chapter`): **`14bp`** in hoa, in đậm, căn giữa; Phụ lục dùng chữ thường đậm `14bp` căn giữa.
   - Chú thích Hình và Bảng: **`12bp`** chữ đứng thường (Bảng căn trái phía trên, Hình căn giữa phía dưới).
-  - Bìa chính (`front_01_bia.tex`) & Bìa phụ (`front_01b_bia_phu.tex`, không logo): Khung viền đơn màu đen `2.5pt`, chữ chung `14bp`, tên đề tài tiếng Việt `20bp` in đậm, tên đề tài tiếng Anh `18bp` chữ đứng thường.
+  - Bìa chính (`front_01_bia_chinh_v2.tex`) & Bìa phụ (`front_02_bia_phu.tex`, không logo), theo Phụ lục 1a, 2a QĐ 1799: Khung viền đơn màu đen `2.5pt`, chữ chung `14bp`, tên đề tài tiếng Việt `20bp` in đậm, tên đề tài tiếng Anh `18bp` chữ đứng thường.
 - **Giãn dòng & Khoảng cách (`setspace`):**
   - Phần đầu (`Tóm tắt`, `Abstract`, `Mục lục`, `Danh sách Bảng/Hình`) và nội dung chính (`Chương 1–5`): giãn dòng **`1.2`**, cách đoạn và đề mục **`6bp`**, thụt đầu dòng **`1.0 cm`**.
   - Danh sách liệt kê (`itemize`, `enumerate` với `[leftmargin=*]`): không chèn thêm khoảng cách thừa (`itemsep=0pt`, `parsep=0pt`, `topsep=0pt`).
@@ -33,8 +33,8 @@ template_ctu_qd1799/
 ├── images/
 │   └── logoCTU.png                   # Logo Đại học Cần Thơ cho bìa chính
 ├── 00_frontmatter/
-│   ├── front_01_bia.tex              # Trang bìa chính (có logo, khung đen 2.5pt)
-│   ├── front_01b_bia_phu.tex         # Trang bìa phụ (không logo)
+│   ├── front_01_bia_chinh_v2.tex     # Trang bìa chính (có logo, theo Phụ lục 1a QĐ 1799)
+│   ├── front_02_bia_phu.tex          # Trang bìa phụ (không logo, theo Phụ lục 2a QĐ 1799)
 │   ├── front_02_xacnhan.tex          # Phiếu xác nhận / đánh giá (tùy chọn bật trong main.tex)
 │   ├── front_03_camon.tex            # Lời cảm ơn (tùy chọn)
 │   ├── front_04_tomtat_tiengviet.tex # Tóm tắt tiếng Việt
