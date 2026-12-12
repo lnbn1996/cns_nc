@@ -115,6 +115,14 @@
 \def\UrlBreaks{\do\/\do-}
 \definecolor{linkColor}{HTML}{1B365D}
 \usepackage[hidelinks,colorlinks=true,citecolor=linkColor,linkcolor=black,urlcolor=blue]{hyperref}
+% Dấu trang (bookmark) PDF: chương ghi "Chương N: ...", phụ lục ghi "Phụ lục N: ..." (app_main.tex đổi \bmchapprefix),
+% mục con ghi kèm số (1.1, 1.1.1) giống Mục lục
+\usepackage{bookmark}
+\newcommand{\bmchapprefix}{Chương}
+\makeatletter
+\bookmarksetup{numbered,addtohook={%
+  \ifnum\bookmarkget{level}=0 \def\numberline#1{\bmchapprefix\space#1: }\fi}}
+\makeatother
 
 % Tham chiếu chéo (cross-reference) bấm được cả cụm, giữ màu đen theo chuẩn QĐ 1799
 \DeclareRobustCommand{\hinhref}[1]{\hyperref[#1]{Hình~\ref*{#1}}}
@@ -184,7 +192,14 @@
 % Mục lục: từ Phụ lục trở đi (cờ \apptoctrue ghi vào .toc ở app_main.tex), dòng chương hiện "Phụ lục N: ..."
 \newif\ifapptoc
 \newcommand{\apptocnumberline}[1]{Phụ lục~#1:\ }
-\pretocmd{\l@chapter}{\ifapptoc\let\numberline\apptocnumberline\fi}{}{}
+% Chương chính: dòng mục lục hiện "Chương N: ..." theo mẫu Phụ lục 5 QĐ 1799
+\newcommand{\chaptocnumberline}[1]{Chương~#1:\ }
+\pretocmd{\l@chapter}{\ifapptoc\let\numberline\apptocnumberline\else\let\numberline\chaptocnumberline\fi}{}{}
+% Mục con (1.1, 1.1.1, ...) giữ cách ghi số gốc, không nhận tiền tố "Chương"/"Phụ lục"
+\let\origtocnumberline\numberline
+\pretocmd{\l@section}{\let\numberline\origtocnumberline}{}{}
+\pretocmd{\l@subsection}{\let\numberline\origtocnumberline}{}{}
+\pretocmd{\l@subsubsection}{\let\numberline\origtocnumberline}{}{}
 % Số trang Phụ lục dạng "PL15" rộng hơn mặc định 1,55em của lớp book -> đè lên tên mục;
 % nới ô số trang và lề phải dòng mục lục (áp dụng cho Mục lục, Danh sách bảng, Danh sách hình)
 \renewcommand{\@pnumwidth}{2.6em}
