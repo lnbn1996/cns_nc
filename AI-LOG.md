@@ -34,7 +34,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 5 – `nhan-xet.md` mục 3 (diễn giải hệ số) và 5 (kết luận); mục 6 `tong-quan-de-tai.md`; `05_hoiquy/README.md` (04/12/2026).
 - [x] (12/12/2026) Kỹ năng 2 – (tùy chọn) đổi cách gọi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md` và chú thích hình 03; ghi rõ đồ thị SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
 - [x] Kỹ năng 3 – **đã dựng bản Power BI Desktop thực tế (08/12/2026)**: `03_dashboard/workflow/dashboard_xu_huong.pbix`, `dashboard_xu_huong.pdf`, 2 ảnh đối chiếu và cập nhật vào Chương 1, 3, 4.
-- [ ] Kỹ năng 3 – **cần xác nhận sau** (báo Hằng): câu ở mục 2.4 `nhan-xet.md` "biến động hủy của City Hotel chịu tác động mạnh từ các đợt đặt khối `Non Refund`" nên viết nhẹ lại (tương quan theo tháng giữa tỷ lệ hủy và tỷ lệ Non Refund của City ≈ 0,43, mức vừa); câu "Direct không tốn hoa hồng đại lý" (mục 2.5) là suy luận, cần thêm nhãn "(suy luận)".
+- [x] (12/12/2026, sửa không chờ Hằng: Pearson r = 0,43, Spearman ρ = 0,64 trên 26 tháng; Direct thêm nhãn suy luận; báo cáo LaTeX đã đúng từ trước) Kỹ năng 3 – **cần xác nhận sau** (báo Hằng): câu ở mục 2.4 `nhan-xet.md` "biến động hủy của City Hotel chịu tác động mạnh từ các đợt đặt khối `Non Refund`" nên viết nhẹ lại (tương quan theo tháng giữa tỷ lệ hủy và tỷ lệ Non Refund của City ≈ 0,43, mức vừa); câu "Direct không tốn hoa hồng đại lý" (mục 2.5) là suy luận, cần thêm nhãn "(suy luận)".
 - [x] Phân công và hoàn thành Kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026; kỹ năng 6 hoàn thành 07/12/2026).
 - [x] Chốt nguồn dữ liệu kỹ năng 6: Google Form tự lập (113 phản hồi, 04–07/12/2026; đã tắt nhận câu trả lời).
 - [x] Kỹ năng 6 – chạy prompt P2 trên Gemini và Julius AI, ảnh ở `06_khaosat/hinh/`, `ketqua/bang_kiem_chung_ai.csv`, `nhan-xet.md` (07/12/2026).
@@ -56,7 +56,9 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - KN5: thêm `python/doi_chieu_linreg_sklearn.py` → `ketqua/python_linreg_chi_so.csv`, `python_linreg_he_so.csv`. Cùng bộ lọc 73.383 dòng, 26 biến, nhóm tham chiếu City/A/BB/April. Seed 42: R² 0,541, RMSE 32,06 (KNIME 0,541; 31,83); 5 seed: R² 0,533–0,541; 27/27 hệ số cùng dấu, chênh lớn nhất phòng H −3,62. Thêm mục đối chiếu vào `nhan-xet.md`, README và 1 đoạn ở Mục 4.6 báo cáo (trang 99; vẫn 150 trang, cảnh báo biên dịch không đổi).
 - KN6: viết lại câu kiểm tra chất lượng ở `nhan-xet.md` mục 1.1 (nêu đúng sự việc 06–07/12); điền thời gian chạy Gemini/Julius ở bảng so sánh công cụ, ghi rõ là ước lượng.
 - Commit thư mục `96_video/` (video NotebookLM `hanh_vi_dat_phong.mp4`, kịch bản).
-- Còn mở: prompt P2 của KN2; câu KN3 chờ Hằng; phụ đề `.pbix`.
+- KN3: viết lại 2 câu trong `03_dashboard/nhan-xet.md` (mục 2.4: Non Refund góp phần tạo đỉnh hủy City, tương quan theo tháng mức vừa r = 0,43, bỏ Non Refund 4 tháng đỉnh còn 34,3–37,1%; mục 2.5: Direct "ổn định nhất trong bốn phân khúc lớn", hoa hồng đại lý ghi là suy luận).
+- Soạn lại `02_gomnhom/prompts/P2_dac_diem_nhom_va_nhan_xet.txt` (chờ Ngọc duyệt).
+- Còn mở: phụ đề `.pbix` (ảnh 10/11 render từ PDF 200 dpi, chỉ cần xuất lại PDF).
 
 ### 08/12/2026 (chiều) – Ngọc (cùng Claude) – Đưa script tiền xử lý vào repo, đổi tên môn còn sót
 
