@@ -1,16 +1,5 @@
-Công cụ: Claude Code (Claude Opus 5.5) trong VS Code   Ngày: 02/12/2026
-Mục đích: Viết và chạy script Python scikit-learn đối chiếu kết quả Decision Tree KNIME (phục vụ so sánh công cụ)
-File đính kèm: không (AI đọc 98_data/hotel_bookings_clean.csv và 01_phanloai/ketqua/chi_so.csv trong repo)
---- PROMPT ---
 Hãy tạo thêm 1 folder để chứa script python và hãy chạy luôn giúp tôi ra kết quả của python
 >> để khi cần có thể bổ sung thêm phần so sánh công cụ
 ----
 Lưu ý script python, có thể comment tiếng việt nhưng ngắn giúp tôi
 bên cạnh đó không viết luôn tuồng xử lý, hãy tách hàm khi cần để code clean và dễ nhìn dễ bảo trì khi cần
---- GHI CHÚ KẾT QUẢ ---
-AI tạo 01_phanloai/python/doi_chieu_sklearn.py (tách hàm: đọc dữ liệu, chia, huấn luyện, đánh giá, lập bảng, vẽ hình),
-dùng cùng 12 biến, chia 70/30 phân tầng seed 42, Gini, min_samples_leaf=500; 2 cấu hình (không giới hạn lá / 20 lá).
-Kết quả (ketqua/so_sanh_knime_python.csv): Accuracy KNIME 0,812 – sklearn 0,809 / 0,807; F1(hủy) 0,708 – 0,705 / 0,708;
-AUC 0,839 – 0,865 / 0,852. Cây sklearn trùng KNIME ở các tầng đầu (deposit_type → lead_time 13,5 → previous_cancellations).
-Kiểm chứng: chỉ số KNIME đọc từ file chi_so.csv (không gõ tay); chỉ số Python tính bằng sklearn.metrics.
-Hình: hinh/07_python_cay.png, 08_python_roc.png, 09_python_muc_quan_trong.png.

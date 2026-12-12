@@ -1,7 +1,3 @@
-Công cụ: Antigravity (trợ lý AI tích hợp workspace)   Ngày: 05/12/2026
-Mục đích: Đọc yêu cầu Kỹ năng 3, tính toán toàn bộ số liệu thực tế từ hotel_bookings_clean.csv, tạo hướng dẫn từng bước dựng Dashboard trên Looker Studio kèm bảng mô tả chỉ số, bản dashboard xem trước tương tác, script Python đối chiếu và bản thảo nhan-xet.md.
-File đính kèm: tong-quan-de-tai.md, huong-dan-lam-viec.md, yeu-cau-gv.md, 98_data/hotel_bookings_clean.csv (AI tự đọc trong repo)
---- PROMPT ---
 # VAI TRÒ
 Bạn là trợ lý phân tích dữ liệu cho bài tập nhóm môn Công nghệ số nâng cao (CT999, cao học).
 
@@ -28,15 +24,3 @@ Hãy đọc yêu cầu và tạo Dashboard xu hướng (Looker Studio)
 - [Ví dụ: các bước đánh số, mỗi bước có tên node KNIME và cấu hình / file nhan-xet.md / đoạn mã LaTeX]
 - Ghi rõ file nào đã tạo hoặc sửa, nằm ở thư mục nào.
 - Cuối buổi, nhắc tôi cập nhật AI-LOG.md và mục 6 của file tong-quan-de-tai.md
---- GHI CHÚ KẾT QUẢ ---
-AI đọc tong-quan-de-tai.md, huong-dan-lam-viec.md, yeu-cau-gv.md và kiểm tra trực tiếp 98_data/hotel_bookings_clean.csv (119.203 dòng, 2015-07-01 đến 2017-08-31).
-Đã xuất 8 bảng số liệu thật vào 03_dashboard/ketqua/*.csv (khớp 100% số liệu nhanh ở mục 2.4 tong-quan-de-tai.md: tổng 119.203 lượt, hủy 37,07%, City 41,78%, Resort 27,77%, ADR 101,93 EUR; bổ sung doanh thu ước tính 25,99 triệu EUR, doanh thu mất do hủy 16,72 triệu EUR).
-Đã tạo:
-- 03_dashboard/workflow/huong_dan_looker_studio.md (hướng dẫn 6 bước dựng Looker Studio đủ 5 Scorecard, 3 Line Chart theo Year-Month tách theo hotel, 3 Controls, 3 biểu đồ bổ sung trang 2, công thức và cách kiểm chứng);
-- 03_dashboard/workflow/dashboard_xem_truoc.html (dashboard tương tác ngoại tuyến từ dữ liệu thật để xem trước và đối chiếu);
-- 03_dashboard/workflow/link_dashboard.txt (khung chờ điền link chia sẻ Looker Studio);
-- 03_dashboard/python/phan_tich_xu_huong.py (mã Python đối chiếu công cụ);
-- 03_dashboard/nhan-xet.md (phân tích xu hướng, bảng mô tả chỉ số, so sánh 3 công cụ, khuyến nghị, trích dẫn APA 7 từ mục 8).
-Cập nhật hoàn tất (06/12/2026):
-Đã dựng hoàn chỉnh Dashboard 2 trang trên Looker Studio (Google Data Studio) bằng tài khoản Google của nhóm, xử lý lỗi arrival_date bằng trường tính toán Ngay den = PARSE_DATE("%Y-%m-%d", arrival_date), tạo đủ 4 trường tính toán KPI, 3 bộ lọc Report-level, 5 thẻ Scorecard tô màu, 3 Line Chart (Trang 1) và 4 biểu đồ bổ sung (Trang 2: cột đôi ADR theo mùa, cột đôi doanh thu theo mùa, Combo chart phân khúc, bảng Heatmap Top 10 quốc gia).
-Đã bật chia sẻ công khai Unlisted (Anyone on the internet with the link can view), lưu link vào workflow/link_dashboard.txt (https://datastudio.google.com/reporting/978534c9-f827-4fa7-b63c-30cc68e7ed38/page/FH2EG) và lưu đủ 9 ảnh chụp chế độ View vào 03_dashboard/hinh/01_*.png – 09_*.png. Toàn bộ số liệu hiển thị khớp 100% với 03_dashboard/ketqua/*.csv.

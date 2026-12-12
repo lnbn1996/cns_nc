@@ -1,9 +1,3 @@
-Công cụ: Gemini (mô hình "Neon", mức "High", gói Education) và Julius AI (Julius 1.5 Lite, Free plan) – cùng một prompt   Ngày: 07/12/2026
-Mục đích: Kỹ năng 7 – tìm và kiểm định mối liên hệ giữa các câu trong khảo sát "Thói quen đặt phòng khách sạn" (dữ liệu Kỹ năng 6).
-File đính kèm: ../06_khaosat/ketqua/phan_hoi_an_danh.csv (113 phản hồi ẩn danh đã làm sạch)
-Cách dùng: mở cuộc trò chuyện MỚI (không dùng lại cuộc trò chuyện của P1), đính kèm file, dán nguyên văn phần PROMPT. Lưu câu trả lời vào
-ketqua/tra_loi_gemini_khao_sat.md và ketqua/tra_loi_julius_khao_sat.md; ảnh vào hinh/ (04_gemini_..., 05_julius_...).
---- PROMPT ---
 Vai trò: Bạn là chuyên viên phân tích dữ liệu khảo sát trong ngành du lịch – khách sạn, cẩn trọng về thống kê với mẫu nhỏ.
 
 Bối cảnh: File CSV đính kèm (UTF-8) là 113 phản hồi ẩn danh của khảo sát "Thói quen đặt phòng khách sạn" do một nhóm học viên cao học tại Việt Nam thu bằng Google Form (mẫu thuận tiện). Mỗi dòng là một người. Mô tả cột:
@@ -45,11 +39,3 @@ Yêu cầu thêm:
 - **In đậm** những nhận định là suy luận.
 - Chỉ dùng số tính từ file; nếu không tính được thì nói rõ.
 - Cuối câu trả lời, gộp tất cả vào MỘT bảng tổng hợp với các cột: stt | bien_1 | bien_2 | kiem_dinh | so_lieu_chinh | p_value | do_manh | co_y_nghia (có/không) | muc_chac_chan.
---- GHI CHÚ KẾT QUẢ ---
-Gemini: 5 cặp yêu cầu đều "không đủ bằng chứng"; khám phá c03 × từng hủy, c12 × c13, tuổi × c12, c02 × từng hủy;
-  không hiệu chỉnh kiểm định bội (c03 × từng hủy mất ý nghĩa sau Holm). Lưu: ketqua/tra_loi_gemini_khao_sat.md,
-  hinh/04_gemini_01..03.png, hinh/04_gemini_hoi_thoai.png.
-Julius AI: 5 cặp yêu cầu đều "không đủ bằng chứng"; khám phá c12 × c13, c09 × c10_chinh_sach_huy, c06 × từng hủy;
-  hiệu chỉnh Holm trên 13 phép thử. Lưu: ketqua/tra_loi_julius_khao_sat.md, hinh/05_julius_01..02.png, hinh/05_julius_hoi_thoai.png.
-Kiểm chứng: so với ketqua/so_tu_tinh_khao_sat.csv (python/tinh_moi_lien_he.py); ghi vào ketqua/bang_moi_lien_he.csv
-  (python/kiem_chung_ai.py). Kết quả: Gemini 29/29, Julius 21/21 số đúng. Nhận xét: nhan-xet.md.

@@ -173,22 +173,12 @@ Trong mỗi thư mục kỹ năng:
 ├── README.md      # trạng thái
 ├── workflow/      # .knwf (KNIME: File > Export Workflow), link dashboard, mã nguồn
 ├── hinh/          # ảnh chụp: 01_..., 02_... (PNG, rõ chữ)
-├── prompts/       # P<n>_<ten>.txt – nguyên văn prompt + công cụ + ngày dùng
+├── prompts/       # P<n>_<ten>.txt – chỉ nguyên văn prompt
 ├── ketqua/        # bảng số xuất ra (.csv/.xlsx)
 └── nhan-xet.md    # diễn giải kết quả, viết sẵn để đưa vào báo cáo
 ```
 
-**Mẫu `prompts/P<n>_<ten>.txt`:**
-
-```
-Công cụ: [tên và phiên bản, ví dụ Gemini 2.x / Julius AI – ghi rõ bản miễn phí]   Ngày: dd/mm/yyyy
-Mục đích: [...]
-File đính kèm: [...]
---- PROMPT ---
-[nguyên văn]
---- GHI CHÚ KẾT QUẢ ---
-[AI trả lời gì; đã kiểm chứng ra sao; ảnh chụp ở hinh/xx_...png]
-```
+**Tệp `prompts/P<n>_<ten>.txt`:** chỉ chứa nguyên văn prompt đã gửi, không ghi thêm công cụ, ngày, mục đích hay ghi chú kết quả (những thông tin này nếu cần thì ghi ở `nhan-xet.md` hoặc AI-LOG).
 
 **Nguyên tắc thiết kế prompt** (theo bài giảng, cần thể hiện trong báo cáo):
 1. Xác định **vai trò** và **bối cảnh**.
