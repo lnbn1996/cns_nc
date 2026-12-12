@@ -58,7 +58,7 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - Commit thư mục `96_video/` (video NotebookLM `hanh_vi_dat_phong.mp4`, kịch bản).
 - KN3: viết lại 2 câu trong `03_dashboard/nhan-xet.md` (mục 2.4: Non Refund góp phần tạo đỉnh hủy City, tương quan theo tháng mức vừa r = 0,43, bỏ Non Refund 4 tháng đỉnh còn 34,3–37,1%; mục 2.5: Direct "ổn định nhất trong bốn phân khúc lớn", hoa hồng đại lý ghi là suy luận).
 - Soạn lại `02_gomnhom/prompts/P2_dac_diem_nhom_va_nhan_xet.txt` (Ngọc rút gọn, chỉ giữ phần prompt; đã commit).
-- Còn mở: phụ đề `.pbix` (ảnh 10/11 render từ PDF 200 dpi, chỉ cần xuất lại PDF).
+- Còn mở: phụ đề `.pbix` (ảnh 10/11 render từ PDF 200 dpi, chỉ cần xuất lại PDF). Đã thử sửa trên máy Ngọc nhưng Power BI Desktop giao diện tiếng Anh làm nhãn đổi sang All/M€/K/Total (bản cũ: Tất cả/triệu€/nghìn/Tổng) nên đã revert `.pbix` và `.pdf`; muốn sửa cần đặt Application language và Model language = Tiếng Việt, hoặc nhờ Hằng sửa trên máy cũ.
 
 ### 08/12/2026 (chiều) – Ngọc (cùng Claude) – Đưa script tiền xử lý vào repo, đổi tên môn còn sót
 
