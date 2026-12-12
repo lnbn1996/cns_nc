@@ -1,4 +1,4 @@
-"""Kỹ năng 2 – đối chiếu KNIME bằng Python scikit-learn: SSE (khuỷu tay) và Silhouette theo k.
+"""Kỹ năng 2 – đối chiếu KNIME bằng Python scikit-learn: đồ thị SSE theo k (phương pháp khuỷu tay – elbow method) và Silhouette theo k.
 
 Lặp lại đúng tiền xử lý của workflow KNIME `gomnhom`:
   - đọc 98_data/hotel_bookings_clean.csv (không sửa file gốc);

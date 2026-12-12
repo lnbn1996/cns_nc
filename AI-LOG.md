@@ -28,26 +28,35 @@ File này là nguồn sự thật về tiến độ. Đọc đầu mỗi buổi 
 - [x] Kỹ năng 5 – mô hình đối chứng (tất cả lượt): R² 0,523, RMSE 32,04; `he_so_doi_chung.csv`, `chi_so_doi_chung.csv`; so sánh ở mục 4 `nhan-xet.md` (04/12/2026).
 - [x] Kỹ năng 5 – sửa tiêu đề biểu đồ giá thật theo giá dự đoán thành "(mẫu 10.000 lượt tập kiểm tra)", chụp lại `hinh/04_thuc_te_theo_du_doan.png` (04/12/2026).
 - [x] Kỹ năng 5 – ảnh toàn workflow `hinh/01_workflow.png`, export `workflow/hoiquy.knwf` (04/12/2026; export lại sau khi sửa tiêu đề biểu đồ).
-- [ ] Kỹ năng 5 – (tùy chọn) đối chiếu Python `LinearRegression` cùng biến, chia 70/30.
+- [x] Kỹ năng 5 – đối chiếu Python `LinearRegression` cùng biến, chia 70/30 (`python/doi_chieu_linreg_sklearn.py`, 12/12/2026): R² 0,541 (seed 42), 0,533–0,541 qua 5 seed; 27/27 hệ số cùng dấu KNIME. Đã ghi vào `nhan-xet.md` và Mục 4.6 báo cáo.
 - [x] Kỹ năng 5 – **đã kiểm tra 08/12/2026** (`05_hoiquy/python/kiem_tra_meal_sc.py`): dấu dương do thiếu biến năm đến và phân khúc; thêm cả hai thì SC = −5,55 EUR so với BB. Đã sửa `nhan-xet.md` và Mục 4.6 báo cáo. Ghi chú gốc: hệ số `meal=SC` = +2,51 (p = 4,3·10⁻⁷), tức không ăn lại đắt hơn BB, ngược kỳ vọng. `nhan-xet.md` mục 3.1 mới nêu khả năng "SC tập trung ở một số kênh/khách sạn mà mô hình không đưa vào", **chưa kiểm chứng**. Hướng kiểm tra: phân bố SC theo `hotel`, `market_segment`, `distribution_channel` và ADR trung bình của SC so với BB trong từng nhóm. Kiểm tra xong thì sửa hoặc giữ câu trong `nhan-xet.md`.
 - [x] Kỹ năng 5 – **đã xử lý 08/12/2026** (`05_hoiquy/python/kiem_dinh_bo_sung_kn5.py`): giải thích rõ chênh lệch RF KNIME ($R^2 = 0{,}648$, tách nhị phân trên biến chuỗi, $\sqrt{p}$ thuộc tính/nút) và Python chẩn đoán ($\sim 0{,}73$, one-hot 26 biến giả, `max_features=1,0`); đồng thời kiểm chứng sai số chuẩn vững HC3 (26/26 biến giữ $p_{\text{HC3}} < 0{,}001$) và chia theo thời gian 2015–2016 $\rightarrow$ 2017 ($R^2 = 0{,}514$, lệch $+15{,}98$ EUR).
 - [x] Kỹ năng 5 – `nhan-xet.md` mục 3 (diễn giải hệ số) và 5 (kết luận); mục 6 `tong-quan-de-tai.md`; `05_hoiquy/README.md` (04/12/2026).
-- [ ] Kỹ năng 2 – (tùy chọn) đổi cách gọi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md` và chú thích hình 03; ghi rõ đồ thị SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
+- [x] (12/12/2026) Kỹ năng 2 – (tùy chọn) đổi cách gọi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md` và chú thích hình 03; ghi rõ đồ thị SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
 - [x] Kỹ năng 3 – **đã dựng bản Power BI Desktop thực tế (08/12/2026)**: `03_dashboard/workflow/dashboard_xu_huong.pbix`, `dashboard_xu_huong.pdf`, 2 ảnh đối chiếu và cập nhật vào Chương 1, 3, 4.
 - [ ] Kỹ năng 3 – **cần xác nhận sau** (báo Hằng): câu ở mục 2.4 `nhan-xet.md` "biến động hủy của City Hotel chịu tác động mạnh từ các đợt đặt khối `Non Refund`" nên viết nhẹ lại (tương quan theo tháng giữa tỷ lệ hủy và tỷ lệ Non Refund của City ≈ 0,43, mức vừa); câu "Direct không tốn hoa hồng đại lý" (mục 2.5) là suy luận, cần thêm nhãn "(suy luận)".
 - [x] Phân công và hoàn thành Kỹ năng 6 (kỹ năng 4: Ngọc nhận ngày 02/12/2026; kỹ năng 6 hoàn thành 07/12/2026).
 - [x] Chốt nguồn dữ liệu kỹ năng 6: Google Form tự lập (113 phản hồi, 04–07/12/2026; đã tắt nhận câu trả lời).
 - [x] Kỹ năng 6 – chạy prompt P2 trên Gemini và Julius AI, ảnh ở `06_khaosat/hinh/`, `ketqua/bang_kiem_chung_ai.csv`, `nhan-xet.md` (07/12/2026).
-- [x] Kỹ năng 6 – đã ghi link Form (`https://forms.gle/Mbu4atW2HNXnvoYw5`) vào `06_khaosat/README.md` và Phụ lục 1 báo cáo (08/12/2026); thời gian chạy Gemini/Julius của KN6 chưa ghi lại.
+- [x] Kỹ năng 6 – đã ghi link Form (`https://forms.gle/Mbu4atW2HNXnvoYw5`) vào `06_khaosat/README.md` và Phụ lục 1 báo cáo (08/12/2026); thời gian chạy Gemini/Julius của KN6 đã bổ sung 12/12/2026 dạng ước lượng từ thời điểm lưu tệp (Gemini ≤ 11 phút, Julius ≤ 26 phút; không bấm giờ trực tiếp).
 - [x] Kỹ năng 7 – chạy P1 (khách sạn) và P2 (khảo sát) trên Gemini và Julius AI, `ketqua/bang_moi_lien_he.csv`, `nhan-xet.md` (07/12/2026).
 - [x] Kỹ năng 7 – cột phụ trách hàng 7: trả lại "An" theo phân công ban đầu (xác nhận 07/12/2026).
 - [x] Kỹ năng 7 – thời gian chạy (giờ gửi prompt → giờ trả lời xong, ngày 07/12/2026, chính xác đến phút): Gemini P1 15:29–15:33 (4 phút), P2 15:55–16:05 (10 phút); Julius P1 15:35–15:36 (1 phút), P2 16:22–16:24 (2 phút). Đã ghi vào tiêu chí 2, mục 6 `07_moilienhe/nhan-xet.md`.
-- [ ] Kỹ năng 6 – **cần xác nhận**: `nhan-xet.md` mục 1.1 có 1 câu nêu việc bản xuất trung gian bị chỉnh câu 14 và nhóm đã thu lại; quyết định giữ hay bỏ câu này khi đưa vào báo cáo.
-- [ ] Kiểm tra giấy phép trên trang Kaggle (mục B3 trong `_bk/ghi-chu-tien-xu-ly.md`).
-- [ ] Điền công cụ nhóm dùng để chia sẻ dữ liệu (Drive, GitHub, Zalo...) vào mục Cam kết đạo đức.
-- [ ] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh.
+- [x] (12/12/2026: giữ, viết lại trung tính theo nhật ký 07/12; báo cáo không đưa vào) Kỹ năng 6 – **cần xác nhận**: `nhan-xet.md` mục 1.1 có 1 câu nêu việc bản xuất trung gian bị chỉnh câu 14 và nhóm đã thu lại; quyết định giữ hay bỏ câu này khi đưa vào báo cáo.
+- [x] (báo cáo ghi CC BY 4.0) Kiểm tra giấy phép trên trang Kaggle (mục B3 trong `_bk/ghi-chu-tien-xu-ly.md`).
+- [x] (Mục 3.8: GitHub riêng tư, Zalo) Điền công cụ nhóm dùng để chia sẻ dữ liệu (Drive, GitHub, Zalo...) vào mục Cam kết đạo đức.
+- [x] Thu thông tin thành viên cho trang cuối báo cáo: mã học viên, đơn vị công tác, ảnh (An không điền đơn vị công tác theo quyết định nhóm).
 
 ## Nhật ký
+
+### 12/12/2026 (tối) – Ngọc (cùng Claude) – Dọn việc còn mở, đối chiếu Python KN5, đưa video vào repo
+
+- Ghi chú: từ 08/12 đến 12/12 các thay đổi báo cáo (soát lỗi lần 1–2, poster, Phụ lục 5, bìa) chỉ ghi trong commit, xem `git log`.
+- KN2: đổi "đường khuỷu tay" thành "đồ thị SSE theo k (phương pháp khuỷu tay – elbow method)" trong `nhan-xet.md`, docstring `chon_k_sklearn.py` và đoạn chọn k của Kỹ năng 2 ở Chương 4 báo cáo; ghi rõ SSE không có khuỷu rõ, Silhouette là tiêu chí chính.
+- KN5: thêm `python/doi_chieu_linreg_sklearn.py` → `ketqua/python_linreg_chi_so.csv`, `python_linreg_he_so.csv`. Cùng bộ lọc 73.383 dòng, 26 biến, nhóm tham chiếu City/A/BB/April. Seed 42: R² 0,541, RMSE 32,06 (KNIME 0,541; 31,83); 5 seed: R² 0,533–0,541; 27/27 hệ số cùng dấu, chênh lớn nhất phòng H −3,62. Thêm mục đối chiếu vào `nhan-xet.md`, README và 1 đoạn ở Mục 4.6 báo cáo (trang 99; vẫn 150 trang, cảnh báo biên dịch không đổi).
+- KN6: viết lại câu kiểm tra chất lượng ở `nhan-xet.md` mục 1.1 (nêu đúng sự việc 06–07/12); điền thời gian chạy Gemini/Julius ở bảng so sánh công cụ, ghi rõ là ước lượng.
+- Commit thư mục `96_video/` (video NotebookLM `hanh_vi_dat_phong.mp4`, kịch bản).
+- Còn mở: prompt P2 của KN2; câu KN3 chờ Hằng; phụ đề `.pbix`.
 
 ### 08/12/2026 (chiều) – Ngọc (cùng Claude) – Đưa script tiền xử lý vào repo, đổi tên môn còn sót
 

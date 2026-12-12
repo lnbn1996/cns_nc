@@ -10,7 +10,7 @@
 - **5 biến chỉ dùng để mô tả nhóm** (không đưa vào k-Means): `is_canceled`, `hotel` (thành cột `la_city`), `market_segment`, `customer_type`, `deposit_type`. Không đưa `is_canceled` vào gom nhóm, để tỷ lệ hủy của mỗi nhóm là kết quả quan sát được, không phải tiêu chí chia nhóm.
 - **Chuẩn hóa:** Normalizer z-score cho 5 biến. Bắt buộc phải chuẩn hóa vì thang đo chênh nhau rất lớn: `lead_time` 0–709 so với yêu cầu đặc biệt 0–5. Không chuẩn hóa thì k-Means gần như chỉ chia theo `lead_time` và `adr`.
 - **k-Means:** k = 3, 4, 5, 6; khởi tạo ngẫu nhiên (Random initialization), seed 42, tối đa 99 vòng lặp [`hinh/pl_06_kmeans_cau_hinh.png`].
-- **Chọn k:** Silhouette Coefficient trên mẫu 10.000 lượt (Row Sampler, seed 42) [`hinh/02_silhouette_k3–k6.png`], đối chiếu với SSE (đường khuỷu tay) và Silhouette tính bằng Python cho k = 2–8 [`hinh/03_chon_k.png`].
+- **Chọn k:** Silhouette Coefficient trên mẫu 10.000 lượt (Row Sampler, seed 42) [`hinh/02_silhouette_k3–k6.png`], đối chiếu với đồ thị SSE theo k (phương pháp khuỷu tay – elbow method) và Silhouette tính bằng Python cho k = 2–8 [`hinh/03_chon_k.png`]. Đồ thị SSE giảm đều, không có điểm gãy (khuỷu) rõ, nên **Silhouette là tiêu chí chính**, SSE chỉ dùng để tham khảo.
 - **Mô tả nhóm:**
   - 2 Denormalizer đưa số về đơn vị gốc: một cho bảng tâm nhóm, một cho bảng dữ liệu;
   - GroupBy theo `Cluster`: trung bình, trung vị, số lượt, tỷ lệ hủy, tỷ lệ City Hotel. Phải nâng *Maximum unique values per group* từ 10.000 lên 100.000, nếu không cột trung vị bị bỏ trống vì nhóm nào cũng lớn hơn 10.000 lượt;
@@ -33,7 +33,7 @@
 
 [`ketqua/silhouette_theo_k.csv`, `python_sse_silhouette.csv`, `so_luot_theo_k.csv`]
 
-- **Chọn k = 6.** Silhouette cao nhất ở cả hai công cụ (0,260 và 0,257). Từ k = 7, Silhouette giảm lại, và SSE cũng giảm chậm dần sau k = 6.
+- **Chọn k = 6.** Silhouette cao nhất ở cả hai công cụ (0,260 và 0,257). Từ k = 7, Silhouette giảm lại. Đồ thị SSE theo k không có khuỷu rõ, chỉ giảm chậm dần sau k = 6, nên không dùng làm căn cứ chính.
 - Không có nhóm nào nhỏ hơn 9,4%, và nhóm nào cũng diễn giải được. Mỗi lần tăng k chỉ tách thêm đúng 1 nhóm có ý nghĩa, nên cấu trúc nhóm ổn định.
 - **Silhouette 0,26 là mức cấu trúc yếu đến trung bình**: các nhóm có ranh giới nhưng chồng lấn nhau, thấy rõ ở góc trái dưới của biểu đồ phân tán. Đây là đặc điểm thường gặp của dữ liệu hành vi khách hàng, vốn biến thiên liên tục chứ không chia thành cụm tách biệt. Vì vậy nên coi 6 nhóm là **phân khúc để hành động**, không phải 6 loại khách tách bạch hoàn toàn.
 - Silhouette từng nhóm (k = 6): C4 0,340 và C5 0,332 tách rõ nhất; C3 0,115 và C2 0,121 chồng lấn nhiều nhất.
@@ -158,7 +158,7 @@ Python (nhãn scikit-learn ghép theo tâm gần nhất) cho cùng kết quả �
 |---|---|---|
 | Dựng quy trình | Kéo thả, thấy toàn bộ luồng; dễ trình bày trong báo cáo | Viết mã; cần biết lập trình |
 | k-Means | Khởi tạo ngẫu nhiên 1 lần; phải tự chạy nhiều k bằng nhiều node | k-means++, n_init = 10; vòng lặp k = 2–8 chỉ vài dòng |
-| Chọn k | Có node Silhouette; không có sẵn đường khuỷu tay | Tính SSE và Silhouette, vẽ đồ thị dễ dàng |
+| Chọn k | Có node Silhouette; không có sẵn đồ thị SSE theo k (elbow method) | Tính SSE và Silhouette, vẽ đồ thị dễ dàng |
 | Mô tả nhóm | GroupBy, Pivot, Denormalizer trực quan; có bẫy mặc định (giới hạn 10.000 giá trị làm trung vị bị trống) | groupby/pivot linh hoạt; tính thêm một chỉ số chỉ cần vài dòng, còn KNIME cần một nhánh node riêng (ví dụ hủy khi bỏ Non Refund: Row Filter → GroupBy) |
 | Biểu đồ | Scatter, Bar, Box tương tác; đổi tên node Color Manager gây lúng túng; Bar Chart không có đường tham chiếu | Kiểm soát hoàn toàn bố cục, màu, chú thích; phù hợp hình cho báo cáo |
 | Kết luận | Phù hợp để dựng và trình bày quy trình | Phù hợp để kiểm chứng và vẽ hình cuối; hai công cụ bổ sung cho nhau |

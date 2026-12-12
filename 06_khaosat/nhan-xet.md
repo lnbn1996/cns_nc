@@ -10,7 +10,7 @@
 - Google Form "Khảo sát thói quen đặt phòng khách sạn", 14 câu theo mục 5 của `tong-quan-de-tai.md`, chia 2 phần: người chọn "Chưa lần nào" ở câu 3 được chuyển đến cuối Form.
 - Cài đặt (ảnh `hinh/01_form_cai_dat.png`): **không thu thập email**, không bật "Giới hạn 1 lần trả lời" nên người trả lời không phải đăng nhập. Lời giới thiệu nêu rõ: chỉ dành cho người từ 18 tuổi, tự nguyện, ẩn danh, chỉ dùng cho mục đích học tập (ảnh `hinh/01_form.png`).
 - Mẫu thuận tiện (bạn bè, lớp học, đồng nghiệp), thu từ 04/12 đến 07/12/2026, sau đó tắt nhận câu trả lời. **113 phản hồi** (vượt mục tiêu ≥ 50).
-- Kiểm tra chất lượng trước khi phân tích: một bản xuất trung gian có câu trả lời câu 14 bị chỉnh sửa sau khi thu (dấu thời gian và các câu trắc nghiệm không đổi, chỉ câu mở thay đổi). Nhóm không dùng bản đó, thu khảo sát lại và xuất lại trực tiếp từ Google Sheet; bản cuối không còn dấu hiệu chỉnh sửa.
+- Kiểm tra chất lượng trước khi phân tích: bản xuất ngày 06/12 có 7 ý kiến mở (câu 14) trùng nguyên văn; bản xuất sau đó chỉ khác ở câu 14 (dấu thời gian và các câu trắc nghiệm giữ nguyên). Nhóm không dùng hai bản này mà thu khảo sát lại, chỉ phân tích bản xuất trực tiếp từ Google Sheet ngày 07/12 sau khi tắt nhận câu trả lời; bản này không còn dấu hiệu chỉnh sửa.
 
 ### 1.2. Các bước làm sạch (`ketqua/nhat_ky_lam_sach.json`)
 
@@ -105,11 +105,13 @@ Cả hai công cụ đều **viết và chạy code Python** trên file (code n�
 | Tiêu chí | Gemini ("Neon", gói Education qua email sinh viên) | Julius AI (Julius 1.5 Lite, Free plan) |
 |---|---|---|
 | 1. Chính xác, tái lập | 192/192 số đúng; có code Python để chạy lại | 192/192 số đúng; có code, bảng tổng hợp xuất ra CSV (`ketqua/julius_bang_tong_hop.csv`) |
-| 2. Thời gian, công sức | Dán prompt dài kèm file bình thường. Thời gian chạy: chưa ghi lại | Đoạn dán dài bị tự chuyển thành `paste.txt` (ảnh `hinh/03_julius_08_hoi_thoai.png`), vẫn chạy được. Thời gian chạy: chưa ghi lại |
+| 2. Thời gian, công sức | Dán prompt dài kèm file bình thường. Thời gian chạy: khoảng ≤ 11 phút (07/12/2026, dữ liệu sẵn sàng 13:56 → lưu câu trả lời 14:07)\* | Đoạn dán dài bị tự chuyển thành `paste.txt` (ảnh `hinh/03_julius_08_hoi_thoai.png`), vẫn chạy được. Thời gian chạy: khoảng ≤ 26 phút, gồm cả xuất 7 biểu đồ PDF (07/12/2026, sau ảnh Gemini 14:12 → lưu câu trả lời 14:38)\* |
 | 3. Khả năng giải thích | Chuỗi suy luận dài, in đậm phần suy luận, liệt kê mã phản hồi theo chủ đề | Ngắn gọn, nêu rõ giới hạn diễn giải; không liệt kê mã phản hồi theo chủ đề |
 | 4. Biểu đồ | 3 ảnh gộp 7 biểu đồ, thêm điểm trung bình trên cột câu 10 | 7 biểu đồ riêng, xuất PDF vector (`ketqua/julius_bieu_do_khao_sat.pdf`) |
 | 5. Chi phí | Không trả phí (gói Education cấp cho sinh viên; khác bản miễn phí cá nhân) | Free plan, có giới hạn lượt dùng |
 | 6. Bảo mật khi tải lên | Tải lên dịch vụ đám mây của Google | Tải lên máy chủ Julius |
+
+\* Không bấm giờ trực tiếp; mốc thời gian suy ra từ thời điểm lưu tệp (`ketqua/tra_loi_gemini.md`, `tra_loi_julius.md`, ảnh trong `hinh/`) và commit, nên là cận trên, gồm cả thao tác chép và chụp ảnh.
 
 Ở cả hai công cụ, nhóm **chỉ tải file đã ẩn danh** (không dấu thời gian, không email, mã R001–R113), nên rủi ro lộ danh tính thấp; tuy vậy, ẩn danh không bảo đảm tuyệt đối khi dữ liệu có nhiều thuộc tính kết hợp (Gadotti et al., 2024).
 

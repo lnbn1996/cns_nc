@@ -39,6 +39,20 @@ Mô hình chính (tập kiểm tra 22.015 lượt, `ketqua/chi_so.csv`): adjuste
 
 Random Forest (Tree Ensemble Learner + Tree Ensemble Predictor (Regression), 100 cây, bootstrap, căn bậc hai số biến mỗi nút, seed 42; cùng tập kiểm tra 22.015 lượt): R² = 0,648 (adjusted 0,648, 8 biến); MSE = 777,0; MSD = −0,039; MAPE = 0,281. So với hồi quy tuyến tính: R² tăng 0,107, RMSE giảm 3,96 EUR (12,4%), MAE giảm 2,58 EUR. Dự đoán trải 45,7–304,7 EUR, độ lệch chuẩn 31,26 (giá thật 47,0), trung bình 102,28 (thật 102,32). Bản đối chiếu Python cho R² ~0,73; chênh lệch có thể do cách xử lý biến định danh (KNIME tách nhị phân trên chuỗi, scikit-learn dùng biến giả) — chỉ ghi nhận, số chính thức lấy từ KNIME.
 
+### Đối chiếu hồi quy tuyến tính bằng Python (`python/doi_chieu_linreg_sklearn.py`)
+
+Cùng bộ lọc (73.383 dòng), cùng 26 biến dự đoán, cùng nhóm tham chiếu với KNIME (City Hotel, phòng A, BB, April), `LinearRegression` của scikit-learn, chia 70/30. Bộ sinh số ngẫu nhiên của hai công cụ khác nhau nên tập kiểm tra không trùng từng dòng; vì vậy chạy 5 seed (42, 7, 123, 2024, 999) để xem độ dao động (`ketqua/python_linreg_chi_so.csv`, `python_linreg_he_so.csv`).
+
+| Công cụ | R² | RMSE | MAE |
+|---|---|---|---|
+| KNIME (seed 42) | 0,541 | 31,83 | 23,35 |
+| Python (seed 42) | 0,541 | 32,06 | 23,55 |
+| Python (5 seed) | 0,533–0,541 (TB 0,536) | 32,06–32,75 (TB 32,29) | 23,55–23,92 (TB 23,68) |
+
+- Chỉ số KNIME nằm trong khoảng dao động do cách chia của Python; R² chênh không quá 0,01.
+- Hệ số: **27/27 cùng dấu** (kể cả `meal=SC` dương, +2,32 so với +2,51); phần lớn chênh dưới 1 EUR. Chênh lớn nhất ở các nhóm ít lượt (phòng H −3,62; meal FB +2,93; phòng C −2,28; phòng F +2,30), do tập huấn luyện khác nhau.
+- Kết luận: kết quả hồi quy tuyến tính của KNIME tái lập được bằng Python; các diễn giải ở mục 3 không phụ thuộc vào công cụ.
+
 ### Phần dư (hồi quy tuyến tính, tập kiểm tra 22.015 lượt)
 
 - `phan_du` = giá thật − giá dự đoán (Math Formula): trung bình 0,357; độ lệch chuẩn 31,83; trung vị −2,4; Q1 −19,0; Q3 16,9; nhỏ nhất −184,3; lớn nhất +396,9. Phía dương kéo dài hơn: mô hình đoán thấp ở một số lượt giá rất cao.
