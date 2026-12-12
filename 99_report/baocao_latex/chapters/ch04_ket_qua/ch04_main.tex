@@ -1308,7 +1308,7 @@ Kỹ năng~4 giữ vai trò trung tâm: phát hiện về \texttt{Non Refund} c�
 
 \subsection{Đối chiếu xu hướng giữa khảo sát người Việt và dữ liệu Bồ Đào Nha}
 
-Hai nguồn khác nhau về đối tượng (người Việt tự khai năm 2026 so với 119.203 lượt đặt tại hai khách sạn Bồ Đào Nha giai đoạn 2015--2017) và về đơn vị (người so với lượt đặt), nên nhóm \textbf{chỉ so sánh xu hướng} (\bangref{tab:ch04_doi_chieu_vn_pt}).
+Hai nguồn khác nhau về đối tượng (người Việt tự khai năm 2026 so với 119.203 lượt đặt tại hai khách sạn Bồ Đào Nha giai đoạn 2015--2017) và về đơn vị (người so với lượt đặt), nên nhóm \textbf{chỉ so sánh xu hướng} (\bangref{tab:ch04_doi_chieu_vn_pt} và \hinhref{fig:ch04_doi_chieu_vn_pt}).
 
 \begin{table}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
@@ -1332,6 +1332,15 @@ Mùa hè (tháng 6--8) & 44,4\% người thường đi dịp hè & 31,4\% lượ
 }
 \end{table}
 
-\textbf{Cùng xu hướng:} kênh trực tuyến qua đại lý (OTA) là kênh lớn nhất ở cả hai nguồn. Mùa hè nổi bật ở cả hai nguồn nhưng theo hai nghĩa khác nhau: với người Việt là thời điểm thường đi du lịch (44,4\%), còn với dữ liệu khách sạn là cao điểm về \textbf{giá phòng và doanh thu Resort} (ADR Resort mùa hè 156,67~EUR so với 58,24--71,72~EUR các mùa khác) chứ không phải cao điểm về số lượt đặt. Do chuỗi 26 tháng (07/2015--08/2017) có 8 tháng hè nhưng chỉ 6 tháng cho mỗi mùa còn lại, tỷ trọng 31,4\% lượt đến mùa hè cần được chuẩn hóa theo số tháng: bình quân mùa hè đạt 4.679 lượt/tháng, thấp hơn mùa xuân (5.437) và mùa thu (4.736). Hủy hoặc đổi lịch là hành vi phổ biến ở cả hai nguồn, và lý do chính người Việt tự khai là thay đổi kế hoạch (71,4\%). Tỷ lệ ``từng hủy'' tính theo người nên không so trực tiếp được với tỷ lệ hủy tính theo lượt.
+\begin{figure}[H]   % Cố định ngay sau bảng, không chen giữa câu
+\centering
+\includegraphics[width=0.86\textwidth]{figures/ch4_doi_chieu_vn_pt.pdf}
+\caption{Đối chiếu năm xu hướng giữa khảo sát người Việt (\% người trả lời) và dữ liệu \textit{Hotel Booking Demand} (\% lượt đặt)}
+\label{fig:ch04_doi_chieu_vn_pt}
+\par\vspace{2pt}\fontsize{10.5bp}{12.5bp}\selectfont
+\textit{Nguồn:} Nhóm tác giả vẽ từ \texttt{06\_\allowbreak khaosat/\allowbreak ketqua/\allowbreak doi\_\allowbreak chieu\_\allowbreak khach\_\allowbreak san.csv}. Hai nguồn khác đơn vị nên chỉ so sánh chiều xu hướng, không so độ lớn.
+\end{figure}
 
-\textbf{Khác xu hướng rõ nhất:} trong phạm vi mẫu khảo sát thuận tiện ($n = 81$, phần lớn trong độ tuổi 18--34), người tham gia tại Việt Nam có xu hướng đặt phòng sát ngày hơn đáng kể (84,0\% đặt trước tối đa 7 ngày, so với 16,5\% lượt đặt ở Bồ Đào Nha). \textbf{(Suy luận)} Khác biệt này có thể gắn với tỷ trọng chuyến đi nội địa ngắn ngày và việc khảo sát hỏi thói quen ``thường đặt'' thay vì ghi nhận từng giao dịch. Hệ quả quản trị: các ngưỡng \texttt{lead\_\allowbreak time} học được từ dữ liệu Bồ Đào Nha (ví dụ ngưỡng 13,5 ngày ở tầng tách thứ hai của cây quyết định, ngay sau nút gốc \texttt{deposit\_\allowbreak type}) không nên áp dụng trực tiếp cho thị trường Việt Nam. Ngoài ra, việc người tham gia khảo sát đánh giá cao chính sách hủy miễn phí (4,54/5) gợi ý chính sách đặt cọc không hoàn tiền cần được cân nhắc thận trọng với khách lẻ trong nước.
+\textbf{Cùng xu hướng:} kênh trực tuyến qua đại lý (OTA) là kênh lớn nhất ở cả hai nguồn. Mùa hè nổi bật ở cả hai nguồn nhưng theo hai nghĩa khác nhau: với người Việt là thời điểm thường đi du lịch, còn với dữ liệu khách sạn là cao điểm về \textbf{giá phòng và doanh thu Resort} (ADR Resort mùa hè 156,67~EUR so với 58,24--71,72~EUR các mùa khác) chứ không phải cao điểm về số lượt đặt. Do chuỗi 26 tháng (07/2015--08/2017) có 8 tháng hè nhưng chỉ 6 tháng cho mỗi mùa còn lại, tỷ trọng 31,4\% lượt đến mùa hè cần được chuẩn hóa theo số tháng: bình quân mùa hè đạt 4.679 lượt/tháng, thấp hơn mùa xuân (5.437) và mùa thu (4.736). Hủy hoặc đổi lịch là hành vi phổ biến ở cả hai nguồn, và lý do chính người Việt tự khai là thay đổi kế hoạch (71,4\%). Tỷ lệ ``từng hủy'' tính theo người nên không so trực tiếp được với tỷ lệ hủy tính theo lượt.
+
+\textbf{Khác xu hướng rõ nhất:} trong phạm vi mẫu khảo sát thuận tiện ($n = 81$, phần lớn trong độ tuổi 18--34), người tham gia tại Việt Nam có xu hướng đặt phòng sát ngày hơn đáng kể (cặp thanh trên cùng ở \hinhref{fig:ch04_doi_chieu_vn_pt}). \textbf{(Suy luận)} Khác biệt này có thể gắn với tỷ trọng chuyến đi nội địa ngắn ngày và việc khảo sát hỏi thói quen ``thường đặt'' thay vì ghi nhận từng giao dịch. Hệ quả quản trị: các ngưỡng \texttt{lead\_\allowbreak time} học được từ dữ liệu Bồ Đào Nha (ví dụ ngưỡng 13,5 ngày ở tầng tách thứ hai của cây quyết định, ngay sau nút gốc \texttt{deposit\_\allowbreak type}) không nên áp dụng trực tiếp cho thị trường Việt Nam. Ngoài ra, việc người tham gia khảo sát đánh giá cao chính sách hủy miễn phí (4,54/5) gợi ý chính sách đặt cọc không hoàn tiền cần được cân nhắc thận trọng với khách lẻ trong nước.
