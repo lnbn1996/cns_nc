@@ -346,8 +346,9 @@ chưa đại diện cả nước.</p>"""
 <li>Sop, S. A., &amp; Kurçer, D. (2024). What if ChatGPT generates quantitative research data? A case study in tourism. <i>Journal of Hospitality and Tourism Technology, 15</i>(2), 329–343.</li>
 </ol>"""
 
-    cict_logo_files = sorted(GOC.glob("LOGO*CNTT*.png"))
-    cict_logo_src = quote(cict_logo_files[0].name) if cict_logo_files else "LOGO%20TR%C6%AF%E1%BB%9CNG%20CNTT-TT.png"
+    # Logo đặt ở tên không dấu: tên tệp có dấu bị mã hóa khác nhau giữa macOS (NFD) và Windows (NFC),
+    # khiến poster.html mất logo khi mở trên máy khác.
+    cict_logo_src = "assets/logo_cict.png"
 
     col1 = (the(1, "Bối cảnh và câu hỏi nghiên cứu", boi_canh)
             + the(2, "Dữ liệu và quy trình", quy_trinh)
