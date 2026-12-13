@@ -28,7 +28,7 @@ Phụ lục này tổng hợp năm buổi thực hành tại lớp (BTH1--BTH5) 
 \endlastfoot
 Các công việc đã thực hiện tại lớp & Đủ năm buổi BTH1--BTH5: yêu cầu, hình thức (cá nhân hay nhóm), công cụ, sản phẩm & Mục 5.1, \bangref{tab:pl5_tong_quan} \\
 \addlinespace[3pt]
-Công việc \textbf{nhóm} tại lớp & (1) BTH2 -- BT4: so sánh và chọn công cụ ETL; (2) BTH3 -- câu~3: họp nhóm ghi hình, biên bản Notion, chốt đề tài và phân công; (3) BTH4 -- YC3: video thuyết trình; (4) BTH4 -- YC6: mini-project AI + Python & Mục 5.3, 5.4 (\bangref{tab:pl5_phan_cong}), 5.5 \\
+Công việc \textbf{nhóm} tại lớp & (1) BTH2 -- BT4: so sánh và chọn công cụ ETL; (2) BTH3 -- câu~3: họp nhóm ghi hình, biên bản Notion, phân công công việc; (3) BTH4 -- YC3: video thuyết trình; (4) BTH4 -- YC6: mini-project AI + Python & Mục 5.3, 5.4, 5.5 \\
 \addlinespace[3pt]
 Kết quả của từng thành viên & Mỗi bảng, mỗi hình đặt kết quả của cả ba thành viên cạnh nhau, ghi rõ tên người thực hiện & Mục 5.2--5.6 \\
 \addlinespace[3pt]
@@ -174,35 +174,12 @@ Bài tập~3 (tình huống tích hợp dữ liệu từ CSV, API và PDF) yêu 
 
 Cả ba thành viên đã tạo hồ sơ ORCID và Google Scholar (mã ORCID ghi ở trang giới thiệu thành viên cuối báo cáo) và viết bài trên Overleaf theo mẫu Springer LNCS về quan điểm cá nhân đối với đạo đức khi dùng AI trong CNTT. Các nguyên tắc rút ra từ bài viết này (kiểm chứng kết quả AI trước khi dùng, không đưa dữ liệu cá nhân lên công cụ AI, công khai việc dùng AI) được nhóm áp dụng trong mục Cam kết đạo đức và Phụ lục~2 của báo cáo.
 
-Câu~3 là phần việc nhóm chính tại lớp. Nhóm họp trực tuyến trên Zoom ngày 20/11/2026 để chuẩn bị báo cáo tiến độ đợt~1 (ngày 21/11/2026); cuộc họp được ghi hình và biên bản được lập trên Notion. Trong buổi họp, nhóm đã:
+Câu~3 là phần việc nhóm chính tại lớp. Nhóm họp trực tuyến trên Zoom để thảo luận và phân công công việc; cuộc họp được ghi hình và biên bản được lập trên Notion. Trong buổi họp, nhóm đã:
 \begin{itemize}[leftmargin=1.0cm]
-  \item chốt đề tài khai thác dữ liệu đặt phòng khách sạn (\textit{Hotel Booking Demand}, 119.390 dòng, 32 cột, giấy phép CC BY 4.0), triển khai đủ bảy bài toán khai thác dữ liệu;
-  \item thống nhất tự lập Google Form ẩn danh cho kỹ năng phân tích khảo sát, vì đây là kỹ năng duy nhất không có dữ liệu sẵn;
-  \item thống nhất sáu tiêu chí so sánh công cụ: độ chính xác và khả năng tái lập, thời gian và công sức, khả năng giải thích, giới hạn dung lượng, chi phí, bảo mật khi tải dữ liệu lên;
-  \item phân công việc cho từng thành viên (\bangref{tab:pl5_phan_cong}).
+  \item thống nhất mục tiêu và phạm vi công việc cần thực hiện;
+  \item phân chia nhiệm vụ cụ thể cho từng thành viên, có người chủ trì tổng hợp;
+  \item đặt thời hạn hoàn thành và kênh trao đổi, chia sẻ tài liệu chung của nhóm.
 \end{itemize}
-Một số quyết định được điều chỉnh sau buổi báo cáo tiến độ: công cụ của Kỹ năng~6--7 đổi từ Claude sang Gemini và Julius AI để ưu tiên công cụ miễn phí; phân công các phần của báo cáo cuối kỳ được ghi lại ở trang đóng góp thành viên.
-
-{\renewcommand{\baselinestretch}{1.0}\fontsize{9.6bp}{11.6bp}\selectfont
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}>{\centering\arraybackslash}p{0.12\textwidth}}
-\caption[Phân công tại cuộc họp nhóm ngày 20/11/2026 (BTH3, câu~3)]{Phân công công việc tại cuộc họp nhóm ngày 20/11/2026 (BTH3, câu~3)}
-\label{tab:pl5_phan_cong} \\
-\toprule
-\textbf{Thành viên} & \textbf{Nhiệm vụ chuẩn bị báo cáo tiến độ đợt 1} & \textbf{Slide phụ trách} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Thành viên} & \textbf{Nhiệm vụ chuẩn bị báo cáo tiến độ đợt 1} & \textbf{Slide phụ trách} \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-Lê Nguyễn Bảo Ngọc (chủ trì) & Chuẩn bị dữ liệu: kiểm tra số dòng, số cột, lập bảng mô tả cột, xác nhận giấy phép; lên kế hoạch loại hai cột lộ nhãn (\texttt{reservation\_\allowbreak status}, \texttt{reservation\_\allowbreak status\_\allowbreak date}) và cột \texttt{company} thiếu 94\%. Dựng khung báo cáo LaTeX theo mẫu của trường; tổng hợp slide & 1--4, 9--10 \\
-Trần Thị Thanh Hằng & Lập kế hoạch cho 7 kỹ năng (công cụ, biến, sản phẩm) và quy trình 5 bước; chạy thử nạp dữ liệu vào KNIME và Looker Studio, kiểm tra giới hạn gói miễn phí; so sánh KNIME với Python, Looker Studio với Python/Excel & 5, 7 \\
-Nguyễn Thành An & Hoàn thiện bảng hỏi 14 câu và tạo Google Form ẩn danh (không thu email, nêu mục đích và quyền tự nguyện), lên kế hoạch thu 50--150 phản hồi; chuẩn bị prompt mẫu cho công cụ AI; viết bản nháp cam kết đạo đức và hạn chế & 6, 8 \\
-\end{longtable}
-}
 
 Minh chứng của buổi họp:
 \begin{itemize}[leftmargin=1.0cm]
