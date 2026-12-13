@@ -276,7 +276,7 @@ Nhằm đánh giá trực tiếp ba rủi ro phương pháp luận (rò rỉ gi�
 \bottomrule
 \end{tabular}
 \par\vspace{3pt}\raggedright\fontsize{9.6bp}{11.4bp}\selectfont
-\textit{Ghi chú:} Cột ``Trùng 35 cột'' là tỷ lệ bản ghi tập kiểm tra có bản sao giống hệt toàn bộ 35 cột trong tập huấn luyện; cột ``Cơ sở'' là độ chính xác mốc đoán lớp đa số trên tập kiểm tra tương ứng. F1(hủy) lần lượt là 0,712; 0,554; 0,526; 0,633; 0,489 và 0,705.\\
+\textit{Ghi chú:} Cột ``Trùng 35 cột'' là tỷ lệ bản ghi tập kiểm tra có bản sao giống hệt toàn bộ 35 cột trong tập huấn luyện; cột ``Cơ sở'' là độ chính xác mốc đoán lớp đa số trên tập kiểm tra tương ứng. F1(hủy) lần lượt là 0,712; 0,554; 0,526; 0,633; 0,489 và 0,705. Sáu kịch bản cùng chạy trên cây CART Python (\texttt{min\_\allowbreak samples\_\allowbreak leaf = 500}, \texttt{max\_\allowbreak depth = 12}, không cắt tỉa MDL) để so sánh công bằng giữa các kịch bản, nên AUC 0,868 ở kịch bản~1 cao hơn AUC 0,839 của cây KNIME 20 lá có cắt tỉa MDL (\bangref{tab:ch04_kn1_metrics}).\\
 \textit{Nguồn:} \texttt{01\_\allowbreak phanloai/\allowbreak ketqua/\allowbreak kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay.csv} (chạy từ \texttt{kiem\_\allowbreak dinh\_\allowbreak do\_\allowbreak nhay\_\allowbreak kn1.py}).\par
 }
 \end{table}
@@ -361,9 +361,9 @@ Sau khi giải chuẩn hóa (\textit{Denormalizer}) về đơn vị gốc và t�
 \midrule
 C0 (Yêu cầu ĐB) & 13.162 (11,2\%) & 86 / 61 & 113 (108) & \textbf{2,23} & 3,5 (3) & 2,1 & \textbf{21,2\%} & 66\% \\
 C1 (Phổ thông) & 45.571 (38,8\%) & 59 / 47 & 96 (93) & 0,37 & 2,7 (3) & 2,0 & 35,1\% & 72\% \\
-C2 (GĐ giá cao) & 12.158 (10,4\%) & 82 / 62 & \textbf{188 (185)} & 0,66 & 3,8 (3) & \textbf{3,1} & 40,5\% & 57\% \\
+C2 (Nhóm đông, giá cao) & 12.158 (10,4\%) & 82 / 62 & \textbf{188 (185)} & 0,66 & 3,8 (3) & \textbf{3,1} & 40,5\% & 57\% \\
 C3 (Dài ngày) & 11.032 (9,4\%) & 136 / 130 & 91 (85) & 0,49 & \textbf{8,8 (7)} & 2,0 & 34,5\% & \textbf{27\%} \\
-C4 (Đoàn đặt sớm) & 17.583 (15,0\%) & \textbf{294 / 279} & 85 (85) & 0,20 & 2,9 (3) & 1,9 & \textbf{64,6\%} & 80\% \\
+C4 (Đặt sớm, đặt đoàn) & 17.583 (15,0\%) & \textbf{294 / 279} & 85 (85) & 0,20 & 2,9 (3) & 1,9 & \textbf{64,6\%} & 80\% \\
 C5 (Một mình) & 17.887 (15,2\%) & 46 / \textbf{18} & 85 (80) & 0,21 & 2,2 (2) & \textbf{1,0} & 28,7\% & 70\% \\
 \addlinespace[4pt]
 \textbf{Toàn tập lọc} & \textbf{117.393} & \textbf{105 / 71} & \textbf{103 (95)} & \textbf{0,57} & \textbf{3,5 (3)} & \textbf{2,0} & \textbf{37,5\%} & \textbf{66,5\%} \\
@@ -765,7 +765,7 @@ Hệ quả trực tiếp của phát hiện này thể hiện rõ ở \hinhref{f
 
 \subsection{Khuyến nghị quản trị theo hai tầng và hạn chế cần thận trọng}
 
-Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \bangref{tab:ch04_kn4_8luat} là căn cứ cho hệ thống khuyến nghị hai tầng (\hinhref{fig:ch04_hai_tang}): \textbf{tầng 1} gắn cờ cho từng lượt đặt ngay khi phát sinh, \textbf{tầng 2} đặt chính sách riêng cho từng nhóm khách. Chiến lược và hành động cụ thể của từng trụ cột được tổng hợp một lần tại \bangref{tab:ch05_khuyen_nghi_tong_hop} (\chuongref{ch:ket_luan}). Mọi quan hệ trên đều là tương quan thống kê nên hiệu quả can thiệp thực tế cần được kiểm chứng qua thử nghiệm có đối chứng.
+Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \bangref{tab:ch04_kn4_8luat} là căn cứ cho hệ thống khuyến nghị hai tầng (\hinhref{fig:ch04_hai_tang}): \textbf{tầng 1} gắn cờ cho từng lượt đặt ngay khi phát sinh, \textbf{tầng 2} đặt chính sách riêng cho từng nhóm hồ sơ lượt đặt. Chiến lược và hành động cụ thể của từng trụ cột được tổng hợp một lần tại \bangref{tab:ch05_khuyen_nghi_tong_hop} (\chuongref{ch:ket_luan}). Mọi quan hệ trên đều là tương quan thống kê nên hiệu quả can thiệp thực tế cần được kiểm chứng qua thử nghiệm có đối chứng.
 
 \begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
@@ -790,7 +790,7 @@ Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \ba
   \draw[lane] (0.0, 5.0) rectangle (15.4, 10.1);
   \draw[lane] (0.0, 0.0) rectangle (15.4, 4.7);
   \node[lanetitle] at (0.15, 10.05) {Tầng 1 --- Gắn cờ cho từng lượt đặt (Kỹ năng 1 + Kỹ năng 4)};
-  \node[lanetitle] at (0.15, 4.65) {Tầng 2 --- Chính sách theo nhóm khách (Kỹ năng 2 + Kỹ năng 4)};
+  \node[lanetitle] at (0.15, 4.65) {Tầng 2 --- Chính sách theo nhóm hồ sơ lượt đặt (Kỹ năng 2 + Kỹ năng 4)};
 
   % Tầng 1
   \node[src] (bk) at (1.7, 7.2) {\textbf{Lượt đặt mới}\\đối chiếu luật và xác suất hủy};
@@ -806,7 +806,7 @@ Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \ba
   \draw[arr] (gr) -- (a2);
 
   % Tầng 2
-  \node[src] (nh) at (1.7, 2.0) {\textbf{Nhóm khách}\\theo hồ sơ cụm và luật};
+  \node[src] (nh) at (1.7, 2.0) {\textbf{Nhóm lượt đặt}\\theo hồ sơ cụm và luật};
   \node[grp] (g1) at (6.7, 3.4) {\textbf{L01 + cụm C4:} lô phòng đại lý đặt theo đoàn, \texttt{Non Refund} (hủy 99,4\%; C4 hủy 64,6\%)};
   \node[grp] (g2) at (6.7, 2.0) {\textbf{Cụm C2:} Online TA giá cao (ADR 188~EUR, hủy 40,2\%)};
   \node[grp] (g3) at (6.7, 0.75) {\textbf{L03:} Direct, Corporate, Offline (hủy 18,5\%)};
@@ -834,7 +834,7 @@ Kết nối trực tiếp kết quả Kỹ năng 1, 2 và 4, các luật ở \ba
 
 \subsection{Hiệu năng mô hình tuyến tính, Random Forest và mô hình đối chứng}
 
-Để trả lời câu hỏi nghiên cứu thứ ba về các yếu tố quyết định giá phòng trung bình mỗi đêm (\texttt{adr}, đơn vị EUR), nhóm xây dựng quy trình hồi quy trên KNIME 5.12.0 (\texttt{hoiquy.knwf}, \hinhref{fig:ch04_kn5_workflow}) với tám biến đầu vào: bốn biến số (\texttt{lead\_\allowbreak time}, \texttt{total\_\allowbreak nights}, \texttt{adults}, \texttt{children}) và bốn biến định danh (\texttt{hotel}, \texttt{reserved\_\allowbreak room\_\allowbreak type}, \texttt{meal}, \texttt{arrival\_\allowbreak date\_\allowbreak month} dạng chuỗi nhằm cho phép mỗi tháng nhận một hệ số riêng phản ánh tính mùa vụ phi tuyến). Hai quyết định lọc dữ liệu được thiết lập rõ ràng trước khi chia 70/30 (\texttt{seed = 42}): (1) \textbf{mô hình chính} chỉ giữ các lượt thực sự lưu trú (\texttt{is\_\allowbreak canceled = 0}), có \texttt{adr} $> 0$ và \texttt{total\_\allowbreak nights} $> 0$ để phản ánh giá phòng thực thu (nhất quán với \mucref{sec:ch04_dashboard}), đồng thời loại bỏ 6 lượt loại phòng \texttt{L} (chỉ 4 lượt không hủy, giá phân tán 8--200~EUR, tránh lỗi giá trị chưa học trên tập kiểm tra) $\rightarrow$ thu được \textbf{73.383 lượt} (51.368 huấn luyện / 22.015 kiểm tra); và (2) \textbf{mô hình đối chứng} giữ toàn bộ cả lượt hủy lẫn không hủy (\texttt{adr} $> 0$, \texttt{total\_\allowbreak nights} $> 0$, loại phòng $\neq$ \texttt{L}) $\rightarrow$ \textbf{117.387 lượt} (82.170 huấn luyện / 35.217 kiểm tra) để kiểm định độ vững của kết luận trước cách lọc lượt hủy.
+Để trả lời câu hỏi nghiên cứu thứ ba về các yếu tố quyết định giá phòng trung bình mỗi đêm (\texttt{adr}, đơn vị EUR), nhóm xây dựng quy trình hồi quy trên KNIME 5.12.0 (\texttt{hoiquy.knwf}, \hinhref{fig:ch04_kn5_workflow}) với tám biến đầu vào: bốn biến số (\texttt{lead\_\allowbreak time}, \texttt{total\_\allowbreak nights}, \texttt{adults}, \texttt{children}) và bốn biến định danh (\texttt{hotel}, \texttt{reserved\_\allowbreak room\_\allowbreak type}, \texttt{meal}, \texttt{arrival\_\allowbreak date\_\allowbreak month} dạng chuỗi nhằm cho phép mỗi tháng nhận một hệ số riêng phản ánh tính mùa vụ phi tuyến). Hai quyết định lọc dữ liệu được thiết lập rõ ràng trước khi chia 70/30 (\texttt{seed = 42}): (1) \textbf{mô hình chính} chỉ giữ các lượt thực sự lưu trú (\texttt{is\_\allowbreak canceled = 0}), có \texttt{adr} $> 0$ và \texttt{total\_\allowbreak nights} $> 0$ để phản ánh mức giá phòng ghi nhận trên các lượt thực sự lưu trú (nhất quán với quy ước đo lường tại \mucref{sec:ch04_dashboard}), đồng thời loại bỏ 6 lượt loại phòng \texttt{L} (chỉ 4 lượt không hủy, giá phân tán 8--200~EUR, tránh lỗi giá trị chưa học trên tập kiểm tra) $\rightarrow$ thu được \textbf{73.383 lượt} (51.368 huấn luyện / 22.015 kiểm tra); và (2) \textbf{mô hình đối chứng} giữ toàn bộ cả lượt hủy lẫn không hủy (\texttt{adr} $> 0$, \texttt{total\_\allowbreak nights} $> 0$, loại phòng $\neq$ \texttt{L}) $\rightarrow$ \textbf{117.387 lượt} (82.170 huấn luyện / 35.217 kiểm tra) để kiểm định độ vững của kết luận trước cách lọc lượt hủy.
 
 \begin{figure}[H]   % Cố định ngay sau đoạn văn, không chen giữa câu
 \centering
@@ -1306,7 +1306,7 @@ Tổng hợp kết quả bảy kỹ năng đã triển khai cho thấy mức đ�
 \textit{Nguồn:} Nhóm tác giả thiết kế.
 \end{figure}
 
-Kỹ năng~4 giữ vai trò trung tâm: phát hiện về \texttt{Non Refund} cùng lúc giải thích nút gốc của cây quyết định (Kỹ năng~1), tỷ lệ hủy cao của cụm C4 (Kỹ năng~2) và các tháng hủy cao của City Hotel (Kỹ năng~3). Hiện tượng đảo chiều ADR tháng 7--8 ở Kỹ năng~3 giải thích vì sao OLS không có biến tương tác chỉ đạt $R^2 = 0{,}541$ với phần dư dạng phễu, còn Random Forest nắm được tương tác \texttt{hotel} $\times$ \texttt{tháng} nên đạt 0,648 (giảm RMSE 12,4\%). Kỹ năng~7 xác nhận độc lập các biến rò rỉ, còn Kỹ năng~6 cho thấy người Việt đặt phòng sát ngày hơn hẳn, nên các ngưỡng học từ dữ liệu Bồ Đào Nha cần hiệu chỉnh khi áp dụng trong nước (mục tiếp theo). Cuối cùng, kết quả các kỹ năng ghép thành hệ thống quyết định hai tầng (\hinhref{fig:ch04_hai_tang}): tầng từng lượt đặt dùng Kỹ năng~1 và~4; tầng nhóm khách dùng Kỹ năng~2, 3, 5 và~6.
+Kỹ năng~4 giữ vai trò trung tâm: phát hiện về \texttt{Non Refund} cùng lúc giải thích nút gốc của cây quyết định (Kỹ năng~1), tỷ lệ hủy cao của cụm C4 (Kỹ năng~2) và các tháng hủy cao của City Hotel (Kỹ năng~3). Hiện tượng đảo chiều ADR tháng 7--8 ở Kỹ năng~3 giải thích vì sao OLS không có biến tương tác chỉ đạt $R^2 = 0{,}541$ với phần dư dạng phễu, còn Random Forest nắm được tương tác \texttt{hotel} $\times$ \texttt{tháng} nên đạt 0,648 (giảm RMSE 12,4\%). Kỹ năng~7 xác nhận độc lập các biến rò rỉ, còn Kỹ năng~6 cho thấy người tham gia khảo sát tại Việt Nam có xu hướng đặt phòng sát ngày hơn đáng kể (mẫu thuận tiện, $n = 81$), nên các ngưỡng học từ dữ liệu Bồ Đào Nha cần hiệu chỉnh khi áp dụng trong nước (mục tiếp theo). Cuối cùng, kết quả các kỹ năng ghép thành hệ thống quyết định hai tầng (\hinhref{fig:ch04_hai_tang}): tầng từng lượt đặt dùng Kỹ năng~1 và~4; tầng nhóm hồ sơ lượt đặt dùng Kỹ năng~2, 3, 5 và~6.
 
 \subsection{Đối chiếu xu hướng giữa khảo sát người Việt và dữ liệu Bồ Đào Nha}
 

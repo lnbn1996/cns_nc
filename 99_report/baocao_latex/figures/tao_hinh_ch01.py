@@ -90,8 +90,8 @@ def main() -> None:
     # ---- VE PANEL (a) ----
     x = np.arange(len(hotels))
     w = 0.34
-    bars_ok = ax1.bar(x - w / 2, rev_realized, width=w, color=COL_BLUE, edgecolor="white", label="Doanh thu thực thu ước tính")
-    bars_lost = ax1.bar(x + w / 2, rev_lost, width=w, color=COL_VERMILION, edgecolor="white", label="Doanh thu mất do hủy phòng")
+    bars_ok = ax1.bar(x - w / 2, rev_realized, width=w, color=COL_BLUE, edgecolor="white", label="Giá trị từ lượt lưu trú")
+    bars_lost = ax1.bar(x + w / 2, rev_lost, width=w, color=COL_VERMILION, edgecolor="white", label="Giá trị tiềm năng gắn với lượt hủy")
 
     for i, b in enumerate(bars_ok):
         val = b.get_height()
@@ -120,7 +120,7 @@ def main() -> None:
     )
     ax1.set_ylabel("Doanh thu phòng ước tính (triệu EUR)", fontsize=10)
     ax1.set_ylim(0, 19.0)
-    ax1.set_title("(a) Doanh thu ước tính và thất thu do hủy theo khách sạn", fontsize=10.5, fontweight="bold", pad=10)
+    ax1.set_title("(a) Giá trị doanh thu phòng ước tính theo trạng thái hủy", fontsize=10.5, fontweight="bold", pad=10)
     ax1.yaxis.grid(True, linestyle="--", alpha=0.35, color="#888888")
     ax1.set_axisbelow(True)
     ax1.spines["top"].set_visible(False)

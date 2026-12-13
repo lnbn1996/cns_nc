@@ -90,7 +90,7 @@ Từ góc độ quản trị doanh thu, bài toán hủy phòng cần được x
     {\textbf{2. Gom nhóm $k$-Means}\\[2pt]
      Nhận diện chân dung\\
      phân khúc hành vi\\
-     (\textit{cấp từng nhóm khách})};
+     (\textit{cấp nhóm hồ sơ lượt đặt})};
 
   \node[solBox] (s3) at (9.292, 2.95)
     {\textbf{3. Hồi quy ADR}\\[2pt]
@@ -473,7 +473,7 @@ Mối liên kết giữa loại dữ liệu, nhóm bài toán học máy và h�
 
   % Cột 2: Gom nhóm
   \node[colHead, draw=teal!75!black, fill=teal!12] (h2) at (5.508, 7.00)
-    {\textbf{Học không giám sát}\\\textit{Phân khúc khách hàng}};
+    {\textbf{Học không giám sát}\\\textit{Phân nhóm hành vi đặt phòng}};
   \node[colBody, draw=teal!75!black, fill=teal!5] (b2) at (5.508, 4.40)
     {\textbf{Thuật toán}\\[2pt]
      Chuẩn hóa $z$-score\\
@@ -549,7 +549,7 @@ Trong bối cảnh khách sạn, $\mathrm{Precision}$ cao giúp hạn chế làm
 \end{equation}
 trong đó $p_o$ là độ chính xác quan sát và $p_e$ là xác suất trùng khớp kỳ vọng theo phân bố biên ngẫu nhiên.
 
-\textbf{Đối với bài toán gom nhóm khách hàng (Kỹ năng 2):} Vì gom nhóm không có nhãn chuẩn, số cụm tối ưu $k$ cần được quyết định kết hợp giữa độ chặt nội cụm và độ tách biệt liên cụm. Ngoài đồ thị $\mathrm{SSE}(k)$ theo phương pháp khuỷu tay (\textit{elbow method}), \textbf{hệ số Silhouette} cho mỗi điểm $i$ được định nghĩa là:
+\textbf{Đối với bài toán gom nhóm hành vi đặt phòng (Kỹ năng 2):} Vì gom nhóm không có nhãn chuẩn, số cụm tối ưu $k$ cần được quyết định kết hợp giữa độ chặt nội cụm và độ tách biệt liên cụm. Ngoài đồ thị $\mathrm{SSE}(k)$ theo phương pháp khuỷu tay (\textit{elbow method}), \textbf{hệ số Silhouette} cho mỗi điểm $i$ được định nghĩa là:
 \begin{equation}\label{eq:ch02_silhouette}
   s(i) = \frac{b(i) - a(i)}{\max\left\{a(i),\, b(i)\right\}} \in [-1, 1]
 \end{equation}
@@ -786,7 +786,7 @@ Tổng hợp từ bốn phần lược khảo trên cho thấy mặc dù bài to
 
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Khoảng trống về đánh giá định lượng công cụ miễn phí không cần lập trình:} Phần lớn các công trình quốc tế triển khai mô hình bằng mã Python hoặc phần mềm thương mại, ít đối chiếu hệ thống các nền tảng trực quan miễn phí như KNIME hay Looker Studio với Python trên cùng bộ dữ liệu và cùng tham số đánh giá --- bao gồm cả việc kiểm tra các khác biệt cấu hình mặc định trong các nút chức năng đóng gói sẵn.
-  \item \textbf{Khoảng trống về tích hợp đa kỹ năng thành khuyến nghị hành động hai tầng:} Nhiều nghiên cứu chỉ giải quyết riêng lẻ bài toán phân loại hủy phòng hoặc riêng lẻ bài toán gom nhóm/dự báo giá, ít kết hợp đồng thời cả bốn nhóm bài toán (phân loại, luật giải thích NẾU\ldots{} THÌ\ldots{}, phân khúc $k$-Means, hồi quy ADR \& dashboard mùa vụ) vào một khung khuyến nghị quản trị doanh thu theo từng lượt đặt và từng phân khúc khách hàng.
+  \item \textbf{Khoảng trống về tích hợp đa kỹ năng thành khuyến nghị hành động hai tầng:} Nhiều nghiên cứu chỉ giải quyết riêng lẻ bài toán phân loại hủy phòng hoặc riêng lẻ bài toán gom nhóm/dự báo giá, ít kết hợp đồng thời cả bốn nhóm bài toán (phân loại, luật giải thích NẾU\ldots{} THÌ\ldots{}, phân khúc $k$-Means, hồi quy ADR \& dashboard mùa vụ) vào một khung khuyến nghị quản trị doanh thu theo từng lượt đặt và từng nhóm hồ sơ hành vi đặt phòng.
   \item \textbf{Khoảng trống về bối cảnh thời gian và hành vi thị trường Việt Nam:} Bộ dữ liệu \textit{Hotel Booking Demand} phản ánh hai khách sạn tại Bồ Đào Nha giai đoạn 2015--2017 trước đại dịch \parencite{antonio2019hotel,silvestre2026navigating}. Việc bổ sung khảo sát ẩn danh người tiêu dùng Việt Nam giúp mở rộng góc nhìn đối chiếu xu hướng về kênh đặt, chính sách hủy miễn phí, mùa cao điểm và mức độ chấp nhận AI trong bối cảnh hiện tại.
   \item \textbf{Khoảng trống về quy trình kiểm chứng định lượng khi dùng AI sinh tạo:} Trước cảnh báo về rủi ro ảo giác số liệu và nhầm lẫn nhân quả của mô hình ngôn ngữ lớn \parencite{dwivedi2024leveraging,sop2024what}, đề tài chuẩn hóa bộ câu lệnh sáu thành phần, so sánh song song các công cụ AI miễn phí và kiểm chứng chéo toàn bộ kết quả bằng phép tính độc lập.
 \end{enumerate}
