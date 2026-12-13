@@ -115,11 +115,11 @@ Nghiên cứu sử dụng hai nguồn dữ liệu bổ trợ nhau về không gi
      113 phản hồi; 81 người đủ điều kiện phân tích};
   \draw[teal!75!black, thick] ({0.5+11.92*1.15},0.38) -- ({0.5+11.92*1.15},1.25);
   % Hai tệp phân tích
-  \node[lbl, draw=linkColor, fill=gray!6, anchor=north west, text width=6.2cm] (cl) at (0.3,-0.75)
+  \node[lbl, draw=linkColor, fill=gray!6, anchor=north west, text width=5.3cm] (cl) at (0.3,-0.75)
     {\texttt{hotel\_bookings\_clean.csv}: 119.203 dòng, 35 cột (17,3~MB)\\ $\rightarrow$ dùng chung cho Kỹ năng 1--5 và 7};
-  \node[lbl, draw=teal!75!black, fill=white, anchor=north east, text width=4.9cm] (an) at (14.9,-0.75)
+  \node[lbl, draw=teal!75!black, fill=white, anchor=north east, text width=4.4cm] (an) at (14.9,-0.75)
     {\texttt{phan\_hoi\_an\_danh.csv}: mã R001--R113\\ $\rightarrow$ dùng cho Kỹ năng 6 và 7};
-  \draw[<->, dashed, thick, gray!60!black] (cl.east) -- node[above, font=\fontsize{8bp}{9.5bp}\selectfont, text=gray!30!black, align=center]
+  \draw[<->, dashed, thick, gray!60!black] (cl.east) -- node[above, font=\fontsize{8bp}{9.5bp}\selectfont, text=gray!30!black, align=center, text width=3.4cm]
      {chỉ đối chiếu xu hướng,\\không ghép thành một bảng} (an.west);
 \end{tikzpicture}
 \caption{Dòng thời gian hai nguồn dữ liệu}
